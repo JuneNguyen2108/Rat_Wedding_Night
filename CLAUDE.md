@@ -15,6 +15,11 @@ Owner: Albert (RMIT, Hanoi). He likes short answers, small tables, steps one at 
 - Godot executable: `C:\Users\LucyS\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`.
 - The Godot import step after changing models: `godot --headless --path godot --import`.
 
+## Decisions
+| Date | Decision |
+|---|---|
+| 2026-10-07 | Full rebuild of Ch1 + Ch2 approved in principle. **CC0 assets only** (Poly Haven, ambientCG, Kenney, Quaternius). Must run on **low/medium laptops**: quality presets, baked lightmaps. Both levels **redesigned**: draft `docs/DESIGN_CH1_CH2.md` (waiting for Albert's approval before building) |
+
 ## Status
 Chapter 2 house, yard and all furniture done and physical (see `docs/CHAPTER2_LEVEL.md`). Next: real mouse controller features
 (climb, stamina, health, lantern, carrying), cats, then Chapter 1 and 3 environments. Game design lives in the web repo's
