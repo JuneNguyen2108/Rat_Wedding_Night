@@ -10,11 +10,15 @@ config_version=5
 
 [application]
 
-config/name="RatWeddingGodot"
-run/main_scene="res://scenes/chapter2_house.tscn"
+config/name="Dam cuoi Lang Chuot"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 run/main_scene="res://scenes/chapter2_play.tscn"
+
+[autoload]
+
+Quality="*res://scripts/core/quality.gd"
+Night="*res://scripts/core/night.gd"
 
 [display]
 
@@ -35,3 +39,7 @@ jolt_physics_3d/motion_queries/recovery_amount=0.3
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg", "res://addons/proton_scatter/plugin.cfg")

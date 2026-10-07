@@ -79,6 +79,33 @@ def tex_mat(name, file, tile=(1.0, 1.0), rough=0.8, metal=0.0, tint=None, offset
     return m
 
 
+CC0_TEX = ROOT + "/godot/assets/cc0/textures"
+
+
+def cc0_mat(tid):
+    """Material for a Poly Haven texture set fetched by tools/fetch_assets.py. Named `cc0_<id>`: Godot swaps it for
+    res://assets/cc0/materials/<id>.tres when the scene loads (scripts/core/cc0_materials.gd). UVs are written in METRES
+    (tile 1 x 1 here; the Godot material scales by 1 / its tile size). In Blender it is a flat colour taken from the
+    texture's average, so the exported .glb stays small (no embedded images)."""
+    name = f"cc0_{tid}"
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    diff = next(f for f in os.listdir(f"{CC0_TEX}/{tid}") if "_diff" in f)
+    img = bpy.data.images.load(f"{CC0_TEX}/{tid}/{diff}", check_existing=True)
+    small = img.copy()
+    small.scale(8, 8)
+    px = list(small.pixels)
+    avg = tuple(sum(px[i::4]) / 64 for i in range(3))
+    bpy.data.images.remove(small)
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    bsdf = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Base Color"].default_value = (*avg, 1)
+    bsdf.inputs["Roughness"].default_value = 0.85
+    UV_TILE[name] = (1.0, 1.0, 0.0, 0.0)
+    return m
+
+
 class Model:
     """Collects boxes/cylinders/spheres/prisms into one mesh with several material slots and box-projected UVs."""
 

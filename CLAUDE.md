@@ -13,7 +13,18 @@ Owner: Albert (RMIT, Hanoi). He likes short answers, small tables, steps one at 
 - Collision comes from Blender nodes named `*-colonly` (box/cylinder helpers `col_box`, `col_cyl`). Loose objects are `PropBody`.
 - Verify with `tools/check.sh physics` (must stay green) and look at renders from `tools/shot.sh` before saying it works.
 - Godot executable: `C:\Users\LucyS\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`.
-- The Godot import step after changing models: `godot --headless --path godot --import`.
+- The Godot import step after changing models: `godot --headless --path godot --import`. Run it too after adding a
+  `class_name` script, or scenes that use the class fail silently in `shot.sh` renders.
+- **CC0 assets (M1 pipeline):** `python tools/fetch_assets.py` downloads Poly Haven textures/HDRIs/models into
+  `godot/assets/cc0/` (manifest in the script, log in `docs/ASSETS.md`), writes `assets/cc0/materials/<id>.tres`; then
+  `python tools/fix_texture_imports.py` (VRAM compression + normal maps) and import. In Blender use `cc0_mat("<id>")`
+  (UVs in metres); `CC0Materials.apply(root)` swaps in the real material at runtime.
+- Autoloads: `Quality` (Low/Medium/High/Ultra presets, `--preset=`), `Night` (weather + moon + lightning/thunder signals,
+  `--weather=clear|rain|storm|fog --moon=normal|blood`). Each area has one `SkyRig` node. Light fixtures: `LightFixtures.fix(root)`.
+- Renders: `FRAMES=12 tools/shot.sh scenes/lab/look_test.tscn out.png 1280 720 --preset=high --cam=mouse --weather=rain`.
+  Benchmark: run the scene with `-- --bench=5`. Add-ons: `godot --headless --path godot --script res://../tools/check_addons.gd`.
+- If Albert's Godot editor is open, GDExtension DLLs are locked: a second Godot instance logs "Error copying library" (harmless
+  for tests that don't use the add-ons) and Blender exports to a .glb the editor is reading can fail (retry).
 
 ## Decisions
 | Date | Decision |
@@ -24,5 +35,9 @@ Owner: Albert (RMIT, Hanoi). He likes short answers, small tables, steps one at 
 
 ## Status
 Prototype done: old Chapter 2 house/yard with physics, broom ramp, 3 cats (`docs/CHAPTER2_LEVEL.md`) — kept as reference.
-**Rebuild:** follow `docs/GAME_REQUIREMENTS.md` milestones M1 → M6. Next: **M1** (add-ons, CC0 asset pipeline, quality presets,
-look test in clear / rain / storm / Blood Moon).
+**Rebuild:** follow `docs/GAME_REQUIREMENTS.md` milestones M1 → M6.
+- **M1 built (2026-10-07), waiting for Albert's approval of the look:** add-ons (Terrain3D 1.0.2, LimboAI 1.8.1, ProtonScatter),
+  34 CC0 assets, presets, weather/moon visuals, look test `scenes/lab/look_test.tscn`, screenshots in `docs/look_test/`.
+  Benchmark (RTX 3070 laptop, 1080p): Low 488 fps, Medium 249, High 213, Ultra 119. No integrated GPU available to test.
+- Weak spots to replace later: prototype bamboo and banana plants are low-poly (no CC0 realistic ones yet); no sounds yet.
+- Next: **M2** (player controller complete, HUD, menus, settings, saves, difficulty, area streaming).
