@@ -18,8 +18,9 @@ Owner: Albert (RMIT, Hanoi). He likes short answers, small tables, steps one at 
 ## Decisions
 | Date | Decision |
 |---|---|
-| 2026-10-07 | Full rebuild of Ch1 + Ch2 approved in principle. **CC0 assets only** (Poly Haven, ambientCG, Kenney, Quaternius). Must run on **low/medium laptops**: quality presets, baked lightmaps. Both levels **redesigned**: draft `docs/DESIGN_CH1_CH2.md` (waiting for Albert's approval before building) |
-| 2026-10-07 | **One connected world**: every map joins a known map at its start or end, the player can walk back any time (area streaming). **Weather** (clear, rain, storm with lightning/thunder) and **Blood Moon** nights (harder: no sleeping cats, faster cats, Ông Mèo's gaze). Design §2–3 |
+| 2026-10-07 | Full rebuild of Ch1 + Ch2 approved in principle. **CC0 assets only** (Poly Haven, ambientCG, Kenney, Quaternius). Must run on **low/medium laptops**: quality presets, baked lightmaps. Both levels **redesigned**: see `docs/GAME_REQUIREMENTS.md` |
+| 2026-10-07 | **One connected world**: every map joins a known map at its start or end, the player can walk back any time (area streaming). **Weather** (clear, rain, storm with lightning/thunder) and **Blood Moon** nights (harder: no sleeping cats, faster cats, Ông Mèo's gaze). Requirements §3, §7 |
+| 2026-10-07 | Difficulty **Easy / Medium / Hard / Hell** scales cats, ghosts, traps, checkpoints, HUD. **`docs/GAME_REQUIREMENTS.md` is the single source of truth** for the rebuild; milestones M1–M6 in §14 |
 
 ## Status
 Chapter 2 house, yard and all furniture done and physical (see `docs/CHAPTER2_LEVEL.md`). Next: real mouse controller features
