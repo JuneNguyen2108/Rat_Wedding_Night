@@ -19,6 +19,7 @@ Owner: Albert (RMIT, Hanoi). He likes short answers, small tables, steps one at 
 | Date | Decision |
 |---|---|
 | 2026-10-07 | Full rebuild of Ch1 + Ch2 approved in principle. **CC0 assets only** (Poly Haven, ambientCG, Kenney, Quaternius). Must run on **low/medium laptops**: quality presets, baked lightmaps. Both levels **redesigned**: draft `docs/DESIGN_CH1_CH2.md` (waiting for Albert's approval before building) |
+| 2026-10-07 | **One connected world**: every map joins a known map at its start or end, the player can walk back any time (area streaming). **Weather** (clear, rain, storm with lightning/thunder) and **Blood Moon** nights (harder: no sleeping cats, faster cats, Ông Mèo's gaze). Design §2–3 |
 
 ## Status
 Chapter 2 house, yard and all furniture done and physical (see `docs/CHAPTER2_LEVEL.md`). Next: real mouse controller features

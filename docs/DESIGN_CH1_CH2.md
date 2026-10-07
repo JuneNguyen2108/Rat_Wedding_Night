@@ -17,7 +17,60 @@ Decisions (2026-10-07): full rebuild of Ch1 + Ch2 in Godot · **CC0 assets only*
 | Characters | Mouse arms/paws seen in first person; rats (NPC) and cats rigged in Blender with animations (idle, walk, run, pounce, swipe, sleep, groom) | Real animation instead of static parts |
 | Mouse scale | Unchanged: eye 7 cm, the world is real size — a cat is a giant, a jar is a tower | The core feel |
 
-## 2. Shared gameplay (port everything from the web game, then improve)
+## 2. One connected world (requirement 2026-10-07)
+
+All maps are **one village, joined by paths**. Every new area starts or ends at a path from an area the player already knows,
+so the player can **walk back any time** (missed notes, rice crumbs, Blood Moon secrets). No map is a dead end.
+
+```
+                                   (Ch3) FLOODED RICE FIELD
+                                              |  ditch path
+  BANYAN ROOT HAMLET ── root tunnel ── WELL SQUARE ── bamboo lane ── MARKET RUINS ── ĐÌNH COURTYARD
+   (home, every night starts here)        |                               |                (Ch4+ beyond)
+                                     Lý alley (gate gap)            back alley (fence hole)
+                                          |                               |
+                                     LÝ COMPOUND FRONT YARD ─────── LÝ BACK GARDEN (pond)
+                                          (Ch2)                          (Ch2)
+```
+
+| Rule | How |
+|---|---|
+| Joins | Every border is a natural squeeze point (tunnel, gate gap, drain, fence hole, ditch), so the next area can load while the player crawls through |
+| Streaming (low-end PCs) | Each area is its own scene. Only the current area and its neighbours are in memory; neighbours load in the background (`ResourceLoader.load_threaded_request`) when the player nears a join |
+| New areas | A chapter **unlocks** its new area: the join is blocked until then (e.g. the Lý alley gate is wired shut until Ch2, when the elder gives you a gap) |
+| Each night | Starts at the hamlet. The night's objective points to the new area; old areas stay open, with that night's weather and patrols |
+| State kept | Props you moved, notes and crumbs taken, doors opened stay that way (saved per area) |
+| Map | A hand-drawn paper map (M) fills in as areas are discovered |
+
+## 3. Weather and moon (requirement 2026-10-07)
+
+Each night has a **weather** and a **moon**. Weather can change during the night (clear → rain → storm).
+
+| Weather | Look | Gameplay |
+|---|---|---|
+| Clear | Moon, fog, fireflies | Normal |
+| Rain | Rain streaks, splashes, puddles, wet shiny ground, drips from roofs | **Rain hides noise**: cats hear you at half range. Cats shelter under roofs and eaves, so dry places become dangerous. Wet surfaces: climbing costs ×1.5 stamina, puddles are slow and splashy |
+| Storm | Heavy rain, wind, swaying bamboo and lanterns, lightning, thunder | **Lightning flash**: for half a second everything is lit — a cat that faces you sees you from far away. Hide when the rumble builds. **Thunder** covers all noise for ~3 s: the moment to do something loud (e.g. drop the chicken). Gusts push light props (real physics) and can blow out the lantern |
+
+| Moon | Look | Gameplay |
+|---|---|---|
+| Normal moon | Blue-white light | Normal |
+| **Blood Moon** (Trăng Máu) | Red moon, red-tinted world, red fog, heartbeat ambience, whispers | **Harder night:** no cat sleeps; cats are 20 % faster and see 30 % farther. Every ~90 s **Ông Mèo's gaze**: the moon pulses, the screen reddens and a low growl warns for 3 s; if you are in the open (not in shade or cover) you are **marked** and every cat nearby comes to the spot. Health does not regenerate; incense safe zones burn out faster. Fake sounds (a meow behind you that isn't there). **Reward:** red-thread collectibles and Blood Moon-only notes that reveal the truth of the ritual |
+
+| Night | Weather | Moon |
+|---|---|---|
+| Ch1 Mùng 1 | Clear, light drizzle near the end | Normal |
+| Ch2 Mùng 3 | Rain → **storm** during the escape | Normal |
+| Ch3 Mùng 5 | Fog and drizzle | Normal |
+| Ch4 Mùng 7 | Storm | **Blood Moon** |
+| Ch5 Mùng 9 | Rain | **Blood Moon** |
+| Ch6 Mùng 10 | Storm | **Blood Moon** (boss) |
+| Any finished night | Replay as **"Đêm Trăng Máu"** (hard mode, Blood Moon + storm) | Unlocked after the chapter |
+
+Performance: rain is one particle system that follows the camera (fewer drops on Low); wetness is a shader parameter on the ground
+and props (no extra lights); lightning reuses the moon light (a brightness flash), so the storms cost almost nothing.
+
+## 4. Shared gameplay (port everything from the web game, then improve)
 
 | System | Rule |
 |---|---|
@@ -33,7 +86,7 @@ Decisions (2026-10-07): full rebuild of Ch1 + Ch2 in Godot · **CC0 assets only*
 | Notes | 3 lore pages per chapter (what happened to the human village) |
 | Cut-scenes | Đông Hồ-style woodblock panels, voice slots for later |
 
-## 3. Chapter 1 · Mùng 1 · Lời hứa hôn / The Betrothal (~20–25 min)
+## 5. Chapter 1 · Mùng 1 · Lời hứa hôn / The Betrothal (~20–25 min)
 
 Setting: the rat hamlet lives inside the roots of the giant banyan at the edge of the dead human village. Tý must cross the village
 to the communal house (**đình**), where the ritual-teller Thầy Cúng waits.
@@ -59,7 +112,7 @@ to the communal house (**đình**), where the ritual-teller Thầy Cúng waits.
 | 4 | **Market ruins** — empty stalls, scattered baskets, a fallen sign | Two routes: low (between baskets, cat scout #2 sleeping) or high (along stall roofs, climb). Rice crumbs. Note 2 | Route choice, sleepers, health |
 | 5 | **Đình courtyard** — stone dragons, incense burner, the big tiled roof, moonlight | Safe zone (cats hate incense). Thầy Cúng → end cut-scene: the four tributes; "take the chicken from the Lý family altar" | |
 
-## 4. Chapter 2 · Mùng 3 · Con gà trống / The Rooster (~25–30 min)
+## 6. Chapter 2 · Mùng 3 · Con gà trống / The Rooster (~25–30 min)
 
 Setting: the Lý family compound — a bigger, richer place than before: main house (nhà trên), separate **kitchen house** (nhà ngang),
 front yard with well and coop, back garden with banana trees and a fish pond. The altar still holds the Tết feast — and its candles
@@ -73,8 +126,12 @@ are **freshly lit**, though no human lives here (foreshadowing).
                  |                 |
             FRONT YARD (well, coop, haystack, cart, 2 guard cats)
                        |
-                 [DRAIN under the wall] ← start / exit
+                 [DRAIN under the wall] ← from the Lý alley (well square)
 ```
+
+Joins: the front-yard drain leads to the **Lý alley → well square** (Ch1 area). The back garden has a fence hole to the **market
+back alley** (Ch1 area), so the escape can go either way home. Weather: steady rain at the start (cats under the eaves, noise
+halved), turning into a **storm** once the chicken leaves the altar.
 
 | # | Area | What happens | Teaches / tests |
 |---|---|---|---|
@@ -84,17 +141,17 @@ are **freshly lit**, though no human lives here (foreshadowing).
 | 2b | **Veranda** (route B) | Climb the tile ramp, crouch under the main door. Faster but the yard cats can see you on the steps | Risk vs speed |
 | ◆ | Checkpoint inside the main house | | |
 | 3 | **Main house** | Bedroom and storeroom on the sides (side routes, Note 2), altar hall in the middle. Reach the altar: **low route** (plank → tea table → broom → altar) or **high route** (climb the pillar → rafters → drop onto the altar cloth) | Climbing, route choice |
-| 4 | **Altar** | The chicken is too heavy to carry: push it off the altar. **Physics puzzle**: drag the straw mat (or a cushion) under the altar first → quiet landing; onto bare tiles → loud thud, the house cat wakes and searches. ◆ checkpoint. Note 3 behind the portrait | Physics + noise |
-| 5 | **Escape** | Drag the chicken (slow, no climbing). The main door is now too narrow with the chicken → go out through the kitchen or the storeroom drain to the back garden, round the pond, back to the yard drain while the cats search | Pressure, everything combined |
+| 4 | **Altar** | The chicken is too heavy to carry: push it off the altar. **Physics puzzle**: drag the straw mat (or a cushion) under the altar first → quiet landing; onto bare tiles → loud thud, the house cat wakes and searches. Or wait for a **thunder clap** to cover the thud. ◆ checkpoint. Note 3 behind the portrait | Physics + noise + weather |
+| 5 | **Escape** (storm) | Drag the chicken (slow, no climbing). The main door is now too narrow with the chicken → go out through the kitchen or the storeroom drain to the back garden. Lightning flashes can give you away in the open; thunder covers the dragging. Home through the yard drain or the garden fence hole | Pressure, everything combined |
 | End | Cut-scene | A red thread tied round the chicken's leg — "the first tribute" | |
 
-## 5. Build order (each step = playable, committed, shown to Albert)
+## 7. Build order (each step = playable, committed, shown to Albert)
 
 | Step | What | Shown as |
 |---|---|---|
-| 1 | Add-ons + asset pipeline + quality presets + **look test** (a corner of the yard at full quality) | Screenshots on Low and High → Albert approves the look |
-| 2 | Player controller complete (climb, stamina, health, carry/drag, lantern, footsteps, HUD) + menus/saves | Test room |
-| 3 | Cat model + animations + LimboAI behaviour | Test yard with one cat |
+| 1 | Add-ons + asset pipeline + quality presets + **look test** (a corner of the yard: clear, rain, storm, Blood Moon) | Screenshots on Low and High → Albert approves the look |
+| 2 | Player controller complete (climb, stamina, health, carry/drag, lantern, footsteps, HUD) + menus/saves + **area streaming and joins** | Test room + two joined test areas |
+| 3 | Cat model + animations + LimboAI behaviour + **weather/moon rules** (hearing in rain, lightning sight, thunder cover, Blood Moon gaze) | Test yard with one cat |
 | 4 | Chapter 1 map, tutorial, scout cats, notes, cut-scenes | Playable Ch1 |
 | 5 | Chapter 2 map (new compound), puzzles, escape, cut-scenes | Playable Ch2 |
 | 6 | Sound, polish, performance pass on a low-end preset, Windows `.exe` export | Installable build |
@@ -102,7 +159,7 @@ are **freshly lit**, though no human lives here (foreshadowing).
 The current Chapter 2 scene, models and tests stay in git history as reference; models that fit (altar, offerings, furniture) are
 upgraded with the new textures instead of thrown away.
 
-## 6. Open points for Albert
+## 8. Open points for Albert
 
 1. Approve this layout (or change areas/routes).
 2. The chicken puzzle and drag mechanic (§4.4) — OK?
