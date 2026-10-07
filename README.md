@@ -45,11 +45,12 @@ The playable web version lives on the `main` branch (folder `Rat_Wedding_Night`)
 
 ## Status
 
+Plan: `docs/GAME_REQUIREMENTS.md` (milestones M1–M6).
+
 | Done | Next |
 |---|---|
-| Chapter 2: the whole house with furnished bedroom and kitchen, yard with cover and hiding places, fence, drain tunnel, well, coop, plants, 100+ pieces of furniture and props | Climbing, stamina, health, lantern, carrying |
-| Real physics: 61 loose props are rigid bodies with real masses; the mouse pushes them with real momentum; the broom is a walkable ramp; 21 automated checks pass | Cat chase and catch (full AI) |
-| 3 cats: 2 yard guards (head sweep, line-of-sight, hearing) and 1 sleeper in the kitchen | |
-| Generated textures, Vietnamese details (altar with 福, couplets, tiled roof, banana and bamboo) | Chapter 1 and Chapter 3 environments |
+| M1: CC0 assets (Poly Haven), Terrain3D / LimboAI / ProtonScatter, Low–Ultra presets, rain / storm / fog / Blood Moon | M3: cats with animations and real AI, village ghosts, ma trơi, traps |
+| M2: full mouse controls (climb, swim, stamina, health, carry, drag, hide, lantern, noise), HUD, menus, settings, saves, difficulty, Vietnamese + English | M4: the connected village and Chapter 1 |
+| Prototype Chapter 2 house and yard (kept as reference) | M5: new Chapter 2; M6: sound, polish, Windows build |
 
 See `docs/CHAPTER2_LEVEL.md` for the full inventory.
