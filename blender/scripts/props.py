@@ -138,15 +138,19 @@ def build_rice_sack():
 
 
 def build_broom():
-    """Straw broom with a bamboo handle (chổi). Upright, origin at the bottom of the head. 0.2 x 0.2 x 1.02 m."""
+    """Straw broom with a thick bamboo handle (chổi). Upright, origin at the bottom of the head. 0.2 x 0.2 x 1.06 m.
+    Used as a LEANING RAMP from the tea table to the altar: the handle is 6 cm thick with a flat-topped collider so the
+    mouse can jump on it and walk up it."""
     k = M()
     m = Model("broom")
-    m.cyl(0.1, 0.32, (0, 0, 0), k["straw"], r_top=0.03, seg=20)
-    m.cyl(0.036, 0.025, (0, 0, 0.24), k["twine"], r_top=0.036, seg=14)
-    m.cyl(0.011, 0.72, (0, 0, 0.3), k["bamboo"], seg=10)
-    for z in (0.55, 0.85):
-        m.cyl(0.0135, 0.012, (0, 0, z), k["bamboo"], seg=10)                           # bamboo nodes
-    return m.build(), []
+    m.cyl(0.1, 0.17, (0, 0, 0), k["straw"], r_top=0.04, seg=20)                      # squat straw head
+    m.cyl(0.046, 0.025, (0, 0, 0.12), k["twine"], seg=14)                              # binding
+    m.cyl(0.03, 0.96, (0, 0, 0.1), k["bamboo"], seg=14)                                # thick bamboo handle
+    for z in (0.4, 0.7, 0.98):
+        m.cyl(0.034, 0.016, (0, 0, z), k["bamboo"], seg=14)                            # nodes
+    cols = [col_box("broom_handle", (0.085, 0.07, 1.0), (0, 0, 0.07)),
+            col_cyl("broom_head", 0.09, 0.15, (0, 0, 0), seg=12)]
+    return m.build(), cols
 
 
 def build_plank():

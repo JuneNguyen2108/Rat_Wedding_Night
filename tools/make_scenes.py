@@ -124,12 +124,33 @@ HOUSE_STATIC = {
                   ("ChairLeft", "chair", (-1.25, 4.9, FLOOR), 0, 90),
                   ("ChairRight", "chair", (1.25, 4.9, FLOOR), 0, -90),
                   ("PlankRamp", "plank", (-0.25, 3.9688, 0.457), 26.1, 0),
-                  ("Broom", "broom", (0.4, 5.38, LT), -49.5, 0),
+                  ("Broom", "broom", (0.4, 5.38, LT - 0.015), -49.5, 0),
                   ("PlankBed", "plank_bed", (-3.5, 5.4, FLOOR), 0, 0),
                   ("Wardrobe", "wardrobe", (-4.72, 2.0, FLOOR), 0, 90),
                   ("RiceSack1", "rice_sack", (3.6, 5.7, FLOOR), 0, 0),
                   ("RiceSack2", "rice_sack", (4.1, 5.5, FLOOR), 0, 40),
                   ("RiceSack3", "rice_sack", (3.85, 6.2, FLOOR), 0, 100)],
+    # left room = bedroom, right room = kitchen (the house interior starts at y = 0.9, behind the front wall)
+    "Rooms": [("Dresser", "dresser", (-4.72, 3.4, FLOOR), 0, 90),
+              ("Chest", "wooden_chest", (-4.35, 6.72, FLOOR), 0, 0),
+              ("BedStool", "stool", (-2.3, 6.2, FLOOR), 0, 20),
+              ("BedroomMat", "floor_mat", (-3.4, 2.9, FLOOR), 0, 0),
+              ("BedroomMatRoll", "mat_roll", (-2.25, 5.3, FLOOR), 0, 0),
+              ("BedroomShelf", "bamboo_shelf", (-2.6, 6.85, FLOOR), 0, 0),
+              ("BedroomBasket", "basket", (-3.9, 1.35, FLOOR), 0, 0),
+              ("BedroomHide", "basket_upturned", (-2.8, 1.5, FLOOR), 0, 0),
+              ("KitchenStove", "clay_stove", (4.65, 1.5, FLOOR), 0, -90),
+              ("KitchenWood", "firewood_stack", (4.6, 6.65, FLOOR), 0, 0),
+              ("KitchenMortar", "stone_mortar", (3.2, 6.6, FLOOR), 0, 0),
+              ("KitchenRiceBin", "rice_bin", (2.3, 6.75, FLOOR), 0, 0),
+              ("KitchenShelf", "bamboo_shelf", (4.78, 3.6, FLOOR), 0, -90),
+              ("KitchenTable", "low_table", (3.2, 2.7, FLOOR), 0, 90),
+              ("KitchenStool", "stool", (2.5, 3.9, FLOOR), 0, -30),
+              ("KitchenTray", "winnowing_tray", (2.45, 1.7, FLOOR), 0, 0),
+              ("KitchenBasket", "basket", (4.3, 2.55, FLOOR), 0, 0),
+              ("KitchenHideA", "basket_upturned", (4.15, 4.7, FLOOR), 0, 0),
+              ("KitchenHideB", "basket_upturned", (3.0, 4.6, FLOOR), 0, 0),
+              ("KitchenMatRoll", "mat_roll", (2.15, 5.0, FLOOR), 0, 0)],
     "Lanterns": [("LanternCentre", "lantern_hanging", (0.0, 2.0, 2.665), 0, 0),
                  ("LanternLeft", "lantern_hanging", (-3.6, 2.0, 2.665), 0, 0),
                  ("LanternRight", "lantern_hanging", (3.6, 2.0, 2.665), 0, 0)],
@@ -168,7 +189,24 @@ DYN = {
     "teapot": (0.55, "clack"), "tea_cup": (0.08, "clack"),
     "pebble_a": (0.09, "clack"), "pebble_b": (0.04, "clack"), "pebble_c": (0.17, "clack"),
     "sandal": (0.12, "soft"), "clay_bowl": (0.22, "clack"), "bucket": (0.6, "wood"), "egg": (0.06, "soft"),
+    "oil_lamp": (0.3, "clack"), "clay_pot": (0.9, "clack"), "iron_pot": (1.6, "clack"), "pestle": (0.9, "wood"),
+    "bamboo_stick": (0.05, "wood"),
 }
+
+ROOM_PROPS = [  # loose things in the two side rooms: name, glb, position, yaw[, pitch]
+    ("ChestLamp", "oil_lamp", (-4.35, 6.72, FLOOR + 0.5), 0),
+    ("DresserLamp", "oil_lamp", (-4.6, 3.2, FLOOR + 0.741), 0),
+    ("BedroomPot", "clay_pot", (-2.5, 1.15, FLOOR), 0),
+    ("BedroomStick1", "bamboo_stick", (-3.9, 3.9, FLOOR + 0.0115), 20, 90),
+    ("BedroomStick2", "bamboo_stick", (-3.6, 4.1, FLOOR + 0.0115), -70, 90),
+    ("StovePot", "iron_pot", (4.65, 1.5, FLOOR + 0.414), 0),
+    ("KitchenPestle", "pestle", (2.9, 5.9, FLOOR + 0.047), 0, 90),
+    ("ShelfPot", "clay_pot", (4.78, 3.3, FLOOR + 0.277), 0),
+    ("ShelfLamp", "oil_lamp", (4.78, 3.9, FLOOR + 0.577), 0),
+    ("TablePlate", "plate", (3.2, 2.4, LT), 0),
+    ("TableCup1", "tea_cup", (3.1, 3.05, LT), 0),
+    ("TableCup2", "tea_cup", (3.35, 3.1, LT), 0),
+]
 
 ALTAR_PROPS = [  # name, glb, position, yaw
     ("IncenseBowl", "incense_bowl", (0.0, 6.43, TOP), 0),
@@ -210,6 +248,21 @@ def yard_static(rnd):
         ("TileRamp", "tile_ramp", (-3.3, -0.503, 0.0959), 13.77, 0, None),
         ("WoodRamp", "wood_ramp", (3.0, -0.504, 0.1007), 13.77, 0, None),
     ]
+    # cover, clutter and hiding places (the mouse can run between them and tuck under carts, baskets and bushes)
+    for name, glb, x, z, yaw in [
+            ("HandCart", "hand_cart", 0.4, 4.3, 15), ("Barrel1", "barrel", -1.2, 5.7, 0), ("Barrel2", "barrel", -0.65, 6.0, 0),
+            ("Crate1", "crate", 1.7, 6.5, 10), ("Crate2", "crate", 1.1, 6.95, -15),
+            ("StrawPile1", "straw_pile", -1.0, 2.2, 30), ("StrawPile2", "straw_pile", 2.1, 3.3, -20),
+            ("BrickStack", "brick_stack", -4.5, 1.7, 90), ("DryingRack", "drying_rack", 1.1, 1.9, 0),
+            ("Bush1", "bush", -1.7, 6.7, 0), ("Bush2", "bush", 4.5, 6.5, 40), ("Bush3", "bush", -0.2, 3.0, 80),
+            ("Bush4", "bush", -4.5, 0.9, 10), ("Bush5", "bush", 2.6, 6.6, 120),
+            ("Log1", "log", -2.0, 4.9, 15), ("Log2", "log", 1.4, 5.3, 60), ("Log3", "log", 4.5, 0.8, 100),
+            ("YardHide1", "basket_upturned", -1.5, 1.6, 0), ("YardHide2", "basket_upturned", -2.3, 6.1, 0),
+            ("YardHide3", "basket_upturned", 2.8, 3.2, 0), ("YardBasket1", "basket", -0.2, 1.8, 0),
+            ("YardBasket2", "basket", 4.5, 5.4, 0), ("SackPile1", "sack_pile", -3.0, 2.8, 20),
+            ("SackPile2", "sack_pile", -0.3, 7.0, -10), ("YardWood", "firewood_stack", 4.6, 3.4, 0),
+            ("YardMortar", "stone_mortar", 0.0, 6.5, 0)]:
+        items.append((name, glb, gz(x, z), 0, yaw, None))
     # flagstone path from the drain to the veranda, plus a few strays
     pts = [(-3.8, 6.9), (-3.7, 6.2), (-3.55, 5.5), (-3.65, 4.7), (-3.5, 3.9), (-3.4, 3.1), (-3.45, 2.3), (-3.3, 1.6),
            (-2.0, 6.5), (-1.2, 5.6), (0.8, 6.2), (1.5, 5.0), (2.0, 3.5)]
@@ -252,7 +305,23 @@ YARD_PROPS = [  # name, glb, blender pos, yaw
     ("ClayBowl1", "clay_bowl", gz(2.2, 5.9, 0.001), 0), ("ClayBowl2", "clay_bowl", gz(-1.3, 2.4, 0.001), 40),
     ("Bucket", "bucket", gz(3.7, 4.3, 0.001), 30),
     ("Egg1", "egg", gz(3.40, 1.62, 0.134), 0, 90), ("Egg2", "egg", gz(3.55, 1.78, 0.134), 90, 90),
+    ("YardPot", "clay_pot", gz(-2.8, 5.4, 0.001), 0), ("YardIronPot", "iron_pot", gz(0.6, 6.2, 0.001), 30),
+    ("YardStick1", "bamboo_stick", gz(-1.9, 3.3, 0.0115), 20, 90), ("YardStick2", "bamboo_stick", gz(-1.6, 3.5, 0.0115), 75, 90),
+    ("YardStick3", "bamboo_stick", gz(2.9, 2.5, 0.0115), -40, 90), ("YardStick4", "bamboo_stick", gz(0.9, 3.6, 0.0115), 110, 90),
+    ("YardStick5", "bamboo_stick", gz(-3.2, 4.2, 0.0115), 5, 90), ("YardStick6", "bamboo_stick", gz(3.4, 6.3, 0.0115), 60, 90),
+    ("PebbleA5", "pebble_a", gz(0.9, 4.0, 0.001), 40), ("PebbleB6", "pebble_b", gz(-0.4, 5.0, 0.001), 80),
+    ("PebbleC3", "pebble_c", gz(2.3, 2.1, 0.001), 15), ("PebbleA6", "pebble_a", gz(-2.9, 1.9, 0.001), 130),
+    ("PebbleB7", "pebble_b", gz(1.6, 0.9, 0.001), 60), ("PebbleA7", "pebble_a", gz(-1.1, 6.4, 0.001), 100),
 ]
+
+# guard cats: name, fur, blender position, yaw, sleeping
+CATS = [
+    ("GuardGinger", "ginger", gz(-2.2, 4.5, 0.0), -37, False),
+    ("GuardBlack", "black", gz(0.6, 1.6, 0.0), -37, False),
+    ("SleepingGrey", "grey", (3.55, 1.45, FLOOR), 30, True),
+]
+NECK = (0.0, -0.05, 0.36)          # same joints as blender/scripts/cats.py (Blender body frame)
+TAIL_ROOT = (0.0, 0.17, 0.05)
 
 
 def add_dynamic(s, group, name, glb, pos, yaw, pitch=0):
@@ -262,6 +331,31 @@ def add_dynamic(s, group, name, glb, pos, yaw, pitch=0):
     s.node(name, "RigidBody3D", group, props)
     s.pack(model(glb))
     s.node("Model", None, f"{group}/{name}", {}, instance=model(glb))
+
+
+def add_cats(s):
+    """Guard cats: a sitting cat is Body + a Head pivot + a Tail pivot (so the script can animate them); a sleeper is one mesh."""
+    s.node("Cats", "Node3D", ".")
+    script = f'ExtResource("{s.script("scripts/cat_guard.gd")}")'
+    for name, fur, pos, yaw, sleeping in CATS:
+        props = xform(pos, 0, yaw)
+        props["script"] = script
+        if sleeping:
+            props["sleeping"] = "true"
+        s.node(name, "Node3D", "Cats", props)
+        path = f"Cats/{name}"
+        if sleeping:
+            s.pack(model(f"cat_{fur}_sleep"))
+            s.node("Body", None, path, {}, instance=model(f"cat_{fur}_sleep"))
+            continue
+        s.pack(model(f"cat_{fur}_body"))
+        s.node("Body", None, path, {}, instance=model(f"cat_{fur}_body"))
+        s.node("Head", "Node3D", path, {"position": fmt(v(*NECK))})
+        s.pack(model(f"cat_{fur}_head"))
+        s.node("Model", None, f"{path}/Head", {}, instance=model(f"cat_{fur}_head"))
+        s.node("Tail", "Node3D", path, {"position": fmt(v(*TAIL_ROOT))})
+        s.pack(model(f"cat_{fur}_tail"))
+        s.node("Model", None, f"{path}/Tail", {}, instance=model(f"cat_{fur}_tail"))
 
 
 def sky_and_ground(s, ambient=0.8):
@@ -305,8 +399,9 @@ def build_level_scene():
     for name, glb, pos, rx, rz, sc in plants(rnd):
         add(s, "Plants", name, glb, pos, rx, rz, sc)
     s.node("Props", "Node3D", ".")
-    for item in ALTAR_PROPS + YARD_PROPS:
+    for item in ALTAR_PROPS + ROOM_PROPS + YARD_PROPS:
         add_dynamic(s, "Props", *item)
+    add_cats(s)
     s.node("SpawnPoint", "Marker3D", ".", {"position": fmt((-3.8, 0.002, 8.0))})
     return s.save("scenes/chapter2_level.tscn")
 
@@ -358,6 +453,13 @@ VIEWS = {
     "int_table":   ((0, 1.45, -2.4), (0, 0.55, -4.9), 70),
     "int_left":    ((-2.3, 1.6, -1.2), (-3.5, 0.3, -5.4), 82),
     "int_right":   ((2.3, 1.6, -1.2), (3.9, 0.3, -5.7), 82),
+    "int_left_top": ((-3.3, 2.2, -1.2), (-3.5, 0.2, -4.8), 88),
+    "int_right_top": ((3.3, 2.2, -1.2), (3.6, 0.2, -4.4), 88),
+    "int_cat":     ((2.9, 0.6, -1.0), (3.55, 0.3, -1.45), 70),
+    "yard_cats":   ((-0.5, 2.6, 9.6), (-1.0, 0.2, 3.5), 62),
+    "yard_ginger": ((-1.3, 1.4, 3.2), (-2.2, 0.2, 4.5), 55),
+    "yard_black":  ((2.4, 1.2, 3.4), (0.6, 0.2, 1.6), 55),
+    "yard_overview": ((0, 7.5, 9.5), (0, 0, 3.5), 60),
 }
 
 

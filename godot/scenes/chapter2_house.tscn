@@ -17,7 +17,20 @@
 [ext_resource type="PackedScene" path="res://assets/models/plank_bed.glb" id="15_plank_bed"]
 [ext_resource type="PackedScene" path="res://assets/models/wardrobe.glb" id="16_wardrobe"]
 [ext_resource type="PackedScene" path="res://assets/models/rice_sack.glb" id="17_rice_sack"]
-[ext_resource type="PackedScene" path="res://assets/models/lantern_hanging.glb" id="18_lantern_hanging"]
+[ext_resource type="PackedScene" path="res://assets/models/dresser.glb" id="18_dresser"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_chest.glb" id="19_wooden_chest"]
+[ext_resource type="PackedScene" path="res://assets/models/stool.glb" id="20_stool"]
+[ext_resource type="PackedScene" path="res://assets/models/floor_mat.glb" id="21_floor_mat"]
+[ext_resource type="PackedScene" path="res://assets/models/mat_roll.glb" id="22_mat_roll"]
+[ext_resource type="PackedScene" path="res://assets/models/bamboo_shelf.glb" id="23_bamboo_shelf"]
+[ext_resource type="PackedScene" path="res://assets/models/basket.glb" id="24_basket"]
+[ext_resource type="PackedScene" path="res://assets/models/basket_upturned.glb" id="25_basket_upturned"]
+[ext_resource type="PackedScene" path="res://assets/models/clay_stove.glb" id="26_clay_stove"]
+[ext_resource type="PackedScene" path="res://assets/models/firewood_stack.glb" id="27_firewood_stack"]
+[ext_resource type="PackedScene" path="res://assets/models/stone_mortar.glb" id="28_stone_mortar"]
+[ext_resource type="PackedScene" path="res://assets/models/rice_bin.glb" id="29_rice_bin"]
+[ext_resource type="PackedScene" path="res://assets/models/winnowing_tray.glb" id="30_winnowing_tray"]
+[ext_resource type="PackedScene" path="res://assets/models/lantern_hanging.glb" id="31_lantern_hanging"]
 
 [node name="Chapter2House" type="Node3D"]
 
@@ -75,7 +88,7 @@ position = Vector3(-0.25, 0.457, -3.9688)
 rotation = Vector3(0.4555, 0, 0)
 
 [node name="Broom" parent="Furniture" instance=ExtResource("14_broom")]
-position = Vector3(0.4, 0.7, -5.38)
+position = Vector3(0.4, 0.685, -5.38)
 rotation = Vector3(-0.8639, 0, 0)
 
 [node name="PlankBed" parent="Furniture" instance=ExtResource("15_plank_bed")]
@@ -96,15 +109,83 @@ rotation = Vector3(0, 0.6981, 0)
 position = Vector3(3.85, 0.25, -6.2)
 rotation = Vector3(0, 1.7453, 0)
 
+[node name="Rooms" type="Node3D" parent="."]
+
+[node name="Dresser" parent="Rooms" instance=ExtResource("18_dresser")]
+position = Vector3(-4.72, 0.25, -3.4)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Chest" parent="Rooms" instance=ExtResource("19_wooden_chest")]
+position = Vector3(-4.35, 0.25, -6.72)
+
+[node name="BedStool" parent="Rooms" instance=ExtResource("20_stool")]
+position = Vector3(-2.3, 0.25, -6.2)
+rotation = Vector3(0, 0.3491, 0)
+
+[node name="BedroomMat" parent="Rooms" instance=ExtResource("21_floor_mat")]
+position = Vector3(-3.4, 0.25, -2.9)
+
+[node name="BedroomMatRoll" parent="Rooms" instance=ExtResource("22_mat_roll")]
+position = Vector3(-2.25, 0.25, -5.3)
+
+[node name="BedroomShelf" parent="Rooms" instance=ExtResource("23_bamboo_shelf")]
+position = Vector3(-2.6, 0.25, -6.85)
+
+[node name="BedroomBasket" parent="Rooms" instance=ExtResource("24_basket")]
+position = Vector3(-3.9, 0.25, -1.35)
+
+[node name="BedroomHide" parent="Rooms" instance=ExtResource("25_basket_upturned")]
+position = Vector3(-2.8, 0.25, -1.5)
+
+[node name="KitchenStove" parent="Rooms" instance=ExtResource("26_clay_stove")]
+position = Vector3(4.65, 0.25, -1.5)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="KitchenWood" parent="Rooms" instance=ExtResource("27_firewood_stack")]
+position = Vector3(4.6, 0.25, -6.65)
+
+[node name="KitchenMortar" parent="Rooms" instance=ExtResource("28_stone_mortar")]
+position = Vector3(3.2, 0.25, -6.6)
+
+[node name="KitchenRiceBin" parent="Rooms" instance=ExtResource("29_rice_bin")]
+position = Vector3(2.3, 0.25, -6.75)
+
+[node name="KitchenShelf" parent="Rooms" instance=ExtResource("23_bamboo_shelf")]
+position = Vector3(4.78, 0.25, -3.6)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="KitchenTable" parent="Rooms" instance=ExtResource("11_low_table")]
+position = Vector3(3.2, 0.25, -2.7)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="KitchenStool" parent="Rooms" instance=ExtResource("20_stool")]
+position = Vector3(2.5, 0.25, -3.9)
+rotation = Vector3(0, -0.5236, 0)
+
+[node name="KitchenTray" parent="Rooms" instance=ExtResource("30_winnowing_tray")]
+position = Vector3(2.45, 0.25, -1.7)
+
+[node name="KitchenBasket" parent="Rooms" instance=ExtResource("24_basket")]
+position = Vector3(4.3, 0.25, -2.55)
+
+[node name="KitchenHideA" parent="Rooms" instance=ExtResource("25_basket_upturned")]
+position = Vector3(4.15, 0.25, -4.7)
+
+[node name="KitchenHideB" parent="Rooms" instance=ExtResource("25_basket_upturned")]
+position = Vector3(3, 0.25, -4.6)
+
+[node name="KitchenMatRoll" parent="Rooms" instance=ExtResource("22_mat_roll")]
+position = Vector3(2.15, 0.25, -5)
+
 [node name="Lanterns" type="Node3D" parent="."]
 
-[node name="LanternCentre" parent="Lanterns" instance=ExtResource("18_lantern_hanging")]
+[node name="LanternCentre" parent="Lanterns" instance=ExtResource("31_lantern_hanging")]
 position = Vector3(0, 2.665, -2)
 
-[node name="LanternLeft" parent="Lanterns" instance=ExtResource("18_lantern_hanging")]
+[node name="LanternLeft" parent="Lanterns" instance=ExtResource("31_lantern_hanging")]
 position = Vector3(-3.6, 2.665, -2)
 
-[node name="LanternRight" parent="Lanterns" instance=ExtResource("18_lantern_hanging")]
+[node name="LanternRight" parent="Lanterns" instance=ExtResource("31_lantern_hanging")]
 position = Vector3(3.6, 2.665, -2)
 
 [node name="Lights" type="Node3D" parent="."]

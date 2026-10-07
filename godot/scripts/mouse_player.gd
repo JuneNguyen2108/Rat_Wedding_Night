@@ -24,6 +24,7 @@ const RADIUS := 0.016
 var yaw := 0.0
 var pitch := 0.0
 var spawn_transform := Transform3D.IDENTITY
+var test_jump := false
 var test_crouch := false
 var test_dir := Vector3.ZERO            ## set by tests: overrides the keyboard (world-space direction)
 var _crouched := false
@@ -33,6 +34,7 @@ var _eye := EYE_STAND
 @onready var body_shape: CollisionShape3D = $CollisionShape3D
 
 func _ready() -> void:
+	add_to_group("player")
 	spawn_transform = global_transform
 	yaw = rotation.y
 	rotation = Vector3.ZERO
@@ -124,7 +126,7 @@ func _physics_process(delta: float) -> void:
 	velocity.z = lerpf(velocity.z, dir.z * speed, 1.0 - exp(-accel * delta))
 	if is_on_floor():
 		velocity.y = 0.0
-		if Input.is_key_pressed(KEY_SPACE) and not _crouched:
+		if (Input.is_key_pressed(KEY_SPACE) or test_jump) and not _crouched:
 			velocity.y = jump_velocity
 	else:
 		velocity.y -= gravity * delta

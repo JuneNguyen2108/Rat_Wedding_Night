@@ -280,7 +280,19 @@ def thatch():
     return save("thatch.png", img)
 
 
+def fur():
+    """Grayscale cat fur with soft tabby stripes (tinted per cat in Blender)."""
+    n = fbm(S, S, 5, 3, 101)
+    fine = fbm(S, S, 3, 40, 102)
+    wob = fbm(S, S, 3, 4, 103)
+    xx = np.tile(np.arange(S, dtype=float), (S, 1))
+    stripes = 0.5 + 0.5 * np.sin((xx / S * 14 + wob * 3.0) * np.pi)
+    g = 0.62 + 0.28 * (n - 0.5) + 0.12 * (fine - 0.5) - 0.22 * (stripes > 0.7) * (0.5 + n)
+    g = np.clip(g, 0.15, 1.0)
+    return save("fur.png", np.stack([g, g, g], -1))
+
+
 def make_all():
     out = [floor_tile(), plaster(), wood(), wood("wood_dark.png", (70, 40, 24), 5, 61), roof_tile(), brick(), mat_weave(),
-           portrait("a", False, 70), portrait("b", True, 80), dirt_grass(), thatch()]
+           portrait("a", False, 70), portrait("b", True, 80), dirt_grass(), thatch(), fur()]
     return out

@@ -149,6 +149,79 @@ func hear_noise(at: Vector3, loudness: float) -> void:
 	check("crouching, the mouse crawls under the door", player.global_position.z < -1.0, "z = %.3f" % player.global_position.z)
 	player.test_dir = Vector3.ZERO
 
+	# 6. the leaning broom is a real ramp from the tea table to the altar
+	print("[6] broom ramp")
+	var altar_top := 1.35
+	chicken.queue_free()                       # test 3 left the chicken lying on the tea table, in the mouse's way
+	await frames(3)
+	player.test_crouch = false
+	player.test_jump = true
+	player.global_position = Vector3(0.4, 0.705, -4.8)
+	player.velocity = Vector3.ZERO
+	player.test_dir = Vector3(0, 0, -1)
+	var best := 0.0
+	for i in int(7.0 * Engine.physics_ticks_per_second):
+		await physics_frame
+		best = maxf(best, player.global_position.y)
+	check("hopping from the tea table onto the broom and up to the altar", best > altar_top - 0.03,
+		"highest y = %.3f (altar top %.2f)" % [best, altar_top])
+	player.test_jump = false
+	player.global_position = Vector3(0.4, 0.96, -5.62)       # standing on the pole itself
+	player.velocity = Vector3.ZERO
+	player.test_dir = Vector3(0, 0, -1)
+	var held := false
+	var reached_altar := false
+	for i in int(7.0 * Engine.physics_ticks_per_second):
+		await physics_frame
+		var pp := player.global_position
+		if i == 60:
+			held = pp.y > 0.9                          # still on the pole half a second later
+		if pp.y > altar_top - 0.04 and pp.z < -6.2:    # stepped onto the altar top: stop walking
+			reached_altar = true
+			break
+	check("the mouse stands on the pole (does not fall through)", held, "")
+	check("and walks along it onto the altar", reached_altar, "y = %.3f z = %.2f" % [player.global_position.y, player.global_position.z])
+	player.test_dir = Vector3.ZERO
+
+	# 7. guard cats see the mouse in the open, are blocked by cover, and turn towards noises
+	print("[7] guard cats")
+	var cat := level.get_node("Cats/GuardBlack") as CatGuard
+	cat.scan_degrees = 0.0                       # head stays straight ahead for the test
+	var seen := [0]
+	cat.spotted.connect(func(_m): seen[0] += 1)
+	var ahead: Vector3 = cat.global_position + cat.global_transform.basis.z * 1.0
+	player.velocity = Vector3.ZERO
+	player.global_position = Vector3(ahead.x, 0.003, ahead.z)
+	await secs(1.0)
+	check("the cat sees the mouse standing in front of it", seen[0] >= 1, "spotted %d time(s)" % seen[0])
+	var wall := StaticBody3D.new()
+	var ws := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.8, 0.6, 0.05)
+	ws.shape = box
+	wall.add_child(ws)
+	level.add_child(wall)
+	var between: Vector3 = (cat.global_position + ahead) / 2.0
+	wall.global_position = Vector3(between.x, 0.3, between.z)
+	wall.look_at(wall.global_position + cat.global_transform.basis.z)
+	await secs(2.5)                              # wait out the cooldown
+	var before: int = seen[0]
+	await secs(2.0)
+	check("a solid object between them hides the mouse", seen[0] == before, "no new sightings (%d)" % seen[0])
+	wall.queue_free()
+	var behind: Vector3 = cat.global_position - cat.global_transform.basis.z * 1.0
+	player.global_position = Vector3(behind.x, 0.003, behind.z)
+	await secs(2.5)
+	before = seen[0]
+	await secs(2.0)
+	check("the cat does not see the mouse behind its back", seen[0] == before, "no new sightings (%d)" % seen[0])
+	var head := cat.get_node("Head") as Node3D
+	cat.hear_noise(cat.global_position + cat.global_transform.basis.x * 1.5, 2.0)   # a noise 1.5 m to its left (+X in local space)
+	await secs(1.0)
+	check("a noise to its side turns the head towards it", head.rotation.y > 0.5, "head yaw %.2f rad" % head.rotation.y)
+	player.global_position = Vector3(-3.8, 0.002, 8.0)
+	player.velocity = Vector3.ZERO
+
 	print("")
 	print("RESULT: %d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 else 0)
