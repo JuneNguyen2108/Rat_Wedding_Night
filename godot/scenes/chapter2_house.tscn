@@ -1,0 +1,204 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/house_ch2.glb" id="1_house_ch2"]
+[ext_resource type="PackedScene" path="res://assets/models/door_main.glb" id="2_door_main"]
+[ext_resource type="PackedScene" path="res://assets/models/door_right.glb" id="3_door_right"]
+[ext_resource type="PackedScene" path="res://assets/models/door_left.glb" id="4_door_left"]
+[ext_resource type="PackedScene" path="res://assets/models/altar_table.glb" id="5_altar_table"]
+[ext_resource type="PackedScene" path="res://assets/models/incense_bowl.glb" id="6_incense_bowl"]
+[ext_resource type="PackedScene" path="res://assets/models/ancestor_tablet.glb" id="7_ancestor_tablet"]
+[ext_resource type="PackedScene" path="res://assets/models/candlestick.glb" id="8_candlestick"]
+[ext_resource type="PackedScene" path="res://assets/models/fruit_tray.glb" id="9_fruit_tray"]
+[ext_resource type="PackedScene" path="res://assets/models/orange.glb" id="10_orange"]
+[ext_resource type="PackedScene" path="res://assets/models/plate.glb" id="11_plate"]
+[ext_resource type="PackedScene" path="res://assets/models/chicken_boiled.glb" id="12_chicken_boiled"]
+[ext_resource type="PackedScene" path="res://assets/models/portrait_a.glb" id="13_portrait_a"]
+[ext_resource type="PackedScene" path="res://assets/models/portrait_b.glb" id="14_portrait_b"]
+[ext_resource type="PackedScene" path="res://assets/models/sign_phuc.glb" id="15_sign_phuc"]
+[ext_resource type="PackedScene" path="res://assets/models/couplet_left.glb" id="16_couplet_left"]
+[ext_resource type="PackedScene" path="res://assets/models/couplet_right.glb" id="17_couplet_right"]
+[ext_resource type="PackedScene" path="res://assets/models/low_table.glb" id="18_low_table"]
+[ext_resource type="PackedScene" path="res://assets/models/chair.glb" id="19_chair"]
+[ext_resource type="PackedScene" path="res://assets/models/teapot.glb" id="20_teapot"]
+[ext_resource type="PackedScene" path="res://assets/models/tea_cup.glb" id="21_tea_cup"]
+[ext_resource type="PackedScene" path="res://assets/models/plank.glb" id="22_plank"]
+[ext_resource type="PackedScene" path="res://assets/models/broom.glb" id="23_broom"]
+[ext_resource type="PackedScene" path="res://assets/models/plank_bed.glb" id="24_plank_bed"]
+[ext_resource type="PackedScene" path="res://assets/models/wardrobe.glb" id="25_wardrobe"]
+[ext_resource type="PackedScene" path="res://assets/models/rice_sack.glb" id="26_rice_sack"]
+[ext_resource type="PackedScene" path="res://assets/models/lantern_hanging.glb" id="27_lantern_hanging"]
+
+[node name="Chapter2House" type="Node3D"]
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="Altar" type="Node3D" parent="."]
+
+[node name="WallDecor" type="Node3D" parent="."]
+
+[node name="Furniture" type="Node3D" parent="."]
+
+[node name="Lanterns" type="Node3D" parent="."]
+
+[node name="House" parent="." instance=ExtResource("1_house_ch2")]
+position = Vector3(0, 0, 0)
+
+[node name="DoorMain" parent="Doors" instance=ExtResource("2_door_main")]
+position = Vector3(0, 0.25, -0.8)
+
+[node name="DoorRight" parent="Doors" instance=ExtResource("3_door_right")]
+position = Vector3(2.4, 0.25, -0.8)
+
+[node name="DoorLeft" parent="Doors" instance=ExtResource("4_door_left")]
+position = Vector3(-2.4, 0.25, -0.8)
+
+[node name="AltarTable" parent="Altar" instance=ExtResource("5_altar_table")]
+position = Vector3(0, 0.25, -6.45)
+
+[node name="IncenseBowl" parent="Altar" instance=ExtResource("6_incense_bowl")]
+position = Vector3(0, 1.35, -6.43)
+
+[node name="AncestorTablet" parent="Altar" instance=ExtResource("7_ancestor_tablet")]
+position = Vector3(0, 1.35, -6.62)
+
+[node name="CandlestickL" parent="Altar" instance=ExtResource("8_candlestick")]
+position = Vector3(-0.68, 1.35, -6.57)
+
+[node name="CandlestickR" parent="Altar" instance=ExtResource("8_candlestick")]
+position = Vector3(0.68, 1.35, -6.57)
+
+[node name="FruitTray" parent="Altar" instance=ExtResource("9_fruit_tray")]
+position = Vector3(-0.38, 1.35, -6.4)
+
+[node name="Orange1" parent="Altar" instance=ExtResource("10_orange")]
+position = Vector3(-0.312, 1.425, -6.4)
+
+[node name="Orange2" parent="Altar" instance=ExtResource("10_orange")]
+position = Vector3(-0.448, 1.425, -6.4)
+rotation = Vector3(0, 0.6981, 0)
+
+[node name="Orange3" parent="Altar" instance=ExtResource("10_orange")]
+position = Vector3(-0.38, 1.425, -6.468)
+rotation = Vector3(0, 1.3963, 0)
+
+[node name="Orange4" parent="Altar" instance=ExtResource("10_orange")]
+position = Vector3(-0.38, 1.425, -6.332)
+rotation = Vector3(0, 2.0944, 0)
+
+[node name="Orange5" parent="Altar" instance=ExtResource("10_orange")]
+position = Vector3(-0.38, 1.475, -6.4)
+rotation = Vector3(0, 0.3491, 0)
+
+[node name="Plate" parent="Altar" instance=ExtResource("11_plate")]
+position = Vector3(0.34, 1.35, -6.4)
+
+[node name="ChickenBoiled" parent="Altar" instance=ExtResource("12_chicken_boiled")]
+position = Vector3(0.34, 1.371, -6.4)
+
+[node name="PortraitA" parent="WallDecor" instance=ExtResource("13_portrait_a")]
+position = Vector3(-0.45, 1.84, -7.0375)
+
+[node name="PortraitB" parent="WallDecor" instance=ExtResource("14_portrait_b")]
+position = Vector3(0.45, 1.84, -7.0375)
+
+[node name="SignPhuc" parent="WallDecor" instance=ExtResource("15_sign_phuc")]
+position = Vector3(0, 2.3, -7.03)
+
+[node name="CoupletLeft" parent="WallDecor" instance=ExtResource("16_couplet_left")]
+position = Vector3(-1.35, 0.7, -7.0375)
+
+[node name="CoupletRight" parent="WallDecor" instance=ExtResource("17_couplet_right")]
+position = Vector3(1.35, 0.7, -7.0375)
+
+[node name="LowTable" parent="Furniture" instance=ExtResource("18_low_table")]
+position = Vector3(0, 0.25, -4.9)
+
+[node name="ChairLeft" parent="Furniture" instance=ExtResource("19_chair")]
+position = Vector3(-1.25, 0.25, -4.9)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="ChairRight" parent="Furniture" instance=ExtResource("19_chair")]
+position = Vector3(1.25, 0.25, -4.9)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Teapot" parent="Furniture" instance=ExtResource("20_teapot")]
+position = Vector3(-0.15, 0.7, -4.88)
+rotation = Vector3(0, 0.3491, 0)
+
+[node name="TeaCup1" parent="Furniture" instance=ExtResource("21_tea_cup")]
+position = Vector3(0.35, 0.7, -4.8)
+
+[node name="TeaCup2" parent="Furniture" instance=ExtResource("21_tea_cup")]
+position = Vector3(0.45, 0.7, -5)
+
+[node name="TeaCup3" parent="Furniture" instance=ExtResource("21_tea_cup")]
+position = Vector3(0.25, 0.7, -5.05)
+
+[node name="PlankRamp" parent="Furniture" instance=ExtResource("22_plank")]
+position = Vector3(-0.25, 0.475, -3.96)
+rotation = Vector3(0.4555, 0, 0)
+
+[node name="Broom" parent="Furniture" instance=ExtResource("23_broom")]
+position = Vector3(0.4, 0.7, -5.38)
+rotation = Vector3(-0.8639, 0, 0)
+
+[node name="PlankBed" parent="Furniture" instance=ExtResource("24_plank_bed")]
+position = Vector3(-3.5, 0.25, -5.4)
+
+[node name="Wardrobe" parent="Furniture" instance=ExtResource("25_wardrobe")]
+position = Vector3(-4.72, 0.25, -2)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="RiceSack1" parent="Furniture" instance=ExtResource("26_rice_sack")]
+position = Vector3(3.6, 0.25, -5.7)
+
+[node name="RiceSack2" parent="Furniture" instance=ExtResource("26_rice_sack")]
+position = Vector3(4.1, 0.25, -5.5)
+rotation = Vector3(0, 0.6981, 0)
+
+[node name="RiceSack3" parent="Furniture" instance=ExtResource("26_rice_sack")]
+position = Vector3(3.85, 0.25, -6.2)
+rotation = Vector3(0, 1.7453, 0)
+
+[node name="LanternCentre" parent="Lanterns" instance=ExtResource("27_lantern_hanging")]
+position = Vector3(0, 2.665, -2)
+
+[node name="LanternLeft" parent="Lanterns" instance=ExtResource("27_lantern_hanging")]
+position = Vector3(-3.6, 2.665, -2)
+
+[node name="LanternRight" parent="Lanterns" instance=ExtResource("27_lantern_hanging")]
+position = Vector3(3.6, 2.665, -2)
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="CandleLightL" type="OmniLight3D" parent="Lights"]
+position = Vector3(-0.68, 1.77, -6.57)
+light_color = Color(1.0, 0.6, 0.25, 1)
+light_energy = 1.4
+omni_range = 3.8
+shadow_enabled = true
+
+[node name="CandleLightR" type="OmniLight3D" parent="Lights"]
+position = Vector3(0.68, 1.77, -6.57)
+light_color = Color(1.0, 0.6, 0.25, 1)
+light_energy = 1.4
+omni_range = 3.8
+shadow_enabled = true
+
+[node name="LanternLightCentre" type="OmniLight3D" parent="Lights"]
+position = Vector3(0, 2.2, -2)
+light_color = Color(1.0, 0.42, 0.16, 1)
+light_energy = 0.9
+omni_range = 3.6
+
+[node name="LanternLightLeft" type="OmniLight3D" parent="Lights"]
+position = Vector3(-3.6, 2.2, -2)
+light_color = Color(1.0, 0.42, 0.16, 1)
+light_energy = 0.9
+omni_range = 3.6
+
+[node name="LanternLightRight" type="OmniLight3D" parent="Lights"]
+position = Vector3(3.6, 2.2, -2)
+light_color = Color(1.0, 0.42, 0.16, 1)
+light_energy = 0.9
+omni_range = 3.6
