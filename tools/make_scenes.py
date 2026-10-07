@@ -22,7 +22,7 @@ def fmt(t):
 
 class Scene:
     def __init__(self):
-        self.ext, self.subs, self.nodes = {}, [], []
+        self.ext, self.subs, self.nodes, self.scripts = {}, [], [], {}
 
     def res(self, path):
         if path not in self.ext:
@@ -39,6 +39,8 @@ class Scene:
         out = ["[gd_scene format=3]", ""]
         for path, id_ in self.ext.items():
             out.append(f'[ext_resource type="PackedScene" path="res://{path}" id="{id_}"]')
+        for path, id_ in self.scripts.items():
+            out.append(f'[ext_resource type="Script" path="res://{path}" id="{id_}"]')
         out.append("")
         for kind, id_, props in self.subs:
             out.append(f'[sub_resource type="{kind}" id="{id_}"]')
@@ -166,7 +168,7 @@ def look(cam, target):
     return pitch, yaw
 
 
-def preview(name, cam, target, fov=65.0, mouse=None, night=0.7):
+def preview(name, cam, target, fov=65.0, mouse=None, night=0.7, free_cam=False):
     s = Scene()
     s.sub("Environment", "Env", {
         "background_mode": 1, "background_color": "Color(0.02, 0.03, 0.06, 1)", "ambient_light_source": 2,
@@ -188,8 +190,12 @@ def preview(name, cam, target, fov=65.0, mouse=None, night=0.7):
         s.node("MouseMarker", "MeshInstance3D", ".", {"position": fmt(mouse), "mesh": 'SubResource("MouseMesh")',
                                                       "surface_material_override/0": 'SubResource("MouseMat")'})
     pitch, yaw = look(cam, target)
-    s.node("Camera3D", "Camera3D", ".", {"position": fmt(cam), "rotation": fmt((pitch, yaw, 0)), "fov": fov, "current": "true"})
-    return s.save(f"scenes/preview/{name}.tscn")
+    cam_props = {"position": fmt(cam), "rotation": fmt((pitch, yaw, 0)), "fov": fov, "current": "true", "near": 0.01}
+    if free_cam:
+        s.scripts["scripts/free_cam.gd"] = "1_freecam"
+        cam_props["script"] = 'ExtResource("1_freecam")'
+    s.node("Camera3D", "Camera3D", ".", cam_props)
+    return s.save(f"scenes/{name}.tscn" if free_cam else f"scenes/preview/{name}.tscn")
 
 
 def main():
@@ -205,6 +211,8 @@ def main():
         "int_table":   ((0, 1.45, -2.4), (0, 0.55, -4.9), 70, None),
         "mouse_pov":   ((0.25, 0.33, -0.2), (0, 0.85, -6.4), 75, (0.05, 0.3, -0.45)),
     }
+    # walk-through: fly around the house yourself (this is the scene to press F5 on)
+    print(preview("chapter2_walkthrough", (0, 1.5, 4.5), (0, 1.2, -3.0), 70, None, 0.8, free_cam=True))
     for name, (cam, target, fov, mouse) in views.items():
         print(preview(name, cam, target, fov, mouse))
 

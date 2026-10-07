@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6rgxrier6jto"
-path="res://.godot/imported/door_main_wood_planks.png-0af401e28fcd9bab5c46b0a26791652e.ctex"
+path.s3tc="res://.godot/imported/door_main_wood_planks.png-0af401e28fcd9bab5c46b0a26791652e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c391429feb48532baf43bbfaa5f30331"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/door_main_wood_planks.png"
-dest_files=["res://.godot/imported/door_main_wood_planks.png-0af401e28fcd9bab5c46b0a26791652e.ctex"]
+dest_files=["res://.godot/imported/door_main_wood_planks.png-0af401e28fcd9bab5c46b0a26791652e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

@@ -45,3 +45,4 @@ position = Vector3(0, 1.45, -2.4)
 rotation = Vector3(-0.3456, 0, 0)
 fov = 70
 current = true
+near = 0.01
