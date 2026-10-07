@@ -1,5 +1,5 @@
 extends Node
-## Autoload "Noise": every sound that cats can hear goes through here (requirements NOI-1).
+## Autoload "NoiseBus": every sound that cats can hear goes through here (requirements NOI-1).
 ## Listeners join group "noise_listeners" and implement hear_noise(position: Vector3, radius: float).
 ## The radius is in metres BEFORE weather: rain halves it, thunder hides it (Night.hearing_factor()).
 

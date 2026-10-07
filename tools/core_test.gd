@@ -16,7 +16,7 @@ func _initialize() -> void:
 	var save = root.get_node("SaveGame")
 	var diff = root.get_node("Difficulty")
 	var night = root.get_node("Night")
-	var noise = root.get_node("Noise")
+	var noise = root.get_node("NoiseBus")
 	print("[core]")
 	check("input actions exist", InputMap.has_action("jump") and InputMap.has_action("interact") and InputMap.has_action("lantern"))
 	diff.set_level(3)
