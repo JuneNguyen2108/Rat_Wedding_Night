@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ca6lp7ckdvlfm"
-path="res://.godot/imported/floor_mat_straw_mat.png-eddf045bafa35ef5b45ca051cd6710e6.ctex"
+path.s3tc="res://.godot/imported/floor_mat_straw_mat.png-eddf045bafa35ef5b45ca051cd6710e6.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "858f441d55fd16be84df268ebc87012b"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/floor_mat_straw_mat.png"
-dest_files=["res://.godot/imported/floor_mat_straw_mat.png-eddf045bafa35ef5b45ca051cd6710e6.ctex"]
+dest_files=["res://.godot/imported/floor_mat_straw_mat.png-eddf045bafa35ef5b45ca051cd6710e6.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

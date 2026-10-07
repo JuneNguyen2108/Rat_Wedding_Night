@@ -23,6 +23,6 @@ Owner: Albert (RMIT, Hanoi). He likes short answers, small tables, steps one at 
 | 2026-10-07 | Difficulty **Easy / Medium / Hard / Hell** scales cats, ghosts, traps, checkpoints, HUD. **`docs/GAME_REQUIREMENTS.md` is the single source of truth** for the rebuild; milestones M1–M6 in §14 |
 
 ## Status
-Chapter 2 house, yard and all furniture done and physical (see `docs/CHAPTER2_LEVEL.md`). Next: real mouse controller features
-(climb, stamina, health, lantern, carrying), cats, then Chapter 1 and 3 environments. Game design lives in the web repo's
-`docs/` and `CLAUDE.md` on `main` (story, chapters, rules for jump/climb/stamina/health).
+Prototype done: old Chapter 2 house/yard with physics, broom ramp, 3 cats (`docs/CHAPTER2_LEVEL.md`) — kept as reference.
+**Rebuild:** follow `docs/GAME_REQUIREMENTS.md` milestones M1 → M6. Next: **M1** (add-ons, CC0 asset pipeline, quality presets,
+look test in clear / rain / storm / Blood Moon).
