@@ -37,9 +37,11 @@ The playable web version lives on the `main` branch (folder `Rat_Wedding_Night`)
 ## Run it
 
 1. Godot 4.7: Project Manager -> Import -> `godot/project.godot`.
-2. **F5** starts `scenes/chapter2_play.tscn`: you are the mouse in the drain tunnel. WASD, Shift, C, Space, T (toss a pebble), R (restart).
-   Look by clicking (mouse capture), holding the right mouse button, or the arrow keys.
-3. `scenes/chapter2_walkthrough.tscn` is a free-fly camera for inspecting the level.
+2. **F5** starts the game (`scenes/main.tscn`): language, graphics check, menu, new game. Chapters 1 and 2 use the test course
+   until their new maps are built (M4, M5). WASD move · Shift sprint · C crouch · Space jump (hold against wood/brick = climb) ·
+   E pick up / read (hold = drag) · F lantern · Esc pause · M map · J notes.
+3. `scenes/lab/look_test.tscn` (F6): weather and quality test (1-4, W, B, L, C keys). `scenes/lab/test_course.tscn` (F6): every move.
+4. Old prototype: `scenes/chapter2_play.tscn` (first Chapter 2 house).
 
 ## Status
 

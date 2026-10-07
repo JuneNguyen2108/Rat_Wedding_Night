@@ -71,6 +71,7 @@ var spawn_transform := Transform3D.IDENTITY
 var surface := "stone"                 ## what the mouse stands on
 var visibility := 1.0                  ## 0 hidden .. 2+ very visible (lantern, lit). Cats use it (M3)
 var dead := false
+var last_damage_kind := ""
 
 ## Test hooks (tools/player_test.gd): override input without a keyboard
 var test_walk := Vector2.ZERO          ## x = right, y = forward
@@ -411,6 +412,7 @@ func damage(amount: float, kind: String = "hit") -> void:
 		return
 	health = maxf(0.0, health - amount)
 	_hurt_timer = 0.0
+	last_damage_kind = kind
 	if kind != "drown":
 		_shake = maxf(_shake, 0.5)
 	damaged.emit(amount, kind)

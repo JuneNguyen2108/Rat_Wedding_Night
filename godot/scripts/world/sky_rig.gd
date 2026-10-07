@@ -34,6 +34,9 @@ func _ready() -> void:
 	Quality.changed.connect(func(_p): _apply_rain_amount())
 	Night.weather_changed.connect(func(_w): _apply_look())
 	Night.moon_changed.connect(func(_m): _apply_look())
+	Settings.changed.connect(func(k, _v):
+		if k.begins_with("graphics/") or k.begins_with("access/"):
+			_apply_look())
 	_apply_look()
 	_apply_rain_amount()
 
@@ -154,7 +157,7 @@ func _build_post() -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 50
 	var rect := ColorRect.new()
-	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_post = ShaderMaterial.new()
 	_post.shader = load("res://shaders/post_fx.gdshader")
@@ -197,10 +200,17 @@ func _apply_look() -> void:
 	var lut := GradientTexture1D.new()
 	lut.gradient = g
 	env.adjustment_color_correction = lut
+	if blood:                                            # accessibility: how strong the red tint is
+		var tint: float = Settings.get_value("access/blood_tint")
+		for i in g.get_point_count():
+			var c := g.get_color(i)
+			var grey := Color(c.v, c.v, c.v)
+			g.set_color(i, grey.lerp(c, tint))
+	env.tonemap_exposure = exposure * float(Settings.get_value("graphics/brightness"))
 	env.adjustment_saturation = 0.85 if blood else 0.8
 	env.adjustment_contrast = 1.08
 	_post.set_shader_parameter("vignette", 0.55 if blood else 0.42)
-	_post.set_shader_parameter("grain", 0.05 if Quality.value("film_grain") else 0.0)
+	_post.set_shader_parameter("grain", 0.05 if (Quality.value("film_grain") and Settings.get_value("graphics/film_grain")) else 0.0)
 	_rain.emitting = rainy
 	_splash.emitting = rainy and Quality.value("splashes")
 	(_rain.process_material as ParticleProcessMaterial).direction = Vector3(0.45 if stormy else 0.08, -1, 0.1 if stormy else 0.0)
@@ -267,6 +277,8 @@ func strike() -> void:
 		Night.thunder.emit(3.0))
 
 func _set_flash(f: float, base: float, sky: float) -> void:
+	if Settings.get_value("access/reduce_flashes"):
+		f *= 0.25
 	moon_light.light_energy = base + f * 5.0
 	env.background_energy_multiplier = sky + f * 1.5
 	_post.set_shader_parameter("flash", f * 0.35)

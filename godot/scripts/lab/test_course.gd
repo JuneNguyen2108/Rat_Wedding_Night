@@ -5,9 +5,10 @@ extends Node3D
 func _ready() -> void:
 	CC0Materials.apply(self)
 	LightFixtures.fix(self)
-	($Player as Player).died.connect(func():
-		await get_tree().create_timer(1.5).timeout
-		($Player as Player).respawn())
+	if get_tree().get_first_node_in_group("game") == null:     # run on its own (F6): respawn automatically
+		($Player as Player).died.connect(func():
+			await get_tree().create_timer(1.5).timeout
+			($Player as Player).respawn())
 
 func _unhandled_input(e: InputEvent) -> void:
 	if not (e is InputEventKey and e.pressed and not e.echo):

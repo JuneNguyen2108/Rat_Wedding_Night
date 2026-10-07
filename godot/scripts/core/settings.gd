@@ -4,7 +4,7 @@ extends Node
 
 signal changed(key: String, value: Variant)
 
-const PATH := "user://settings.cfg"
+var PATH: String = "user://" + ("test_" if "--profile=test" in OS.get_cmdline_user_args() else "") + "settings.cfg"   ## --profile=test uses separate files
 const DEFAULTS := {
 	"general/language": "",              # "" = not chosen yet (first boot shows the language picker)
 	"general/benchmark_done": false,

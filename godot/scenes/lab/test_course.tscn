@@ -13,7 +13,9 @@
 [ext_resource type="Script" path="res://scripts/world/hide_zone.gd" id="s4"]
 [ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="s5"]
 [ext_resource type="Script" path="res://scripts/world/food.gd" id="s6"]
-[ext_resource type="Script" path="res://scripts/prop_body.gd" id="s7"]
+[ext_resource type="Script" path="res://scripts/world/level_exit.gd" id="s7"]
+[ext_resource type="Script" path="res://scripts/prop_body.gd" id="s8"]
+[ext_resource type="Script" path="res://scripts/world/note.gd" id="s9"]
 
 [sub_resource type="StandardMaterial3D" id="WaterMat"]
 transparency = 1
@@ -46,6 +48,9 @@ size = Vector3(2.8, 0.2, 0.2)
 
 [sub_resource type="BoxShape3D" id="CrumbsShape"]
 size = Vector3(0.06, 0.04, 0.06)
+
+[sub_resource type="BoxShape3D" id="ExitShape"]
+size = Vector3(2.8, 0.2, 0.3)
 
 [sub_resource type="SphereMesh" id="RiceMesh"]
 radius = 0.004
@@ -114,6 +119,13 @@ heal = 30.0
 [node name="Shape" type="CollisionShape3D" parent="Zones/Crumbs"]
 shape = SubResource("CrumbsShape")
 
+[node name="Exit" type="Area3D" parent="Zones"]
+position = Vector3(0, 0.1, -14.8)
+script = ExtResource("s7")
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/Exit"]
+shape = SubResource("ExitShape")
+
 [node name="Rice0" type="MeshInstance3D" parent="Zones/Crumbs"]
 position = Vector3(0, 0, 0)
 mesh = SubResource("RiceMesh")
@@ -131,7 +143,7 @@ mesh = SubResource("RiceMesh")
 [node name="Pebble" type="RigidBody3D" parent="Props"]
 position = Vector3(0, 0.002, -8.7)
 rotation = Vector3(0, 0, 0)
-script = ExtResource("s7")
+script = ExtResource("s8")
 prop_mass = 0.04
 kind = "clack"
 carryable = true
@@ -141,7 +153,7 @@ carryable = true
 [node name="HeavyOnTile" type="RigidBody3D" parent="Props"]
 position = Vector3(-0.5, 0.012, -9.15)
 rotation = Vector3(0, 0, 0)
-script = ExtResource("s7")
+script = ExtResource("s8")
 prop_mass = 1.0
 kind = "soft"
 draggable = true
@@ -151,7 +163,7 @@ draggable = true
 [node name="HeavyOnMat" type="RigidBody3D" parent="Props"]
 position = Vector3(0.5, 0.012, -9.15)
 rotation = Vector3(0, 0, 0)
-script = ExtResource("s7")
+script = ExtResource("s8")
 prop_mass = 1.0
 kind = "soft"
 draggable = true
@@ -234,6 +246,12 @@ light_color = Color(1.0, 0.6, 0.25, 1)
 light_energy = 1.5
 omni_range = 1.4
 shadow_enabled = true
+
+[node name="Note" type="StaticBody3D" parent="."]
+position = Vector3(0.4, 0.001, -13.2)
+rotation = Vector3(0, 0.4, 0)
+script = ExtResource("s9")
+id = "course"
 
 [node name="Player" parent="." instance=ExtResource("7_player")]
 position = Vector3(0, 0.01, 0.4)

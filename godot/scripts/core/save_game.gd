@@ -5,7 +5,8 @@ extends Node
 signal saved(slot: String)
 
 const VERSION := 1
-const META_PATH := "user://meta.json"
+var PREFIX: String = "user://" + ("test_" if "--profile=test" in OS.get_cmdline_user_args() else "")       ## --profile=test uses separate files
+var META_PATH := PREFIX + "meta.json"
 
 var data := {}                 ## the current slot (empty = no game running)
 var meta := {"last_slot": "", "hell_unlocked": false}
@@ -17,11 +18,11 @@ func _ready() -> void:
 		meta.merge(m, true)
 
 static func new_data(difficulty: int) -> Dictionary:
-	return {"version": VERSION, "difficulty": difficulty, "chapter": 1, "checkpoint": "", "completed": [],
+	return {"version": VERSION, "slot": difficulty, "difficulty": difficulty, "chapter": 1, "checkpoint": "", "completed": [],
 		"unlocked": [1], "areas": {}, "notes": [], "threads": [], "playtime": 0.0, "updated": 0}
 
 func slot_path(difficulty: int) -> String:
-	return "user://save_%s.json" % Difficulty.KEYS[difficulty]
+	return PREFIX + "save_%s.json" % Difficulty.KEYS[difficulty]
 
 func has_slot(difficulty: int) -> bool:
 	return load_slot_data(difficulty) is Dictionary
@@ -29,7 +30,8 @@ func has_slot(difficulty: int) -> bool:
 func load_slot_data(difficulty: int) -> Variant:
 	var d = _read(slot_path(difficulty))
 	if d is Dictionary and int(d.get("version", 0)) == VERSION:
-		for k in ["difficulty", "chapter"]:            # JSON numbers come back as floats
+		d["slot"] = d.get("slot", d["difficulty"])     # "slot" = file it lives in; "difficulty" may be lowered later
+		for k in ["slot", "difficulty", "chapter"]:     # JSON numbers come back as floats
 			d[k] = int(d[k])
 		for k in ["completed", "unlocked"]:
 			d[k] = (d[k] as Array).map(func(x): return int(x))
@@ -50,7 +52,7 @@ func load_slot(difficulty: int) -> bool:
 	if d == null:
 		return false
 	data = d
-	Difficulty.set_level(difficulty)
+	Difficulty.set_level(int(d.difficulty))
 	_play_start = Time.get_ticks_msec() / 1000.0
 	return true
 
@@ -61,8 +63,8 @@ func save() -> void:
 	data.playtime = float(data.playtime) + now - _play_start
 	_play_start = now
 	data.updated = Time.get_unix_time_from_system()
-	_write(slot_path(int(data.difficulty)), data)
-	meta.last_slot = Difficulty.KEYS[int(data.difficulty)]
+	_write(slot_path(int(data.slot)), data)
+	meta.last_slot = Difficulty.KEYS[int(data.slot)]
 	_write(META_PATH, meta)
 	saved.emit(meta.last_slot)
 
@@ -77,7 +79,7 @@ func complete_chapter(ch: int) -> void:
 		data.unlocked.append(ch + 1)
 	data.chapter = ch + 1
 	data.checkpoint = ""
-	if int(data.difficulty) >= Difficulty.HARD:
+	if int(data.difficulty) >= Difficulty.HARD:          # finished on Hard (not lowered) unlocks Hell
 		meta.hell_unlocked = true
 	save()
 

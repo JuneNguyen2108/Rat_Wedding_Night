@@ -19,6 +19,8 @@ Owner: Albert (RMIT, Hanoi). He likes short answers, small tables, steps one at 
   `godot/assets/cc0/` (manifest in the script, log in `docs/ASSETS.md`), writes `assets/cc0/materials/<id>.tres`; then
   `python tools/fix_texture_imports.py` (VRAM compression + normal maps) and import. In Blender use `cc0_mat("<id>")`
   (UVs in metres); `CC0Materials.apply(root)` swaps in the real material at runtime.
+- Never name an autoload like a Godot class (e.g. `Noise` broke every script). Test scripts (`extends SceneTree`)
+  can't use autoload names or classes whose scripts use them: get autoloads with `root.get_node("Name")`, keep vars untyped.
 - Autoloads: `Quality` (Low/Medium/High/Ultra presets, `--preset=`), `Night` (weather + moon + lightning/thunder signals,
   `--weather=clear|rain|storm|fog --moon=normal|blood`). Each area has one `SkyRig` node. Light fixtures: `LightFixtures.fix(root)`.
 - Renders: `FRAMES=12 tools/shot.sh scenes/lab/look_test.tscn out.png 1280 720 --preset=high --cam=mouse --weather=rain`.
@@ -36,8 +38,13 @@ Owner: Albert (RMIT, Hanoi). He likes short answers, small tables, steps one at 
 ## Status
 Prototype done: old Chapter 2 house/yard with physics, broom ramp, 3 cats (`docs/CHAPTER2_LEVEL.md`) — kept as reference.
 **Rebuild:** follow `docs/GAME_REQUIREMENTS.md` milestones M1 → M6.
-- **M1 built (2026-10-07), waiting for Albert's approval of the look:** add-ons (Terrain3D 1.0.2, LimboAI 1.8.1, ProtonScatter),
-  34 CC0 assets, presets, weather/moon visuals, look test `scenes/lab/look_test.tscn`, screenshots in `docs/look_test/`.
-  Benchmark (RTX 3070 laptop, 1080p): Low 488 fps, Medium 249, High 213, Ultra 119. No integrated GPU available to test.
-- Weak spots to replace later: prototype bamboo and banana plants are low-poly (no CC0 realistic ones yet); no sounds yet.
-- Next: **M2** (player controller complete, HUD, menus, settings, saves, difficulty, area streaming).
+- **M1 done (2026-10-07, approved by Albert):** add-ons (Terrain3D 1.0.2, LimboAI 1.8.1, ProtonScatter), 34 CC0 assets,
+  presets, weather/moon visuals, look test `scenes/lab/look_test.tscn` (also the menu background), screenshots `docs/look_test/`.
+- **M2 built (2026-10-07):** game start scene `scenes/main.tscn` (`scripts/main.gd`: boot flow, screen stack, levels, pause,
+  death, dawn; `--goto=` / `--lang=` shortcuts). Autoloads Settings, Controls, Difficulty, NoiseBus, SaveGame (+ Quality, Night).
+  Player `scripts/player/player.gd` (all moves) + test course `scenes/lab/test_course.tscn` (placeholder for Ch1/Ch2).
+  UI: `scripts/ui/` (theme, Screen base, HUD, 16 screens), text in `godot/i18n/strings.csv` (vi/en, edit directly).
+  Tests: `tools/check.sh core|player|physics|ui` (12 + 36 + 21 + 24, all green; they run with `--profile=test`, separate files).
+  Screenshots `docs/m2/`.
+- Weak spots to replace later: prototype bamboo and banana plants are low-poly; no sounds yet; default Godot font.
+- Next: **M3** (cat models + animations + LimboAI behaviour, ghosts, wisps, traps, difficulty and weather rules for enemies).

@@ -24,7 +24,10 @@ func _ready() -> void:
 	var c := get_node_or_null("Cameras/" + cam.capitalize()) as Camera3D
 	if c:
 		c.current = true
-	if _bench <= 0.0 and not OS.has_feature("movie"):
+	if get_tree().get_first_node_in_group("game"):            # used as the main menu background
+		set_process_unhandled_input(false)
+		_label = Label.new()
+	elif _bench <= 0.0 and not OS.has_feature("movie"):
 		var layer := CanvasLayer.new()
 		layer.layer = 60
 		_label = Label.new()

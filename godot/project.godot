@@ -13,7 +13,7 @@ config_version=5
 config/name="Dam cuoi Lang Chuot"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
-run/main_scene="res://scenes/chapter2_play.tscn"
+run/main_scene="res://scenes/main.tscn"
 
 [autoload]
 
@@ -29,6 +29,11 @@ SaveGame="*res://scripts/core/save_game.gd"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://i18n/strings.en.translation", "res://i18n/strings.vi.translation")
+locale/fallback="en"
 
 [physics]
 

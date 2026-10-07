@@ -18,6 +18,7 @@ ZONES = [
     ("BasketHide", "scripts/world/hide_zone.gd", (0.6, 0.08, -10.9), (0.4, 0.16, 0.4), {"needs_crouch": "false"}),
     ("Checkpoint", "scripts/world/checkpoint.gd", (0.0, 0.1, -12.1), (2.8, 0.2, 0.2), {"id": '"course_end"'}),
     ("Crumbs", "scripts/world/food.gd", (-0.4, 0.02, -12.6), (0.06, 0.04, 0.06), {"heal": 30.0}),
+    ("Exit", "scripts/world/level_exit.gd", (0.0, 0.1, -14.8), (2.8, 0.2, 0.3), {}),
 ]
 PROPS = [  # name, glb, position, yaw, script props
     ("Pebble", "pebble_b", (0.0, 0.002, -8.7), 0, {"prop_mass": 0.04, "kind": '"clack"', "carryable": "true"}),
@@ -77,6 +78,8 @@ def course_scene():
     for name, pos, c, e, r in LIGHTS:
         s.node(name, "OmniLight3D", ".", {"position": fmt(pos), "light_color": f"Color({c[0]}, {c[1]}, {c[2]}, 1)",
                                           "light_energy": e, "omni_range": r, "shadow_enabled": "true"})
+    s.node("Note", "StaticBody3D", ".", {"position": fmt((0.4, 0.001, -13.2)), "rotation": fmt((0, 0.4, 0)),
+                                          "script": f'ExtResource("{s.script("scripts/world/note.gd")}")', "id": '"course"'})
     s.pack("scenes/player/player.tscn")
     s.node("Player", None, ".", {"position": fmt(START)}, instance="scenes/player/player.tscn")
     return s.save("scenes/lab/test_course.tscn")

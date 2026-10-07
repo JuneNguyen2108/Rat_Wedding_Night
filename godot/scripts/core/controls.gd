@@ -1,7 +1,7 @@
 extends Node
 ## Autoload "Controls": the game's input actions with default keys, rebinding, saved to user://controls.cfg (SET-2).
 
-const PATH := "user://controls.cfg"
+var PATH: String = "user://" + ("test_" if "--profile=test" in OS.get_cmdline_user_args() else "") + "controls.cfg"
 ## action -> default physical keys / mouse buttons
 const DEFAULTS := {
 	"move_forward": [KEY_W, KEY_UP],
