@@ -51,6 +51,7 @@ func reset_world() -> void:
 	night.wetness = 0.0
 
 func _initialize() -> void:
+	seed(7)                                             # patrol pauses and search spots are random: keep runs repeatable
 	night = root.get_node("Night")
 	diff = root.get_node("Difficulty")
 	diff.set_level(diff.MEDIUM)
