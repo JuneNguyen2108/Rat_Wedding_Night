@@ -75,6 +75,7 @@ func _build_moon() -> void:
 	moon_light.shadow_enabled = true
 	moon_light.shadow_blur = 1.5
 	moon_light.light_angular_distance = 0.6
+	moon_light.add_to_group("moon_light")
 	add_child(moon_light)
 	var mesh := SphereMesh.new()
 	mesh.radius = 6.0

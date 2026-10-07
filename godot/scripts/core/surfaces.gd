@@ -26,17 +26,20 @@ const KINDS := {
 	"mat":     [false, 0.5, 0.6],
 	"water":   [false, 1.6, 2.0],
 }
-## words in node names -> kind
-const WORDS := {
-	"wood": "wood", "plank": "wood", "pillar": "wood", "door": "wood", "table": "wood", "chair": "wood", "stool": "wood",
-	"bed": "wood", "shelf": "wood", "crate": "wood", "cart": "wood", "broom": "wood", "chest": "wood", "barrel": "wood",
-	"beam": "wood", "rafter": "wood", "post": "wood", "lintel": "wood", "log": "wood", "stump": "bark", "bark": "bark",
-	"root": "bark", "tree": "bark", "cloth": "cloth", "curtain": "cloth", "sack": "cloth", "straw": "straw",
-	"hay": "straw", "basket": "straw", "thatch": "straw", "rope": "rope", "brick": "brick", "fence": "brick",
-	"step": "stone", "rock": "stone", "stone": "stone", "well": "brick", "tile": "tile", "floor": "tile",
-	"veranda": "tile", "paving": "brick", "plaster": "plaster", "wall": "plaster", "jar": "glazed", "glazed": "glazed",
-	"pot": "glazed", "bowl": "glazed", "metal": "metal", "iron": "metal", "trap": "metal", "glass": "glass",
-	"lamp": "glass", "mud": "mud", "ground": "mud", "dirt": "dirt", "grass": "grass", "mat": "mat", "water": "water",
+## words in node names -> kind. MATERIAL words win over OBJECT words ("climb_wall_wood" is wood, "wall" alone is plaster).
+const MATERIAL_WORDS := {
+	"wood": "wood", "plank": "wood", "bamboo": "wood", "bark": "bark", "cloth": "cloth", "sack": "cloth", "straw": "straw",
+	"hay": "straw", "thatch": "straw", "rope": "rope", "brick": "brick", "stone": "stone", "rock": "stone",
+	"tile": "tile", "plaster": "plaster", "glazed": "glazed", "glaze": "glazed", "metal": "metal", "iron": "metal",
+	"glass": "glass", "mud": "mud", "dirt": "dirt", "grass": "grass", "mat": "mat", "water": "water",
+}
+const OBJECT_WORDS := {
+	"pillar": "wood", "door": "wood", "table": "wood", "chair": "wood", "stool": "wood", "bed": "wood", "shelf": "wood",
+	"crate": "wood", "cart": "wood", "broom": "wood", "chest": "wood", "barrel": "wood", "beam": "wood", "rafter": "wood",
+	"post": "wood", "lintel": "wood", "log": "wood", "stump": "bark", "root": "bark", "tree": "bark", "curtain": "cloth",
+	"basket": "straw", "fence": "brick", "well": "brick", "paving": "brick", "kerb": "brick", "step": "stone",
+	"floor": "tile", "veranda": "tile", "wall": "plaster", "jar": "glazed", "pot": "glazed", "bowl": "glazed",
+	"trap": "metal", "lamp": "glass", "ground": "mud",
 }
 
 static var _re: RegEx
@@ -49,11 +52,12 @@ static func of(collider: Object) -> String:
 	while n and depth < 6:
 		if n.has_meta("surface"):
 			return n.get_meta("surface")
-		for m in _re.search_all(String(n.name).to_snake_case()):   # words of the name: "floor_tiles" -> floor, tiles
-			var token := m.get_string()
-			for w in WORDS:
-				if token.begins_with(w):
-					return WORDS[w]
+		var tokens := _re.search_all(String(n.name).to_snake_case()).map(func(m): return m.get_string())
+		for words in [MATERIAL_WORDS, OBJECT_WORDS]:                 # "floor_tiles" -> floor, tiles -> tile
+			for token in tokens:
+				for w in words:
+					if token.begins_with(w):
+						return words[w]
 		n = n.get_parent()
 		depth += 1
 	return "stone"

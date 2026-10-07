@@ -90,15 +90,22 @@ def build_basket():
 
 
 def build_basket_upturned():
-    """Upturned basket: a dome with an open rim, big enough to hide under. 0.56 x 0.56 x 0.3 m. Wall boxes leave the inside free."""
+    """Upturned basket propped on three pebbles: a hollow dome with a 4.5 cm gap under the rim, so a mouse can crawl
+    under it (crouched) and hide. 0.56 x 0.56 x 0.35 m. Wall boxes start above the gap and leave the inside free."""
     k = props.M()
+    gap = 0.045
     m = Model("basket_upturned")
-    outer = [(0.275, 0.0), (0.265, 0.1), (0.225, 0.19), (0.15, 0.255), (0.06, 0.29), (0.0, 0.3)]
-    m.lathe(outer, (0, 0, 0), k["mat"], seg=24)
-    cols = [col_cyl("basket_top", 0.12, 0.03, (0, 0, 0.27), seg=10)]
+    outer = [(0.275, 0.0), (0.265, 0.1), (0.225, 0.19), (0.15, 0.255), (0.06, 0.29), (0.004, 0.3)]
+    inner = [(0.004, 0.288), (0.055, 0.279), (0.14, 0.245), (0.212, 0.183), (0.252, 0.097), (0.262, 0.0)]
+    m.lathe(outer + inner, (0, 0, gap), k["mat"], seg=24, loop=True)
+    stone = mat("prop_stone", (0.14, 0.13, 0.12), rough=0.95)
+    for i in range(3):
+        a = i * math.tau / 3 + 0.4
+        m.sphere(0.026, (math.cos(a) * 0.268, math.sin(a) * 0.268, 0.022), stone, scale=(1.2, 1.0, 0.95), seg=8, rings=6)
+    cols = [col_cyl("basket_top", 0.12, 0.03, (0, 0, 0.27 + gap), seg=10)]
     for i in range(10):
         a = i * math.tau / 10
-        cols.append(col_box(f"basket_wall{i}", (0.17, 0.03, 0.26), (math.cos(a) * 0.245, math.sin(a) * 0.245, 0), rot_z=a + math.pi / 2))
+        cols.append(col_box(f"basket_wall{i}", (0.17, 0.03, 0.26), (math.cos(a) * 0.245, math.sin(a) * 0.245, gap), rot_z=a + math.pi / 2))
     return m.build(), cols
 
 
