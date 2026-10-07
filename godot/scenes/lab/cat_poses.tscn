@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/cat.glb" id="1_cat"]
+[ext_resource type="Script" path="res://scripts/lab/cat_poses.gd" id="s1"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.35,0.37,0.42,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6,0.6,0.65,1)
+ambient_light_energy = 0.7
+
+[sub_resource type="PlaneMesh" id="Floor"]
+size = Vector2(8,4)
+
+[node name="CatPoses" type="Node3D"]
+script = ExtResource("s1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.7, 0.6, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Env" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("Floor")
+
+[node name="Cat0" parent="." instance=ExtResource("1_cat")]
+position = Vector3(-1.55, 0, 0)
+rotation = Vector3(0, 0.9, 0)
+metadata/anim = "idle"
+metadata/at = 0.25
+
+[node name="Cat1" parent="." instance=ExtResource("1_cat")]
+position = Vector3(-0.93, 0, 0)
+rotation = Vector3(0, 0.9, 0)
+metadata/anim = "walk"
+metadata/at = 0.0
+
+[node name="Cat2" parent="." instance=ExtResource("1_cat")]
+position = Vector3(-0.31, 0, 0)
+rotation = Vector3(0, 0.9, 0)
+metadata/anim = "walk"
+metadata/at = 0.5
+
+[node name="Cat3" parent="." instance=ExtResource("1_cat")]
+position = Vector3(0.31, 0, 0)
+rotation = Vector3(0, 0.9, 0)
+metadata/anim = "run"
+metadata/at = 0.25
+
+[node name="Cat4" parent="." instance=ExtResource("1_cat")]
+position = Vector3(0.93, 0, 0)
+rotation = Vector3(0, 0.9, 0)
+metadata/anim = "stalk"
+metadata/at = 0.3
+
+[node name="Cat5" parent="." instance=ExtResource("1_cat")]
+position = Vector3(1.55, 0, 0)
+rotation = Vector3(0, 0.9, 0)
+metadata/anim = "sniff"
+metadata/at = 0.3
+
+[node name="Cat6" parent="." instance=ExtResource("1_cat")]
+position = Vector3(-1.55, 0, -0.75)
+rotation = Vector3(0, 0.9, 0)
+metadata/anim = "alert"
+metadata/at = 0.2
+
+[node name="Cat7" parent="." instance=ExtResource("1_cat")]
+position = Vector3(-0.93, 0, -0.75)
+rotation = Vector3(0, 0.9, 0)
+metadata/anim = "sit"
+metadata/at = 0.2
+
+[node name="Cat8" parent="." instance=ExtResource("1_cat")]
+position = Vector3(-0.31, 0, -0.75)
+rotation = Vector3(0, 0.9, 0)
+metadata/anim = "sleep"
+metadata/at = 0.3
+
+[node name="Cat9" parent="." instance=ExtResource("1_cat")]
+position = Vector3(0.31, 0, -0.75)
+rotation = Vector3(0, 0.9, 0)
+metadata/anim = "pounce"
+metadata/at = 0.5
+
+[node name="Cat10" parent="." instance=ExtResource("1_cat")]
+position = Vector3(0.93, 0, -0.75)
+rotation = Vector3(0, 0.9, 0)
+metadata/anim = "swipe"
+metadata/at = 0.45
+
+[node name="Cam" type="Camera3D" parent="."]
+position = Vector3(0, 1.05, 1.55)
+rotation = Vector3(-0.4552, -0, 0)
+fov = 55
+current = true

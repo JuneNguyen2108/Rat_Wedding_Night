@@ -8,5 +8,6 @@ case "${1:-physics}" in
   core) "$GODOT" --headless --path godot --script res://../tools/core_test.gd -- --profile=test 2>&1 | grep -v "^Godot Engine" ;;
   player) "$GODOT" --headless --path godot --script res://../tools/player_test.gd -- --profile=test 2>&1 | grep -v "^Godot Engine" ;;
   ui) "$GODOT" --headless --path godot --script res://../tools/ui_test.gd -- --profile=test 2>&1 | grep -v "^Godot Engine" ;;
+  enemy) "$GODOT" --headless --path godot --script res://../tools/enemy_test.gd -- --profile=test 2>&1 | grep -v "^Godot Engine" ;;
   addons) "$GODOT" --headless --path godot --script res://../tools/check_addons.gd -- --profile=test 2>&1 | grep -E "PASS|FAIL|RESULT" ;;
 esac

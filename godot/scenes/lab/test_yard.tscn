@@ -1,0 +1,156 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/lab_yard_corner.glb" id="1_lab_yard_corner"]
+[ext_resource type="PackedScene" path="res://assets/models/grass_tuft_a.glb" id="2_grass_tuft_a"]
+[ext_resource type="PackedScene" path="res://assets/models/grass_tuft_b.glb" id="3_grass_tuft_b"]
+[ext_resource type="PackedScene" path="res://assets/models/grass_tuft_c.glb" id="4_grass_tuft_c"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cat.tscn" id="5_cat"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_player"]
+[ext_resource type="Script" path="res://scripts/lab/test_yard.gd" id="s1"]
+[ext_resource type="Script" path="res://scripts/world/sky_rig.gd" id="s2"]
+[ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s3"]
+[ext_resource type="Script" path="res://scripts/world/hide_zone.gd" id="s4"]
+[ext_resource type="Script" path="res://scripts/world/safe_zone.gd" id="s5"]
+[ext_resource type="Texture2D" path="res://assets/cc0/materials/weathered_planks.tres" id="t1"]
+
+[sub_resource type="BoxShape3D" id="Crate_woodShape"]
+size = Vector3(0.6, 0.4, 0.4)
+
+[sub_resource type="BoxMesh" id="Crate_woodMesh"]
+size = Vector3(0.6, 0.4, 0.4)
+material = ExtResource("t1")
+
+[sub_resource type="BoxShape3D" id="GrassHideShape"]
+size = Vector3(0.9, 0.12, 0.9)
+
+[node name="TestYard" type="Node3D"]
+script = ExtResource("s1")
+
+[node name="SkyRig" type="Node3D" parent="."]
+script = ExtResource("s2")
+
+[node name="YardCorner" parent="." instance=ExtResource("1_lab_yard_corner")]
+
+[node name="Crate_wood" type="StaticBody3D" parent="."]
+position = Vector3(0.8, 0.2, 2.2)
+
+[node name="Shape" type="CollisionShape3D" parent="Crate_wood"]
+shape = SubResource("Crate_woodShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Crate_wood"]
+mesh = SubResource("Crate_woodMesh")
+
+[node name="Nav" type="NavigationRegion3D" parent="."]
+script = ExtResource("s3")
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="GrassHide" type="Area3D" parent="Zones"]
+position = Vector3(-2.6, 0.06, 1.2)
+script = ExtResource("s4")
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/GrassHide"]
+shape = SubResource("GrassHideShape")
+
+[node name="GrassHideGrass0" parent="Zones" instance=ExtResource("2_grass_tuft_a")]
+position = Vector3(-2.9, 0, 0.9)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="GrassHideGrass1" parent="Zones" instance=ExtResource("3_grass_tuft_b")]
+position = Vector3(-2.6, 0, 0.9)
+rotation = Vector3(0, 0.9, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="GrassHideGrass2" parent="Zones" instance=ExtResource("4_grass_tuft_c")]
+position = Vector3(-2.3, 0, 0.9)
+rotation = Vector3(0, 1.8, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="GrassHideGrass3" parent="Zones" instance=ExtResource("2_grass_tuft_a")]
+position = Vector3(-2.9, 0, 1.2)
+rotation = Vector3(0, 2.7, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="GrassHideGrass4" parent="Zones" instance=ExtResource("3_grass_tuft_b")]
+position = Vector3(-2.6, 0, 1.2)
+rotation = Vector3(0, 3.6, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="GrassHideGrass5" parent="Zones" instance=ExtResource("4_grass_tuft_c")]
+position = Vector3(-2.3, 0, 1.2)
+rotation = Vector3(0, 4.5, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="GrassHideGrass6" parent="Zones" instance=ExtResource("2_grass_tuft_a")]
+position = Vector3(-2.9, 0, 1.5)
+rotation = Vector3(0, 5.4, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="GrassHideGrass7" parent="Zones" instance=ExtResource("3_grass_tuft_b")]
+position = Vector3(-2.6, 0, 1.5)
+rotation = Vector3(0, 6.3, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="GrassHideGrass8" parent="Zones" instance=ExtResource("4_grass_tuft_c")]
+position = Vector3(-2.3, 0, 1.5)
+rotation = Vector3(0, 7.2, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="Incense" type="Node3D" parent="."]
+position = Vector3(2.8, 0, 3.2)
+script = ExtResource("s5")
+
+[node name="Cats" type="Node3D" parent="."]
+
+[node name="PatrolCat" parent="Cats" instance=ExtResource("5_cat")]
+position = Vector3(-1.5, 0, 1)
+rotation = Vector3(0, 1.5708, 0)
+start = 0
+fur = Color(1.0, 0.55, 0.22, 1)
+min_level = 0
+patrol_path = NodePath("../PatrolCatPath")
+
+[node name="PatrolCatPath" type="Node3D" parent="Cats"]
+
+[node name="P0" type="Marker3D" parent="Cats/PatrolCatPath"]
+position = Vector3(-1.5, 0, 1)
+
+[node name="P1" type="Marker3D" parent="Cats/PatrolCatPath"]
+position = Vector3(1.5, 0, 1)
+
+[node name="P2" type="Marker3D" parent="Cats/PatrolCatPath"]
+position = Vector3(1.5, 0, -1.5)
+
+[node name="P3" type="Marker3D" parent="Cats/PatrolCatPath"]
+position = Vector3(-1.5, 0, -1.5)
+
+[node name="P4" type="Marker3D" parent="Cats/PatrolCatPath"]
+position = Vector3(0.6, 0.25, -3.4)
+metadata/sheltered = true
+
+[node name="P5" type="Marker3D" parent="Cats/PatrolCatPath"]
+position = Vector3(-0.8, 0.25, -3.6)
+metadata/sheltered = true
+
+[node name="SleepCat" parent="Cats" instance=ExtResource("5_cat")]
+position = Vector3(-2.2, 0.25, -3.9)
+rotation = Vector3(0, 0.5236, 0)
+start = 2
+fur = Color(0.45, 0.47, 0.52, 1)
+min_level = 0
+
+[node name="GuardCat" parent="Cats" instance=ExtResource("5_cat")]
+position = Vector3(2.6, 0, -1.9)
+rotation = Vector3(0, 3.4907, 0)
+start = 1
+fur = Color(0.16, 0.15, 0.17, 1)
+min_level = 2
+
+[node name="Overview" type="Camera3D" parent="."]
+position = Vector3(3.2, 2.6, 4.6)
+rotation = Vector3(-0.3764, 0.6055, 0)
+fov = 62
+
+[node name="Player" parent="." instance=ExtResource("6_player")]
+position = Vector3(0, 0.05, 2.6)

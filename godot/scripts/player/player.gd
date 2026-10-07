@@ -107,6 +107,7 @@ var _lights_timer := 0.0
 # ================================================================== setup
 func _ready() -> void:
 	add_to_group("player")
+	collision_mask = 1 | (1 << 2)                       # the world and creatures (cats are solid; layer 3)
 	spawn_transform = global_transform
 	yaw = rotation.y
 	rotation = Vector3(0, yaw, 0)
