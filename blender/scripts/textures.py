@@ -240,7 +240,47 @@ def portrait(tag, female=False, seed=70):
     return save(f"portrait_{tag}.png", img)
 
 
+def dirt_grass():
+    """Packed earth with sparse grass patches, pebbles and fine speckle. 2 m repeat."""
+    earth = col(112, 88, 64)
+    m = fbm(S, S, 6, 4, 81)
+    img = earth[None, None, :] * (0.7 + 0.5 * m[..., None])
+    patch = fbm(S, S, 4, 3, 82)
+    g = np.clip((patch - 0.56) * 6, 0, 1)[..., None]
+    grass = col(66, 92, 46)[None, None, :] * (0.65 + 0.6 * fbm(S, S, 5, 40, 83)[..., None])
+    img = img * (1 - 0.8 * g) + grass * (0.8 * g)
+    rng = np.random.RandomState(84)
+    for _ in range(260):                                   # pebbles and dark grit
+        x, y, r = rng.randint(0, S), rng.randint(0, S), rng.randint(1, 3)
+        tone = 0.45 + 0.7 * rng.rand()
+        yy, xx = np.ogrid[:S, :S]
+        d = (((xx - x + S // 2) % S - S // 2) ** 2 + ((yy - y + S // 2) % S - S // 2) ** 2)
+        img[d <= r * r] = col(150, 138, 120) * tone
+    img *= (0.9 + 0.2 * rng.rand(S, S))[..., None]
+    return save("dirt_grass.png", img)
+
+
+def thatch():
+    """Straw thatch: many near-vertical golden strands with dark gaps. 0.8 m repeat."""
+    rng = np.random.RandomState(91)
+    img = np.zeros((S, S, 3)) + col(70, 54, 28)
+    tone = fbm(S, S, 4, 6, 92)
+    for _ in range(2600):
+        x = rng.randint(0, S)
+        y = rng.randint(0, S)
+        ln = rng.randint(50, 160)
+        ang = np.radians(90 + rng.randn() * 9)
+        c = col(205, 172, 98) * (0.55 + 0.6 * rng.rand())
+        for t in range(ln):
+            xx = int(x + np.cos(ang) * t) % S
+            yy = int(y + np.sin(ang) * t) % S
+            img[yy, xx] = c
+            img[yy, (xx + 1) % S] = c * 0.8
+    img *= (0.7 + 0.5 * tone)[..., None]
+    return save("thatch.png", img)
+
+
 def make_all():
     out = [floor_tile(), plaster(), wood(), wood("wood_dark.png", (70, 40, 24), 5, 61), roof_tile(), brick(), mat_weave(),
-           portrait("a", False, 70), portrait("b", True, 80)]
+           portrait("a", False, 70), portrait("b", True, 80), dirt_grass(), thatch()]
     return out

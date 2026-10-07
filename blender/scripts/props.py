@@ -150,11 +150,11 @@ def build_broom():
 
 
 def build_plank():
-    """Loose wooden plank (tấm ván): 0.1 x 1.0 x 0.02 m."""
+    """Loose wooden plank (tấm ván): 0.1 x 1.1 x 0.02 m."""
     k = M()
     m = Model("plank")
-    m.box((0.1, 1.0, 0.02), (0, 0, 0), k["wood"], 0.002)
-    return m.build(), [col_box("plank", (0.1, 1.0, 0.02), (0, 0, 0))]
+    m.box((0.1, 1.1, 0.02), (0, 0, 0), k["wood"], 0.002)
+    return m.build(), [col_box("plank", (0.1, 1.1, 0.02), (0, 0, 0))]
 
 
 def build_door(name, w, gap):
@@ -350,7 +350,7 @@ def build_plate():
     pf = [(0.07, 0.0), (0.07, 0.003), (0.11, 0.014), (0.124, 0.02), (0.116, 0.02), (0.106, 0.01), (0.065, 0.007)]
     m.lathe([(r * s, z) for r, z in pf], (0, 0, 0), k["ceramic"], seg=48)
     m.lathe([(0.1 * s, 0.0125), (0.124 * s, 0.0205), (0.1245 * s, 0.0207), (0.1 * s, 0.0127)], (0, 0, 0),
-            mat("plate_blue", (0.02, 0.06, 0.28), 0.25), seg=48)
+            mat("plate_blue", (0.02, 0.06, 0.28), 0.25), seg=48, loop=True)
     return m.build(), []
 
 

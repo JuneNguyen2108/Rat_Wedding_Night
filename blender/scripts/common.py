@@ -144,8 +144,9 @@ class Model:
         bmesh.ops.create_uvsphere(self.bm, u_segments=seg, v_segments=rings, radius=r, matrix=mx)
         return self._finish_part(before, m, 0)
 
-    def lathe(self, profile, loc, m, seg=32):
-        """Surface of revolution. profile = [(radius, height), ...] bottom -> top, closed at both ends."""
+    def lathe(self, profile, loc, m, seg=32, loop=False):
+        """Surface of revolution. profile = [(radius, height), ...] bottom -> top, closed at both ends by flat discs.
+        loop=True makes a RING instead (a hollow torus-like band): the last profile point joins the first, no discs."""
         before = set(self.bm.faces)
         rings = []
         for r, z in profile:
@@ -156,8 +157,14 @@ class Model:
             for i in range(seg):
                 j = (i + 1) % seg
                 self.bm.faces.new((a[i], a[j], b[j], b[i]))
-        self.bm.faces.new(list(reversed(rings[0])))
-        self.bm.faces.new(rings[-1])
+        if loop:
+            a_, b_ = rings[-1], rings[0]
+            for i in range(seg):
+                j = (i + 1) % seg
+                self.bm.faces.new((a_[i], a_[j], b_[j], b_[i]))
+        else:
+            self.bm.faces.new(list(reversed(rings[0])))
+            self.bm.faces.new(rings[-1])
         bmesh.ops.recalc_face_normals(self.bm, faces=[f for f in self.bm.faces if f not in before])
         return self._finish_part(before, m, 0)
 
@@ -204,6 +211,23 @@ class Model:
         bpy.data.curves.remove(cu)
         bpy.data.meshes.remove(me)
         bpy.data.meshes.remove(tmp_me)
+        return self._finish_part(before, m, 0)
+
+    def blade(self, base, height, width, heading, lean, m, segs=3):
+        """One grass blade: a tapered strip that bends towards `heading` (radians) by `lean` metres at the tip."""
+        before = set(self.bm.faces)
+        dx, dy = math.cos(heading), math.sin(heading)
+        px, py = -dy, dx                                  # horizontal perpendicular
+        rows = []
+        for i in range(segs + 1):
+            t = i / segs
+            cx = base[0] + dx * lean * t * t
+            cy = base[1] + dy * lean * t * t
+            cz = base[2] + height * (1 - 0.25 * t * t)
+            w = width * (1 - 0.92 * t) / 2
+            rows.append((self.bm.verts.new((cx - px * w, cy - py * w, cz)), self.bm.verts.new((cx + px * w, cy + py * w, cz))))
+        for (l0, r0), (l1, r1) in zip(rows, rows[1:]):
+            self.bm.faces.new((l0, r0, r1, l1))
         return self._finish_part(before, m, 0)
 
     def _project_uvs(self, me):
@@ -254,6 +278,19 @@ def col_box(name, size, loc, rot_z=0.0):
     return ob
 
 
+def col_cyl(name, r, h, loc, seg=16):
+    """Invisible cylinder collider (see col_box). loc = centre of the base."""
+    bm = bmesh.new()
+    mx = Matrix.Translation((loc[0], loc[1], loc[2] + h / 2))
+    bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=seg, radius1=r, radius2=r, depth=h, matrix=mx)
+    me = bpy.data.meshes.new(name + "-colonly")
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new(name + "-colonly", me)
+    bpy.context.scene.collection.objects.link(ob)
+    return ob
+
+
 def place(ob, x=0, y=0, z=0, rot_z=0):
     ob.location = (x, y, z)
     ob.rotation_euler = (0, 0, rot_z)
@@ -283,3 +320,19 @@ def export_glb(objs, filename):
 def stats(ob):
     d = ob.dimensions
     return f"{ob.name}: {len(ob.data.polygons)} faces, size {d.x:.3f} x {d.y:.3f} x {d.z:.3f} m"
+
+
+def export_registry(registry, names=None, log=True):
+    """Build each model of a {name: builder} registry at the origin, export it with its collision shapes, delete it."""
+    out = {}
+    for name in (names or registry):
+        ob, cols = registry[name]()
+        ob.name = name
+        objs = [ob] + cols
+        export_glb(objs, name)
+        out[name] = (len(ob.data.polygons), tuple(round(v, 3) for v in ob.dimensions), len(cols))
+        if log:
+            print(f"{name}: {out[name][0]} faces, {out[name][1]} m, {out[name][2]} colliders")
+        for o in objs:
+            bpy.data.objects.remove(o, do_unlink=True)
+    return out

@@ -102,7 +102,8 @@ def build_house():
 
     ob = m.build()
     # ---- collision (static): floor, back wall, side walls, plus the pieces collected above
-    cols += [col_box("floor", (10.4, 7.3, FLOOR), (0, 3.55, 0)),
+    cols += [col_box("foundation", (10.4, 7.3, 0.22), (0, 3.55, 0)),
+             col_box("floor_tiles", (10.2, 7.1, 0.03), (0, 3.55, 0.22)),
              col_box("back_wall", (10.4, 0.2, 2.6), (0, 7.15, FLOOR)),
              col_box("side_wall_l", (0.2, 7.1, 2.7), (-5.1, 3.55, FLOOR)),
              col_box("side_wall_r", (0.2, 7.1, 2.7), (5.1, 3.55, FLOOR))]

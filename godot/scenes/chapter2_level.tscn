@@ -1,0 +1,1372 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/chapter2_house.tscn" id="1_chapter2_house"]
+[ext_resource type="PackedScene" path="res://assets/models/yard_ground.glb" id="2_yard_ground"]
+[ext_resource type="PackedScene" path="res://assets/models/wall_side.glb" id="3_wall_side"]
+[ext_resource type="PackedScene" path="res://assets/models/wall_front_a.glb" id="4_wall_front_a"]
+[ext_resource type="PackedScene" path="res://assets/models/wall_front_b.glb" id="5_wall_front_b"]
+[ext_resource type="PackedScene" path="res://assets/models/wall_drain_lintel.glb" id="6_wall_drain_lintel"]
+[ext_resource type="PackedScene" path="res://assets/models/drain_tunnel.glb" id="7_drain_tunnel"]
+[ext_resource type="PackedScene" path="res://assets/models/well.glb" id="8_well"]
+[ext_resource type="PackedScene" path="res://assets/models/jar_large.glb" id="9_jar_large"]
+[ext_resource type="PackedScene" path="res://assets/models/jar_medium.glb" id="10_jar_medium"]
+[ext_resource type="PackedScene" path="res://assets/models/haystack.glb" id="11_haystack"]
+[ext_resource type="PackedScene" path="res://assets/models/chicken_coop.glb" id="12_chicken_coop"]
+[ext_resource type="PackedScene" path="res://assets/models/tile_ramp.glb" id="13_tile_ramp"]
+[ext_resource type="PackedScene" path="res://assets/models/wood_ramp.glb" id="14_wood_ramp"]
+[ext_resource type="PackedScene" path="res://assets/models/flagstone_b.glb" id="15_flagstone_b"]
+[ext_resource type="PackedScene" path="res://assets/models/flagstone_a.glb" id="16_flagstone_a"]
+[ext_resource type="PackedScene" path="res://assets/models/grass_tuft_b.glb" id="17_grass_tuft_b"]
+[ext_resource type="PackedScene" path="res://assets/models/grass_tuft_a.glb" id="18_grass_tuft_a"]
+[ext_resource type="PackedScene" path="res://assets/models/grass_tuft_c.glb" id="19_grass_tuft_c"]
+[ext_resource type="PackedScene" path="res://assets/models/banana_plant.glb" id="20_banana_plant"]
+[ext_resource type="PackedScene" path="res://assets/models/bamboo_clump_b.glb" id="21_bamboo_clump_b"]
+[ext_resource type="PackedScene" path="res://assets/models/bamboo_clump_a.glb" id="22_bamboo_clump_a"]
+[ext_resource type="PackedScene" path="res://assets/models/incense_bowl.glb" id="23_incense_bowl"]
+[ext_resource type="PackedScene" path="res://assets/models/ancestor_tablet.glb" id="24_ancestor_tablet"]
+[ext_resource type="PackedScene" path="res://assets/models/candlestick.glb" id="25_candlestick"]
+[ext_resource type="PackedScene" path="res://assets/models/fruit_tray.glb" id="26_fruit_tray"]
+[ext_resource type="PackedScene" path="res://assets/models/orange.glb" id="27_orange"]
+[ext_resource type="PackedScene" path="res://assets/models/plate.glb" id="28_plate"]
+[ext_resource type="PackedScene" path="res://assets/models/chicken_boiled.glb" id="29_chicken_boiled"]
+[ext_resource type="PackedScene" path="res://assets/models/teapot.glb" id="30_teapot"]
+[ext_resource type="PackedScene" path="res://assets/models/tea_cup.glb" id="31_tea_cup"]
+[ext_resource type="PackedScene" path="res://assets/models/pebble_a.glb" id="32_pebble_a"]
+[ext_resource type="PackedScene" path="res://assets/models/pebble_b.glb" id="33_pebble_b"]
+[ext_resource type="PackedScene" path="res://assets/models/pebble_c.glb" id="34_pebble_c"]
+[ext_resource type="PackedScene" path="res://assets/models/sandal.glb" id="35_sandal"]
+[ext_resource type="PackedScene" path="res://assets/models/clay_bowl.glb" id="36_clay_bowl"]
+[ext_resource type="PackedScene" path="res://assets/models/bucket.glb" id="37_bucket"]
+[ext_resource type="PackedScene" path="res://assets/models/egg.glb" id="38_egg"]
+[ext_resource type="Script" path="res://scripts/prop_body.gd" id="s1"]
+[ext_resource type="Texture2D" path="res://assets/textures/dirt_grass.png" id="t1"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.012, 0.02, 0.06, 1)
+sky_horizon_color = Color(0.06, 0.08, 0.15, 1)
+sky_curve = 0.18
+ground_horizon_color = Color(0.05, 0.06, 0.1, 1)
+ground_bottom_color = Color(0.02, 0.02, 0.03, 1)
+sky_energy_multiplier = 0.9
+
+[sub_resource type="Sky" id="SkyRes"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("SkyRes")
+ambient_light_source = 2
+ambient_light_color = Color(0.3, 0.36, 0.52, 1)
+ambient_light_energy = 0.8
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.5
+fog_enabled = true
+fog_light_color = Color(0.05, 0.07, 0.12, 1)
+fog_density = 0.004
+
+[sub_resource type="StandardMaterial3D" id="GroundMat"]
+albedo_texture = ExtResource("t1")
+roughness = 1.0
+uv1_scale = Vector3(60, 60, 1)
+
+[sub_resource type="PlaneMesh" id="GroundMesh"]
+material = SubResource("GroundMat")
+size = Vector2(120, 120)
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(120, 0.2, 120)
+
+[sub_resource type="StandardMaterial3D" id="MoonMat"]
+shading_mode = 0
+albedo_color = Color(0.92, 0.95, 1, 1)
+disable_fog = true
+
+[sub_resource type="SphereMesh" id="MoonMesh"]
+radius = 3.4
+height = 6.8
+material = SubResource("MoonMat")
+
+[node name="Chapter2Level" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Moonlight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.8378, 0.6109, 0)
+light_color = Color(0.62, 0.72, 1, 1)
+light_energy = 1.0
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 32.0
+
+[node name="Moon" type="MeshInstance3D" parent="."]
+position = Vector3(38, 74, 55)
+mesh = SubResource("MoonMesh")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(0, 0, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Ground"]
+position = Vector3(0, -0.1, 0)
+shape = SubResource("GroundShape")
+
+[node name="Surface" type="MeshInstance3D" parent="Ground"]
+position = Vector3(0, -0.012, 0)
+mesh = SubResource("GroundMesh")
+
+[node name="House" parent="." instance=ExtResource("1_chapter2_house")]
+
+[node name="Yard" type="Node3D" parent="."]
+
+[node name="YardGround" parent="Yard" instance=ExtResource("2_yard_ground")]
+position = Vector3(0, -0.2, 3.7)
+
+[node name="WallLeft" parent="Yard" instance=ExtResource("3_wall_side")]
+position = Vector3(-5.2, 0, 3.8)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="WallRight" parent="Yard" instance=ExtResource("3_wall_side")]
+position = Vector3(5.2, 0, 3.8)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="WallFrontA" parent="Yard" instance=ExtResource("4_wall_front_a")]
+position = Vector3(-4.625, 0, 7.4)
+
+[node name="WallFrontB" parent="Yard" instance=ExtResource("5_wall_front_b")]
+position = Vector3(0.825, 0, 7.4)
+
+[node name="WallDrainLintel" parent="Yard" instance=ExtResource("6_wall_drain_lintel")]
+position = Vector3(-3.8, 0, 7.4)
+
+[node name="DrainTunnel" parent="Yard" instance=ExtResource("7_drain_tunnel")]
+position = Vector3(-3.8, 0, 7.4)
+
+[node name="Well" parent="Yard" instance=ExtResource("8_well")]
+position = Vector3(3, 0, 5)
+
+[node name="JarLarge1" parent="Yard" instance=ExtResource("9_jar_large")]
+position = Vector3(-4.6, 0, 5.8)
+
+[node name="JarMedium1" parent="Yard" instance=ExtResource("10_jar_medium")]
+position = Vector3(-4.65, 0, 5.05)
+
+[node name="JarLarge2" parent="Yard" instance=ExtResource("9_jar_large")]
+position = Vector3(-4.25, 0, 4.2)
+
+[node name="JarMedium2" parent="Yard" instance=ExtResource("10_jar_medium")]
+position = Vector3(-3.85, 0, 6.1)
+
+[node name="Haystack" parent="Yard" instance=ExtResource("11_haystack")]
+position = Vector3(-2.6, 0, 3.6)
+
+[node name="ChickenCoop" parent="Yard" instance=ExtResource("12_chicken_coop")]
+position = Vector3(3.75, 0, 1.9)
+
+[node name="TileRamp" parent="Yard" instance=ExtResource("13_tile_ramp")]
+position = Vector3(-3.3, 0.0959, 0.503)
+rotation = Vector3(0.2403, 0, 0)
+
+[node name="WoodRamp" parent="Yard" instance=ExtResource("14_wood_ramp")]
+position = Vector3(3, 0.1007, 0.504)
+rotation = Vector3(0.2403, 0, 0)
+
+[node name="Flagstone1" parent="Yard" instance=ExtResource("15_flagstone_b")]
+position = Vector3(-3.7453, -0.004, 6.9)
+rotation = Vector3(0, 0.2443, 0)
+
+[node name="Flagstone2" parent="Yard" instance=ExtResource("16_flagstone_a")]
+position = Vector3(-3.749, -0.004, 6.2)
+rotation = Vector3(0, 1.6057, 0)
+
+[node name="Flagstone3" parent="Yard" instance=ExtResource("15_flagstone_b")]
+position = Vector3(-3.5097, -0.004, 5.5)
+rotation = Vector3(0, 2.9845, 0)
+
+[node name="Flagstone4" parent="Yard" instance=ExtResource("16_flagstone_a")]
+position = Vector3(-3.6075, -0.004, 4.7)
+rotation = Vector3(0, 1.117, 0)
+
+[node name="Flagstone5" parent="Yard" instance=ExtResource("15_flagstone_b")]
+position = Vector3(-3.4873, -0.004, 3.9)
+rotation = Vector3(0, 2.7053, 0)
+
+[node name="Flagstone6" parent="Yard" instance=ExtResource("16_flagstone_a")]
+position = Vector3(-3.4557, -0.004, 3.1)
+rotation = Vector3(0, 3.0369, 0)
+
+[node name="Flagstone7" parent="Yard" instance=ExtResource("15_flagstone_b")]
+position = Vector3(-3.491, -0.004, 2.3)
+rotation = Vector3(0, 1.9199, 0)
+
+[node name="Flagstone8" parent="Yard" instance=ExtResource("16_flagstone_a")]
+position = Vector3(-3.2834, -0.004, 1.6)
+rotation = Vector3(0, 2.2689, 0)
+
+[node name="Flagstone9" parent="Yard" instance=ExtResource("15_flagstone_b")]
+position = Vector3(-1.9461, -0.004, 6.5)
+rotation = Vector3(0, 2.426, 0)
+
+[node name="Flagstone10" parent="Yard" instance=ExtResource("16_flagstone_a")]
+position = Vector3(-1.1477, -0.004, 5.6)
+rotation = Vector3(0, 2.234, 0)
+
+[node name="Flagstone11" parent="Yard" instance=ExtResource("15_flagstone_b")]
+position = Vector3(0.7722, -0.004, 6.2)
+rotation = Vector3(0, 0.1571, 0)
+
+[node name="Flagstone12" parent="Yard" instance=ExtResource("16_flagstone_a")]
+position = Vector3(1.5445, -0.004, 5)
+rotation = Vector3(0, 1.6232, 0)
+
+[node name="Flagstone13" parent="Yard" instance=ExtResource("15_flagstone_b")]
+position = Vector3(1.9958, -0.004, 3.5)
+rotation = Vector3(0, 1.4137, 0)
+
+[node name="Plants" type="Node3D" parent="."]
+
+[node name="Grass1" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-4.7535, 0, 2.6145)
+rotation = Vector3(0, 1.4661, 0)
+scale = Vector3(1.0522, 1.0522, 1.0522)
+
+[node name="Grass2" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-4.8886, 0, 1.4828)
+rotation = Vector3(0, 1.5359, 0)
+scale = Vector3(0.8615, 0.8615, 0.8615)
+
+[node name="Grass3" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-4.7982, 0, 2.022)
+rotation = Vector3(0, 4.9916, 0)
+scale = Vector3(0.8818, 0.8818, 0.8818)
+
+[node name="Grass4" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-4.4923, 0, 2.375)
+rotation = Vector3(0, 3.2463, 0)
+scale = Vector3(1.1554, 1.1554, 1.1554)
+
+[node name="Grass5" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-4.7967, 0, 2.5743)
+rotation = Vector3(0, 3.9794, 0)
+scale = Vector3(0.8725, 0.8725, 0.8725)
+
+[node name="Grass6" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-4.5494, 0, 1.9383)
+rotation = Vector3(0, 4.7298, 0)
+scale = Vector3(0.9125, 0.9125, 0.9125)
+
+[node name="Grass7" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-4.4026, 0, 2.0013)
+rotation = Vector3(0, 3.159, 0)
+scale = Vector3(1.0978, 1.0978, 1.0978)
+
+[node name="Grass8" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-4.4202, 0, 1.9376)
+rotation = Vector3(0, 5.0615, 0)
+scale = Vector3(1.1266, 1.1266, 1.1266)
+
+[node name="Grass9" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-4.5434, 0, 1.9786)
+rotation = Vector3(0, 1.9722, 0)
+scale = Vector3(1.2233, 1.2233, 1.2233)
+
+[node name="Grass10" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-4.4655, 0, 2.6027)
+rotation = Vector3(0, 5.4978, 0)
+scale = Vector3(0.9207, 0.9207, 0.9207)
+
+[node name="Grass11" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(4.5667, 0, 6.6403)
+rotation = Vector3(0, 4.5029, 0)
+scale = Vector3(1.053, 1.053, 1.053)
+
+[node name="Grass12" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(4.806, 0, 6.1231)
+rotation = Vector3(0, 2.7751, 0)
+scale = Vector3(1.1289, 1.1289, 1.1289)
+
+[node name="Grass13" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(4.7083, 0, 6.6078)
+rotation = Vector3(0, 5.5676, 0)
+scale = Vector3(1.1969, 1.1969, 1.1969)
+
+[node name="Grass14" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(4.8582, 0, 6.5707)
+rotation = Vector3(0, 1.693, 0)
+scale = Vector3(1.2487, 1.2487, 1.2487)
+
+[node name="Grass15" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(4.3911, 0, 6.2141)
+rotation = Vector3(0, 2.426, 0)
+scale = Vector3(1.0663, 1.0663, 1.0663)
+
+[node name="Grass16" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(4.9628, 0, 5.4488)
+rotation = Vector3(0, 4.66, 0)
+scale = Vector3(0.8614, 0.8614, 0.8614)
+
+[node name="Grass17" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(4.5214, 0, 5.5947)
+rotation = Vector3(0, 0.5236, 0)
+scale = Vector3(0.9903, 0.9903, 0.9903)
+
+[node name="Grass18" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(4.8816, 0, 5.3795)
+rotation = Vector3(0, 3.2114, 0)
+scale = Vector3(0.8773, 0.8773, 0.8773)
+
+[node name="Grass19" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-3.4289, 0, 6.3691)
+rotation = Vector3(0, 0.5934, 0)
+scale = Vector3(0.8114, 0.8114, 0.8114)
+
+[node name="Grass20" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-2.6232, 0, 6.5239)
+rotation = Vector3(0, 1.1345, 0)
+scale = Vector3(1.166, 1.166, 1.166)
+
+[node name="Grass21" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-2.7887, 0, 6.6139)
+scale = Vector3(0.9735, 0.9735, 0.9735)
+
+[node name="Grass22" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-2.7353, 0, 6.4487)
+rotation = Vector3(0, 0.3142, 0)
+scale = Vector3(0.8019, 0.8019, 0.8019)
+
+[node name="Grass23" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-2.885, 0, 6.7486)
+rotation = Vector3(0, 2.5482, 0)
+scale = Vector3(0.9517, 0.9517, 0.9517)
+
+[node name="Grass24" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-3.1725, 0, 6.6309)
+rotation = Vector3(0, 5.3931, 0)
+scale = Vector3(1.133, 1.133, 1.133)
+
+[node name="Grass25" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-2.7699, 0, 6.8175)
+rotation = Vector3(0, 1.3614, 0)
+scale = Vector3(1.0128, 1.0128, 1.0128)
+
+[node name="Grass26" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-3.3659, 0, 6.7124)
+rotation = Vector3(0, 0.9076, 0)
+scale = Vector3(0.8109, 0.8109, 0.8109)
+
+[node name="Grass27" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(0.611, 0, 3.9686)
+rotation = Vector3(0, 4.3459, 0)
+scale = Vector3(1.0317, 1.0317, 1.0317)
+
+[node name="Grass28" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(0.8247, 0, 3.7046)
+rotation = Vector3(0, 2.3387, 0)
+scale = Vector3(1.0727, 1.0727, 1.0727)
+
+[node name="Grass29" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(0.692, 0, 3.9197)
+rotation = Vector3(0, 1.2392, 0)
+scale = Vector3(1.1018, 1.1018, 1.1018)
+
+[node name="Grass30" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(0.3201, 0, 3.5967)
+rotation = Vector3(0, 0.8552, 0)
+scale = Vector3(1.004, 1.004, 1.004)
+
+[node name="Grass31" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(0.605, 0, 4.0901)
+rotation = Vector3(0, 0.2793, 0)
+scale = Vector3(1.2475, 1.2475, 1.2475)
+
+[node name="Grass32" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-0.4867, 0, 6.8221)
+rotation = Vector3(0, 0.7156, 0)
+scale = Vector3(1.0661, 1.0661, 1.0661)
+
+[node name="Grass33" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-0.3002, 0, 6.9872)
+rotation = Vector3(0, 3.2114, 0)
+scale = Vector3(0.9155, 0.9155, 0.9155)
+
+[node name="Grass34" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-1.531, 0, 7.0252)
+rotation = Vector3(0, 1.3439, 0)
+scale = Vector3(0.816, 0.816, 0.816)
+
+[node name="Grass35" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-1.8154, 0, 6.9536)
+rotation = Vector3(0, 0.7679, 0)
+scale = Vector3(0.9084, 0.9084, 0.9084)
+
+[node name="Grass36" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-2.1525, 0, 7.0252)
+rotation = Vector3(0, 0.925, 0)
+scale = Vector3(0.8978, 0.8978, 0.8978)
+
+[node name="Grass37" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-0.5932, 0, 6.9362)
+rotation = Vector3(0, 4.7822, 0)
+scale = Vector3(1.0888, 1.0888, 1.0888)
+
+[node name="Grass38" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-0.5568, 0, 7.0282)
+rotation = Vector3(0, 1.8675, 0)
+scale = Vector3(1.128, 1.128, 1.128)
+
+[node name="Grass39" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-1.1786, 0, 6.8064)
+rotation = Vector3(0, 5.2709, 0)
+scale = Vector3(0.8231, 0.8231, 0.8231)
+
+[node name="Grass40" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(0.0293, 0, 6.9744)
+rotation = Vector3(0, 0.8378, 0)
+scale = Vector3(1.0985, 1.0985, 1.0985)
+
+[node name="Grass41" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-1.3212, 0, 6.9558)
+rotation = Vector3(0, 1.0472, 0)
+scale = Vector3(1.0747, 1.0747, 1.0747)
+
+[node name="Grass42" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(4.9571, 0, 4.3514)
+rotation = Vector3(0, 2.7402, 0)
+scale = Vector3(0.8086, 0.8086, 0.8086)
+
+[node name="Grass43" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(4.8737, 0, 2.531)
+rotation = Vector3(0, 1.7628, 0)
+scale = Vector3(1.1783, 1.1783, 1.1783)
+
+[node name="Grass44" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(4.9976, 0, 4.0865)
+rotation = Vector3(0, 0.5236, 0)
+scale = Vector3(0.9848, 0.9848, 0.9848)
+
+[node name="Grass45" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(4.889, 0, 4.257)
+rotation = Vector3(0, 5.4803, 0)
+scale = Vector3(0.8332, 0.8332, 0.8332)
+
+[node name="Grass46" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(4.7572, 0, 2.9728)
+rotation = Vector3(0, 0.6807, 0)
+scale = Vector3(0.8986, 0.8986, 0.8986)
+
+[node name="Grass47" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(4.8077, 0, 3.5574)
+rotation = Vector3(0, 3.4907, 0)
+scale = Vector3(1.1222, 1.1222, 1.1222)
+
+[node name="Grass48" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(4.9761, 0, 3.1691)
+rotation = Vector3(0, 1.0821, 0)
+scale = Vector3(0.9144, 0.9144, 0.9144)
+
+[node name="Grass49" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(4.7742, 0, 4.1702)
+rotation = Vector3(0, 5.7247, 0)
+scale = Vector3(0.976, 0.976, 0.976)
+
+[node name="Grass50" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-4.8922, 0, 2.1937)
+rotation = Vector3(0, 5.8818, 0)
+scale = Vector3(1.0117, 1.0117, 1.0117)
+
+[node name="Grass51" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-4.8829, 0, 3.9922)
+rotation = Vector3(0, 3.194, 0)
+scale = Vector3(1.2318, 1.2318, 1.2318)
+
+[node name="Grass52" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-4.8604, 0, 3.122)
+rotation = Vector3(0, 4.6949, 0)
+scale = Vector3(1.1896, 1.1896, 1.1896)
+
+[node name="Grass53" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-4.8136, 0, 5.1565)
+rotation = Vector3(0, 4.3808, 0)
+scale = Vector3(1.1762, 1.1762, 1.1762)
+
+[node name="Grass54" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-4.9816, 0, 2.6943)
+rotation = Vector3(0, 5.3233, 0)
+scale = Vector3(0.9167, 0.9167, 0.9167)
+
+[node name="Grass55" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-4.8913, 0, 4.757)
+rotation = Vector3(0, 0.7505, 0)
+scale = Vector3(1.0637, 1.0637, 1.0637)
+
+[node name="Grass56" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-5.0712, 0, 3.453)
+rotation = Vector3(0, 4.8695, 0)
+scale = Vector3(0.8659, 0.8659, 0.8659)
+
+[node name="Grass57" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-4.8305, 0, 5.1346)
+rotation = Vector3(0, 6.0737, 0)
+scale = Vector3(1.2449, 1.2449, 1.2449)
+
+[node name="Grass58" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-5.0887, 0, 5.8009)
+rotation = Vector3(0, 3.4732, 0)
+scale = Vector3(0.9043, 0.9043, 0.9043)
+
+[node name="Grass59" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-4.8345, 0, 3.3518)
+rotation = Vector3(0, 1.5359, 0)
+scale = Vector3(1.0358, 1.0358, 1.0358)
+
+[node name="Grass60" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-1.7199, 0, 1.1433)
+rotation = Vector3(0, 3.7699, 0)
+scale = Vector3(0.8433, 0.8433, 0.8433)
+
+[node name="Grass61" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-1.257, 0, 0.9071)
+rotation = Vector3(0, 1.501, 0)
+scale = Vector3(1.2027, 1.2027, 1.2027)
+
+[node name="Grass62" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(2.2369, 0, 0.7672)
+rotation = Vector3(0, 3.194, 0)
+scale = Vector3(1.1523, 1.1523, 1.1523)
+
+[node name="Grass63" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(1.1446, 0, 0.8833)
+rotation = Vector3(0, 0.2618, 0)
+scale = Vector3(1.1644, 1.1644, 1.1644)
+
+[node name="Grass64" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(1.9091, 0, 0.7402)
+rotation = Vector3(0, 4.5553, 0)
+scale = Vector3(0.8241, 0.8241, 0.8241)
+
+[node name="Grass65" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-0.4754, 0, 1.0052)
+rotation = Vector3(0, 3.6826, 0)
+scale = Vector3(1.1174, 1.1174, 1.1174)
+
+[node name="Grass66" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-0.6995, 0, 0.9238)
+rotation = Vector3(0, 5.8818, 0)
+scale = Vector3(0.8366, 0.8366, 0.8366)
+
+[node name="Grass67" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-2.275, 0, 1.2727)
+rotation = Vector3(0, 3.5954, 0)
+scale = Vector3(1.1673, 1.1673, 1.1673)
+
+[node name="Grass68" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-1.5228, 0, 1.2809)
+rotation = Vector3(0, 0.0873, 0)
+scale = Vector3(0.9408, 0.9408, 0.9408)
+
+[node name="Grass69" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-1.7884, 0, 1.4299)
+rotation = Vector3(0, 5.7945, 0)
+scale = Vector3(0.8798, 0.8798, 0.8798)
+
+[node name="Grass70" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-2.4829, 0, 1.4659)
+rotation = Vector3(0, 5.0789, 0)
+scale = Vector3(1.0729, 1.0729, 1.0729)
+
+[node name="Grass71" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-3.4153, 0, 8.1205)
+rotation = Vector3(0, 4.9742, 0)
+scale = Vector3(1.1452, 1.1452, 1.1452)
+
+[node name="Grass72" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-4.0256, 0, 9.1057)
+rotation = Vector3(0, 5.1836, 0)
+scale = Vector3(0.8862, 0.8862, 0.8862)
+
+[node name="Grass73" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-4.1621, 0, 8.7348)
+rotation = Vector3(0, 3.8746, 0)
+scale = Vector3(1.0169, 1.0169, 1.0169)
+
+[node name="Grass74" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-3.7339, 0, 8.5605)
+rotation = Vector3(0, 1.8151, 0)
+scale = Vector3(1.2376, 1.2376, 1.2376)
+
+[node name="Grass75" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-3.9498, 0, 9.0868)
+rotation = Vector3(0, 4.7473, 0)
+scale = Vector3(1.1767, 1.1767, 1.1767)
+
+[node name="Grass76" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-4.2346, 0, 8.7099)
+rotation = Vector3(0, 6.0214, 0)
+scale = Vector3(1.215, 1.215, 1.215)
+
+[node name="Grass77" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-4.0331, 0, 8.6035)
+rotation = Vector3(0, 0.2443, 0)
+scale = Vector3(1.2442, 1.2442, 1.2442)
+
+[node name="Grass78" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-6.7381, 0, 2.0422)
+rotation = Vector3(0, 3.6128, 0)
+scale = Vector3(0.9149, 0.9149, 0.9149)
+
+[node name="Grass79" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-6.6377, 0, 6.1841)
+rotation = Vector3(0, 1.2043, 0)
+scale = Vector3(0.8243, 0.8243, 0.8243)
+
+[node name="Grass80" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-7.855, 0, 3.7879)
+rotation = Vector3(0, 2.618, 0)
+scale = Vector3(0.8701, 0.8701, 0.8701)
+
+[node name="Grass81" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-7.3277, 0, 6.8015)
+rotation = Vector3(0, 3.2638, 0)
+scale = Vector3(0.8153, 0.8153, 0.8153)
+
+[node name="Grass82" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-7.3071, 0, 2.2265)
+rotation = Vector3(0, 6.0388, 0)
+scale = Vector3(0.9388, 0.9388, 0.9388)
+
+[node name="Grass83" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-8.5998, 0, 5.1378)
+rotation = Vector3(0, 2.6878, 0)
+scale = Vector3(0.8345, 0.8345, 0.8345)
+
+[node name="Grass84" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-8.0875, 0, 4.8778)
+rotation = Vector3(0, 2.7751, 0)
+scale = Vector3(1.094, 1.094, 1.094)
+
+[node name="Grass85" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-7.4457, 0, 6.523)
+rotation = Vector3(0, 4.5379, 0)
+scale = Vector3(1.085, 1.085, 1.085)
+
+[node name="Grass86" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-7.2114, 0, 6.0889)
+rotation = Vector3(0, 1.3265, 0)
+scale = Vector3(1.159, 1.159, 1.159)
+
+[node name="Grass87" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-8.7326, 0, 1.2458)
+rotation = Vector3(0, 4.0841, 0)
+scale = Vector3(1.0526, 1.0526, 1.0526)
+
+[node name="Grass88" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-8.1675, 0, 6.7465)
+rotation = Vector3(0, 0.9948, 0)
+scale = Vector3(1.1039, 1.1039, 1.1039)
+
+[node name="Grass89" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-6.4302, 0, 2.2823)
+rotation = Vector3(0, 3.1765, 0)
+scale = Vector3(0.8348, 0.8348, 0.8348)
+
+[node name="Grass90" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-7.9119, 0, 3.9855)
+rotation = Vector3(0, 2.6005, 0)
+scale = Vector3(1.0075, 1.0075, 1.0075)
+
+[node name="Grass91" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-6.2348, 0, 3.652)
+rotation = Vector3(0, 5.7072, 0)
+scale = Vector3(0.8972, 0.8972, 0.8972)
+
+[node name="Grass92" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-8.0213, 0, 1.5973)
+rotation = Vector3(0, 2.1118, 0)
+scale = Vector3(1.011, 1.011, 1.011)
+
+[node name="Grass93" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-6.4613, 0, 2.112)
+rotation = Vector3(0, 1.2392, 0)
+scale = Vector3(1.1578, 1.1578, 1.1578)
+
+[node name="Grass94" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-8.1941, 0, 4.3036)
+rotation = Vector3(0, 3.3685, 0)
+scale = Vector3(0.9801, 0.9801, 0.9801)
+
+[node name="Grass95" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-7.9732, 0, 6.2715)
+rotation = Vector3(0, 5.3058, 0)
+scale = Vector3(1.0262, 1.0262, 1.0262)
+
+[node name="Grass96" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-6.8037, 0, 2.9229)
+rotation = Vector3(0, 3.5605, 0)
+scale = Vector3(1.138, 1.138, 1.138)
+
+[node name="Grass97" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-6.1933, 0, 5.5212)
+rotation = Vector3(0, 2.6005, 0)
+scale = Vector3(1.0394, 1.0394, 1.0394)
+
+[node name="Grass98" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-6.988, 0, 3.2046)
+rotation = Vector3(0, 3.5256, 0)
+scale = Vector3(1.0178, 1.0178, 1.0178)
+
+[node name="Grass99" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-6.1269, 0, 3.124)
+rotation = Vector3(0, 4.2586, 0)
+scale = Vector3(0.8395, 0.8395, 0.8395)
+
+[node name="Grass100" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(6.9446, 0, 3.2741)
+rotation = Vector3(0, 0.2443, 0)
+scale = Vector3(0.8469, 0.8469, 0.8469)
+
+[node name="Grass101" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(7.0775, 0, 6.5059)
+rotation = Vector3(0, 5.8119, 0)
+scale = Vector3(0.9964, 0.9964, 0.9964)
+
+[node name="Grass102" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(6.9612, 0, 5.9504)
+rotation = Vector3(0, 5.3058, 0)
+scale = Vector3(0.9755, 0.9755, 0.9755)
+
+[node name="Grass103" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(7.4067, 0, 6.4042)
+rotation = Vector3(0, 3.2114, 0)
+scale = Vector3(0.9424, 0.9424, 0.9424)
+
+[node name="Grass104" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(6.2851, 0, 1.8532)
+rotation = Vector3(0, 1.8151, 0)
+scale = Vector3(0.9491, 0.9491, 0.9491)
+
+[node name="Grass105" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(7.2612, 0, 2.5011)
+rotation = Vector3(0, 3.0543, 0)
+scale = Vector3(0.8844, 0.8844, 0.8844)
+
+[node name="Grass106" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(6.7203, 0, 4.6636)
+rotation = Vector3(0, 3.002, 0)
+scale = Vector3(1.223, 1.223, 1.223)
+
+[node name="Grass107" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(8.3034, 0, 1.3701)
+rotation = Vector3(0, 1.2741, 0)
+scale = Vector3(0.8799, 0.8799, 0.8799)
+
+[node name="Grass108" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(7.2893, 0, 5.6728)
+rotation = Vector3(0, 1.1694, 0)
+scale = Vector3(0.9444, 0.9444, 0.9444)
+
+[node name="Grass109" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(8.5361, 0, 3.0283)
+rotation = Vector3(0, 5.4454, 0)
+scale = Vector3(1.2308, 1.2308, 1.2308)
+
+[node name="Grass110" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(8.9921, 0, 3.3538)
+rotation = Vector3(0, 4.2237, 0)
+scale = Vector3(1.0204, 1.0204, 1.0204)
+
+[node name="Grass111" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(7.6339, 0, 4.7292)
+rotation = Vector3(0, 0.8029, 0)
+scale = Vector3(1.0646, 1.0646, 1.0646)
+
+[node name="Grass112" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(7.994, 0, 3.9743)
+rotation = Vector3(0, 3.5779, 0)
+scale = Vector3(1.1784, 1.1784, 1.1784)
+
+[node name="Grass113" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(6.5082, 0, 3.316)
+rotation = Vector3(0, 4.0317, 0)
+scale = Vector3(0.8208, 0.8208, 0.8208)
+
+[node name="Grass114" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(7.354, 0, 4.548)
+rotation = Vector3(0, 1.0472, 0)
+scale = Vector3(1.2218, 1.2218, 1.2218)
+
+[node name="Grass115" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(7.5, 0, 2.0506)
+rotation = Vector3(0, 3.5081, 0)
+scale = Vector3(0.9376, 0.9376, 0.9376)
+
+[node name="Grass116" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(6.0265, 0, 1.6358)
+rotation = Vector3(0, 3.1241, 0)
+scale = Vector3(0.8993, 0.8993, 0.8993)
+
+[node name="Grass117" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(6.4406, 0, 5.0186)
+rotation = Vector3(0, 0.8203, 0)
+scale = Vector3(0.9512, 0.9512, 0.9512)
+
+[node name="Grass118" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(7.3963, 0, 6.1493)
+rotation = Vector3(0, 4.2412, 0)
+scale = Vector3(0.9087, 0.9087, 0.9087)
+
+[node name="Grass119" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(6.4185, 0, 1.1822)
+rotation = Vector3(0, 6.2134, 0)
+scale = Vector3(1.026, 1.026, 1.026)
+
+[node name="Grass120" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(6.145, 0, 4.2769)
+rotation = Vector3(0, 0.0524, 0)
+scale = Vector3(1.1699, 1.1699, 1.1699)
+
+[node name="Grass121" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(7.0128, 0, 4.1709)
+rotation = Vector3(0, 2.1293, 0)
+scale = Vector3(0.863, 0.863, 0.863)
+
+[node name="Grass122" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-4.9849, 0, 9.5963)
+rotation = Vector3(0, 2.1991, 0)
+scale = Vector3(0.8487, 0.8487, 0.8487)
+
+[node name="Grass123" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(2.9794, 0, 9.7785)
+rotation = Vector3(0, 5.5851, 0)
+scale = Vector3(0.9706, 0.9706, 0.9706)
+
+[node name="Grass124" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(1.4761, 0, 9.2452)
+rotation = Vector3(0, 4.6775, 0)
+scale = Vector3(1.0282, 1.0282, 1.0282)
+
+[node name="Grass125" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-3.37, 0, 8.5531)
+rotation = Vector3(0, 1.3439, 0)
+scale = Vector3(1.0822, 1.0822, 1.0822)
+
+[node name="Grass126" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-3.2653, 0, 8.7845)
+rotation = Vector3(0, 3.0369, 0)
+scale = Vector3(0.9939, 0.9939, 0.9939)
+
+[node name="Grass127" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-3.696, 0, 9.0529)
+rotation = Vector3(0, 2.6704, 0)
+scale = Vector3(1.1652, 1.1652, 1.1652)
+
+[node name="Grass128" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-4.0004, 0, 8.9537)
+rotation = Vector3(0, 4.7124, 0)
+scale = Vector3(1.1444, 1.1444, 1.1444)
+
+[node name="Grass129" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(-2.709, 0, 9.9874)
+rotation = Vector3(0, 6.2308, 0)
+scale = Vector3(1.0462, 1.0462, 1.0462)
+
+[node name="Grass130" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-4.6938, 0, 9.6241)
+rotation = Vector3(0, 1.7977, 0)
+scale = Vector3(0.8956, 0.8956, 0.8956)
+
+[node name="Grass131" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(0.7978, 0, 9.8482)
+rotation = Vector3(0, 5.5851, 0)
+scale = Vector3(0.8106, 0.8106, 0.8106)
+
+[node name="Grass132" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(2.0264, 0, 9.4404)
+rotation = Vector3(0, 0.4189, 0)
+scale = Vector3(1.1314, 1.1314, 1.1314)
+
+[node name="Grass133" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(3.3548, 0, 9.7354)
+rotation = Vector3(0, 0.3316, 0)
+scale = Vector3(1.1101, 1.1101, 1.1101)
+
+[node name="Grass134" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-3.5958, 0, 9.9653)
+rotation = Vector3(0, 1.6581, 0)
+scale = Vector3(1.1433, 1.1433, 1.1433)
+
+[node name="Grass135" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(4.7798, 0, 10.4583)
+rotation = Vector3(0, 4.1364, 0)
+scale = Vector3(1.0833, 1.0833, 1.0833)
+
+[node name="Grass136" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-3.4245, 0, 9.0784)
+rotation = Vector3(0, 2.4609, 0)
+scale = Vector3(1.1824, 1.1824, 1.1824)
+
+[node name="Grass137" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(0.6893, 0, 9.2904)
+rotation = Vector3(0, 3.7001, 0)
+scale = Vector3(1.1005, 1.1005, 1.1005)
+
+[node name="Grass138" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-0.4464, 0, 9.8822)
+rotation = Vector3(0, 1.0821, 0)
+scale = Vector3(1.0864, 1.0864, 1.0864)
+
+[node name="Grass139" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(-2.2776, 0, 10.4852)
+rotation = Vector3(0, 1.9024, 0)
+scale = Vector3(0.9884, 0.9884, 0.9884)
+
+[node name="Grass140" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(0.3801, 0, 9.2418)
+rotation = Vector3(0, 4.6949, 0)
+scale = Vector3(1.1365, 1.1365, 1.1365)
+
+[node name="Grass141" parent="Plants" instance=ExtResource("18_grass_tuft_a")]
+position = Vector3(-0.7028, 0, 8.609)
+rotation = Vector3(0, 1.5184, 0)
+scale = Vector3(1.1538, 1.1538, 1.1538)
+
+[node name="Grass142" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(3.7144, 0, 10.6292)
+rotation = Vector3(0, 3.4208, 0)
+scale = Vector3(1.013, 1.013, 1.013)
+
+[node name="Grass143" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(1.1516, 0, 9.694)
+rotation = Vector3(0, 3.9619, 0)
+scale = Vector3(0.8865, 0.8865, 0.8865)
+
+[node name="Grass144" parent="Plants" instance=ExtResource("17_grass_tuft_b")]
+position = Vector3(3.5003, 0, 9.1106)
+rotation = Vector3(0, 0.6283, 0)
+scale = Vector3(0.8767, 0.8767, 0.8767)
+
+[node name="Grass145" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(1.2628, 0, 9.4312)
+rotation = Vector3(0, 5.4978, 0)
+scale = Vector3(1.0943, 1.0943, 1.0943)
+
+[node name="Grass146" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(3.8484, 0, 9.9372)
+rotation = Vector3(0, 2.7402, 0)
+scale = Vector3(1.1911, 1.1911, 1.1911)
+
+[node name="Grass147" parent="Plants" instance=ExtResource("19_grass_tuft_c")]
+position = Vector3(3.3686, 0, 9.018)
+rotation = Vector3(0, 0.1047, 0)
+scale = Vector3(1.155, 1.155, 1.155)
+
+[node name="Banana1" parent="Plants" instance=ExtResource("20_banana_plant")]
+position = Vector3(-6.4, 0, 2.4)
+rotation = Vector3(0, 0.2443, 0)
+scale = Vector3(0.9495, 0.9495, 0.9495)
+
+[node name="Banana2" parent="Plants" instance=ExtResource("20_banana_plant")]
+position = Vector3(6.5, 0, 5.2)
+rotation = Vector3(0, 2.7925, 0)
+scale = Vector3(0.9146, 0.9146, 0.9146)
+
+[node name="Banana3" parent="Plants" instance=ExtResource("20_banana_plant")]
+position = Vector3(-6.6, 0, 6.3)
+rotation = Vector3(0, 4.7647, 0)
+scale = Vector3(0.964, 0.964, 0.964)
+
+[node name="Banana4" parent="Plants" instance=ExtResource("20_banana_plant")]
+position = Vector3(6.2, 0, 0.8)
+rotation = Vector3(0, 5.9341, 0)
+scale = Vector3(0.9857, 0.9857, 0.9857)
+
+[node name="Banana5" parent="Plants" instance=ExtResource("20_banana_plant")]
+position = Vector3(-7.2, 0, -2.5)
+rotation = Vector3(0, 3.927, 0)
+scale = Vector3(0.918, 0.918, 0.918)
+
+[node name="Bamboo1" parent="Plants" instance=ExtResource("21_bamboo_clump_b")]
+position = Vector3(-9, 0, 10)
+rotation = Vector3(0, 4.1888, 0)
+scale = Vector3(1.1417, 1.1417, 1.1417)
+
+[node name="Bamboo2" parent="Plants" instance=ExtResource("22_bamboo_clump_a")]
+position = Vector3(-5.5, 0, 11.5)
+rotation = Vector3(0, 0.1571, 0)
+scale = Vector3(0.9489, 0.9489, 0.9489)
+
+[node name="Bamboo3" parent="Plants" instance=ExtResource("21_bamboo_clump_b")]
+position = Vector3(-1, 0, 12.5)
+rotation = Vector3(0, 5.1313, 0)
+scale = Vector3(0.8961, 0.8961, 0.8961)
+
+[node name="Bamboo4" parent="Plants" instance=ExtResource("22_bamboo_clump_a")]
+position = Vector3(4, 0, 11)
+rotation = Vector3(0, 1.3439, 0)
+scale = Vector3(0.9068, 0.9068, 0.9068)
+
+[node name="Bamboo5" parent="Plants" instance=ExtResource("21_bamboo_clump_b")]
+position = Vector3(8.5, 0, 11.5)
+rotation = Vector3(0, 3.351, 0)
+scale = Vector3(1.1024, 1.1024, 1.1024)
+
+[node name="Bamboo6" parent="Plants" instance=ExtResource("22_bamboo_clump_a")]
+position = Vector3(11, 0, 6.5)
+rotation = Vector3(0, 5.6549, 0)
+scale = Vector3(1.0559, 1.0559, 1.0559)
+
+[node name="Bamboo7" parent="Plants" instance=ExtResource("21_bamboo_clump_b")]
+position = Vector3(-11, 0, 6)
+rotation = Vector3(0, 2.4784, 0)
+scale = Vector3(1.0758, 1.0758, 1.0758)
+
+[node name="Bamboo8" parent="Plants" instance=ExtResource("22_bamboo_clump_a")]
+position = Vector3(-10.5, 0, 1.5)
+rotation = Vector3(0, 4.4157, 0)
+scale = Vector3(1.0176, 1.0176, 1.0176)
+
+[node name="Bamboo9" parent="Plants" instance=ExtResource("21_bamboo_clump_b")]
+position = Vector3(10.5, 0, 0.5)
+rotation = Vector3(0, 2.1118, 0)
+scale = Vector3(0.9029, 0.9029, 0.9029)
+
+[node name="Bamboo10" parent="Plants" instance=ExtResource("22_bamboo_clump_a")]
+position = Vector3(-8.5, 0, -6)
+rotation = Vector3(0, 2.6704, 0)
+scale = Vector3(1.1472, 1.1472, 1.1472)
+
+[node name="Bamboo11" parent="Plants" instance=ExtResource("21_bamboo_clump_b")]
+position = Vector3(9, 0, -5)
+rotation = Vector3(0, 2.0246, 0)
+scale = Vector3(0.921, 0.921, 0.921)
+
+[node name="Bamboo12" parent="Plants" instance=ExtResource("22_bamboo_clump_a")]
+position = Vector3(0, 0, -11)
+rotation = Vector3(0, 2.9845, 0)
+scale = Vector3(1.057, 1.057, 1.057)
+
+[node name="Bamboo13" parent="Plants" instance=ExtResource("21_bamboo_clump_b")]
+position = Vector3(-4.5, 0, -10)
+rotation = Vector3(0, 6.2657, 0)
+scale = Vector3(0.9872, 0.9872, 0.9872)
+
+[node name="Bamboo14" parent="Plants" instance=ExtResource("22_bamboo_clump_a")]
+position = Vector3(5, 0, -10.5)
+rotation = Vector3(0, 3.6303, 0)
+scale = Vector3(0.9321, 0.9321, 0.9321)
+
+[node name="Bamboo15" parent="Plants" instance=ExtResource("21_bamboo_clump_b")]
+position = Vector3(13, 0, 12)
+rotation = Vector3(0, 1.9024, 0)
+scale = Vector3(1.0464, 1.0464, 1.0464)
+
+[node name="Bamboo16" parent="Plants" instance=ExtResource("22_bamboo_clump_a")]
+position = Vector3(-13, 0, 11)
+rotation = Vector3(0, 2.3213, 0)
+scale = Vector3(1.083, 1.083, 1.083)
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="IncenseBowl" type="RigidBody3D" parent="Props"]
+position = Vector3(0, 1.35, -6.43)
+script = ExtResource("s1")
+prop_mass = 0.9
+kind = "clack"
+
+[node name="Model" parent="Props/IncenseBowl" instance=ExtResource("23_incense_bowl")]
+
+[node name="AncestorTablet" type="RigidBody3D" parent="Props"]
+position = Vector3(0, 1.35, -6.62)
+script = ExtResource("s1")
+prop_mass = 0.25
+kind = "wood"
+
+[node name="Model" parent="Props/AncestorTablet" instance=ExtResource("24_ancestor_tablet")]
+
+[node name="CandlestickL" type="RigidBody3D" parent="Props"]
+position = Vector3(-0.68, 1.35, -6.57)
+script = ExtResource("s1")
+prop_mass = 0.4
+kind = "clack"
+
+[node name="Model" parent="Props/CandlestickL" instance=ExtResource("25_candlestick")]
+
+[node name="CandlestickR" type="RigidBody3D" parent="Props"]
+position = Vector3(0.68, 1.35, -6.57)
+script = ExtResource("s1")
+prop_mass = 0.4
+kind = "clack"
+
+[node name="Model" parent="Props/CandlestickR" instance=ExtResource("25_candlestick")]
+
+[node name="FruitTray" type="RigidBody3D" parent="Props"]
+position = Vector3(-0.38, 1.35, -6.4)
+script = ExtResource("s1")
+prop_mass = 0.4
+kind = "clack"
+
+[node name="Model" parent="Props/FruitTray" instance=ExtResource("26_fruit_tray")]
+
+[node name="Orange1" type="RigidBody3D" parent="Props"]
+position = Vector3(-0.308, 1.425, -6.4)
+script = ExtResource("s1")
+prop_mass = 0.17
+kind = "soft"
+
+[node name="Model" parent="Props/Orange1" instance=ExtResource("27_orange")]
+
+[node name="Orange2" type="RigidBody3D" parent="Props"]
+position = Vector3(-0.452, 1.425, -6.4)
+rotation = Vector3(0, 0.6981, 0)
+script = ExtResource("s1")
+prop_mass = 0.17
+kind = "soft"
+
+[node name="Model" parent="Props/Orange2" instance=ExtResource("27_orange")]
+
+[node name="Orange3" type="RigidBody3D" parent="Props"]
+position = Vector3(-0.38, 1.425, -6.472)
+rotation = Vector3(0, 1.3963, 0)
+script = ExtResource("s1")
+prop_mass = 0.17
+kind = "soft"
+
+[node name="Model" parent="Props/Orange3" instance=ExtResource("27_orange")]
+
+[node name="Orange4" type="RigidBody3D" parent="Props"]
+position = Vector3(-0.38, 1.425, -6.328)
+rotation = Vector3(0, 2.0944, 0)
+script = ExtResource("s1")
+prop_mass = 0.17
+kind = "soft"
+
+[node name="Model" parent="Props/Orange4" instance=ExtResource("27_orange")]
+
+[node name="Orange5" type="RigidBody3D" parent="Props"]
+position = Vector3(-0.38, 1.427, -6.4)
+rotation = Vector3(0, 0.3491, 0)
+script = ExtResource("s1")
+prop_mass = 0.17
+kind = "soft"
+
+[node name="Model" parent="Props/Orange5" instance=ExtResource("27_orange")]
+
+[node name="Plate" type="RigidBody3D" parent="Props"]
+position = Vector3(0.34, 1.35, -6.4)
+script = ExtResource("s1")
+prop_mass = 0.5
+kind = "clack"
+
+[node name="Model" parent="Props/Plate" instance=ExtResource("28_plate")]
+
+[node name="ChickenBoiled" type="RigidBody3D" parent="Props"]
+position = Vector3(0.34, 1.371, -6.4)
+script = ExtResource("s1")
+prop_mass = 1.0
+kind = "soft"
+
+[node name="Model" parent="Props/ChickenBoiled" instance=ExtResource("29_chicken_boiled")]
+
+[node name="Teapot" type="RigidBody3D" parent="Props"]
+position = Vector3(-0.15, 0.7, -4.88)
+rotation = Vector3(0, 0.3491, 0)
+script = ExtResource("s1")
+prop_mass = 0.55
+kind = "clack"
+
+[node name="Model" parent="Props/Teapot" instance=ExtResource("30_teapot")]
+
+[node name="TeaCup1" type="RigidBody3D" parent="Props"]
+position = Vector3(0.35, 0.7, -4.8)
+script = ExtResource("s1")
+prop_mass = 0.08
+kind = "clack"
+
+[node name="Model" parent="Props/TeaCup1" instance=ExtResource("31_tea_cup")]
+
+[node name="TeaCup2" type="RigidBody3D" parent="Props"]
+position = Vector3(0.45, 0.7, -5)
+script = ExtResource("s1")
+prop_mass = 0.08
+kind = "clack"
+
+[node name="Model" parent="Props/TeaCup2" instance=ExtResource("31_tea_cup")]
+
+[node name="TeaCup3" type="RigidBody3D" parent="Props"]
+position = Vector3(0.25, 0.7, -5.05)
+script = ExtResource("s1")
+prop_mass = 0.08
+kind = "clack"
+
+[node name="Model" parent="Props/TeaCup3" instance=ExtResource("31_tea_cup")]
+
+[node name="PebbleA1" type="RigidBody3D" parent="Props"]
+position = Vector3(-2.2, 0.001, 6)
+script = ExtResource("s1")
+prop_mass = 0.09
+kind = "clack"
+
+[node name="Model" parent="Props/PebbleA1" instance=ExtResource("32_pebble_a")]
+
+[node name="PebbleB1" type="RigidBody3D" parent="Props"]
+position = Vector3(1.2, 0.001, 4.6)
+rotation = Vector3(0, 0.5236, 0)
+script = ExtResource("s1")
+prop_mass = 0.04
+kind = "clack"
+
+[node name="Model" parent="Props/PebbleB1" instance=ExtResource("33_pebble_b")]
+
+[node name="PebbleC1" type="RigidBody3D" parent="Props"]
+position = Vector3(-0.6, 0.001, 1.8)
+rotation = Vector3(0, 1.0472, 0)
+script = ExtResource("s1")
+prop_mass = 0.17
+kind = "clack"
+
+[node name="Model" parent="Props/PebbleC1" instance=ExtResource("34_pebble_c")]
+
+[node name="PebbleA2" type="RigidBody3D" parent="Props"]
+position = Vector3(2.2, 0.001, 1)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("s1")
+prop_mass = 0.09
+kind = "clack"
+
+[node name="Model" parent="Props/PebbleA2" instance=ExtResource("32_pebble_a")]
+
+[node name="PebbleB2" type="RigidBody3D" parent="Props"]
+position = Vector3(-4, 0.001, 3.2)
+rotation = Vector3(0, 2.0944, 0)
+script = ExtResource("s1")
+prop_mass = 0.04
+kind = "clack"
+
+[node name="Model" parent="Props/PebbleB2" instance=ExtResource("33_pebble_b")]
+
+[node name="PebbleA3" type="RigidBody3D" parent="Props"]
+position = Vector3(-3.9, 0.001, 6.9)
+rotation = Vector3(0, 0.1745, 0)
+script = ExtResource("s1")
+prop_mass = 0.09
+kind = "clack"
+
+[node name="Model" parent="Props/PebbleA3" instance=ExtResource("32_pebble_a")]
+
+[node name="PebbleB3" type="RigidBody3D" parent="Props"]
+position = Vector3(-3.7, 0.001, 6.7)
+rotation = Vector3(0, 0.3491, 0)
+script = ExtResource("s1")
+prop_mass = 0.04
+kind = "clack"
+
+[node name="Model" parent="Props/PebbleB3" instance=ExtResource("33_pebble_b")]
+
+[node name="PebbleC2" type="RigidBody3D" parent="Props"]
+position = Vector3(0.4, 0.001, 6.6)
+rotation = Vector3(0, 0.6981, 0)
+script = ExtResource("s1")
+prop_mass = 0.17
+kind = "clack"
+
+[node name="Model" parent="Props/PebbleC2" instance=ExtResource("34_pebble_c")]
+
+[node name="PebbleB4" type="RigidBody3D" parent="Props"]
+position = Vector3(1.9, 0.001, 2.4)
+rotation = Vector3(0, 1.2217, 0)
+script = ExtResource("s1")
+prop_mass = 0.04
+kind = "clack"
+
+[node name="Model" parent="Props/PebbleB4" instance=ExtResource("33_pebble_b")]
+
+[node name="PebbleA4" type="RigidBody3D" parent="Props"]
+position = Vector3(3.6, 0.001, 3.7)
+rotation = Vector3(0, 2.618, 0)
+script = ExtResource("s1")
+prop_mass = 0.09
+kind = "clack"
+
+[node name="Model" parent="Props/PebbleA4" instance=ExtResource("32_pebble_a")]
+
+[node name="PebbleB5" type="RigidBody3D" parent="Props"]
+position = Vector3(-1.4, 0.001, 3.1)
+rotation = Vector3(0, 0.0873, 0)
+script = ExtResource("s1")
+prop_mass = 0.04
+kind = "clack"
+
+[node name="Model" parent="Props/PebbleB5" instance=ExtResource("33_pebble_b")]
+
+[node name="Sandal1" type="RigidBody3D" parent="Props"]
+position = Vector3(0.9, 0.001, 0.3)
+rotation = Vector3(0, 0.2618, 0)
+script = ExtResource("s1")
+prop_mass = 0.12
+kind = "soft"
+
+[node name="Model" parent="Props/Sandal1" instance=ExtResource("35_sandal")]
+
+[node name="Sandal2" type="RigidBody3D" parent="Props"]
+position = Vector3(1.05, 0.001, 0.25)
+rotation = Vector3(0, 2.7925, 0)
+script = ExtResource("s1")
+prop_mass = 0.12
+kind = "soft"
+
+[node name="Model" parent="Props/Sandal2" instance=ExtResource("35_sandal")]
+
+[node name="Sandal3" type="RigidBody3D" parent="Props"]
+position = Vector3(-1.6, 0.001, 0.35)
+rotation = Vector3(0, -0.3491, 0)
+script = ExtResource("s1")
+prop_mass = 0.12
+kind = "soft"
+
+[node name="Model" parent="Props/Sandal3" instance=ExtResource("35_sandal")]
+
+[node name="ClayBowl1" type="RigidBody3D" parent="Props"]
+position = Vector3(2.2, 0.001, 5.9)
+script = ExtResource("s1")
+prop_mass = 0.22
+kind = "clack"
+
+[node name="Model" parent="Props/ClayBowl1" instance=ExtResource("36_clay_bowl")]
+
+[node name="ClayBowl2" type="RigidBody3D" parent="Props"]
+position = Vector3(-1.3, 0.001, 2.4)
+rotation = Vector3(0, 0.6981, 0)
+script = ExtResource("s1")
+prop_mass = 0.22
+kind = "clack"
+
+[node name="Model" parent="Props/ClayBowl2" instance=ExtResource("36_clay_bowl")]
+
+[node name="Bucket" type="RigidBody3D" parent="Props"]
+position = Vector3(3.7, 0.001, 4.3)
+rotation = Vector3(0, 0.5236, 0)
+script = ExtResource("s1")
+prop_mass = 0.6
+kind = "wood"
+
+[node name="Model" parent="Props/Bucket" instance=ExtResource("37_bucket")]
+
+[node name="Egg1" type="RigidBody3D" parent="Props"]
+position = Vector3(3.4, 0.134, 1.62)
+rotation = Vector3(1.5708, 0, 0)
+script = ExtResource("s1")
+prop_mass = 0.06
+kind = "soft"
+
+[node name="Model" parent="Props/Egg1" instance=ExtResource("38_egg")]
+
+[node name="Egg2" type="RigidBody3D" parent="Props"]
+position = Vector3(3.55, 0.134, 1.78)
+rotation = Vector3(1.5708, 1.5708, 0)
+script = ExtResource("s1")
+prop_mass = 0.06
+kind = "soft"
+
+[node name="Model" parent="Props/Egg2" instance=ExtResource("38_egg")]
+
+[node name="SpawnPoint" type="Marker3D" parent="."]
+position = Vector3(-3.8, 0.002, 8)

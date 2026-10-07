@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/mouse_player.gd" id="s1"]
+
+[sub_resource type="CapsuleShape3D" id="MouseCapsule"]
+radius = 0.016
+height = 0.06
+
+[node name="MousePlayer" type="CharacterBody3D"]
+script = ExtResource("s1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.03, 0)
+shape = SubResource("MouseCapsule")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 0.07, 0)
+current = true

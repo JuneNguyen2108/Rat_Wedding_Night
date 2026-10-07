@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/chapter2_level.tscn" id="1_chapter2_level"]
+
+[node name="Root" type="Node3D"]
+
+[node name="Chapter2Level" parent="." instance=ExtResource("1_chapter2_level")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(9, 3.4, 6.5)
+rotation = Vector3(-0.1608, 0.8761, 0)
+fov = 62
+current = true
+near = 0.01

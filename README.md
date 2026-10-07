@@ -34,10 +34,19 @@ The playable web version lives on the `main` branch (folder `Rat_Wedding_Night`)
 3. `python tools/make_scenes.py` rewrites the scenes. Then `godot --headless --path godot --import`.
 4. `tools/shot.sh scenes/preview/int_altar.tscn docs/previews/int_altar.png` to look at it.
 
+## Run it
+
+1. Godot 4.7: Project Manager -> Import -> `godot/project.godot`.
+2. **F5** starts `scenes/chapter2_play.tscn`: you are the mouse in the drain tunnel. WASD, Shift, C, Space, T (toss a pebble), R (restart).
+   Look by clicking (mouse capture), holding the right mouse button, or the arrow keys.
+3. `scenes/chapter2_walkthrough.tscn` is a free-fly camera for inspecting the level.
+
 ## Status
 
 | Done | Next |
 |---|---|
-| Chapter 2 house (shell, 3 doors with mouse gaps, pillars, roof frame, tiled roof) | Player controller (mouse scale), climbing, stamina, health |
-| 25 props: altar + offerings, chairs, tea table, plank bed, wardrobe, sacks, broom, plank, portraits, plaque, couplets, tea set, lanterns | Cat and heron characters, AI |
-| 60 collision bodies generated on import | Yard, drain and fence; Chapter 1 and 3 environments |
+| Chapter 2: the whole house, yard, fence, drain tunnel, well, coop, plants and 60+ pieces of furniture and props | Climbing, stamina, health, lantern, carrying |
+| Real physics: 35 loose props are rigid bodies with real masses; the mouse pushes them with real momentum; 14 automated physics checks pass | Cats and their AI, hearing noise from props |
+| Generated textures, Vietnamese details (altar with 福, couplets, tiled roof, banana and bamboo) | Chapter 1 and Chapter 3 environments |
+
+See `docs/CHAPTER2_LEVEL.md` for the full inventory.

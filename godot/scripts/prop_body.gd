@@ -1,0 +1,76 @@
+class_name PropBody
+extends RigidBody3D
+## A touchable object. Its collision hulls are built from the meshes of its model (a child scene), so any glTF prop
+## becomes a real physical body: it can be pushed, knocked over, roll, fall, and make noise when it hits something.
+##
+## Cats and other listeners join the group "noise_listeners" and implement hear_noise(position: Vector3, loudness: float).
+
+@export var prop_mass := 0.1               ## kilograms (real-world mass)
+@export_enum("clack", "soft", "wood") var kind := "clack"   ## impact sound character
+@export var friction := 0.7
+@export var bounce := 0.15
+@export var start_asleep := true           ## rest in place until something touches it
+@export var carryable := false             ## the player may pick this up (used later by gameplay)
+
+signal made_noise(position: Vector3, loudness: float)
+
+const SOUND := preload("res://assets/audio/thud.ogg")
+const MIN_IMPACT := 0.45                   ## m/s change in speed that counts as a hit
+
+var _last_velocity := Vector3.ZERO
+var _cooldown := 0.0
+var _sound: AudioStreamPlayer3D
+
+func _ready() -> void:
+	mass = prop_mass
+	continuous_cd = true
+	contact_monitor = true
+	max_contacts_reported = 4
+	linear_damp = 0.05
+	angular_damp = 0.5
+	var pm := PhysicsMaterial.new()
+	pm.friction = friction
+	pm.bounce = bounce
+	physics_material_override = pm
+	_build_hulls()
+	_sound = AudioStreamPlayer3D.new()
+	_sound.stream = SOUND
+	_sound.unit_size = 2.5
+	_sound.max_distance = 18.0
+	add_child(_sound)
+	if start_asleep:
+		sleeping = true
+
+func _build_hulls() -> void:
+	var inv := global_transform.affine_inverse()
+	for node in find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		var shape := mi.mesh.create_convex_shape(true, false)
+		if shape == null:
+			continue
+		var cs := CollisionShape3D.new()
+		cs.shape = shape
+		cs.transform = inv * mi.global_transform
+		add_child(cs)
+
+func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
+	var v := state.linear_velocity
+	var dv := (v - _last_velocity).length()
+	_last_velocity = v
+	if _cooldown > 0.0:
+		_cooldown -= state.step
+		return
+	if dv > MIN_IMPACT and state.get_contact_count() > 0:
+		_cooldown = 0.12
+		# loudness = how far (metres) the sound carries; heavier and faster = louder
+		var loudness := dv * sqrt(mass) * 3.0
+		_on_impact(state.transform.origin, loudness, dv)
+
+func _on_impact(at: Vector3, loudness: float, speed: float) -> void:
+	made_noise.emit(at, loudness)
+	get_tree().call_group("noise_listeners", "hear_noise", at, loudness)
+	_sound.pitch_scale = (2.2 if kind == "clack" else (1.1 if kind == "soft" else 1.4)) * clampf(0.35 / maxf(mass, 0.05) + 0.7, 0.8, 1.6)
+	_sound.volume_db = clampf(-22.0 + loudness * 3.0, -22.0, 2.0)
+	_sound.play()
