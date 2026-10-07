@@ -3,14 +3,15 @@ extends RigidBody3D
 ## A touchable object. Its collision hulls are built from the meshes of its model (a child scene), so any glTF prop
 ## becomes a real physical body: it can be pushed, knocked over, roll, fall, and make noise when it hits something.
 ##
-## Cats and other listeners join the group "noise_listeners" and implement hear_noise(position: Vector3, loudness: float).
+## Impacts go through the Noise autoload (rain and thunder change how far they carry); cats listen to it.
 
 @export var prop_mass := 0.1               ## kilograms (real-world mass)
 @export_enum("clack", "soft", "wood") var kind := "clack"   ## impact sound character
 @export var friction := 0.7
 @export var bounce := 0.15
 @export var start_asleep := true           ## rest in place until something touches it
-@export var carryable := false             ## the player may pick this up (used later by gameplay)
+@export var carryable := false             ## the player can carry it in the mouth (E), up to 50 g
+@export var draggable := false             ## the player can drag it (hold E): heavy items like the chicken
 
 signal made_noise(position: Vector3, loudness: float)
 
@@ -70,7 +71,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 
 func _on_impact(at: Vector3, loudness: float, speed: float) -> void:
 	made_noise.emit(at, loudness)
-	get_tree().call_group("noise_listeners", "hear_noise", at, loudness)
+	Noise.emit(at, loudness, self)
 	_sound.pitch_scale = (2.2 if kind == "clack" else (1.1 if kind == "soft" else 1.4)) * clampf(0.35 / maxf(mass, 0.05) + 0.7, 0.8, 1.6)
 	_sound.volume_db = clampf(-22.0 + loudness * 3.0, -22.0, 2.0)
 	_sound.play()

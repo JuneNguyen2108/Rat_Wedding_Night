@@ -19,6 +19,11 @@ run/main_scene="res://scenes/chapter2_play.tscn"
 
 Quality="*res://scripts/core/quality.gd"
 Night="*res://scripts/core/night.gd"
+Settings="*res://scripts/core/settings.gd"
+Controls="*res://scripts/core/controls.gd"
+Difficulty="*res://scripts/core/difficulty.gd"
+Noise="*res://scripts/core/noise.gd"
+SaveGame="*res://scripts/core/save_game.gd"
 
 [display]
 

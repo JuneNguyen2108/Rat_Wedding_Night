@@ -1,0 +1,108 @@
+extends Node
+## Autoload "SaveGame": one save slot per difficulty + Continue (requirements SAV-1, WLD-6).
+## Files: user://save_<difficulty>.json and user://meta.json. A broken or old file never crashes the game: it is ignored.
+
+signal saved(slot: String)
+
+const VERSION := 1
+const META_PATH := "user://meta.json"
+
+var data := {}                 ## the current slot (empty = no game running)
+var meta := {"last_slot": "", "hell_unlocked": false}
+var _play_start := 0.0
+
+func _ready() -> void:
+	var m = _read(META_PATH)
+	if m is Dictionary:
+		meta.merge(m, true)
+
+static func new_data(difficulty: int) -> Dictionary:
+	return {"version": VERSION, "difficulty": difficulty, "chapter": 1, "checkpoint": "", "completed": [],
+		"unlocked": [1], "areas": {}, "notes": [], "threads": [], "playtime": 0.0, "updated": 0}
+
+func slot_path(difficulty: int) -> String:
+	return "user://save_%s.json" % Difficulty.KEYS[difficulty]
+
+func has_slot(difficulty: int) -> bool:
+	return load_slot_data(difficulty) is Dictionary
+
+func load_slot_data(difficulty: int) -> Variant:
+	var d = _read(slot_path(difficulty))
+	if d is Dictionary and int(d.get("version", 0)) == VERSION:
+		for k in ["difficulty", "chapter"]:            # JSON numbers come back as floats
+			d[k] = int(d[k])
+		for k in ["completed", "unlocked"]:
+			d[k] = (d[k] as Array).map(func(x): return int(x))
+		return d
+	return null
+
+func can_continue() -> bool:
+	return meta.last_slot != "" and has_slot(Difficulty.KEYS.find(meta.last_slot))
+
+func start_new(difficulty: int) -> void:
+	data = new_data(difficulty)
+	Difficulty.set_level(difficulty)
+	_play_start = Time.get_ticks_msec() / 1000.0
+	save()
+
+func load_slot(difficulty: int) -> bool:
+	var d = load_slot_data(difficulty)
+	if d == null:
+		return false
+	data = d
+	Difficulty.set_level(difficulty)
+	_play_start = Time.get_ticks_msec() / 1000.0
+	return true
+
+func save() -> void:
+	if data.is_empty():
+		return
+	var now := Time.get_ticks_msec() / 1000.0
+	data.playtime = float(data.playtime) + now - _play_start
+	_play_start = now
+	data.updated = Time.get_unix_time_from_system()
+	_write(slot_path(int(data.difficulty)), data)
+	meta.last_slot = Difficulty.KEYS[int(data.difficulty)]
+	_write(META_PATH, meta)
+	saved.emit(meta.last_slot)
+
+func checkpoint(id: String) -> void:
+	data.checkpoint = id
+	save()
+
+func complete_chapter(ch: int) -> void:
+	if not ch in data.completed:
+		data.completed.append(ch)
+	if not (ch + 1) in data.unlocked:
+		data.unlocked.append(ch + 1)
+	data.chapter = ch + 1
+	data.checkpoint = ""
+	if int(data.difficulty) >= Difficulty.HARD:
+		meta.hell_unlocked = true
+	save()
+
+## Per-area state (moved props, opened doors, collected items): area_state("well_square")["door_open"] = true
+func area_state(area: String) -> Dictionary:
+	if not data.areas.has(area):
+		data.areas[area] = {}
+	return data.areas[area]
+
+func collect(kind: String, id: String) -> void:      # kind: "notes" or "threads"
+	if not id in data[kind]:
+		data[kind].append(id)
+
+func _read(path: String) -> Variant:
+	if not FileAccess.file_exists(path):
+		return null
+	var f := FileAccess.open(path, FileAccess.READ)
+	return JSON.parse_string(f.get_as_text()) if f else null
+
+func _write(path: String, d: Dictionary) -> void:
+	var tmp := path + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		push_error("cannot save " + path)
+		return
+	f.store_string(JSON.stringify(d, "\t"))
+	f.close()
+	DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(path))
