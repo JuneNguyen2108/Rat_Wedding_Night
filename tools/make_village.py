@@ -84,6 +84,15 @@ HAMLET = [
     ("light", "lantern_hamlet_c", (-3.0, 0.55, 0.9), (1.0, 0.4, 0.15), 1.0, 2.2),
     ("light", "window_glow_a", (1.9, 0.18, -1.2), (1.0, 0.6, 0.3), 0.6, 1.2),
     ("food", "crumbs_hamlet", (-3.0, 0.02, 4.0), (0.06, 0.04, 0.06), {"id": '"hamlet_1"'}),
+    ("npc", "Elder", "elder", (-1.0, 0.0, 5.3), 60, ["SAY_ELDER_1", "SAY_ELDER_2", "SAY_ELDER_3"], 1.25),
+    ("npc", "Ut", "ut", (2.6, 0.31, 0.25), -90, ["SAY_UT_1", "SAY_UT_2"], 0.95),
+    ("npc", "WorkerA", "worker", (-2.8, 0.0, 4.0), 20, ["SAY_WORKER_1", "SAY_WORKER_2", "SAY_WORKER_3"], 1.0),
+    ("npc", "WorkerB", "worker", (2.0, 0.0, 3.5), -60, ["SAY_WORKER_4", "SAY_WORKER_5"], 0.9),
+    ("hint", "HINT_MOVE", (0.6, 0.06, 6.4), (1.0, 0.2, 1.0)),
+    ("hint", "HINT_TALK", (-0.5, 0.06, 5.3), (1.0, 0.2, 1.0)),
+    ("hint", "HINT_CLIMB", (1.5, 0.06, 0.0), (2.0, 0.2, 2.0)),
+    ("hint", "HINT_TUNNEL", (0.0, 0.06, -4.8), (2.0, 0.2, 1.2)),
+    ("thread", "ch1_hamlet", (-3.4, 0.01, -2.2)),
 ]
 
 WELL_SQUARE = [
@@ -108,6 +117,11 @@ WELL_SQUARE = [
     ("checkpoint", "cp_gate", (1.0, 0.1, -30.8), (3.0, 0.2, 0.4), {"id": '"village_gate"', "kind": '"area"'}),
     ("light", "lamp_square", (2.0, 0.9, -18.0), (1.0, 0.6, 0.25), 0.8, 2.5),
     ("note", "square", (3.2, 0.001, -18.6), 0.5),
+    ("hint", "HINT_SPRINT", (0.0, 0.06, -8.0), (6.0, 0.2, 1.5)),
+    ("hint", "HINT_CROUCH", (0.0, 0.06, -21.0), (4.0, 0.2, 1.2)),
+    ("hint", "HINT_NOISE", (0.6, 0.06, -18.6), (1.5, 0.2, 1.5)),
+    ("ghost", "SquareGhost", (-9.0, 0.0, -12.0), [(-9.0, 0.0, -12.0), (8.0, 0.0, -13.0), (8.0, 0.0, -27.0), (-9.0, 0.0, -27.0)]),
+    ("thread", "ch1_square", (-10.6, 0.01, -29.5)),
 ]
 
 BAMBOO_LANE = [
@@ -126,6 +140,10 @@ BAMBOO_LANE = [
      [((1.0, 0.0, -60.0), False), ((1.0, 0.0, -44.0), False), ((1.2, 0.0, -52.0), False), ((1.0, 0.0, -68.0), False)]),
     ("prop", "mousetrap_lane", None, (1.6, 0.0, -46.0), 0, {}),
     ("light", "incense_pole", (1.9, 1.2, -56.0), (1.0, 0.55, 0.25), 0.9, 3.0),
+    ("hint", "HINT_HIDE", (1.0, 0.06, -35.0), (2.4, 0.2, 1.5)),
+    ("hint", "HINT_TRAP", (1.4, 0.06, -44.5), (2.0, 0.2, 1.0)),
+    ("note", "lane", (0.4, 0.001, -62.0), 0.8),
+    ("thread", "ch1_lane", (2.2, 0.01, -72.5)),
 ]
 
 STALLS = [(-3, -80), (1, -80), (5, -80), (-3, -88), (1, -88), (9, -84), (13, -84), (13, -90)]
@@ -157,7 +175,7 @@ DINH = [
     ("light", "incense_glow", (6.0, 1.7, -108.0), (1.0, 0.5, 0.2), 1.6, 5.0),
     ("light", "dinh_lamp_a", (2.0, 2.4, -115.0), (1.0, 0.55, 0.22), 1.4, 5.0),
     ("light", "dinh_lamp_b", (10.0, 2.4, -115.0), (1.0, 0.55, 0.22), 1.4, 5.0),
-    ("exit", "meet_thay_cung", (6.0, 0.1, -110.0), (2.4, 0.2, 1.0), {}),
+    ("npc", "ThayCung", "thay_cung", (6.0, 0.0, -109.3), 180, ["SAY_THAY_1", "SAY_THAY_2", "SAY_THAY_3"], 1.15),
 ]
 
 AREAS = {"hamlet": HAMLET, "well_square": WELL_SQUARE, "bamboo_lane": BAMBOO_LANE, "market": MARKET, "dinh": DINH}
@@ -173,6 +191,7 @@ def area_scene(area_id, pieces):
     s.node("Zones", "Node3D", ".")
     s.node("Props", "Node3D", ".")
     s.node("Cats", "Node3D", ".")
+    s.node("NPCs", "Node3D", ".")
     s.node("Lights", "Node3D", ".")
     n = 0
     for p in pieces:
@@ -255,6 +274,31 @@ def area_scene(area_id, pieces):
             _, name, pos, radius = p
             s.node(name, "Node3D", "Zones", {"position": fmt(pos), "radius": radius,
                                               "script": f'ExtResource("{s.script("scripts/world/safe_zone.gd")}")'})
+        elif kind == "npc":
+            _, name, npc, pos, yaw, lines, size = p
+            arr = ", ".join(f'"{l}"' for l in lines)
+            s.node(name, "Node3D", "NPCs", {"position": fmt(pos), "rotation": fmt((0, math.radians(yaw), 0)), "npc": f'"{npc}"',
+                                            "lines": f"PackedStringArray({arr})", "size": size,
+                                            "script": f'ExtResource("{s.script("scripts/world/rat_npc.gd")}")'})
+        elif kind == "hint":
+            _, key, pos, size = p
+            s.sub("BoxShape3D", f"S{n}", {"size": fmt(size)})
+            s.node(f"Hint_{key}", "Area3D", "Zones", {"position": fmt(pos), "key": f'"{key}"',
+                                                     "script": f'ExtResource("{s.script("scripts/world/tutorial_hint.gd")}")'})
+            s.node("Shape", "CollisionShape3D", f"Zones/Hint_{key}", {"shape": f'SubResource("S{n}")'})
+        elif kind == "thread":
+            _, tid, pos = p
+            s.node(f"Thread_{tid}", "Area3D", "Zones", {"position": fmt(pos), "id": f'"{tid}"',
+                                                        "script": f'ExtResource("{s.script("scripts/world/red_thread.gd")}")'})
+        elif kind == "ghost":
+            _, name, pos, route = p
+            s.node(name, "Node3D", "Cats", {"position": fmt(pos), "route_path": f'NodePath("../{name}Route")',
+                                            "script": f'ExtResource("{s.script("scripts/enemies/ghost.gd")}")'})
+            s.pack("assets/models/ghost.glb")
+            s.node("Model", None, f"Cats/{name}", {}, instance="assets/models/ghost.glb")
+            s.node(f"{name}Route", "Node3D", "Cats")
+            for i, pt in enumerate(route):
+                s.node(f"P{i}", "Marker3D", f"Cats/{name}Route", {"position": fmt(pt)})
         elif kind == "note":
             _, nid, pos, yaw = p
             s.node(f"Note_{nid}", "StaticBody3D", "Props", {"position": fmt(pos), "rotation": fmt((0, yaw, 0)), "id": f'"{nid}"',

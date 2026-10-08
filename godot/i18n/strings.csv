@@ -143,3 +143,53 @@ AREA_DINH,The đình,Sân đình
 AREA_LY_ALLEY,Lý family alley,Ngõ nhà họ Lý
 AREA_BACK_ALLEY,Back alley,Ngõ sau
 AREA_RICE_FIELD,Rice field,Cánh đồng lúa
+CS_CH1_INTRO_1,Tết. The human village died long ago. Only the old banyan remains… and the rat village among its roots.,Tết. Làng người đã chết từ lâu. Chỉ còn cây đa già… và làng chuột giữa đám rễ.
+CS_CH1_INTRO_2,"I am Tý, a servant of the village elder. I love cô Út, his youngest daughter.","Ta là Tý, gia nhân nhà ông Trưởng làng. Ta thương cô Út — con gái út của ông."
+CS_CH1_INTRO_3,But tonight she is promised to cậu Cả of the Thử family.,"Nhưng đêm nay, nàng được hứa gả cho cậu Cả nhà họ Thử."
+CS_CH1_INTRO_4,"By custom, tribute must be paid to the Cats before the wedding, so they leave it in peace. The elder sends me to find it.","Theo lệ, trước đám cưới phải dâng lễ cho Mèo, để Mèo tha cho đám cưới. Ông Trưởng làng sai ta đi tìm lễ vật."
+CS_CH1_INTRO_5,"""Go to the đình. The ritual master will tell you what to take."" Outside, the lamps are out.","“Đến đình làng. Thầy Cúng sẽ chỉ cho mày phải lấy những gì.” Ngoài kia, đèn đã tắt."
+CS_CH1_OUTRO_1,"The ritual master is already waiting by the incense, as if he knew I would come.","Thầy Cúng đã chờ sẵn bên lư hương, như thể biết ta sẽ đến."
+CS_CH1_OUTRO_2,"""Four tributes: chicken, fish, betel, wine. Miss one, and the Cats will eat the whole wedding.""","“Bốn lễ vật: gà, cá, trầu, rượu. Thiếu một thứ, Mèo sẽ ăn cả đám cưới.”"
+CS_CH1_OUTRO_3,"""On the third night, take the chicken from the Lý family altar. The dead don't need to eat.""","“Đêm mùng Ba, lấy con gà trên bàn thờ nhà họ Lý. Người chết rồi, đâu cần ăn nữa.”"
+CS_CH1_OUTRO_4,"Somewhere past the bamboo, a funeral horn plays. Who plays funeral horns at Tết?","Đâu đó ngoài bụi tre, có tiếng kèn đám ma. Đêm Tết, ai lại thổi kèn đám ma?"
+PROMPT_TALK,[{interact}] Talk to %s,[{interact}] Nói chuyện với %s
+NPC_ELDER,Ông Trưởng làng,Ông Trưởng làng
+NPC_UT,Cô Út,Cô Út
+NPC_THAY_CUNG,Thầy Cúng,Thầy Cúng
+NPC_WORKER,A rat,Một con chuột
+SAY_ELDER_1,Tý. Take this lantern. Light only what you must.,Tý. Cầm lấy cái đèn này. Chỉ thắp khi cần.
+SAY_ELDER_2,"Go through the root tunnel, across the dead village, to the đình. Thầy Cúng is waiting.","Chui qua hầm rễ, băng qua làng chết, đến sân đình. Thầy Cúng đang đợi."
+SAY_ELDER_3,And keep away from the cats. Tonight they are restless.,Tránh xa lũ mèo. Đêm nay chúng bồn chồn lắm.
+SAY_UT_1,Tý… you are going out there tonight?,Tý… đêm nay anh phải ra ngoài đó à?
+SAY_UT_2,Come back before dawn. Promise me.,Về trước khi trời sáng. Hứa với em đi.
+SAY_WORKER_1,Red lanterns everywhere. Has the hamlet ever been so bright?,Đèn đỏ khắp nơi. Xóm mình đã bao giờ sáng thế này chưa?
+SAY_WORKER_2,"A wedding, and tribute for the cats. Same as every year.","Đám cưới, rồi lễ cho Mèo. Năm nào cũng thế."
+SAY_WORKER_3,They say the old cat came down from the hill again.,Người ta bảo con mèo già lại xuống núi rồi.
+SAY_WORKER_4,Mind the roots. The children climb them all day.,Cẩn thận rễ đa. Lũ trẻ trèo suốt ngày.
+SAY_WORKER_5,"Funny. Nobody ordered funeral horns, but I keep hearing them.","Lạ thật. Chẳng ai thuê kèn đám ma, mà tôi cứ nghe thấy."
+SAY_THAY_1,You came. Good. I knew you would.,Mày đến rồi. Tốt. Tao biết mày sẽ đến.
+SAY_THAY_2,"Four tributes for the Cats: chicken, fish, betel, wine.","Bốn lễ vật cho Mèo: gà, cá, trầu, rượu."
+SAY_THAY_3,Go home and rest. On the third night you go to the Lý house.,"Về nghỉ đi. Đêm mùng Ba, mày đến nhà họ Lý."
+OBJ1_ELDER,Talk to the elder under the banyan.,Nói chuyện với ông Trưởng làng dưới gốc đa.
+OBJ1_TUNNEL,Find the root tunnel north of the banyan.,Tìm hầm rễ phía bắc gốc đa.
+OBJ1_SQUARE,Cross the well square to the village gate.,Băng qua sân giếng đến cổng làng.
+OBJ1_LANE,"A cat walks the bamboo lane. Hide, wait, and get past it.","Một con mèo đi tuần ngõ tre. Nấp, chờ, rồi lẻn qua."
+OBJ1_MARKET,Cross the market. Something sleeps among the stalls.,Băng qua chợ. Có thứ gì đang ngủ giữa các sạp.
+OBJ1_DINH,Find Thầy Cúng by the incense burner.,Tìm Thầy Cúng bên lư hương.
+HINT_MOVE,"{move_forward}{move_left}{move_back}{move_right} to walk, mouse to look.","{move_forward}{move_left}{move_back}{move_right} để đi, chuột để nhìn."
+HINT_TALK,Walk up to a rat and press {interact} to talk.,Lại gần một con chuột và nhấn {interact} để nói chuyện.
+HINT_LANTERN,{lantern}: lantern on/off. Cats see a light from far away.,{lantern}: bật/tắt đèn lồng. Mèo thấy ánh đèn từ rất xa.
+HINT_CLIMB,"Hold {jump} against bark, wood or cloth to climb.","Giữ {jump} khi áp vào vỏ cây, gỗ hay vải để leo."
+HINT_TUNNEL,The tunnel is low. Rats fit; cats don't.,"Hầm rất thấp. Chuột chui lọt, mèo thì không."
+HINT_SPRINT,{sprint} to run between cover. Running is loud and tires you.,{sprint} để chạy giữa các chỗ nấp. Chạy gây tiếng động và mau mệt.
+HINT_CROUCH,{crouch} to crouch and crawl under low gaps.,{crouch} để cúi và chui qua khe thấp.
+HINT_NOISE,Knocking things over is loud. Cats come to look.,Làm đổ đồ gây tiếng động. Mèo sẽ đến xem.
+HINT_HIDE,Crouch in grass or straw to hide. Stay still while a cat looks.,Cúi trong cỏ hoặc rơm để nấp. Đứng yên khi mèo đang nhìn.
+HINT_TRAP,A trap! Throw a pebble ({throw}) onto the bait to set it off.,Bẫy! Ném sỏi ({throw}) vào mồi để bẫy sập.
+HUD_THREAD,Red thread %d,Chỉ đỏ %d
+NOTE_SQUARE_TITLE,A page from the village register,Trang sổ bộ của làng
+NOTE_SQUARE_BODY,"Year of the Rat, the twelfth month. Bought: one cat, to keep the granary. The children call him Mun. — The scribe","Năm Tý, tháng Chạp. Mua: một con mèo giữ kho thóc. Lũ trẻ gọi nó là Mun. — Thầy ký"
+NOTE_LANE_TITLE,Scratched on a bamboo,Khắc trên thân tre
+NOTE_LANE_BODY,They drowned Mun's kitten in the ditch for stealing fish. He watched from the bamboo all night.,Người ta dìm chết mèo con của Mun dưới mương vì tội ăn vụng cá. Nó ngồi nhìn trong bụi tre suốt đêm.
+NOTE_MARKET_TITLE,A torn price list,Mảnh bảng giá rách
+NOTE_MARKET_BODY,...after the market night the stalls stayed empty. Nobody came back for their baskets. Nobody came back at all.,"...sau phiên chợ đêm ấy, các sạp bỏ trống. Không ai quay lại lấy quang gánh. Không ai quay lại nữa."

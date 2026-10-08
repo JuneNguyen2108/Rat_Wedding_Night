@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/stone_dragon.glb" id="3_stone_dragon"]
 [ext_resource type="Script" path="res://scripts/world/area.gd" id="s1"]
 [ext_resource type="Script" path="res://scripts/world/safe_zone.gd" id="s2"]
-[ext_resource type="Script" path="res://scripts/world/level_exit.gd" id="s3"]
+[ext_resource type="Script" path="res://scripts/world/rat_npc.gd" id="s3"]
 [ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s4"]
 [ext_resource type="Texture2D" path="res://assets/cc0/materials/mossy_brick_tri.tres" id="t1"]
 
@@ -23,9 +23,6 @@ size = Vector3(0.3, 2.2, 32)
 size = Vector3(0.3, 2.2, 32)
 material = ExtResource("t1")
 
-[sub_resource type="BoxShape3D" id="S11"]
-size = Vector3(2.4, 0.2, 1)
-
 [node name="dinh" type="Node3D"]
 script = ExtResource("s1")
 area_id = "dinh"
@@ -39,6 +36,8 @@ area_id = "dinh"
 [node name="Props" type="Node3D" parent="."]
 
 [node name="Cats" type="Node3D" parent="."]
+
+[node name="NPCs" type="Node3D" parent="."]
 
 [node name="Lights" type="Node3D" parent="."]
 
@@ -106,12 +105,13 @@ light_energy = 1.4
 omni_range = 5.0
 shadow_enabled = true
 
-[node name="meet_thay_cung" type="Area3D" parent="Zones"]
+[node name="ThayCung" type="Node3D" parent="NPCs"]
 script = ExtResource("s3")
-position = Vector3(6, 0.1, -110)
-
-[node name="Shape" type="CollisionShape3D" parent="Zones/meet_thay_cung"]
-shape = SubResource("S11")
+position = Vector3(6, 0, -109.3)
+rotation = Vector3(0, 3.1416, 0)
+npc = "thay_cung"
+lines = PackedStringArray("SAY_THAY_1", "SAY_THAY_2", "SAY_THAY_3")
+size = 1.15
 
 [node name="Nav" type="NavigationRegion3D" parent="."]
 script = ExtResource("s4")

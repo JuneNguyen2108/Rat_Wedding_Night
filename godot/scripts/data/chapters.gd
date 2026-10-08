@@ -7,7 +7,7 @@ const VILLAGE := "res://scenes/world/village.tscn"
 
 const LIST := [
 	{"id": 1, "night": "Mùng 1", "title": "CH1_TITLE", "objective": "CH1_OBJ", "scene": VILLAGE,
-		"start": [0.6, 0.05, 6.0, 3.14159], "objective_area": "dinh",
+		"start": [0.6, 0.05, 6.4, 1.1], "objective_area": "dinh",
 		"weather": Night.Weather.CLEAR, "moon": Night.Moon.NORMAL},
 	{"id": 2, "night": "Mùng 3", "title": "CH2_TITLE", "objective": "CH2_OBJ", "scene": PLACEHOLDER,
 		"weather": Night.Weather.RAIN, "moon": Night.Moon.NORMAL},

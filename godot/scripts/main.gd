@@ -135,7 +135,11 @@ func start_chapter(id: int, resume_checkpoint := false) -> void:
 	if not resume_checkpoint:
 		SaveGame.data.checkpoint = ""
 	get_tree().paused = false
-	replace_all("chapter_intro", {"chapter": id})
+	var card := func(): replace_all("chapter_intro", {"chapter": id})
+	if not Cutscenes.panels("ch%d_intro" % id).is_empty():
+		replace_all("cutscene", {"id": "ch%d_intro" % id, "on_done": card})
+	else:
+		card.call()
 
 ## Called by the chapter intro card: load the level and play.
 func enter_chapter(id: int) -> void:
@@ -169,8 +173,14 @@ func enter_chapter(id: int) -> void:
 	hud.visible = true
 	SaveGame.data.chapter = id
 	SaveGame.save()
-	var hint := tr("COURSE_HELP") if c.scene == Chapters.PLACEHOLDER else ""
-	hud.set_objective(tr(c.objective), hint)
+	var help := tr("COURSE_HELP") if c.scene == Chapters.PLACEHOLDER else ""
+	hud.set_objective(tr(c.objective), help)
+	var story := "res://scripts/chapters/chapter%d.gd" % id
+	if ResourceLoader.exists(story):
+		var node := Node.new()
+		node.name = "ChapterScript"
+		node.set_script(load(story))
+		level.add_child(node)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_fade_to(0.0)
 
@@ -183,7 +193,11 @@ func complete_chapter() -> void:
 	hud.visible = false
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	replace_all("chapter_complete", {"chapter": chapter})
+	var dawn := func(): replace_all("chapter_complete", {"chapter": chapter})
+	if not Cutscenes.panels("ch%d_outro" % chapter).is_empty():
+		replace_all("cutscene", {"id": "ch%d_outro" % chapter, "on_done": dawn})
+	else:
+		dawn.call()
 
 # ------------------------------------------------------------------ in game
 func _unhandled_input(e: InputEvent) -> void:
@@ -218,6 +232,19 @@ func retry() -> void:
 	in_game = true
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+# ------------------------------------------------------------------ called by levels (group "game")
+func say(seq: Array) -> void:
+	hud.say(seq)
+
+func hint(key: String) -> void:
+	hud.show_hint(key)
+
+func objective(text: String) -> void:
+	hud.set_objective(text)
+
+func toast(text: String) -> void:
+	hud.toast(text)
+
 func read_note(id: String) -> void:
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -243,6 +270,11 @@ func _goto_target() -> String:
 	return target
 
 func _goto(target: String) -> void:
+	if target.begins_with("cut:"):                          # --goto=cut:ch1_intro[:panel]
+		var parts := target.split(":")
+		show_menu()
+		push("cutscene", {"id": parts[1], "on_done": show_menu, "start": int(parts[2]) if parts.size() > 2 else 0})
+		return
 	if target in ["play", "pause", "death", "note", "dawn"]:
 		if SaveGame.data.is_empty():
 			SaveGame.data = SaveGame.new_data(Difficulty.level)

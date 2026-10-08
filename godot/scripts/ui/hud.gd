@@ -19,6 +19,10 @@ var _prompt: Label
 var _objective: Label
 var _toast: Label
 var _hint: Label
+var _sub: Label                      ## subtitles: who is speaking and what they say
+var _tip: Label                      ## tutorial hints
+var _say_queue: Array = []
+var _say_left := 0.0
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -32,6 +36,14 @@ func _ready() -> void:
 	_hint = _label(15, HORIZONTAL_ALIGNMENT_RIGHT)
 	_hint.modulate = Color(1, 1, 1, 0.55)
 	get_viewport().size_changed.connect(_layout)
+	_layout()
+	_sub = _label(24, HORIZONTAL_ALIGNMENT_CENTER)
+	_sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_sub.add_theme_constant_override("outline_size", 8)
+	_tip = _label(19, HORIZONTAL_ALIGNMENT_LEFT)
+	_tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_tip.add_theme_color_override("font_color", UITheme.GOLD)
+	_tip.modulate.a = 0.0
 	_layout()
 	SaveGame.saved.connect(func(_s): toast(tr("HUD_SAVED")))
 
@@ -53,6 +65,37 @@ func _layout() -> void:
 	_toast.size = Vector2(300, 30)
 	_hint.position = Vector2(vp.x - 736, vp.y - 40)
 	_hint.size = Vector2(700, 24)
+	if _sub:
+		_sub.position = Vector2(vp.x * 0.15, vp.y - 140)
+		_sub.size = Vector2(vp.x * 0.7, 60)
+		_tip.position = Vector2(36, vp.y - 150)
+		_tip.size = Vector2(minf(520, vp.x * 0.4), 60)
+
+## Subtitles: [[speaker_key, line_key], ...] shown one after another (time depends on length). Accessibility: size, on/off.
+func say(seq: Array) -> void:
+	_say_queue = seq.duplicate()
+	_say_left = 0.0
+
+## A tutorial hint near the bars, with key names filled in.
+func show_hint(key: String) -> void:
+	_tip.text = _keys(tr(key))
+	var tw := create_tween()
+	tw.tween_property(_tip, "modulate:a", 1.0, 0.4)
+	tw.tween_interval(6.0)
+	tw.tween_property(_tip, "modulate:a", 0.0, 1.0)
+
+func _update_subtitles(delta: float) -> void:
+	_say_left -= delta
+	if _say_left > 0.0:
+		return
+	if _say_queue.is_empty():
+		_sub.text = ""
+		return
+	var line: Array = _say_queue.pop_front()
+	var text := tr(line[1])
+	_sub.add_theme_font_size_override("font_size", int(24 * float(Settings.get_value("access/subtitle_size"))))
+	_sub.text = ("%s: %s" % [tr(line[0]), text]) if Settings.get_value("access/subtitles") else ""
+	_say_left = 2.2 + text.length() * 0.055
 
 func bind(p: Node) -> void:
 	player = p
@@ -105,6 +148,7 @@ func _show_bars() -> void:
 	_bars_timer = 2.5
 
 func _process(delta: float) -> void:
+	_update_subtitles(delta)
 	_bars_timer -= delta
 	var want := 1.0 if (_bars_timer > 0.0 or _hp < 0.999) else 0.0
 	_bars_alpha = move_toward(_bars_alpha, want, delta * 2.5)

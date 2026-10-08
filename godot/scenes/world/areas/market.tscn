@@ -93,6 +93,8 @@ area_id = "market"
 
 [node name="Cats" type="Node3D" parent="."]
 
+[node name="NPCs" type="Node3D" parent="."]
+
 [node name="Lights" type="Node3D" parent="."]
 
 [node name="market_wall_brick_w" type="StaticBody3D" parent="Static"]

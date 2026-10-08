@@ -56,6 +56,9 @@ func _initialize() -> void:
 	check("Hell is locked at first", hell != null and hell.disabled)
 	find_button(main.stack.back(), "Medium").pressed.emit()
 	await secs(0.3)
+	check("the intro cut-scene plays first", top() == "cutscene", top())
+	main.stack.back()._finish()
+	await secs(0.3)
 	check("chapter intro card", top() == "chapter_intro", top())
 	main.enter_chapter(1)
 	await secs(1.5)
@@ -76,7 +79,8 @@ func _initialize() -> void:
 	check("death screen ('Caught')", top() == "death" and paused, top())
 	find_button(main.stack.back(), "Retry").pressed.emit()
 	await secs(0.3)
-	check("retry respawns with full health", not paused and not main.player.dead and main.player.health == 100.0 and main.player.global_position.distance_to(start) < 0.3)
+	check("retry respawns with full health", not paused and not main.player.dead and main.player.health == 100.0 and main.player.global_position.distance_to(main.player.spawn_transform.origin) < 0.1 and main.player.global_position.distance_to(start) < 0.6,
+		"paused %s dead %s health %.0f dist %.2f" % [paused, main.player.dead, main.player.health, main.player.global_position.distance_to(start)])
 	var note = main.level.find_children("Note_*", "StaticBody3D", true, false)[0]
 	note.interact(main.player)
 	await secs(0.2)
@@ -88,6 +92,9 @@ func _initialize() -> void:
 
 	print("[dawn / continue]")
 	main.complete_chapter()
+	await secs(0.3)
+	check("the outro cut-scene plays", top() == "cutscene", top())
+	main.stack.back()._finish()
 	await secs(0.3)
 	check("dawn screen", top() == "chapter_complete", top())
 	check("chapter 1 completed, chapter 2 unlocked", 1 in save.data.completed and 2 in save.data.unlocked)

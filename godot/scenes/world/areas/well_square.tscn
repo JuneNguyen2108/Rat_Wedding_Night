@@ -7,12 +7,16 @@
 [ext_resource type="PackedScene" path="res://assets/models/tea_cup.glb" id="5_tea_cup"]
 [ext_resource type="PackedScene" path="res://assets/models/pebble_b.glb" id="6_pebble_b"]
 [ext_resource type="PackedScene" path="res://assets/models/village_gate.glb" id="7_village_gate"]
+[ext_resource type="PackedScene" path="res://assets/models/ghost.glb" id="8_ghost"]
 [ext_resource type="Script" path="res://scripts/world/area.gd" id="s1"]
 [ext_resource type="Script" path="res://scripts/prop_body.gd" id="s2"]
 [ext_resource type="Script" path="res://scripts/world/path_lock.gd" id="s3"]
 [ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="s4"]
 [ext_resource type="Script" path="res://scripts/world/note.gd" id="s5"]
-[ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s6"]
+[ext_resource type="Script" path="res://scripts/world/tutorial_hint.gd" id="s6"]
+[ext_resource type="Script" path="res://scripts/enemies/ghost.gd" id="s7"]
+[ext_resource type="Script" path="res://scripts/world/red_thread.gd" id="s8"]
+[ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s9"]
 [ext_resource type="Texture2D" path="res://assets/cc0/materials/mossy_brick_tri.tres" id="t1"]
 [ext_resource type="Texture2D" path="res://assets/cc0/materials/weathered_planks_tri.tres" id="t2"]
 
@@ -75,6 +79,15 @@ material = ExtResource("t1")
 [sub_resource type="BoxShape3D" id="S20"]
 size = Vector3(3, 0.2, 0.4)
 
+[sub_resource type="BoxShape3D" id="S23"]
+size = Vector3(6, 0.2, 1.5)
+
+[sub_resource type="BoxShape3D" id="S24"]
+size = Vector3(4, 0.2, 1.2)
+
+[sub_resource type="BoxShape3D" id="S25"]
+size = Vector3(1.5, 0.2, 1.5)
+
 [node name="well_square" type="Node3D"]
 script = ExtResource("s1")
 area_id = "well_square"
@@ -88,6 +101,8 @@ area_id = "well_square"
 [node name="Props" type="Node3D" parent="."]
 
 [node name="Cats" type="Node3D" parent="."]
+
+[node name="NPCs" type="Node3D" parent="."]
 
 [node name="Lights" type="Node3D" parent="."]
 
@@ -250,5 +265,55 @@ position = Vector3(3.2, 0.001, -18.6)
 rotation = Vector3(0, 0.5, 0)
 id = "square"
 
-[node name="Nav" type="NavigationRegion3D" parent="."]
+[node name="Hint_HINT_SPRINT" type="Area3D" parent="Zones"]
 script = ExtResource("s6")
+position = Vector3(0, 0.06, -8)
+key = "HINT_SPRINT"
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/Hint_HINT_SPRINT"]
+shape = SubResource("S23")
+
+[node name="Hint_HINT_CROUCH" type="Area3D" parent="Zones"]
+script = ExtResource("s6")
+position = Vector3(0, 0.06, -21)
+key = "HINT_CROUCH"
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/Hint_HINT_CROUCH"]
+shape = SubResource("S24")
+
+[node name="Hint_HINT_NOISE" type="Area3D" parent="Zones"]
+script = ExtResource("s6")
+position = Vector3(0.6, 0.06, -18.6)
+key = "HINT_NOISE"
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/Hint_HINT_NOISE"]
+shape = SubResource("S25")
+
+[node name="SquareGhost" type="Node3D" parent="Cats"]
+script = ExtResource("s7")
+position = Vector3(-9, 0, -12)
+route_path = NodePath("../SquareGhostRoute")
+
+[node name="Model" parent="Cats/SquareGhost" instance=ExtResource("8_ghost")]
+
+[node name="SquareGhostRoute" type="Node3D" parent="Cats"]
+
+[node name="P0" type="Marker3D" parent="Cats/SquareGhostRoute"]
+position = Vector3(-9, 0, -12)
+
+[node name="P1" type="Marker3D" parent="Cats/SquareGhostRoute"]
+position = Vector3(8, 0, -13)
+
+[node name="P2" type="Marker3D" parent="Cats/SquareGhostRoute"]
+position = Vector3(8, 0, -27)
+
+[node name="P3" type="Marker3D" parent="Cats/SquareGhostRoute"]
+position = Vector3(-9, 0, -27)
+
+[node name="Thread_ch1_square" type="Area3D" parent="Zones"]
+script = ExtResource("s8")
+position = Vector3(-10.6, 0.01, -29.5)
+id = "ch1_square"
+
+[node name="Nav" type="NavigationRegion3D" parent="."]
+script = ExtResource("s9")
