@@ -14,4 +14,9 @@ func _ready() -> void:
 func _on_body(body: Node3D) -> void:
 	if body is Player and body.health < body.max_health:
 		body.heal(heal)
+		var n := get_parent()
+		while n and not n is VillageArea:
+			n = n.get_parent()
+		if n:
+			n.food_eaten(id)
 		queue_free()

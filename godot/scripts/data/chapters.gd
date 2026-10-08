@@ -3,9 +3,11 @@ class_name Chapters
 ## M2 test course as a placeholder until milestones M4 / M5 build their real maps.
 
 const PLACEHOLDER := "res://scenes/lab/test_course.tscn"
+const VILLAGE := "res://scenes/world/village.tscn"
 
 const LIST := [
-	{"id": 1, "night": "Mùng 1", "title": "CH1_TITLE", "objective": "CH1_OBJ", "scene": PLACEHOLDER,
+	{"id": 1, "night": "Mùng 1", "title": "CH1_TITLE", "objective": "CH1_OBJ", "scene": VILLAGE,
+		"start": [0.6, 0.05, 6.0, 3.14159], "objective_area": "dinh",
 		"weather": Night.Weather.CLEAR, "moon": Night.Moon.NORMAL},
 	{"id": 2, "night": "Mùng 3", "title": "CH2_TITLE", "objective": "CH2_OBJ", "scene": PLACEHOLDER,
 		"weather": Night.Weather.RAIN, "moon": Night.Moon.NORMAL},

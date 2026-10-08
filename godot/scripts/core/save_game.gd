@@ -19,7 +19,8 @@ func _ready() -> void:
 
 static func new_data(difficulty: int) -> Dictionary:
 	return {"version": VERSION, "slot": difficulty, "difficulty": difficulty, "chapter": 1, "checkpoint": "", "completed": [],
-		"unlocked": [1], "areas": {}, "notes": [], "threads": [], "playtime": 0.0, "updated": 0}
+		"unlocked": [1], "areas": {}, "notes": [], "threads": [], "discovered": [], "checkpoint_xf": [], "playtime": 0.0,
+		"updated": 0}
 
 func slot_path(difficulty: int) -> String:
 	return PREFIX + "save_%s.json" % Difficulty.KEYS[difficulty]
@@ -68,9 +69,18 @@ func save() -> void:
 	_write(META_PATH, meta)
 	saved.emit(meta.last_slot)
 
-func checkpoint(id: String) -> void:
+func checkpoint(id: String, at := Transform3D.IDENTITY) -> void:
 	data.checkpoint = id
+	data.checkpoint_xf = [at.origin.x, at.origin.y, at.origin.z, at.basis.get_euler().y] if at != Transform3D.IDENTITY else []
+	get_tree().call_group("village", "save_all")
 	save()
+
+## Where to continue: the last checkpoint, or [] for the chapter start.
+func checkpoint_transform() -> Variant:
+	var v: Array = data.get("checkpoint_xf", [])
+	if v.size() == 4:
+		return Transform3D(Basis(Vector3.UP, v[3]), Vector3(v[0], v[1], v[2]))
+	return null
 
 func complete_chapter(ch: int) -> void:
 	if not ch in data.completed:
@@ -79,6 +89,7 @@ func complete_chapter(ch: int) -> void:
 		data.unlocked.append(ch + 1)
 	data.chapter = ch + 1
 	data.checkpoint = ""
+	data.checkpoint_xf = []
 	if int(data.difficulty) >= Difficulty.HARD:          # finished on Hard (not lowered) unlocks Hell
 		meta.hell_unlocked = true
 	save()

@@ -433,6 +433,7 @@ func heal(amount: float) -> void:
 ## Back to the last checkpoint with full health and stamina (requirements HP-2).
 func respawn() -> void:
 	drop_item()
+	get_tree().call_group("village", "ensure_at", spawn_transform.origin)
 	global_transform = spawn_transform
 	yaw = rotation.y
 	rotation = Vector3(0, yaw, 0)
@@ -475,8 +476,10 @@ func _light_level() -> float:
 		_lights_timer = 2.0
 		_lights = get_tree().root.find_children("*", "OmniLight3D", true, false).filter(func(l): return l != lantern)
 	for l in _lights:
+		if not is_instance_valid(l):                    # its area was unloaded
+			continue
 		var light := l as OmniLight3D
-		if not is_instance_valid(light) or not light.is_visible_in_tree() or light.light_energy < 0.2:
+		if not light.is_visible_in_tree() or light.light_energy < 0.2:
 			continue
 		var d := light.global_position.distance_to(p)
 		var reach := light.omni_range * 0.55

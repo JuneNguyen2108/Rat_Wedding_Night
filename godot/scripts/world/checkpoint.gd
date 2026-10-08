@@ -26,5 +26,5 @@ func _on_body(body: Node3D) -> void:
 	if body is Player and active() and body.checkpoint_id != id:
 		body.set_checkpoint(id, global_transform)
 		if not SaveGame.data.is_empty():
-			SaveGame.checkpoint(id)
+			SaveGame.checkpoint(id, global_transform)
 		reached.emit(id)

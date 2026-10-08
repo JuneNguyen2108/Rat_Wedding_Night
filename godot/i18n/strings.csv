@@ -134,3 +134,12 @@ HUD_GAZE,The moon is watching…,Trăng đang nhìn…
 DIED_TRAP,A trap snapped shut on you.,Bạn bị bẫy kẹp.
 DIED_CRUSH,Something heavy fell on you.,Một vật nặng đè lên bạn.
 DIED_ANTS,The fire ants were too many.,Lũ kiến lửa quá đông.
+MAP_NORTH,N ↑,B ↑
+AREA_HAMLET,Banyan root hamlet,Xóm rễ đa
+AREA_WELL_SQUARE,Well square,Sân giếng làng
+AREA_BAMBOO_LANE,Bamboo lane,Ngõ tre
+AREA_MARKET,Market ruins,Chợ hoang
+AREA_DINH,The đình,Sân đình
+AREA_LY_ALLEY,Lý family alley,Ngõ nhà họ Lý
+AREA_BACK_ALLEY,Back alley,Ngõ sau
+AREA_RICE_FIELD,Rice field,Cánh đồng lúa

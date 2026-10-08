@@ -97,6 +97,7 @@ func show_menu() -> void:
 
 func go_menu() -> void:
 	if in_game:
+		get_tree().call_group("village", "save_all")
 		SaveGame.save()
 	in_game = false
 	Night.gaze_enabled = false
@@ -146,16 +147,22 @@ func enter_chapter(id: int) -> void:
 	Night.set_weather(c.weather)
 	Night.set_moon(moon)
 	Night.wetness = 1.0 if Night.is_raining() else 0.0
-	_load_world(c.scene)
+	var start: Variant = SaveGame.checkpoint_transform() if SaveGame.data.get("checkpoint", "") != "" else null
+	if start == null and c.has("start"):
+		var s: Array = c.start
+		start = Transform3D(Basis(Vector3.UP, s[3]), Vector3(s[0], s[1], s[2]))
+	_load_world(c.scene, func(lvl):
+		if start != null and "start_transform" in lvl:
+			lvl.start_transform = start)
 	player = get_tree().get_first_node_in_group("player")
 	if player:
 		hud.bind(player)
 		player.died.connect(_on_died)
 		var cp_id: String = SaveGame.data.get("checkpoint", "")
-		for cp in level.find_children("*", "Area3D", true, false):
-			if cp is Checkpoint and cp.id == cp_id and cp_id != "":
-				player.global_transform = cp.global_transform
-				player.set_checkpoint(cp_id, cp.global_transform)
+		if start != null and "start_transform" not in level:     # single-scene levels (test course)
+			player.global_transform = start
+		if cp_id != "":
+			player.set_checkpoint(cp_id, player.global_transform)
 	clear_screens()
 	in_game = true
 	Night.gaze_enabled = true
@@ -257,12 +264,14 @@ func _goto(target: String) -> void:
 		push(target, {"in_game": false})
 
 
-func _load_world(path: String) -> void:
+func _load_world(path: String, setup := Callable()) -> void:
 	if level:
 		level.queue_free()
 		level = null
 		player = null
 	level = load(path).instantiate()
+	if setup.is_valid():
+		setup.call(level)
 	world.add_child(level)
 
 func _fade_to(alpha: float) -> void:

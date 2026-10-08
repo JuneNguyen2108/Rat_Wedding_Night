@@ -1,0 +1,264 @@
+"""Writes the village (Chapter 1 world): scenes/world/village.tscn and one scene per area in scenes/world/areas/.
+Everything is in VILLAGE coordinates (Godot: x east, y up, z south; metres). Areas are tables of pieces:
+
+    ("box", name, size, centre, material)            static box with a collider; the name carries its surface word
+    ("glb", model_path, position, yaw_deg, scale)    a model (its *-colonly colliders come along)
+    ("hide" | "water" | "checkpoint" | "food" | "exit", name, centre, size, extra props)   gameplay zones
+    ("lock", name, size, centre, material, chapter)  a PathLock (solid until that chapter)
+    ("cat", name, start, fur, position, yaw, min_level, [patrol points])
+    ("prop", name, glb, position, yaw, props)        loose PropBody
+    ("light", name, position, colour, energy, range)
+    ("safe", name, position, radius)                 incense (SafeZone)
+    ("note", id, position, yaw)
+
+    python tools/make_village.py
+"""
+import math
+import os
+
+from make_scenes import Scene, fmt
+
+MAT = "assets/cc0/materials/{0}.tres"
+GRASS = ["assets/models/grass_tuft_a.glb", "assets/models/grass_tuft_b.glb", "assets/models/grass_tuft_c.glb"]
+
+GINGER, BLACK, GREY = (1.0, 0.55, 0.22), (0.16, 0.15, 0.17), (0.45, 0.47, 0.52)
+
+
+def wall(name, x0, z0, x1, z1, h, mat, t=0.3, y=0.0):
+    """A straight wall from (x0, z0) to (x1, z1) as a box piece."""
+    cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
+    if abs(x1 - x0) >= abs(z1 - z0):
+        return ("box", name, (abs(x1 - x0), h, t), (cx, y + h / 2, cz), mat)
+    return ("box", name, (t, h, abs(z1 - z0)), (cx, y + h / 2, cz), mat)
+
+
+def ground(name, x0, z0, x1, z1, mat):
+    return ("box", name, (x1 - x0, 0.4, z1 - z0), ((x0 + x1) / 2, -0.2, (z0 + z1) / 2), mat)
+
+
+# ====================================================================== areas
+HAMLET = [
+    ground("ground_mud", -12, -6, 12, 12, "red_dirt_mud_01"),
+    # the banyan: trunk + big roots radiating (climbable bark); the rat hamlet lives between them
+    ("box", "banyan_trunk_bark", (2.4, 6.0, 2.4), (0.0, 3.0, 2.0), "bark_willow"),
+    ("box", "banyan_root_bark_a", (4.0, 0.35, 0.4), (-2.6, 0.17, 2.6), "bark_willow"),
+    ("box", "banyan_root_bark_b", (0.45, 0.3, 3.6), (1.4, 0.15, 5.0), "bark_willow"),
+    ("box", "banyan_root_bark_c", (3.2, 0.25, 0.4), (2.9, 0.12, 1.2), "bark_willow"),
+    ("box", "banyan_root_bark_d", (0.4, 0.4, 3.0), (-1.2, 0.2, -1.2), "bark_willow"),
+    ("box", "banyan_root_bark_e", (0.35, 0.2, 2.6), (0.9, 0.1, -1.6), "bark_willow"),
+    # hamlet edge: bamboo hedges (solid) and the old village wall to the north with a root tunnel under it
+    wall("hedge_bamboo_w", -12, -6, -12, 12, 2.5, "bamboo_wall"),
+    wall("hedge_bamboo_e", 12, -6, 12, 12, 2.5, "bamboo_wall"),
+    wall("hedge_bamboo_s", -12, 12, 12, 12, 2.5, "bamboo_wall"),
+    wall("wall_brick_n_a", -12, -6, -0.06, -6, 1.6, "mossy_brick", 0.4),
+    wall("wall_brick_n_b", 0.06, -6, 12, -6, 1.6, "mossy_brick", 0.4),
+    ("box", "tunnel_roof_bark", (0.12, 1.5, 0.4), (0.0, 0.85, -6.0), "bark_willow"),     # 10 cm high root tunnel
+    ("checkpoint", "cp_hamlet", (0.6, 0.1, 6.0), (1.2, 0.2, 1.2), {"id": '"hamlet_start"', "kind": '"chapter_start"'}),
+    ("light", "lantern_hamlet_a", (-1.8, 1.4, 4.6), (1.0, 0.45, 0.18), 1.6, 4.0),
+    ("light", "lantern_hamlet_b", (2.4, 1.6, -0.4), (1.0, 0.45, 0.18), 1.4, 4.0),
+    ("food", "crumbs_hamlet", (-3.0, 0.02, 4.0), (0.06, 0.04, 0.06), {"id": '"hamlet_1"'}),
+]
+
+WELL_SQUARE = [
+    ground("ground_paving", -12, -32, 12, -6, "brick_floor_003"),
+    ("glb", "assets/models/well.glb", (2.0, 0.0, -18.0), 0, 1.0),
+    ("box", "cart_wood", (2.2, 0.6, 1.2), (-4.0, 0.3, -14.0), "weathered_planks"),            # overturned ox cart
+    ("box", "house_front_plaster_w", (0.5, 3.0, 18.0), (-11.5, 1.5, -19.0), "worn_mossy_plasterwall"),
+    ("box", "house_front_plaster_e", (0.5, 3.0, 18.0), (11.5, 1.5, -19.0), "worn_mossy_plasterwall"),
+    # a fallen door resting on two bricks: 4.5 cm gap to crawl under (teaches crouch)
+    ("box", "fallen_door_block_brick_a", (0.1, 0.045, 0.3), (-1.55, 0.0225, -22.0), "mossy_brick"),
+    ("box", "fallen_door_block_brick_b", (0.1, 0.045, 0.3), (1.55, 0.0225, -22.0), "mossy_brick"),
+    ("box", "fallen_door_wood", (3.2, 0.06, 1.0), (0.0, 0.075, -22.0), "weathered_planks"),
+    ("box", "rubble_brick_l", (8.0, 0.8, 0.6), (-6.0, 0.4, -22.0), "mossy_brick"),
+    ("box", "rubble_brick_r", (8.0, 0.8, 0.6), (6.0, 0.4, -22.0), "mossy_brick"),
+    ("prop", "cup", "tea_cup", (0.6, 0.0, -19.0), 0, {"prop_mass": 0.08, "kind": '"clack"'}),
+    ("prop", "pebble_square", "pebble_b", (-0.5, 0.0, -17.0), 0, {"prop_mass": 0.04, "carryable": "true"}),
+    # west: the wired-shut gate to the Lý alley (chapter 2)
+    ("lock", "gate_ly_wood", (0.3, 2.0, 2.4), (-12.0, 1.0, -20.0), "weathered_planks", 2),
+    # north: the village gate (cổng làng) to the bamboo lane, 5 cm gap under the doors
+    wall("gate_wall_brick_w", -12, -32, -0.6, -32, 3.0, "mossy_brick", 0.5),
+    wall("gate_wall_brick_e", 2.6, -32, 12, -32, 3.0, "mossy_brick", 0.5),
+    ("box", "gate_door_wood", (3.2, 2.6, 0.12), (1.0, 0.05 + 1.3, -32.0), "dark_wooden_planks"),
+    ("checkpoint", "cp_gate", (1.0, 0.1, -30.8), (3.0, 0.2, 0.4), {"id": '"village_gate"', "kind": '"area"'}),
+    ("light", "lamp_square", (2.0, 0.9, -18.0), (1.0, 0.6, 0.25), 0.8, 2.5),
+    ("note", "square", (3.2, 0.001, -18.6), 0.5),
+]
+
+BAMBOO_LANE = [
+    ground("ground_lane_mud", -3, -74, 7, -32, "brown_mud_leaves_01"),
+    wall("hedge_bamboo_lane_w", -0.2, -74, -0.2, -32.5, 3.0, "bamboo_wall", 0.6),
+    wall("hedge_bamboo_lane_e", 2.4, -74, 2.4, -32.5, 3.0, "bamboo_wall", 0.6),
+    ("box", "straw_pile_straw_a", (0.8, 0.35, 0.6), (0.6, 0.17, -41.0), "bamboo_wall"),
+    ("box", "cart_lane_wood", (0.9, 0.06, 0.7), (1.5, 0.33, -50.0), "weathered_planks"),      # cart bed to hide under
+    ("box", "cart_lane_wheel_wood_l", (0.06, 0.3, 0.6), (1.08, 0.15, -50.0), "dark_wooden_planks"),
+    ("box", "cart_lane_wheel_wood_r", (0.06, 0.3, 0.6), (1.92, 0.15, -50.0), "dark_wooden_planks"),
+    ("hide", "hide_straw", (0.6, 0.06, -41.0), (0.9, 0.12, 0.7), {"needs_crouch": "false"}),
+    ("hide", "hide_cart", (1.5, 0.06, -50.0), (0.8, 0.12, 0.6), {}),
+    ("hide", "hide_grass_lane_a", (0.5, 0.06, -58.0), (0.6, 0.12, 1.4), {}),
+    ("hide", "hide_grass_lane_b", (1.8, 0.06, -65.0), (0.6, 0.12, 1.4), {}),
+    # the ditch beyond the east hedge, and a fence to the rice field (chapter 3)
+    ("water", "ditch", (4.5, -0.05, -55.0), (1.6, 0.1, 30.0), {}),
+    ("lock", "rice_fence_wood", (0.15, 1.2, 30.0), (6.9, 0.6, -55.0), "weathered_planks", 3),
+    ("cat", "LaneScout", 0, GINGER, (1.0, 0.0, -60.0), 180, 0,
+     [((1.0, 0.0, -60.0), False), ((1.0, 0.0, -44.0), False), ((1.2, 0.0, -52.0), False), ((1.0, 0.0, -68.0), False)]),
+    ("prop", "mousetrap_lane", None, (1.6, 0.0, -46.0), 0, {}),
+    ("light", "incense_pole", (1.9, 1.2, -56.0), (1.0, 0.55, 0.25), 0.9, 3.0),
+]
+
+MARKET = [
+    ground("ground_market_mud", -8, -96, 18, -74, "red_dirt_mud_01"),
+    wall("market_wall_brick_w", -8, -96, -8, -74, 1.8, "mossy_brick"),
+    wall("market_wall_brick_e_a", 18, -96, 18, -86.2, 1.8, "mossy_brick"),
+    wall("market_wall_brick_e_b", 18, -85.8, 18, -74, 1.8, "mossy_brick"),
+    ("lock", "back_alley_boards_wood", (0.3, 0.3, 0.6), (18.0, 0.15, -86.0), "weathered_planks", 2),
+    wall("market_wall_brick_n_a", -8, -96, 4.0, -96, 1.8, "mossy_brick"),
+    wall("market_wall_brick_n_b", 8.0, -96, 18, -96, 1.8, "mossy_brick"),
+    # rows of stalls: table tops 0.7 m high on legs (low route under, high route over the roofs)
+    *[("box", f"stall_table_wood_{i}", (2.4, 0.06, 1.0), (x, 0.72, z), "weathered_planks")
+      for i, (x, z) in enumerate([(-3, -80), (1, -80), (5, -80), (-3, -88), (1, -88), (9, -84), (13, -84), (13, -90)])],
+    *[("box", f"stall_roof_straw_{i}", (2.8, 0.08, 1.6), (x, 1.5, z), "bamboo_wall")
+      for i, (x, z) in enumerate([(-3, -80), (1, -80), (5, -80), (-3, -88), (1, -88), (9, -84), (13, -84), (13, -90)])],
+    *[("box", f"stall_post_wood_{i}_{k}", (0.08, 1.5, 0.08), (x + dx, 0.75, z + dz), "dark_wooden_planks")
+      for i, (x, z) in enumerate([(-3, -80), (1, -80), (5, -80), (-3, -88), (1, -88), (9, -84), (13, -84), (13, -90)])
+      for k, (dx, dz) in enumerate([(-1.1, -0.4), (1.1, -0.4), (-1.1, 0.4), (1.1, 0.4)])],
+    ("box", "fallen_sign_wood", (3.0, 0.08, 0.6), (7.0, 0.3, -91.0), "dark_wooden_planks"),
+    ("food", "crumbs_market_a", (1.0, 0.76, -80.0), (0.06, 0.04, 0.06), {"id": '"market_1"'}),
+    ("food", "crumbs_market_b", (9.0, 0.02, -86.0), (0.06, 0.04, 0.06), {"id": '"market_2"'}),
+    ("cat", "MarketSleeper", 2, GREY, (3.0, 0.0, -84.0), 90, 0, []),
+    ("note", "market", (-3.0, 0.761, -88.0), 0.0),
+    ("checkpoint", "cp_market", (2.0, 0.1, -75.2), (4.0, 0.2, 0.4), {"id": '"market"', "kind": '"area"'}),
+    ("light", "lamp_market", (5.0, 0.95, -80.0), (1.0, 0.6, 0.25), 0.9, 3.0),
+]
+
+DINH = [
+    ground("ground_dinh_stone", -10, -128, 22, -96, "brick_floor_003"),
+    ("box", "dinh_floor_stone", (20.0, 0.6, 9.0), (6.0, 0.3, -119.0), "mossy_rock"),
+    ("box", "dinh_hall_wood", (18.0, 4.0, 6.0), (6.0, 2.6, -120.5), "dark_wooden_planks"),
+    *[("box", f"dinh_pillar_wood_{i}", (0.35, 3.4, 0.35), (x, 2.3, -116.0), "dark_wooden_planks")
+      for i, x in enumerate([-2.0, 2.0, 6.0, 10.0, 14.0])],
+    ("box", "dinh_roof_tile", (22.0, 0.4, 11.0), (6.0, 5.4, -119.0), "clay_roof_tiles_02"),
+    ("box", "incense_burner_stone", (1.2, 0.9, 1.2), (6.0, 0.45, -108.0), "mossy_rock"),
+    ("box", "dragon_stone_l", (0.8, 1.2, 2.0), (1.0, 0.6, -112.0), "mossy_rock"),
+    ("box", "dragon_stone_r", (0.8, 1.2, 2.0), (11.0, 0.6, -112.0), "mossy_rock"),
+    wall("dinh_wall_brick_w", -10, -128, -10, -96, 2.2, "mossy_brick"),
+    wall("dinh_wall_brick_e", 22, -128, 22, -96, 2.2, "mossy_brick"),
+    ("safe", "incense", (6.0, 0.9, -108.0), 3.2),
+    ("light", "incense_glow", (6.0, 1.3, -108.0), (1.0, 0.5, 0.2), 1.6, 5.0),
+    ("light", "dinh_lamp_a", (2.0, 2.0, -115.5), (1.0, 0.55, 0.22), 1.4, 5.0),
+    ("light", "dinh_lamp_b", (10.0, 2.0, -115.5), (1.0, 0.55, 0.22), 1.4, 5.0),
+    ("exit", "meet_thay_cung", (6.0, 0.1, -110.0), (2.4, 0.2, 1.0), {}),
+]
+
+AREAS = {"hamlet": HAMLET, "well_square": WELL_SQUARE, "bamboo_lane": BAMBOO_LANE, "market": MARKET, "dinh": DINH}
+ZONE_SCRIPTS = {"hide": "scripts/world/hide_zone.gd", "water": "scripts/world/water_volume.gd",
+                "checkpoint": "scripts/world/checkpoint.gd", "food": "scripts/world/food.gd", "exit": "scripts/world/level_exit.gd"}
+
+
+def area_scene(area_id, pieces):
+    s = Scene()
+    s.node(area_id, "Node3D", None, {"script": f'ExtResource("{s.script("scripts/world/area.gd")}")', "area_id": f'"{area_id}"'})
+    s.node("Static", "Node3D", ".")
+    s.node("Zones", "Node3D", ".")
+    s.node("Props", "Node3D", ".")
+    s.node("Cats", "Node3D", ".")
+    s.node("Lights", "Node3D", ".")
+    n = 0
+    for p in pieces:
+        n += 1
+        kind = p[0]
+        if kind in ("box", "lock"):
+            _, name, size, pos, mat = p[:5]
+            s.sub("BoxShape3D", f"S{n}", {"size": fmt(size)})
+            s.sub("BoxMesh", f"M{n}", {"size": fmt(size), "material": f'ExtResource("{s.texture(MAT.format(mat))}")'})
+            props = {"position": fmt(pos)}
+            if kind == "lock":
+                props.update({"script": f'ExtResource("{s.script("scripts/world/path_lock.gd")}")', "unlock_chapter": p[5]})
+            s.node(name, "StaticBody3D", "Static", props)
+            s.node("Shape", "CollisionShape3D", f"Static/{name}", {"shape": f'SubResource("S{n}")'})
+            s.node("Mesh", "MeshInstance3D", f"Static/{name}", {"mesh": f'SubResource("M{n}")'})
+        elif kind == "glb":
+            _, path, pos, yaw, sc = p
+            s.pack(path)
+            s.node(f"Model{n}", None, "Static", {"position": fmt(pos), "rotation": fmt((0, math.radians(yaw), 0)),
+                                                 "scale": fmt((sc, sc, sc))}, instance=path)
+        elif kind in ZONE_SCRIPTS:
+            _, name, pos, size, extra = p
+            s.sub("BoxShape3D", f"S{n}", {"size": fmt(size)})
+            props = {"position": fmt(pos), "script": f'ExtResource("{s.script(ZONE_SCRIPTS[kind])}")'}
+            props.update(extra)
+            s.node(name, "Area3D", "Zones", props)
+            s.node("Shape", "CollisionShape3D", f"Zones/{name}", {"shape": f'SubResource("S{n}")'})
+            if kind == "hide":
+                for i in range(6):
+                    gx = pos[0] - size[0] / 3 + (i % 3) * size[0] / 3
+                    gz = pos[2] - size[2] / 4 + (i // 3) * size[2] / 2
+                    s.pack(GRASS[i % 3])
+                    s.node(f"{name}_grass{i}", None, "Zones", {"position": fmt((gx, 0.0, gz)), "rotation": fmt((0, i * 1.1, 0)),
+                                                                "scale": fmt((1.8, 1.8, 1.8))}, instance=GRASS[i % 3])
+            if kind == "food":
+                s.sub("SphereMesh", f"Rice{n}", {"radius": 0.004, "height": 0.006})
+                for i, off in enumerate([(0, 0, 0), (0.012, 0, 0.008), (-0.01, 0, 0.01)]):
+                    s.node(f"Rice{i}", "MeshInstance3D", f"Zones/{name}", {"position": fmt(off), "mesh": f'SubResource("Rice{n}")'})
+            if kind == "water":
+                s.sub("StandardMaterial3D", f"W{n}", {"transparency": 1, "albedo_color": "Color(0.04, 0.06, 0.07, 0.85)",
+                                                       "roughness": 0.04})
+                s.sub("PlaneMesh", f"WM{n}", {"size": f"Vector2({size[0]}, {size[2]})", "material": f'SubResource("W{n}")'})
+                s.node(f"{name}_surface", "MeshInstance3D", "Zones",
+                       {"position": fmt((pos[0], pos[1] + size[1] / 2 - 0.002, pos[2])), "mesh": f'SubResource("WM{n}")'})
+        elif kind == "cat":
+            _, name, start, fur, pos, yaw, min_level, points = p
+            s.pack("scenes/enemies/cat.tscn")
+            props = {"position": fmt(pos), "rotation": fmt((0, math.radians(yaw), 0)), "start": start,
+                     "fur": f"Color({fur[0]}, {fur[1]}, {fur[2]}, 1)", "min_level": min_level}
+            if points:
+                props["patrol_path"] = f'NodePath("../{name}Path")'
+            s.node(name, None, "Cats", props, instance="scenes/enemies/cat.tscn")
+            if points:
+                s.node(f"{name}Path", "Node3D", "Cats")
+                for i, (pt, dry) in enumerate(points):
+                    pp = {"position": fmt(pt)}
+                    if dry:
+                        pp["metadata/sheltered"] = "true"
+                    s.node(f"P{i}", "Marker3D", f"Cats/{name}Path", pp)
+        elif kind == "prop":
+            _, name, glb, pos, yaw, extra = p
+            if glb is None:                                    # a mousetrap
+                s.node(name, "Node3D", "Props", {"position": fmt(pos), "rotation": fmt((0, math.radians(yaw), 0)),
+                                                  "script": f'ExtResource("{s.script("scripts/hazards/mousetrap.gd")}")'})
+                continue
+            props = {"position": fmt(pos), "rotation": fmt((0, math.radians(yaw), 0)),
+                     "script": f'ExtResource("{s.script("scripts/prop_body.gd")}")'}
+            props.update(extra)
+            s.node(name, "RigidBody3D", "Props", props)
+            s.pack(f"assets/models/{glb}.glb")
+            s.node("Model", None, f"Props/{name}", {}, instance=f"assets/models/{glb}.glb")
+        elif kind == "light":
+            _, name, pos, c, e, r = p
+            s.node(name, "OmniLight3D", "Lights", {"position": fmt(pos), "light_color": f"Color({c[0]}, {c[1]}, {c[2]}, 1)",
+                                                   "light_energy": e, "omni_range": r, "shadow_enabled": "true"})
+        elif kind == "safe":
+            _, name, pos, radius = p
+            s.node(name, "Node3D", "Zones", {"position": fmt(pos), "radius": radius,
+                                              "script": f'ExtResource("{s.script("scripts/world/safe_zone.gd")}")'})
+        elif kind == "note":
+            _, nid, pos, yaw = p
+            s.node(f"Note_{nid}", "StaticBody3D", "Props", {"position": fmt(pos), "rotation": fmt((0, yaw, 0)), "id": f'"{nid}"',
+                                                            "script": f'ExtResource("{s.script("scripts/world/note.gd")}")'})
+    s.node("Nav", "NavigationRegion3D", ".", {"script": f'ExtResource("{s.script("scripts/world/nav_bake.gd")}")'})
+    return s.save(f"scenes/world/areas/{area_id}.tscn")
+
+
+def village_scene():
+    s = Scene()
+    s.node("Village", "Node3D", None, {"script": f'ExtResource("{s.script("scripts/world/village.gd")}")'})
+    s.node("SkyRig", "Node3D", ".", {"script": f'ExtResource("{s.script("scripts/world/sky_rig.gd")}")'})
+    s.node("Areas", "Node3D", ".")
+    s.pack("scenes/player/player.tscn")
+    s.node("Player", None, ".", {"position": fmt((0.6, 0.05, 6.0))}, instance="scenes/player/player.tscn")
+    return s.save("scenes/world/village.tscn")
+
+
+if __name__ == "__main__":
+    for aid, pieces in AREAS.items():
+        print(area_scene(aid, pieces))
+    print(village_scene())

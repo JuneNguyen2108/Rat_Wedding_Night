@@ -77,10 +77,11 @@ func _initialize() -> void:
 	find_button(main.stack.back(), "Retry").pressed.emit()
 	await secs(0.3)
 	check("retry respawns with full health", not paused and not main.player.dead and main.player.health == 100.0 and main.player.global_position.distance_to(start) < 0.3)
-	main.level.get_node("Note").interact(main.player)
+	var note = main.level.find_children("Note_*", "StaticBody3D", true, false)[0]
+	note.interact(main.player)
 	await secs(0.2)
 	check("reading a note opens the paper page", top() == "note_reader" and paused, top())
-	check("the note is added to the journal", "course" in save.data.notes)
+	check("the note is added to the journal", note.id in save.data.notes)
 	main.back()
 	await secs(0.2)
 	check("closing the note resumes", not paused and main.stack.is_empty())

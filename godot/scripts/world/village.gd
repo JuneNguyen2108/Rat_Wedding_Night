@@ -1,0 +1,112 @@
+class_name Village
+extends Node3D
+## The whole village (requirements WLD-1..6, TEC-4). Persistent: sky, player. Streamed: the areas.
+## Keeps the area the player is in plus its open neighbours loaded; neighbours load on a background thread while the
+## player crawls through a join; areas that are no longer next door save their state and unload.
+
+signal area_entered(id: String)
+
+const CHECK_EVERY := 0.25
+
+var start_transform := Transform3D.IDENTITY          ## set by Main before the village enters the tree
+var current := ""
+var loaded := {}                                      ## area id -> VillageArea
+var _loading := {}                                    ## area id -> scene path being loaded in the background
+var _timer := 0.0
+var player: Node3D
+
+func _ready() -> void:
+	add_to_group("village")
+	player = get_node("Player")
+	if start_transform != Transform3D.IDENTITY:
+		player.global_transform = start_transform
+		player.spawn_transform = start_transform
+		player.yaw = start_transform.basis.get_euler().y
+	var first := WorldMap.area_at(player.global_position)
+	for id in needed_for(first):                       # the first areas load right away (behind the fade)
+		_instantiate(id, load(WorldMap.AREAS[id].scene))
+	_enter(first)
+
+func chapter() -> int:
+	return int(SaveGame.data.get("chapter", 1)) if not SaveGame.data.is_empty() else 1
+
+func needed_for(id: String) -> Array:
+	if id == "":
+		return []
+	var out := [id]
+	for n in WorldMap.AREAS[id].neighbors:
+		if WorldMap.is_open(n, chapter()):
+			out.append(n)
+	return out
+
+func _process(delta: float) -> void:
+	_poll_loading()
+	# never let the mouse fall into an area that has not streamed in yet: hold it until its ground exists
+	var under := WorldMap.area_at(player.global_position)
+	player.set_physics_process(under == "" or loaded.has(under))
+	_timer -= delta
+	if _timer > 0.0:
+		return
+	_timer = CHECK_EVERY
+	var id := WorldMap.area_at(player.global_position)
+	if id != "" and id != current:
+		_enter(id)
+	var need := needed_for(current)
+	for n in need:
+		if not loaded.has(n) and not _loading.has(n):
+			var path: String = WorldMap.AREAS[n].scene
+			ResourceLoader.load_threaded_request(path)
+			_loading[n] = path
+	for n in loaded.keys():
+		if not n in need:
+			unload(n)
+
+func _enter(id: String) -> void:
+	current = id
+	if not SaveGame.data.is_empty():
+		var seen: Array = SaveGame.data.get("discovered", [])
+		if not id in seen:
+			seen.append(id)
+			SaveGame.data["discovered"] = seen
+	area_entered.emit(id)
+
+func _poll_loading() -> void:
+	for id in _loading.keys():
+		var status := ResourceLoader.load_threaded_get_status(_loading[id])
+		if status == ResourceLoader.THREAD_LOAD_LOADED:
+			var scene := ResourceLoader.load_threaded_get(_loading[id]) as PackedScene
+			_loading.erase(id)
+			if id in needed_for(current):
+				_instantiate(id, scene)
+		elif status == ResourceLoader.THREAD_LOAD_FAILED or status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			push_error("could not load area " + id)
+			_loading.erase(id)
+
+func _instantiate(id: String, scene: PackedScene) -> void:
+	if loaded.has(id) or scene == null:
+		return
+	var area := scene.instantiate() as VillageArea
+	area.area_id = id
+	$Areas.add_child(area)
+	loaded[id] = area
+
+func unload(id: String) -> void:
+	var area: VillageArea = loaded.get(id)
+	loaded.erase(id)
+	if is_instance_valid(area):
+		area.save_state()
+		area.queue_free()
+
+## Load the areas around `pos` right now (respawning at a checkpoint far away).
+func ensure_at(pos: Vector3) -> void:
+	var id := WorldMap.area_at(pos)
+	for n in needed_for(id):
+		if not loaded.has(n):
+			_instantiate(n, load(WorldMap.AREAS[n].scene))
+	if id != "":
+		_enter(id)
+
+## Save every loaded area (before a save game, leaving to the menu).
+func save_all() -> void:
+	for id in loaded:
+		loaded[id].save_state()
