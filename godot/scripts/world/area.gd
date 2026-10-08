@@ -14,7 +14,7 @@ func _enter_tree() -> void:
 	var terrain := get_tree().get_first_node_in_group("terrain")
 	if terrain == null:
 		return
-	for group in ["Zones", "Props", "Cats", "Lights"]:
+	for group in ["Decor", "Zones", "Props", "Cats", "Lights"]:
 		var g := get_node_or_null(group)
 		if g == null:
 			continue

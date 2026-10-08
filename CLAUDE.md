@@ -35,6 +35,7 @@ Owner: Albert (RMIT, Hanoi). He likes short answers, small tables, steps one at 
 | 2026-10-07 | **One connected world**: every map joins a known map at its start or end, the player can walk back any time (area streaming). **Weather** (clear, rain, storm with lightning/thunder) and **Blood Moon** nights (harder: no sleeping cats, faster cats, Ông Mèo's gaze). Requirements §3, §7 |
 | 2026-10-07 | Difficulty **Easy / Medium / Hard / Hell** scales cats, ghosts, traps, checkpoints, HUD. **`docs/GAME_REQUIREMENTS.md` is the single source of truth** for the rebuild; milestones M1–M6 in §14 |
 | 2026-10-08 | Village ghosts (Hồn làng) are **canon** (kept). Fonts: **OFL is OK** (Be Vietnam Pro, Cormorant Garamond; licence files shipped) |
+| 2026-10-08 | Ch2 altar climb redesigned: no planted plank/broom; real Tết furniture chain (rice sack → sập → blankets → tủ chè → bánh chưng → altar), cloth and beam alternatives; lacquer is slippery. Requirements §9.1, built in M5 |
 
 ## Status
 Prototype done: old Chapter 2 house/yard with physics, broom ramp, 3 cats (`docs/CHAPTER2_LEVEL.md`) — kept as reference.

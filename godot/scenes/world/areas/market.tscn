@@ -420,6 +420,8 @@ area_id = "market"
 
 [node name="Static" type="Node3D" parent="."]
 
+[node name="Decor" type="Node3D" parent="."]
+
 [node name="Zones" type="Node3D" parent="."]
 
 [node name="Props" type="Node3D" parent="."]

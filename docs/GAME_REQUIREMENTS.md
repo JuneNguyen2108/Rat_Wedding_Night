@@ -170,10 +170,24 @@ lives here (foreshadowing).
 | 2a | **Kitchen house** | Warm stove light; a cat sleeps by the fire. Quiet mats, climb the shelf, back-door gap. Crumbs. Note 1 | Light + sleeper |
 | 2b | **Veranda** | Tile ramp, crouch under the main door. Faster but visible to the yard cats | Risk vs speed |
 | ◆ | Checkpoint in the main house | | |
-| 3 | **Main house** | Bedroom + storeroom side routes (Note 2, traps), altar hall in the middle. Low route (plank → tea table → broom → altar) or high route (pillar → rafters → drop onto the altar cloth) | Climbing, routes |
+| 3 | **Main house** | Bedroom + storeroom side routes (Note 2, traps), altar hall in the middle. The altar and its cabinet are **lacquered (sơn mài): too slippery to climb**, so the mouse has to find a way up using what a real family keeps in the altar room at Tết (see §9.1) | Climbing, routes |
 | 4 | **Altar** | The chicken is too heavy to carry: push it off. Drag the straw mat under first → quiet; bare tiles → loud thud wakes the house cat — or wait for a **thunder clap**. ◆ checkpoint. Note 3 behind the portrait | Physics + noise + weather |
 | 5 | **Escape** (storm) | Drag the chicken (slow, no climbing). The main door gap is too narrow with it → out through the kitchen or the storeroom drain to the back garden. Lightning can expose you; thunder covers dragging. Home via the yard drain or the garden fence hole | Everything combined |
 | End | Cut-scene | A red thread tied round the chicken's leg — "the first tribute" | |
+
+### 9.1 Reaching the altar (redesigned 2026-10-08, Albert: "jump from lower objects to higher ones, nothing placed just for the mouse")
+
+Rules used: the mouse hops **12 cm** up, climbs only **rough** surfaces (raw wood, cloth, sacking, straw, rope), and lacquered
+or glazed things are too slippery. Every step is an object that belongs in a Vietnamese altar room during Tết.
+
+| Route | Steps (height of each top) | Why it is believable | Difficulty |
+|---|---|---|---|
+| **A · The Tết table (main)** | Floor → **rice sack** leaning on the sập (climb sacking, 0.50 m) → **sập gụ** platform (hop, 0.52 m) → **folded blankets and pillows** on the sập (climb cloth, 0.72 m) → hop across a 10 cm gap onto the **tủ chè** cabinet top (0.80 m; its top is raw wood, its sides lacquered) → **stack of bánh chưng** tied with bamboo string on the cabinet (climb the string, 1.05 m) → hop onto the **altar top** (1.10 m) | The sập, tủ chè and bánh chưng stack are standard Tết furniture and offerings in front of / beside the altar | Medium: 6 steps, one gap jump |
+| **B · The altar cloth (short cut)** | Floor → a **fallen incense box** (8 cm) → hop up to the **hem of the embroidered altar cloth (y môn)** hanging 18 cm above the floor → climb the cloth (1.10 m) | The cloth hangs from the altar top; you only notice the hem is reachable if you look | Quick but the climb is long: needs full stamina; in the candle light |
+| **C · The roof beam (hard)** | Climb the **raw wooden house pillar** next to the altar (2.6 m) → walk the **cross beam** → slide down the **cord of the hanging lantern** over the altar → drop 25 cm onto the altar | Pillars, beams and lanterns are part of every old house | Hard: most stamina, a cat below can see you on the beam |
+| Coming down with the chicken | The chicken is too heavy to carry: **push it off** the altar. First drag the straw mat (or a sập cushion) underneath for a quiet landing, or wait for a thunder clap. The mouse goes down route A or B backwards | | |
+
+The old prototype's plank and broom ramps are removed in the rebuilt Chapter 2 (M5).
 
 ## 10. Menus, save, settings
 

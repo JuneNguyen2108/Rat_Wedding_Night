@@ -38,13 +38,16 @@ def ground(name, x0, z0, x1, z1, mat):
 
 # ====================================================================== areas
 HAMLET = [
-    # the banyan: trunk + big roots radiating (climbable bark); the rat hamlet lives between them
-    ("box", "banyan_trunk_bark", (2.4, 6.0, 2.4), (0.0, 3.0, 2.0), "bark_willow"),
-    ("box", "banyan_root_bark_a", (4.0, 0.35, 0.4), (-2.6, 0.17, 2.6), "bark_willow"),
-    ("box", "banyan_root_bark_b", (0.45, 0.3, 3.6), (1.4, 0.15, 5.0), "bark_willow"),
-    ("box", "banyan_root_bark_c", (3.2, 0.25, 0.4), (2.9, 0.12, 1.2), "bark_willow"),
-    ("box", "banyan_root_bark_d", (0.4, 0.4, 3.0), (-1.2, 0.2, -1.2), "bark_willow"),
-    ("box", "banyan_root_bark_e", (0.35, 0.2, 2.6), (0.9, 0.1, -1.6), "bark_willow"),
+    # the banyan (village_art.py): trunk, buttress roots and aerial roots are climbable bark; rat houses between roots
+    ("glb", "assets/models/banyan.glb", (0.0, 0.0, 2.0), 0, 1.0),
+    *[("glb", f"assets/models/{m}.glb", (x, 0.0, z), yaw, 1.0, True) for m, x, z, yaw in [
+        ("rat_house", -2.2, 4.6, 30), ("rat_house", 2.6, 4.0, -40), ("rat_house", -3.1, 0.8, 80),
+        ("rat_house", 3.3, 0.4, -90), ("rat_house_big", -1.4, 5.6, 10), ("rat_house_big", 1.9, -1.6, 180),
+        ("rat_house", -2.6, -1.2, 130), ("rat_house", 0.6, 6.4, -10)]],
+    ("glb", "assets/models/lantern_string.glb", (-2.3, 0.62, 4.7), -20, 1.0),
+    ("glb", "assets/models/lantern_string.glb", (2.5, 0.6, 4.1), 130, 1.0),
+    ("glb", "assets/models/lantern_string.glb", (-3.0, 0.7, 0.9), 95, 1.0),
+    ("glb", "assets/models/root_bridge.glb", (2.6, 0.3, 0.3), 90, 1.0),
     # hamlet edge: bamboo hedges (solid) and the old village wall to the north with a root tunnel under it
     wall("hedge_bamboo_w", -12, -6, -12, 12, 2.5, "bamboo_wall"),
     wall("hedge_bamboo_e", 12, -6, 12, 12, 2.5, "bamboo_wall"),
@@ -53,8 +56,10 @@ HAMLET = [
     wall("wall_brick_n_b", 0.06, -6, 12, -6, 1.6, "mossy_brick", 0.4),
     ("box", "tunnel_roof_bark", (0.12, 1.5, 0.4), (0.0, 0.85, -6.0), "bark_willow"),     # 10 cm high root tunnel
     ("checkpoint", "cp_hamlet", (0.6, 0.1, 6.0), (1.2, 0.2, 1.2), {"id": '"hamlet_start"', "kind": '"chapter_start"'}),
-    ("light", "lantern_hamlet_a", (-1.8, 1.4, 4.6), (1.0, 0.45, 0.18), 1.6, 4.0),
-    ("light", "lantern_hamlet_b", (2.4, 1.6, -0.4), (1.0, 0.45, 0.18), 1.4, 4.0),
+    ("light", "lantern_hamlet_a", (-2.2, 0.5, 4.7), (1.0, 0.4, 0.15), 1.2, 2.5),
+    ("light", "lantern_hamlet_b", (2.5, 0.5, 4.0), (1.0, 0.4, 0.15), 1.2, 2.5),
+    ("light", "lantern_hamlet_c", (-3.0, 0.55, 0.9), (1.0, 0.4, 0.15), 1.0, 2.2),
+    ("light", "window_glow_a", (1.9, 0.18, -1.2), (1.0, 0.6, 0.3), 0.6, 1.2),
     ("food", "crumbs_hamlet", (-3.0, 0.02, 4.0), (0.06, 0.04, 0.06), {"id": '"hamlet_1"'}),
 ]
 
@@ -153,6 +158,7 @@ def area_scene(area_id, pieces):
     s = Scene()
     s.node(area_id, "Node3D", None, {"script": f'ExtResource("{s.script("scripts/world/area.gd")}")', "area_id": f'"{area_id}"'})
     s.node("Static", "Node3D", ".")
+    s.node("Decor", "Node3D", ".")
     s.node("Zones", "Node3D", ".")
     s.node("Props", "Node3D", ".")
     s.node("Cats", "Node3D", ".")
@@ -172,10 +178,11 @@ def area_scene(area_id, pieces):
             s.node("Shape", "CollisionShape3D", f"Static/{name}", {"shape": f'SubResource("S{n}")'})
             s.node("Mesh", "MeshInstance3D", f"Static/{name}", {"mesh": f'SubResource("M{n}")'})
         elif kind == "glb":
-            _, path, pos, yaw, sc = p
+            _, path, pos, yaw, sc = p[:5]
+            on_ground = len(p) > 5 and p[5]
             s.pack(path)
-            s.node(f"Model{n}", None, "Static", {"position": fmt(pos), "rotation": fmt((0, math.radians(yaw), 0)),
-                                                 "scale": fmt((sc, sc, sc))}, instance=path)
+            s.node(f"Model{n}", None, "Decor" if on_ground else "Static",
+                   {"position": fmt(pos), "rotation": fmt((0, math.radians(yaw), 0)), "scale": fmt((sc, sc, sc))}, instance=path)
         elif kind in ZONE_SCRIPTS:
             _, name, pos, size, extra = p
             s.sub("BoxShape3D", f"S{n}", {"size": fmt(size)})
