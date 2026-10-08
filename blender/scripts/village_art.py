@@ -209,21 +209,21 @@ def build_bamboo_clump(seed=1, culms=14, height=8.0):
             res = bmesh.ops.create_cone(bm, cap_ends=True, segments=6, radius1=r, radius2=r, depth=0.025,
                                         matrix=Matrix.Translation(pts[i]))
             set_mat({f for v in res["verts"] for f in v.link_faces}, 1)
-        for i in range(4, 10):                                    # leaf sprays on the upper half
+        for i in range(3, 10):                                    # leaf sprays on the upper part
             p = pts[i]
-            for k in range(rnd.randint(4, 7)):
+            for k in range(rnd.randint(9, 14)):
                 a = rnd.uniform(0, math.tau)
                 d = Vector((math.cos(a), math.sin(a), rnd.uniform(-0.6, -0.1))).normalized()
                 q = p + d * rnd.uniform(0.05, 0.3)
-                side = d.cross(Vector((0, 0, 1))).normalized() * 0.012
-                tip = q + d * rnd.uniform(0.14, 0.22) + Vector((0, 0, -0.04))
+                side = d.cross(Vector((0, 0, 1))).normalized() * 0.018
+                tip = q + d * rnd.uniform(0.18, 0.3) + Vector((0, 0, -0.06))
                 v = [bm.verts.new(x) for x in (q - side, q + side, tip)]
                 set_mat([bm.faces.new(v)], 2)
     return mesh_object(f"bamboo_clump_{seed}", bm, [culm, node, leaf]), []
 
 
 def build_village_gate():
-    """Cổng làng: two brick pillars, a tiled roof over a 3 m opening, plank doors (shut, 5 cm gap underneath: the
+    """Cổng làng: two brick pillars, a tiled roof over a 3 m opening, plank doors (shut, 4.5 cm gap underneath: the
     mouse crawls under). Origin = centre of the opening on the ground; the wall runs along X."""
     brick, wood, roof = cc0_mat("mossy_brick"), cc0_mat("dark_wooden_planks"), cc0_mat("clay_roof_tiles_02")
     red = mat("plaque_red", (0.3, 0.02, 0.015), rough=0.4)
@@ -242,8 +242,8 @@ def build_village_gate():
     m.box((6.2, 0.2, 0.18), (0, 0, 4.42), roof, 0.02)                          # ridge
     for sx in (-1, 1):
         m.beam((sx * 3.0, 0, 4.45), (sx * 3.35, 0, 4.85), 0.16, 0.16, roof, 0.02)  # upswept ends
-        m.box((1.5, 0.1, 2.6), (sx * 0.77, 0, 0.05), wood, 0.004)              # door leaves (5 cm gap below)
-        cols.append(col_box(f"gate_door_wood_{sx}", (1.5, 0.12, 2.6), (sx * 0.77, 0, 0.05)))
+        m.box((1.52, 0.1, 2.6), (sx * 0.755, 0, 0.045), wood, 0.004)           # door leaves meet in the middle (no slit);
+        cols.append(col_box(f"gate_door_wood_{sx}", (1.52, 0.12, 2.6), (sx * 0.755, 0, 0.045)))   # 4.5 cm gap below
         m.box((0.04, 0.12, 0.04), (sx * 0.15, -0.06, 1.3), gold, 0.002)        # door rings
     cols.append(col_box("gate_lintel_brick", (3.2, 0.6, 0.5), (0, 0, 3.1)))
     return m.build(), cols
@@ -356,8 +356,9 @@ def build_dinh():
         bmh.faces.new((v[0], v[2], v[3]) if sx > 0 else (v[0], v[3], v[2]))
         bmh.faces.new((v[1], v[3], v[2]) if sx > 0 else (v[1], v[2], v[3]))
         m._finish_part(before, roof, 0)
-        for sy in (-1, 1):                                                       # upswept corners (đầu đao)
-            m.beam((x0 + sx * 2.1, sy * 4.4, eave - 0.05), (x0 + sx * 2.9, sy * 5.2, eave + 0.9), 0.22, 0.22, roof, 0.03)
+        for sy in (-1, 1):                                                       # upswept corners (đầu đao) at the eave corners
+            m.beam((x0, sy * 4.6, eave + 0.05), (x0 + sx * 0.9, sy * 5.5, eave + 1.0), 0.24, 0.24, roof, 0.03)
+            m.beam((x0, sy * 4.6, eave + 0.05), (x0 + sx * 1.6, sy * 2.3, ridge_z - 1.5), 0.2, 0.2, roof, 0.02)   # hip ridge
     m.box((16.4, 0.4, 0.4), (0, 0, ridge_z - 0.1), roof, 0.03)                    # ridge
     for sx in (-1, 1):
         m.beam((sx * 8.1, 0, ridge_z), (sx * 8.7, 0, ridge_z + 1.0), 0.3, 0.3, roof, 0.05)   # dragon ends

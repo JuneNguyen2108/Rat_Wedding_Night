@@ -5,63 +5,66 @@
 [ext_resource type="PackedScene" path="res://assets/models/rat_house_big.glb" id="3_rat_house_big"]
 [ext_resource type="PackedScene" path="res://assets/models/lantern_string.glb" id="4_lantern_string"]
 [ext_resource type="PackedScene" path="res://assets/models/root_bridge.glb" id="5_root_bridge"]
+[ext_resource type="PackedScene" path="res://assets/models/bamboo_clump_1.glb" id="6_bamboo_clump_1"]
+[ext_resource type="PackedScene" path="res://assets/models/bamboo_clump_2.glb" id="7_bamboo_clump_2"]
+[ext_resource type="PackedScene" path="res://assets/models/bamboo_clump_3.glb" id="8_bamboo_clump_3"]
 [ext_resource type="Script" path="res://scripts/world/area.gd" id="s1"]
 [ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="s2"]
 [ext_resource type="Script" path="res://scripts/world/food.gd" id="s3"]
 [ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s4"]
-[ext_resource type="Texture2D" path="res://assets/cc0/materials/bamboo_wall.tres" id="t1"]
-[ext_resource type="Texture2D" path="res://assets/cc0/materials/mossy_brick.tres" id="t2"]
-[ext_resource type="Texture2D" path="res://assets/cc0/materials/bark_willow.tres" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/cc0/materials/bamboo_wall_tri.tres" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/cc0/materials/mossy_brick_tri.tres" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/cc0/materials/bark_willow_tri.tres" id="t3"]
 
 [sub_resource type="BoxShape3D" id="S14"]
-size = Vector3(0.3, 2.5, 18)
+size = Vector3(0.6, 3, 17.5)
 
 [sub_resource type="BoxMesh" id="M14"]
-size = Vector3(0.3, 2.5, 18)
+size = Vector3(0.6, 3, 17.5)
 material = ExtResource("t1")
 
-[sub_resource type="BoxShape3D" id="S15"]
-size = Vector3(0.3, 2.5, 18)
+[sub_resource type="BoxShape3D" id="S25"]
+size = Vector3(0.6, 3, 17.5)
 
-[sub_resource type="BoxMesh" id="M15"]
-size = Vector3(0.3, 2.5, 18)
+[sub_resource type="BoxMesh" id="M25"]
+size = Vector3(0.6, 3, 17.5)
 material = ExtResource("t1")
 
-[sub_resource type="BoxShape3D" id="S16"]
-size = Vector3(24, 2.5, 0.3)
+[sub_resource type="BoxShape3D" id="S36"]
+size = Vector3(24, 3, 0.6)
 
-[sub_resource type="BoxMesh" id="M16"]
-size = Vector3(24, 2.5, 0.3)
+[sub_resource type="BoxMesh" id="M36"]
+size = Vector3(24, 3, 0.6)
 material = ExtResource("t1")
 
-[sub_resource type="BoxShape3D" id="S17"]
+[sub_resource type="BoxShape3D" id="S51"]
 size = Vector3(11.94, 1.6, 0.4)
 
-[sub_resource type="BoxMesh" id="M17"]
+[sub_resource type="BoxMesh" id="M51"]
 size = Vector3(11.94, 1.6, 0.4)
 material = ExtResource("t2")
 
-[sub_resource type="BoxShape3D" id="S18"]
+[sub_resource type="BoxShape3D" id="S52"]
 size = Vector3(11.94, 1.6, 0.4)
 
-[sub_resource type="BoxMesh" id="M18"]
+[sub_resource type="BoxMesh" id="M52"]
 size = Vector3(11.94, 1.6, 0.4)
 material = ExtResource("t2")
 
-[sub_resource type="BoxShape3D" id="S19"]
+[sub_resource type="BoxShape3D" id="S53"]
 size = Vector3(0.12, 1.5, 0.4)
 
-[sub_resource type="BoxMesh" id="M19"]
+[sub_resource type="BoxMesh" id="M53"]
 size = Vector3(0.12, 1.5, 0.4)
 material = ExtResource("t3")
 
-[sub_resource type="BoxShape3D" id="S20"]
+[sub_resource type="BoxShape3D" id="S54"]
 size = Vector3(1.2, 0.2, 1.2)
 
-[sub_resource type="BoxShape3D" id="S25"]
+[sub_resource type="BoxShape3D" id="S59"]
 size = Vector3(0.06, 0.04, 0.06)
 
-[sub_resource type="SphereMesh" id="Rice25"]
+[sub_resource type="SphereMesh" id="Rice59"]
 radius = 0.004
 height = 0.006
 
@@ -147,58 +150,219 @@ rotation = Vector3(0, 1.5708, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="hedge_bamboo_w" type="StaticBody3D" parent="Static"]
-position = Vector3(-12, 1.25, 3)
+position = Vector3(-12, 1.5, 3.25)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/hedge_bamboo_w"]
 shape = SubResource("S14")
 
-[node name="Mesh" type="MeshInstance3D" parent="Static/hedge_bamboo_w"]
-mesh = SubResource("M14")
+[node name="Model15" parent="Decor" instance=ExtResource("6_bamboo_clump_1")]
+position = Vector3(-11.9171, 0, -4.5694)
+rotation = Vector3(0, 5.2101, 0)
+scale = Vector3(0.7935, 0.7935, 0.7935)
+
+[node name="Model16" parent="Decor" instance=ExtResource("7_bamboo_clump_2")]
+position = Vector3(-11.8936, 0, -2.8587)
+rotation = Vector3(0, 4.8753, 0)
+scale = Vector3(0.9018, 0.9018, 0.9018)
+
+[node name="Model17" parent="Decor" instance=ExtResource("8_bamboo_clump_3")]
+position = Vector3(-11.941, 0, -1.1235)
+rotation = Vector3(0, 2.3206, 0)
+scale = Vector3(0.8447, 0.8447, 0.8447)
+
+[node name="Model18" parent="Decor" instance=ExtResource("6_bamboo_clump_1")]
+position = Vector3(-12.1867, 0, 0.4966)
+rotation = Vector3(0, 0.9516, 0)
+scale = Vector3(0.8013, 0.8013, 0.8013)
+
+[node name="Model19" parent="Decor" instance=ExtResource("7_bamboo_clump_2")]
+position = Vector3(-11.9547, 0, 2.3331)
+rotation = Vector3(0, 5.8101, 0)
+scale = Vector3(0.8057, 0.8057, 0.8057)
+
+[node name="Model20" parent="Decor" instance=ExtResource("8_bamboo_clump_3")]
+position = Vector3(-12.1301, 0, 4.3204)
+rotation = Vector3(0, 3.2363, 0)
+scale = Vector3(0.9789, 0.9789, 0.9789)
+
+[node name="Model21" parent="Decor" instance=ExtResource("6_bamboo_clump_1")]
+position = Vector3(-11.9607, 0, 6.021)
+rotation = Vector3(0, 5.0049, 0)
+scale = Vector3(0.8117, 0.8117, 0.8117)
+
+[node name="Model22" parent="Decor" instance=ExtResource("7_bamboo_clump_2")]
+position = Vector3(-12.1838, 0, 7.8055)
+rotation = Vector3(0, 4.8292, 0)
+scale = Vector3(0.9247, 0.9247, 0.9247)
+
+[node name="Model23" parent="Decor" instance=ExtResource("8_bamboo_clump_3")]
+position = Vector3(-12.1014, 0, 9.3225)
+rotation = Vector3(0, 4.9122, 0)
+scale = Vector3(0.9794, 0.9794, 0.9794)
+
+[node name="Model24" parent="Decor" instance=ExtResource("6_bamboo_clump_1")]
+position = Vector3(-11.9126, 0, 11.2643)
+rotation = Vector3(0, 1.8245, 0)
+scale = Vector3(0.9337, 0.9337, 0.9337)
 
 [node name="hedge_bamboo_e" type="StaticBody3D" parent="Static"]
-position = Vector3(12, 1.25, 3)
+position = Vector3(12, 1.5, 3.25)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/hedge_bamboo_e"]
-shape = SubResource("S15")
+shape = SubResource("S25")
 
-[node name="Mesh" type="MeshInstance3D" parent="Static/hedge_bamboo_e"]
-mesh = SubResource("M15")
+[node name="Model26" parent="Decor" instance=ExtResource("7_bamboo_clump_2")]
+position = Vector3(11.8142, 0, -4.5887)
+rotation = Vector3(0, 5.2574, 0)
+scale = Vector3(0.7613, 0.7613, 0.7613)
+
+[node name="Model27" parent="Decor" instance=ExtResource("8_bamboo_clump_3")]
+position = Vector3(11.9303, 0, -3.0496)
+rotation = Vector3(0, 2.3149, 0)
+scale = Vector3(0.9304, 0.9304, 0.9304)
+
+[node name="Model28" parent="Decor" instance=ExtResource("6_bamboo_clump_1")]
+position = Vector3(12.1333, 0, -1.101)
+rotation = Vector3(0, 1.9799, 0)
+scale = Vector3(0.8956, 0.8956, 0.8956)
+
+[node name="Model29" parent="Decor" instance=ExtResource("7_bamboo_clump_2")]
+position = Vector3(12.1469, 0, 0.7715)
+rotation = Vector3(0, 2.2837, 0)
+scale = Vector3(0.784, 0.784, 0.784)
+
+[node name="Model30" parent="Decor" instance=ExtResource("8_bamboo_clump_3")]
+position = Vector3(12.0746, 0, 2.2212)
+rotation = Vector3(0, 5.7152, 0)
+scale = Vector3(0.9563, 0.9563, 0.9563)
+
+[node name="Model31" parent="Decor" instance=ExtResource("6_bamboo_clump_1")]
+position = Vector3(11.9495, 0, 4.1728)
+rotation = Vector3(0, 0.5418, 0)
+scale = Vector3(0.9079, 0.9079, 0.9079)
+
+[node name="Model32" parent="Decor" instance=ExtResource("7_bamboo_clump_2")]
+position = Vector3(12.0229, 0, 5.8772)
+rotation = Vector3(0, 4.5801, 0)
+scale = Vector3(0.8304, 0.8304, 0.8304)
+
+[node name="Model33" parent="Decor" instance=ExtResource("8_bamboo_clump_3")]
+position = Vector3(12.1224, 0, 7.6177)
+rotation = Vector3(0, 0.373, 0)
+scale = Vector3(0.7918, 0.7918, 0.7918)
+
+[node name="Model34" parent="Decor" instance=ExtResource("6_bamboo_clump_1")]
+position = Vector3(11.8412, 0, 9.3276)
+rotation = Vector3(0, 3.4727, 0)
+scale = Vector3(0.894, 0.894, 0.894)
+
+[node name="Model35" parent="Decor" instance=ExtResource("7_bamboo_clump_2")]
+position = Vector3(11.8953, 0, 11.1949)
+rotation = Vector3(0, 6.1799, 0)
+scale = Vector3(0.9319, 0.9319, 0.9319)
 
 [node name="hedge_bamboo_s" type="StaticBody3D" parent="Static"]
-position = Vector3(0, 1.25, 12)
+position = Vector3(0, 1.5, 12)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/hedge_bamboo_s"]
-shape = SubResource("S16")
+shape = SubResource("S36")
 
-[node name="Mesh" type="MeshInstance3D" parent="Static/hedge_bamboo_s"]
-mesh = SubResource("M16")
+[node name="Model37" parent="Decor" instance=ExtResource("8_bamboo_clump_3")]
+position = Vector3(-11.1383, 0, 11.9395)
+rotation = Vector3(0, 6.2571, 0)
+scale = Vector3(0.7997, 0.7997, 0.7997)
+
+[node name="Model38" parent="Decor" instance=ExtResource("6_bamboo_clump_1")]
+position = Vector3(-9.2411, 0, 12.1618)
+rotation = Vector3(0, 1.5889, 0)
+scale = Vector3(0.9621, 0.9621, 0.9621)
+
+[node name="Model39" parent="Decor" instance=ExtResource("7_bamboo_clump_2")]
+position = Vector3(-7.5249, 0, 12.1595)
+rotation = Vector3(0, 4.8726, 0)
+scale = Vector3(0.9979, 0.9979, 0.9979)
+
+[node name="Model40" parent="Decor" instance=ExtResource("8_bamboo_clump_3")]
+position = Vector3(-6.081, 0, 12.054)
+rotation = Vector3(0, 2.3291, 0)
+scale = Vector3(0.959, 0.959, 0.959)
+
+[node name="Model41" parent="Decor" instance=ExtResource("6_bamboo_clump_1")]
+position = Vector3(-4.2996, 0, 12.1873)
+rotation = Vector3(0, 4.3997, 0)
+scale = Vector3(0.9384, 0.9384, 0.9384)
+
+[node name="Model42" parent="Decor" instance=ExtResource("7_bamboo_clump_2")]
+position = Vector3(-2.6313, 0, 11.8879)
+rotation = Vector3(0, 5.0068, 0)
+scale = Vector3(0.9761, 0.9761, 0.9761)
+
+[node name="Model43" parent="Decor" instance=ExtResource("8_bamboo_clump_3")]
+position = Vector3(-0.7354, 0, 12.1199)
+rotation = Vector3(0, 0.3871, 0)
+scale = Vector3(0.9675, 0.9675, 0.9675)
+
+[node name="Model44" parent="Decor" instance=ExtResource("6_bamboo_clump_1")]
+position = Vector3(0.9717, 0, 12.1719)
+rotation = Vector3(0, 5.4845, 0)
+scale = Vector3(0.7629, 0.7629, 0.7629)
+
+[node name="Model45" parent="Decor" instance=ExtResource("7_bamboo_clump_2")]
+position = Vector3(2.7408, 0, 11.9129)
+rotation = Vector3(0, 4.403, 0)
+scale = Vector3(0.9046, 0.9046, 0.9046)
+
+[node name="Model46" parent="Decor" instance=ExtResource("8_bamboo_clump_3")]
+position = Vector3(4.1291, 0, 11.993)
+rotation = Vector3(0, 3.9693, 0)
+scale = Vector3(0.9473, 0.9473, 0.9473)
+
+[node name="Model47" parent="Decor" instance=ExtResource("6_bamboo_clump_1")]
+position = Vector3(6.1391, 0, 11.9652)
+rotation = Vector3(0, 2.5407, 0)
+scale = Vector3(0.827, 0.827, 0.827)
+
+[node name="Model48" parent="Decor" instance=ExtResource("7_bamboo_clump_2")]
+position = Vector3(7.6153, 0, 12.1691)
+rotation = Vector3(0, 0.4614, 0)
+scale = Vector3(0.8543, 0.8543, 0.8543)
+
+[node name="Model49" parent="Decor" instance=ExtResource("8_bamboo_clump_3")]
+position = Vector3(9.6162, 0, 11.9151)
+rotation = Vector3(0, 0.1015, 0)
+scale = Vector3(0.8576, 0.8576, 0.8576)
+
+[node name="Model50" parent="Decor" instance=ExtResource("6_bamboo_clump_1")]
+position = Vector3(11.0779, 0, 11.8774)
+rotation = Vector3(0, 0.4375, 0)
+scale = Vector3(0.8807, 0.8807, 0.8807)
 
 [node name="wall_brick_n_a" type="StaticBody3D" parent="Static"]
 position = Vector3(-6.03, 0.8, -6)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/wall_brick_n_a"]
-shape = SubResource("S17")
+shape = SubResource("S51")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/wall_brick_n_a"]
-mesh = SubResource("M17")
+mesh = SubResource("M51")
 
 [node name="wall_brick_n_b" type="StaticBody3D" parent="Static"]
 position = Vector3(6.03, 0.8, -6)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/wall_brick_n_b"]
-shape = SubResource("S18")
+shape = SubResource("S52")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/wall_brick_n_b"]
-mesh = SubResource("M18")
+mesh = SubResource("M52")
 
 [node name="tunnel_roof_bark" type="StaticBody3D" parent="Static"]
 position = Vector3(0, 0.85, -6)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/tunnel_roof_bark"]
-shape = SubResource("S19")
+shape = SubResource("S53")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/tunnel_roof_bark"]
-mesh = SubResource("M19")
+mesh = SubResource("M53")
 
 [node name="cp_hamlet" type="Area3D" parent="Zones"]
 script = ExtResource("s2")
@@ -207,7 +371,7 @@ id = "hamlet_start"
 kind = "chapter_start"
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/cp_hamlet"]
-shape = SubResource("S20")
+shape = SubResource("S54")
 
 [node name="lantern_hamlet_a" type="OmniLight3D" parent="Lights"]
 position = Vector3(-2.2, 0.5, 4.7)
@@ -243,19 +407,19 @@ position = Vector3(-3, 0.02, 4)
 id = "hamlet_1"
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/crumbs_hamlet"]
-shape = SubResource("S25")
+shape = SubResource("S59")
 
 [node name="Rice0" type="MeshInstance3D" parent="Zones/crumbs_hamlet"]
 position = Vector3(0, 0, 0)
-mesh = SubResource("Rice25")
+mesh = SubResource("Rice59")
 
 [node name="Rice1" type="MeshInstance3D" parent="Zones/crumbs_hamlet"]
 position = Vector3(0.012, 0, 0.008)
-mesh = SubResource("Rice25")
+mesh = SubResource("Rice59")
 
 [node name="Rice2" type="MeshInstance3D" parent="Zones/crumbs_hamlet"]
 position = Vector3(-0.01, 0, 0.01)
-mesh = SubResource("Rice25")
+mesh = SubResource("Rice59")
 
 [node name="Nav" type="NavigationRegion3D" parent="."]
 script = ExtResource("s4")

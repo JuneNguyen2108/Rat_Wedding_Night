@@ -1,0 +1,17 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cc0/textures/clay_roof_tiles_02/clay_roof_tiles_02_diff_2k.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/cc0/textures/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_2k.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/cc0/textures/clay_roof_tiles_02/clay_roof_tiles_02_arm_2k.jpg" id="3"]
+
+[resource]
+uv1_triplanar = true
+uv1_world_triplanar = true
+resource_name = "clay_roof_tiles_02"
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+orm_texture = ExtResource("3")
+texture_filter = 5
+uv1_scale = Vector3(0.6667, 0.6667, 1)
+metadata/tile_metres = 1.5

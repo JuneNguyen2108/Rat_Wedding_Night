@@ -15,6 +15,7 @@ Everything is in VILLAGE coordinates (Godot: x east, y up, z south; metres). Are
 """
 import math
 import os
+import random
 
 from make_scenes import Scene, fmt
 
@@ -37,6 +38,28 @@ def ground(name, x0, z0, x1, z1, mat):
 
 
 # ====================================================================== areas
+def hedge(name, x0, z0, x1, z1, h=3.0, seed=0):
+    """A bamboo hedge: an invisible solid wall with bamboo clumps planted along it every ~1.7 m."""
+    rnd = random.Random(hash(name) & 0xffff)
+    pieces = [wall(name, x0, z0, x1, z1, h, "bamboo_wall", 0.6) + (True,)]       # True = invisible collider
+    length = math.hypot(x1 - x0, z1 - z0)
+    n = max(1, int(length / 1.7))
+    for i in range(n):
+        t = (i + 0.5) / n
+        x, z = x0 + (x1 - x0) * t, z0 + (z1 - z0) * t
+        pieces.append(("glb", f"assets/models/bamboo_clump_{1 + (i + seed) % 3}.glb",
+                       (x + rnd.uniform(-0.2, 0.2), 0.0, z + rnd.uniform(-0.2, 0.2)), rnd.uniform(0, 360), rnd.uniform(0.75, 1.0), True))
+    return pieces
+
+
+def ruins(side, z_list, widths):
+    """Ruined house fronts along the west (x=-11.5, facing east) or east (x=11.5, facing west) side of the square."""
+    out = []
+    for z, w in zip(z_list, widths):
+        out.append(("glb", f"assets/models/house_ruin_{1 if w < 7 else 2}.glb", (side * 11.4, 0.0, z), -90 * side, 1.0))
+    return out
+
+
 HAMLET = [
     # the banyan (village_art.py): trunk, buttress roots and aerial roots are climbable bark; rat houses between roots
     ("glb", "assets/models/banyan.glb", (0.0, 0.0, 2.0), 0, 1.0),
@@ -48,10 +71,10 @@ HAMLET = [
     ("glb", "assets/models/lantern_string.glb", (2.5, 0.6, 4.1), 130, 1.0),
     ("glb", "assets/models/lantern_string.glb", (-3.0, 0.7, 0.9), 95, 1.0),
     ("glb", "assets/models/root_bridge.glb", (2.6, 0.3, 0.3), 90, 1.0),
-    # hamlet edge: bamboo hedges (solid) and the old village wall to the north with a root tunnel under it
-    wall("hedge_bamboo_w", -12, -6, -12, 12, 2.5, "bamboo_wall"),
-    wall("hedge_bamboo_e", 12, -6, 12, 12, 2.5, "bamboo_wall"),
-    wall("hedge_bamboo_s", -12, 12, 12, 12, 2.5, "bamboo_wall"),
+    # hamlet edge: bamboo on three sides, the old village wall to the north with a root tunnel under it
+    *hedge("hedge_bamboo_w", -12, -5.5, -12, 12, seed=0),
+    *hedge("hedge_bamboo_e", 12, -5.5, 12, 12, seed=1),
+    *hedge("hedge_bamboo_s", -12, 12, 12, 12, seed=2),
     wall("wall_brick_n_a", -12, -6, -0.06, -6, 1.6, "mossy_brick", 0.4),
     wall("wall_brick_n_b", 0.06, -6, 12, -6, 1.6, "mossy_brick", 0.4),
     ("box", "tunnel_roof_bark", (0.12, 1.5, 0.4), (0.0, 0.85, -6.0), "bark_willow"),     # 10 cm high root tunnel
@@ -65,9 +88,9 @@ HAMLET = [
 
 WELL_SQUARE = [
     ("glb", "assets/models/well.glb", (2.0, 0.0, -18.0), 0, 1.0),
-    ("box", "cart_wood", (2.2, 0.6, 1.2), (-4.0, 0.3, -14.0), "weathered_planks"),            # overturned ox cart
-    ("box", "house_front_plaster_w", (0.5, 3.0, 18.0), (-11.5, 1.5, -19.0), "worn_mossy_plasterwall"),
-    ("box", "house_front_plaster_e", (0.5, 3.0, 18.0), (11.5, 1.5, -19.0), "worn_mossy_plasterwall"),
+    ("glb", "assets/models/ox_cart.glb", (-4.0, 0.0, -14.0), 20, 1.0),
+    *ruins(-1, [-10.0, -17.0, -25.5], [6.0, 7.5, 6.0]),
+    *ruins(1, [-9.5, -17.5, -25.0], [7.5, 6.0, 7.5]),
     # a fallen door resting on two bricks: 4.5 cm gap to crawl under (teaches crouch)
     ("box", "fallen_door_block_brick_a", (0.1, 0.045, 0.3), (-1.55, 0.0225, -22.0), "mossy_brick"),
     ("box", "fallen_door_block_brick_b", (0.1, 0.045, 0.3), (1.55, 0.0225, -22.0), "mossy_brick"),
@@ -78,24 +101,22 @@ WELL_SQUARE = [
     ("prop", "pebble_square", "pebble_b", (-0.5, 0.0, -17.0), 0, {"prop_mass": 0.04, "carryable": "true"}),
     # west: the wired-shut gate to the Lý alley (chapter 2)
     ("lock", "gate_ly_wood", (0.3, 2.0, 2.4), (-12.0, 1.0, -20.0), "weathered_planks", 2),
-    # north: the village gate (cổng làng) to the bamboo lane, 5 cm gap under the doors
-    wall("gate_wall_brick_w", -12, -32, -0.6, -32, 3.0, "mossy_brick", 0.5),
-    wall("gate_wall_brick_e", 2.6, -32, 12, -32, 3.0, "mossy_brick", 0.5),
-    ("box", "gate_door_wood", (3.2, 2.6, 0.12), (1.0, 0.05 + 1.3, -32.0), "dark_wooden_planks"),
+    # north: the village gate (cổng làng) to the bamboo lane, 5 cm gap under its doors
+    wall("gate_wall_brick_w", -12, -32, -1.4, -32, 2.6, "mossy_brick", 0.5),
+    wall("gate_wall_brick_e", 3.4, -32, 12, -32, 2.6, "mossy_brick", 0.5),
+    ("glb", "assets/models/village_gate.glb", (1.0, 0.0, -32.0), 0, 1.0),
     ("checkpoint", "cp_gate", (1.0, 0.1, -30.8), (3.0, 0.2, 0.4), {"id": '"village_gate"', "kind": '"area"'}),
     ("light", "lamp_square", (2.0, 0.9, -18.0), (1.0, 0.6, 0.25), 0.8, 2.5),
     ("note", "square", (3.2, 0.001, -18.6), 0.5),
 ]
 
 BAMBOO_LANE = [
-    wall("hedge_bamboo_lane_w", -0.2, -74, -0.2, -32.5, 3.0, "bamboo_wall", 0.6),
-    wall("hedge_bamboo_lane_e", 2.4, -74, 2.4, -32.5, 3.0, "bamboo_wall", 0.6),
-    ("box", "straw_pile_straw_a", (0.8, 0.35, 0.6), (0.6, 0.17, -41.0), "bamboo_wall"),
-    ("box", "cart_lane_wood", (0.9, 0.06, 0.7), (1.5, 0.33, -50.0), "weathered_planks"),      # cart bed to hide under
-    ("box", "cart_lane_wheel_wood_l", (0.06, 0.3, 0.6), (1.08, 0.15, -50.0), "dark_wooden_planks"),
-    ("box", "cart_lane_wheel_wood_r", (0.06, 0.3, 0.6), (1.92, 0.15, -50.0), "dark_wooden_planks"),
+    *hedge("hedge_bamboo_lane_w", -0.2, -74, -0.2, -32.6, seed=0),
+    *hedge("hedge_bamboo_lane_e", 2.6, -74, 2.6, -32.6, seed=2),
+    ("glb", "assets/models/straw_pile.glb", (0.7, 0.0, -41.0), 30, 0.8, True),
+    ("glb", "assets/models/hand_cart.glb", (1.2, 0.0, -50.0), 90, 0.75, True),
     ("hide", "hide_straw", (0.6, 0.06, -41.0), (0.9, 0.12, 0.7), {"needs_crouch": "false"}),
-    ("hide", "hide_cart", (1.5, 0.06, -50.0), (0.8, 0.12, 0.6), {}),
+    ("hide", "hide_cart", (1.2, 0.06, -50.0), (0.6, 0.12, 1.0), {}),
     ("hide", "hide_grass_lane_a", (0.5, 0.06, -58.0), (0.6, 0.12, 1.4), {}),
     ("hide", "hide_grass_lane_b", (1.8, 0.06, -65.0), (0.6, 0.12, 1.4), {}),
     # the ditch beyond the east hedge, and a fence to the rice field (chapter 3)
@@ -107,6 +128,7 @@ BAMBOO_LANE = [
     ("light", "incense_pole", (1.9, 1.2, -56.0), (1.0, 0.55, 0.25), 0.9, 3.0),
 ]
 
+STALLS = [(-3, -80), (1, -80), (5, -80), (-3, -88), (1, -88), (9, -84), (13, -84), (13, -90)]
 MARKET = [
     wall("market_wall_brick_w", -8, -96, -8, -74, 1.8, "mossy_brick"),
     wall("market_wall_brick_e_a", 18, -96, 18, -86.2, 1.8, "mossy_brick"),
@@ -114,14 +136,7 @@ MARKET = [
     ("lock", "back_alley_boards_wood", (0.3, 0.3, 0.6), (18.0, 0.15, -86.0), "weathered_planks", 2),
     wall("market_wall_brick_n_a", -8, -96, 4.0, -96, 1.8, "mossy_brick"),
     wall("market_wall_brick_n_b", 8.0, -96, 18, -96, 1.8, "mossy_brick"),
-    # rows of stalls: table tops 0.7 m high on legs (low route under, high route over the roofs)
-    *[("box", f"stall_table_wood_{i}", (2.4, 0.06, 1.0), (x, 0.72, z), "weathered_planks")
-      for i, (x, z) in enumerate([(-3, -80), (1, -80), (5, -80), (-3, -88), (1, -88), (9, -84), (13, -84), (13, -90)])],
-    *[("box", f"stall_roof_straw_{i}", (2.8, 0.08, 1.6), (x, 1.5, z), "bamboo_wall")
-      for i, (x, z) in enumerate([(-3, -80), (1, -80), (5, -80), (-3, -88), (1, -88), (9, -84), (13, -84), (13, -90)])],
-    *[("box", f"stall_post_wood_{i}_{k}", (0.08, 1.5, 0.08), (x + dx, 0.75, z + dz), "dark_wooden_planks")
-      for i, (x, z) in enumerate([(-3, -80), (1, -80), (5, -80), (-3, -88), (1, -88), (9, -84), (13, -84), (13, -90)])
-      for k, (dx, dz) in enumerate([(-1.1, -0.4), (1.1, -0.4), (-1.1, 0.4), (1.1, 0.4)])],
+    *[("glb", f"assets/models/market_stall_{1 + i % 2}.glb", (x, 0.0, z), 180 if i % 3 else 0, 1.0) for i, (x, z) in enumerate(STALLS)],
     ("box", "fallen_sign_wood", (3.0, 0.08, 0.6), (7.0, 0.3, -91.0), "dark_wooden_planks"),
     ("food", "crumbs_market_a", (1.0, 0.76, -80.0), (0.06, 0.04, 0.06), {"id": '"market_1"'}),
     ("food", "crumbs_market_b", (9.0, 0.02, -86.0), (0.06, 0.04, 0.06), {"id": '"market_2"'}),
@@ -132,20 +147,16 @@ MARKET = [
 ]
 
 DINH = [
-    ("box", "dinh_floor_stone", (20.0, 0.6, 9.0), (6.0, 0.3, -119.0), "mossy_rock"),
-    ("box", "dinh_hall_wood", (18.0, 4.0, 6.0), (6.0, 2.6, -120.5), "dark_wooden_planks"),
-    *[("box", f"dinh_pillar_wood_{i}", (0.35, 3.4, 0.35), (x, 2.3, -116.0), "dark_wooden_planks")
-      for i, x in enumerate([-2.0, 2.0, 6.0, 10.0, 14.0])],
-    ("box", "dinh_roof_tile", (22.0, 0.4, 11.0), (6.0, 5.4, -119.0), "clay_roof_tiles_02"),
-    ("box", "incense_burner_stone", (1.2, 0.9, 1.2), (6.0, 0.45, -108.0), "mossy_rock"),
-    ("box", "dragon_stone_l", (0.8, 1.2, 2.0), (1.0, 0.6, -112.0), "mossy_rock"),
-    ("box", "dragon_stone_r", (0.8, 1.2, 2.0), (11.0, 0.6, -112.0), "mossy_rock"),
+    ("glb", "assets/models/dinh.glb", (6.0, 0.0, -119.0), 0, 1.0),
+    ("glb", "assets/models/incense_burner.glb", (6.0, 0.0, -108.0), 0, 1.0),
+    ("glb", "assets/models/stone_dragon.glb", (1.0, 0.0, -111.0), 0, 1.0),
+    ("glb", "assets/models/stone_dragon.glb", (11.0, 0.0, -111.0), 0, 1.0),
     wall("dinh_wall_brick_w", -10, -128, -10, -96, 2.2, "mossy_brick"),
     wall("dinh_wall_brick_e", 22, -128, 22, -96, 2.2, "mossy_brick"),
     ("safe", "incense", (6.0, 0.9, -108.0), 3.2),
-    ("light", "incense_glow", (6.0, 1.3, -108.0), (1.0, 0.5, 0.2), 1.6, 5.0),
-    ("light", "dinh_lamp_a", (2.0, 2.0, -115.5), (1.0, 0.55, 0.22), 1.4, 5.0),
-    ("light", "dinh_lamp_b", (10.0, 2.0, -115.5), (1.0, 0.55, 0.22), 1.4, 5.0),
+    ("light", "incense_glow", (6.0, 1.7, -108.0), (1.0, 0.5, 0.2), 1.6, 5.0),
+    ("light", "dinh_lamp_a", (2.0, 2.4, -115.0), (1.0, 0.55, 0.22), 1.4, 5.0),
+    ("light", "dinh_lamp_b", (10.0, 2.4, -115.0), (1.0, 0.55, 0.22), 1.4, 5.0),
     ("exit", "meet_thay_cung", (6.0, 0.1, -110.0), (2.4, 0.2, 1.0), {}),
 ]
 
@@ -169,14 +180,16 @@ def area_scene(area_id, pieces):
         kind = p[0]
         if kind in ("box", "lock"):
             _, name, size, pos, mat = p[:5]
+            hidden = kind == "box" and len(p) > 5 and p[5] is True
             s.sub("BoxShape3D", f"S{n}", {"size": fmt(size)})
-            s.sub("BoxMesh", f"M{n}", {"size": fmt(size), "material": f'ExtResource("{s.texture(MAT.format(mat))}")'})
+            s.sub("BoxMesh", f"M{n}", {"size": fmt(size), "material": f'ExtResource("{s.texture(MAT.format(mat + "_tri"))}")'})
             props = {"position": fmt(pos)}
             if kind == "lock":
                 props.update({"script": f'ExtResource("{s.script("scripts/world/path_lock.gd")}")', "unlock_chapter": p[5]})
             s.node(name, "StaticBody3D", "Static", props)
             s.node("Shape", "CollisionShape3D", f"Static/{name}", {"shape": f'SubResource("S{n}")'})
-            s.node("Mesh", "MeshInstance3D", f"Static/{name}", {"mesh": f'SubResource("M{n}")'})
+            if not hidden:
+                s.node("Mesh", "MeshInstance3D", f"Static/{name}", {"mesh": f'SubResource("M{n}")'})
         elif kind == "glb":
             _, path, pos, yaw, sc = p[:5]
             on_ground = len(p) > 5 and p[5]
@@ -258,6 +271,24 @@ def village_scene():
                                          "assets": f'ExtResource("{s.resource("assets/terrain/assets.tres", "Terrain3DAssets")}")',
                                          "collision_mode": 3})
     s.node("Areas", "Node3D", ".")
+    # the village sits inside bamboo groves: a ring of clumps hides the edge of the world (shown within 45 m)
+    s.node("Surroundings", "Node3D", ".")
+    rnd = random.Random(12)
+    ring = []
+    for x in range(-40, 49, 3):
+        ring += [(x, 20.0), (x, -136.0)]
+    for z in range(-136, 21, 3):
+        ring += [(-40.0, z), (48.0, z)]
+    for i, (x, z) in enumerate(ring):
+        for row in range(2):
+            path = f"assets/models/bamboo_clump_{1 + (i + row) % 3}.glb"
+            s.pack(path)
+            off = 3.0 * row
+            px = x + rnd.uniform(-1, 1) + (off if x >= 48 else -off if x <= -40 else 0)
+            pz = z + rnd.uniform(-1, 1) + (off if z >= 20 else -off if z <= -136 else 0)
+            sc = rnd.uniform(0.9, 1.3)
+            s.node(f"Grove{i}_{row}", None, "Surroundings", {"position": fmt((px, 0.0, pz)), "rotation": fmt((0, rnd.uniform(0, 6.28), 0)),
+                                                             "scale": fmt((sc, sc, sc))}, instance=path)
     s.pack("scenes/player/player.tscn")
     s.node("Player", None, ".", {"position": fmt((0.6, 0.05, 6.0))}, instance="scenes/player/player.tscn")
     return s.save("scenes/world/village.tscn")

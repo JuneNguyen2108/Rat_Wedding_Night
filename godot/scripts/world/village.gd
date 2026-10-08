@@ -25,11 +25,17 @@ func _ready() -> void:
 		player.global_transform = start_transform
 		player.spawn_transform = start_transform
 		player.yaw = start_transform.basis.get_euler().y
+	for mi in $Surroundings.find_children("*", "MeshInstance3D", true, false):     # far groves: only drawn nearby
+		(mi as MeshInstance3D).visibility_range_end = 70.0
+		(mi as MeshInstance3D).visibility_range_end_margin = 5.0
+		(mi as MeshInstance3D).visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	var first := WorldMap.area_at(player.global_position)
 	for id in needed_for(first):                       # the first areas load right away (behind the fade)
 		_instantiate(id, load(WorldMap.AREAS[id].scene))
 	_enter(first)
 	for arg in OS.get_cmdline_user_args():           # screenshots: -- --view=x,y,z,tx,ty,tz (a free camera)
+		if arg.begins_with("--bench="):
+			_bench = float(arg.get_slice("=", 1))
 		if arg.begins_with("--view="):
 			var v := arg.get_slice("=", 1).split_floats(",")
 			var cam := Camera3D.new()
@@ -53,6 +59,7 @@ func needed_for(id: String) -> Array:
 	return out
 
 func _process(delta: float) -> void:
+	_bench_tick(delta)
 	_poll_loading()
 	# never let the mouse fall into an area that has not streamed in yet: hold it until its ground exists
 	var under := WorldMap.area_at(player.global_position)
@@ -109,6 +116,24 @@ func unload(id: String) -> void:
 	if is_instance_valid(area):
 		area.save_state()
 		area.queue_free()
+
+var _bench := 0.0
+var _bench_times: Array[float] = []
+
+## --bench=SECONDS: print the average and worst frame time, then quit (performance checks, TEC-1).
+func _bench_tick(delta: float) -> void:
+	if _bench <= 0.0:
+		return
+	_bench_times.append(delta)
+	if _bench_times.size() > int(_bench * 60.0) + 30:
+		var t := _bench_times.slice(30)
+		t.sort()
+		var avg := 0.0
+		for x in t:
+			avg += x
+		avg /= t.size()
+		print("BENCH village preset=%s  avg %.1f ms (%.0f fps)  1%% worst %.1f ms" % [Quality.NAMES[Quality.preset], avg * 1000.0, 1.0 / avg, t[int(t.size() * 0.99)] * 1000.0])
+		get_tree().quit()
 
 ## Load the areas around `pos` right now (respawning at a checkpoint far away).
 func ensure_at(pos: Vector3) -> void:

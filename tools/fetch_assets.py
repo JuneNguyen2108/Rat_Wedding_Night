@@ -108,6 +108,10 @@ def fetch_texture(tid, res, tile, force):
     os.makedirs(os.path.dirname(mpath), exist_ok=True)
     with open(mpath, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(material_tres(tid, names, tile))
+    # "_tri": world-space triplanar version for plain boxes (BoxMesh UVs are 0..1 per face, not metres)
+    tri = material_tres(tid, names, tile).replace("[resource]\n", "[resource]\nuv1_triplanar = true\nuv1_world_triplanar = true\n")
+    with open(os.path.join(CC0, "materials", f"{tid}_tri.tres"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(tri)
 
 
 def fetch_model(mid, res, force):

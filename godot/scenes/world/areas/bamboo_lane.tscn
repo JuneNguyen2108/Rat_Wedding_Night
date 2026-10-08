@@ -1,89 +1,65 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/grass_tuft_a.glb" id="1_grass_tuft_a"]
-[ext_resource type="PackedScene" path="res://assets/models/grass_tuft_b.glb" id="2_grass_tuft_b"]
-[ext_resource type="PackedScene" path="res://assets/models/grass_tuft_c.glb" id="3_grass_tuft_c"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/cat.tscn" id="4_cat"]
+[ext_resource type="PackedScene" path="res://assets/models/bamboo_clump_1.glb" id="1_bamboo_clump_1"]
+[ext_resource type="PackedScene" path="res://assets/models/bamboo_clump_2.glb" id="2_bamboo_clump_2"]
+[ext_resource type="PackedScene" path="res://assets/models/bamboo_clump_3.glb" id="3_bamboo_clump_3"]
+[ext_resource type="PackedScene" path="res://assets/models/straw_pile.glb" id="4_straw_pile"]
+[ext_resource type="PackedScene" path="res://assets/models/hand_cart.glb" id="5_hand_cart"]
+[ext_resource type="PackedScene" path="res://assets/models/grass_tuft_a.glb" id="6_grass_tuft_a"]
+[ext_resource type="PackedScene" path="res://assets/models/grass_tuft_b.glb" id="7_grass_tuft_b"]
+[ext_resource type="PackedScene" path="res://assets/models/grass_tuft_c.glb" id="8_grass_tuft_c"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cat.tscn" id="9_cat"]
 [ext_resource type="Script" path="res://scripts/world/area.gd" id="s1"]
 [ext_resource type="Script" path="res://scripts/world/hide_zone.gd" id="s2"]
 [ext_resource type="Script" path="res://scripts/world/water_volume.gd" id="s3"]
 [ext_resource type="Script" path="res://scripts/world/path_lock.gd" id="s4"]
 [ext_resource type="Script" path="res://scripts/hazards/mousetrap.gd" id="s5"]
 [ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s6"]
-[ext_resource type="Texture2D" path="res://assets/cc0/materials/bamboo_wall.tres" id="t1"]
-[ext_resource type="Texture2D" path="res://assets/cc0/materials/weathered_planks.tres" id="t2"]
-[ext_resource type="Texture2D" path="res://assets/cc0/materials/dark_wooden_planks.tres" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/cc0/materials/bamboo_wall_tri.tres" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/cc0/materials/weathered_planks_tri.tres" id="t2"]
 
 [sub_resource type="BoxShape3D" id="S1"]
-size = Vector3(0.6, 3, 41.5)
+size = Vector3(0.6, 3, 41.4)
 
 [sub_resource type="BoxMesh" id="M1"]
-size = Vector3(0.6, 3, 41.5)
+size = Vector3(0.6, 3, 41.4)
 material = ExtResource("t1")
 
-[sub_resource type="BoxShape3D" id="S2"]
-size = Vector3(0.6, 3, 41.5)
+[sub_resource type="BoxShape3D" id="S26"]
+size = Vector3(0.6, 3, 41.4)
 
-[sub_resource type="BoxMesh" id="M2"]
-size = Vector3(0.6, 3, 41.5)
+[sub_resource type="BoxMesh" id="M26"]
+size = Vector3(0.6, 3, 41.4)
 material = ExtResource("t1")
 
-[sub_resource type="BoxShape3D" id="S3"]
-size = Vector3(0.8, 0.35, 0.6)
-
-[sub_resource type="BoxMesh" id="M3"]
-size = Vector3(0.8, 0.35, 0.6)
-material = ExtResource("t1")
-
-[sub_resource type="BoxShape3D" id="S4"]
-size = Vector3(0.9, 0.06, 0.7)
-
-[sub_resource type="BoxMesh" id="M4"]
-size = Vector3(0.9, 0.06, 0.7)
-material = ExtResource("t2")
-
-[sub_resource type="BoxShape3D" id="S5"]
-size = Vector3(0.06, 0.3, 0.6)
-
-[sub_resource type="BoxMesh" id="M5"]
-size = Vector3(0.06, 0.3, 0.6)
-material = ExtResource("t3")
-
-[sub_resource type="BoxShape3D" id="S6"]
-size = Vector3(0.06, 0.3, 0.6)
-
-[sub_resource type="BoxMesh" id="M6"]
-size = Vector3(0.06, 0.3, 0.6)
-material = ExtResource("t3")
-
-[sub_resource type="BoxShape3D" id="S7"]
+[sub_resource type="BoxShape3D" id="S53"]
 size = Vector3(0.9, 0.12, 0.7)
 
-[sub_resource type="BoxShape3D" id="S8"]
-size = Vector3(0.8, 0.12, 0.6)
+[sub_resource type="BoxShape3D" id="S54"]
+size = Vector3(0.6, 0.12, 1)
 
-[sub_resource type="BoxShape3D" id="S9"]
+[sub_resource type="BoxShape3D" id="S55"]
 size = Vector3(0.6, 0.12, 1.4)
 
-[sub_resource type="BoxShape3D" id="S10"]
+[sub_resource type="BoxShape3D" id="S56"]
 size = Vector3(0.6, 0.12, 1.4)
 
-[sub_resource type="BoxShape3D" id="S11"]
+[sub_resource type="BoxShape3D" id="S57"]
 size = Vector3(1.6, 0.2, 30)
 
-[sub_resource type="StandardMaterial3D" id="W11"]
+[sub_resource type="StandardMaterial3D" id="W57"]
 transparency = 1
 albedo_color = Color(0.04, 0.06, 0.07, 0.85)
 roughness = 0.04
 
-[sub_resource type="PlaneMesh" id="WM11"]
+[sub_resource type="PlaneMesh" id="WM57"]
 size = Vector2(1.6, 30.0)
-material = SubResource("W11")
+material = SubResource("W57")
 
-[sub_resource type="BoxShape3D" id="S12"]
+[sub_resource type="BoxShape3D" id="S58"]
 size = Vector3(0.15, 1.2, 30)
 
-[sub_resource type="BoxMesh" id="M12"]
+[sub_resource type="BoxMesh" id="M58"]
 size = Vector3(0.15, 1.2, 30)
 material = ExtResource("t2")
 
@@ -104,58 +80,266 @@ area_id = "bamboo_lane"
 [node name="Lights" type="Node3D" parent="."]
 
 [node name="hedge_bamboo_lane_w" type="StaticBody3D" parent="Static"]
-position = Vector3(-0.2, 1.5, -53.25)
+position = Vector3(-0.2, 1.5, -53.3)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/hedge_bamboo_lane_w"]
 shape = SubResource("S1")
 
-[node name="Mesh" type="MeshInstance3D" parent="Static/hedge_bamboo_lane_w"]
-mesh = SubResource("M1")
+[node name="Model2" parent="Decor" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(-0.2122, 0, -73.1097)
+rotation = Vector3(0, 0.6059, 0)
+scale = Vector3(0.7928, 0.7928, 0.7928)
+
+[node name="Model3" parent="Decor" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(-0.2669, 0, -71.3717)
+rotation = Vector3(0, 6.0365, 0)
+scale = Vector3(0.8819, 0.8819, 0.8819)
+
+[node name="Model4" parent="Decor" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(-0.1149, 0, -69.7807)
+rotation = Vector3(0, 0.7554, 0)
+scale = Vector3(0.9814, 0.9814, 0.9814)
+
+[node name="Model5" parent="Decor" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(-0.2446, 0, -68.108)
+rotation = Vector3(0, 5.9706, 0)
+scale = Vector3(0.9007, 0.9007, 0.9007)
+
+[node name="Model6" parent="Decor" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(-0.2033, 0, -66.4322)
+rotation = Vector3(0, 2.9163, 0)
+scale = Vector3(0.8861, 0.8861, 0.8861)
+
+[node name="Model7" parent="Decor" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(-0.2469, 0, -64.4891)
+rotation = Vector3(0, 1.6552, 0)
+scale = Vector3(0.9421, 0.9421, 0.9421)
+
+[node name="Model8" parent="Decor" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(-0.321, 0, -62.9674)
+rotation = Vector3(0, 3.198, 0)
+scale = Vector3(0.9494, 0.9494, 0.9494)
+
+[node name="Model9" parent="Decor" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(-0.2641, 0, -61.0507)
+rotation = Vector3(0, 3.3191, 0)
+scale = Vector3(0.9228, 0.9228, 0.9228)
+
+[node name="Model10" parent="Decor" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(-0.0949, 0, -59.2291)
+rotation = Vector3(0, 0.6069, 0)
+scale = Vector3(0.9603, 0.9603, 0.9603)
+
+[node name="Model11" parent="Decor" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(-0.1001, 0, -57.4885)
+rotation = Vector3(0, 5.9391, 0)
+scale = Vector3(0.8361, 0.8361, 0.8361)
+
+[node name="Model12" parent="Decor" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(-0.0425, 0, -55.7749)
+rotation = Vector3(0, 1.5746, 0)
+scale = Vector3(0.9991, 0.9991, 0.9991)
+
+[node name="Model13" parent="Decor" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(-0.015, 0, -54.2404)
+rotation = Vector3(0, 6.0014, 0)
+scale = Vector3(0.9331, 0.9331, 0.9331)
+
+[node name="Model14" parent="Decor" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(-0.2064, 0, -52.5271)
+rotation = Vector3(0, 0.04, 0)
+scale = Vector3(0.9305, 0.9305, 0.9305)
+
+[node name="Model15" parent="Decor" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(-0.2347, 0, -50.6921)
+rotation = Vector3(0, 4.1959, 0)
+scale = Vector3(0.8521, 0.8521, 0.8521)
+
+[node name="Model16" parent="Decor" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(-0.374, 0, -49.162)
+rotation = Vector3(0, 3.4601, 0)
+scale = Vector3(0.9228, 0.9228, 0.9228)
+
+[node name="Model17" parent="Decor" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(-0.3063, 0, -47.1578)
+rotation = Vector3(0, 0.8136, 0)
+scale = Vector3(0.9538, 0.9538, 0.9538)
+
+[node name="Model18" parent="Decor" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(-0.2141, 0, -45.5661)
+rotation = Vector3(0, 1.9451, 0)
+scale = Vector3(0.8581, 0.8581, 0.8581)
+
+[node name="Model19" parent="Decor" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(-0.0706, 0, -43.7506)
+rotation = Vector3(0, 2.817, 0)
+scale = Vector3(0.8537, 0.8537, 0.8537)
+
+[node name="Model20" parent="Decor" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(-0.0154, 0, -42.2231)
+rotation = Vector3(0, 0.1432, 0)
+scale = Vector3(0.9497, 0.9497, 0.9497)
+
+[node name="Model21" parent="Decor" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(-0.3232, 0, -40.4712)
+rotation = Vector3(0, 4.6156, 0)
+scale = Vector3(0.8381, 0.8381, 0.8381)
+
+[node name="Model22" parent="Decor" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(-0.0133, 0, -38.5695)
+rotation = Vector3(0, 1.9102, 0)
+scale = Vector3(0.8617, 0.8617, 0.8617)
+
+[node name="Model23" parent="Decor" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(-0.0117, 0, -37.0884)
+rotation = Vector3(0, 3.3972, 0)
+scale = Vector3(0.976, 0.976, 0.976)
+
+[node name="Model24" parent="Decor" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(-0.1253, 0, -35.1889)
+rotation = Vector3(0, 6.0388, 0)
+scale = Vector3(0.9018, 0.9018, 0.9018)
+
+[node name="Model25" parent="Decor" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(-0.2204, 0, -33.5915)
+rotation = Vector3(0, 3.3163, 0)
+scale = Vector3(0.9251, 0.9251, 0.9251)
 
 [node name="hedge_bamboo_lane_e" type="StaticBody3D" parent="Static"]
-position = Vector3(2.4, 1.5, -53.25)
+position = Vector3(2.6, 1.5, -53.3)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/hedge_bamboo_lane_e"]
-shape = SubResource("S2")
+shape = SubResource("S26")
 
-[node name="Mesh" type="MeshInstance3D" parent="Static/hedge_bamboo_lane_e"]
-mesh = SubResource("M2")
+[node name="Model27" parent="Decor" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(2.6279, 0, -73.0169)
+rotation = Vector3(0, 4.2744, 0)
+scale = Vector3(0.9177, 0.9177, 0.9177)
 
-[node name="straw_pile_straw_a" type="StaticBody3D" parent="Static"]
-position = Vector3(0.6, 0.17, -41)
+[node name="Model28" parent="Decor" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(2.5936, 0, -71.5802)
+rotation = Vector3(0, 1.7611, 0)
+scale = Vector3(0.8074, 0.8074, 0.8074)
 
-[node name="Shape" type="CollisionShape3D" parent="Static/straw_pile_straw_a"]
-shape = SubResource("S3")
+[node name="Model29" parent="Decor" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(2.7548, 0, -69.8283)
+rotation = Vector3(0, 4.5797, 0)
+scale = Vector3(0.8514, 0.8514, 0.8514)
 
-[node name="Mesh" type="MeshInstance3D" parent="Static/straw_pile_straw_a"]
-mesh = SubResource("M3")
+[node name="Model30" parent="Decor" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(2.4268, 0, -68.0489)
+rotation = Vector3(0, 3.818, 0)
+scale = Vector3(0.797, 0.797, 0.797)
 
-[node name="cart_lane_wood" type="StaticBody3D" parent="Static"]
-position = Vector3(1.5, 0.33, -50)
+[node name="Model31" parent="Decor" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(2.7266, 0, -66.3098)
+rotation = Vector3(0, 3.1845, 0)
+scale = Vector3(0.9886, 0.9886, 0.9886)
 
-[node name="Shape" type="CollisionShape3D" parent="Static/cart_lane_wood"]
-shape = SubResource("S4")
+[node name="Model32" parent="Decor" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(2.5281, 0, -64.4286)
+rotation = Vector3(0, 5.3479, 0)
+scale = Vector3(0.9806, 0.9806, 0.9806)
 
-[node name="Mesh" type="MeshInstance3D" parent="Static/cart_lane_wood"]
-mesh = SubResource("M4")
+[node name="Model33" parent="Decor" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(2.6956, 0, -62.607)
+rotation = Vector3(0, 0.2577, 0)
+scale = Vector3(0.7509, 0.7509, 0.7509)
 
-[node name="cart_lane_wheel_wood_l" type="StaticBody3D" parent="Static"]
-position = Vector3(1.08, 0.15, -50)
+[node name="Model34" parent="Decor" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(2.761, 0, -61.1677)
+rotation = Vector3(0, 2.7203, 0)
+scale = Vector3(0.8553, 0.8553, 0.8553)
 
-[node name="Shape" type="CollisionShape3D" parent="Static/cart_lane_wheel_wood_l"]
-shape = SubResource("S5")
+[node name="Model35" parent="Decor" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(2.649, 0, -59.4674)
+rotation = Vector3(0, 5.9768, 0)
+scale = Vector3(0.7794, 0.7794, 0.7794)
 
-[node name="Mesh" type="MeshInstance3D" parent="Static/cart_lane_wheel_wood_l"]
-mesh = SubResource("M5")
+[node name="Model36" parent="Decor" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(2.7848, 0, -57.7121)
+rotation = Vector3(0, 0.678, 0)
+scale = Vector3(0.858, 0.858, 0.858)
 
-[node name="cart_lane_wheel_wood_r" type="StaticBody3D" parent="Static"]
-position = Vector3(1.92, 0.15, -50)
+[node name="Model37" parent="Decor" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(2.7175, 0, -55.7979)
+rotation = Vector3(0, 1.1709, 0)
+scale = Vector3(0.8613, 0.8613, 0.8613)
 
-[node name="Shape" type="CollisionShape3D" parent="Static/cart_lane_wheel_wood_r"]
-shape = SubResource("S6")
+[node name="Model38" parent="Decor" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(2.7164, 0, -54.2786)
+rotation = Vector3(0, 4.0381, 0)
+scale = Vector3(0.7931, 0.7931, 0.7931)
 
-[node name="Mesh" type="MeshInstance3D" parent="Static/cart_lane_wheel_wood_r"]
-mesh = SubResource("M6")
+[node name="Model39" parent="Decor" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(2.5255, 0, -52.631)
+rotation = Vector3(0, 1.754, 0)
+scale = Vector3(0.9304, 0.9304, 0.9304)
+
+[node name="Model40" parent="Decor" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(2.7269, 0, -50.7394)
+rotation = Vector3(0, 3.5554, 0)
+scale = Vector3(0.8964, 0.8964, 0.8964)
+
+[node name="Model41" parent="Decor" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(2.7874, 0, -49.1544)
+rotation = Vector3(0, 1.7907, 0)
+scale = Vector3(0.9842, 0.9842, 0.9842)
+
+[node name="Model42" parent="Decor" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(2.7435, 0, -47.3105)
+rotation = Vector3(0, 3.6569, 0)
+scale = Vector3(0.8344, 0.8344, 0.8344)
+
+[node name="Model43" parent="Decor" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(2.5762, 0, -45.4232)
+rotation = Vector3(0, 0.0072, 0)
+scale = Vector3(0.8236, 0.8236, 0.8236)
+
+[node name="Model44" parent="Decor" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(2.6117, 0, -43.6624)
+rotation = Vector3(0, 2.6587, 0)
+scale = Vector3(0.8795, 0.8795, 0.8795)
+
+[node name="Model45" parent="Decor" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(2.7905, 0, -42.1804)
+rotation = Vector3(0, 0.1648, 0)
+scale = Vector3(0.8461, 0.8461, 0.8461)
+
+[node name="Model46" parent="Decor" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(2.5492, 0, -40.5382)
+rotation = Vector3(0, 0.3416, 0)
+scale = Vector3(0.895, 0.895, 0.895)
+
+[node name="Model47" parent="Decor" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(2.7337, 0, -38.7187)
+rotation = Vector3(0, 0.1175, 0)
+scale = Vector3(0.9036, 0.9036, 0.9036)
+
+[node name="Model48" parent="Decor" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(2.5832, 0, -36.7458)
+rotation = Vector3(0, 2.6942, 0)
+scale = Vector3(0.9675, 0.9675, 0.9675)
+
+[node name="Model49" parent="Decor" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(2.602, 0, -35.3446)
+rotation = Vector3(0, 0.7782, 0)
+scale = Vector3(0.8714, 0.8714, 0.8714)
+
+[node name="Model50" parent="Decor" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(2.785, 0, -33.5379)
+rotation = Vector3(0, 5.1137, 0)
+scale = Vector3(0.8388, 0.8388, 0.8388)
+
+[node name="Model51" parent="Decor" instance=ExtResource("4_straw_pile")]
+position = Vector3(0.7, 0, -41)
+rotation = Vector3(0, 0.5236, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="Model52" parent="Decor" instance=ExtResource("5_hand_cart")]
+position = Vector3(1.2, 0, -50)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.75, 0.75, 0.75)
 
 [node name="hide_straw" type="Area3D" parent="Zones"]
 script = ExtResource("s2")
@@ -163,72 +347,72 @@ position = Vector3(0.6, 0.06, -41)
 needs_crouch = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/hide_straw"]
-shape = SubResource("S7")
+shape = SubResource("S53")
 
-[node name="hide_straw_grass0" parent="Zones" instance=ExtResource("1_grass_tuft_a")]
+[node name="hide_straw_grass0" parent="Zones" instance=ExtResource("6_grass_tuft_a")]
 position = Vector3(0.3, 0, -41.175)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_straw_grass1" parent="Zones" instance=ExtResource("2_grass_tuft_b")]
+[node name="hide_straw_grass1" parent="Zones" instance=ExtResource("7_grass_tuft_b")]
 position = Vector3(0.6, 0, -41.175)
 rotation = Vector3(0, 1.1, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_straw_grass2" parent="Zones" instance=ExtResource("3_grass_tuft_c")]
+[node name="hide_straw_grass2" parent="Zones" instance=ExtResource("8_grass_tuft_c")]
 position = Vector3(0.9, 0, -41.175)
 rotation = Vector3(0, 2.2, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_straw_grass3" parent="Zones" instance=ExtResource("1_grass_tuft_a")]
+[node name="hide_straw_grass3" parent="Zones" instance=ExtResource("6_grass_tuft_a")]
 position = Vector3(0.3, 0, -40.825)
 rotation = Vector3(0, 3.3, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_straw_grass4" parent="Zones" instance=ExtResource("2_grass_tuft_b")]
+[node name="hide_straw_grass4" parent="Zones" instance=ExtResource("7_grass_tuft_b")]
 position = Vector3(0.6, 0, -40.825)
 rotation = Vector3(0, 4.4, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_straw_grass5" parent="Zones" instance=ExtResource("3_grass_tuft_c")]
+[node name="hide_straw_grass5" parent="Zones" instance=ExtResource("8_grass_tuft_c")]
 position = Vector3(0.9, 0, -40.825)
 rotation = Vector3(0, 5.5, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
 [node name="hide_cart" type="Area3D" parent="Zones"]
 script = ExtResource("s2")
-position = Vector3(1.5, 0.06, -50)
+position = Vector3(1.2, 0.06, -50)
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/hide_cart"]
-shape = SubResource("S8")
+shape = SubResource("S54")
 
-[node name="hide_cart_grass0" parent="Zones" instance=ExtResource("1_grass_tuft_a")]
-position = Vector3(1.2333, 0, -50.15)
+[node name="hide_cart_grass0" parent="Zones" instance=ExtResource("6_grass_tuft_a")]
+position = Vector3(1, 0, -50.25)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_cart_grass1" parent="Zones" instance=ExtResource("2_grass_tuft_b")]
-position = Vector3(1.5, 0, -50.15)
+[node name="hide_cart_grass1" parent="Zones" instance=ExtResource("7_grass_tuft_b")]
+position = Vector3(1.2, 0, -50.25)
 rotation = Vector3(0, 1.1, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_cart_grass2" parent="Zones" instance=ExtResource("3_grass_tuft_c")]
-position = Vector3(1.7667, 0, -50.15)
+[node name="hide_cart_grass2" parent="Zones" instance=ExtResource("8_grass_tuft_c")]
+position = Vector3(1.4, 0, -50.25)
 rotation = Vector3(0, 2.2, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_cart_grass3" parent="Zones" instance=ExtResource("1_grass_tuft_a")]
-position = Vector3(1.2333, 0, -49.85)
+[node name="hide_cart_grass3" parent="Zones" instance=ExtResource("6_grass_tuft_a")]
+position = Vector3(1, 0, -49.75)
 rotation = Vector3(0, 3.3, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_cart_grass4" parent="Zones" instance=ExtResource("2_grass_tuft_b")]
-position = Vector3(1.5, 0, -49.85)
+[node name="hide_cart_grass4" parent="Zones" instance=ExtResource("7_grass_tuft_b")]
+position = Vector3(1.2, 0, -49.75)
 rotation = Vector3(0, 4.4, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_cart_grass5" parent="Zones" instance=ExtResource("3_grass_tuft_c")]
-position = Vector3(1.7667, 0, -49.85)
+[node name="hide_cart_grass5" parent="Zones" instance=ExtResource("8_grass_tuft_c")]
+position = Vector3(1.4, 0, -49.75)
 rotation = Vector3(0, 5.5, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
@@ -237,34 +421,34 @@ script = ExtResource("s2")
 position = Vector3(0.5, 0.06, -58)
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/hide_grass_lane_a"]
-shape = SubResource("S9")
+shape = SubResource("S55")
 
-[node name="hide_grass_lane_a_grass0" parent="Zones" instance=ExtResource("1_grass_tuft_a")]
+[node name="hide_grass_lane_a_grass0" parent="Zones" instance=ExtResource("6_grass_tuft_a")]
 position = Vector3(0.3, 0, -58.35)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_grass_lane_a_grass1" parent="Zones" instance=ExtResource("2_grass_tuft_b")]
+[node name="hide_grass_lane_a_grass1" parent="Zones" instance=ExtResource("7_grass_tuft_b")]
 position = Vector3(0.5, 0, -58.35)
 rotation = Vector3(0, 1.1, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_grass_lane_a_grass2" parent="Zones" instance=ExtResource("3_grass_tuft_c")]
+[node name="hide_grass_lane_a_grass2" parent="Zones" instance=ExtResource("8_grass_tuft_c")]
 position = Vector3(0.7, 0, -58.35)
 rotation = Vector3(0, 2.2, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_grass_lane_a_grass3" parent="Zones" instance=ExtResource("1_grass_tuft_a")]
+[node name="hide_grass_lane_a_grass3" parent="Zones" instance=ExtResource("6_grass_tuft_a")]
 position = Vector3(0.3, 0, -57.65)
 rotation = Vector3(0, 3.3, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_grass_lane_a_grass4" parent="Zones" instance=ExtResource("2_grass_tuft_b")]
+[node name="hide_grass_lane_a_grass4" parent="Zones" instance=ExtResource("7_grass_tuft_b")]
 position = Vector3(0.5, 0, -57.65)
 rotation = Vector3(0, 4.4, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_grass_lane_a_grass5" parent="Zones" instance=ExtResource("3_grass_tuft_c")]
+[node name="hide_grass_lane_a_grass5" parent="Zones" instance=ExtResource("8_grass_tuft_c")]
 position = Vector3(0.7, 0, -57.65)
 rotation = Vector3(0, 5.5, 0)
 scale = Vector3(1.8, 1.8, 1.8)
@@ -274,34 +458,34 @@ script = ExtResource("s2")
 position = Vector3(1.8, 0.06, -65)
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/hide_grass_lane_b"]
-shape = SubResource("S10")
+shape = SubResource("S56")
 
-[node name="hide_grass_lane_b_grass0" parent="Zones" instance=ExtResource("1_grass_tuft_a")]
+[node name="hide_grass_lane_b_grass0" parent="Zones" instance=ExtResource("6_grass_tuft_a")]
 position = Vector3(1.6, 0, -65.35)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_grass_lane_b_grass1" parent="Zones" instance=ExtResource("2_grass_tuft_b")]
+[node name="hide_grass_lane_b_grass1" parent="Zones" instance=ExtResource("7_grass_tuft_b")]
 position = Vector3(1.8, 0, -65.35)
 rotation = Vector3(0, 1.1, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_grass_lane_b_grass2" parent="Zones" instance=ExtResource("3_grass_tuft_c")]
+[node name="hide_grass_lane_b_grass2" parent="Zones" instance=ExtResource("8_grass_tuft_c")]
 position = Vector3(2, 0, -65.35)
 rotation = Vector3(0, 2.2, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_grass_lane_b_grass3" parent="Zones" instance=ExtResource("1_grass_tuft_a")]
+[node name="hide_grass_lane_b_grass3" parent="Zones" instance=ExtResource("6_grass_tuft_a")]
 position = Vector3(1.6, 0, -64.65)
 rotation = Vector3(0, 3.3, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_grass_lane_b_grass4" parent="Zones" instance=ExtResource("2_grass_tuft_b")]
+[node name="hide_grass_lane_b_grass4" parent="Zones" instance=ExtResource("7_grass_tuft_b")]
 position = Vector3(1.8, 0, -64.65)
 rotation = Vector3(0, 4.4, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
-[node name="hide_grass_lane_b_grass5" parent="Zones" instance=ExtResource("3_grass_tuft_c")]
+[node name="hide_grass_lane_b_grass5" parent="Zones" instance=ExtResource("8_grass_tuft_c")]
 position = Vector3(2, 0, -64.65)
 rotation = Vector3(0, 5.5, 0)
 scale = Vector3(1.8, 1.8, 1.8)
@@ -311,11 +495,11 @@ script = ExtResource("s3")
 position = Vector3(4.5, -0.12, -55)
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/ditch"]
-shape = SubResource("S11")
+shape = SubResource("S57")
 
 [node name="ditch_surface" type="MeshInstance3D" parent="Zones"]
 position = Vector3(4.5, -0.022, -55)
-mesh = SubResource("WM11")
+mesh = SubResource("WM57")
 
 [node name="rice_fence_wood" type="StaticBody3D" parent="Static"]
 script = ExtResource("s4")
@@ -323,12 +507,12 @@ position = Vector3(6.9, 0.6, -55)
 unlock_chapter = 3
 
 [node name="Shape" type="CollisionShape3D" parent="Static/rice_fence_wood"]
-shape = SubResource("S12")
+shape = SubResource("S58")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/rice_fence_wood"]
-mesh = SubResource("M12")
+mesh = SubResource("M58")
 
-[node name="LaneScout" parent="Cats" instance=ExtResource("4_cat")]
+[node name="LaneScout" parent="Cats" instance=ExtResource("9_cat")]
 position = Vector3(1, 0, -60)
 rotation = Vector3(0, 3.1416, 0)
 start = 0
