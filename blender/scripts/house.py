@@ -21,7 +21,13 @@ def roof_under(y):
     return BZ + (BY - y) * (RZ - BZ) / (BY - RY) - 0.06
 
 
-def build_house():
+# Chapter 2 rebuild (M5): holes at floor level. Back wall of the storeroom (right room): 0.30 x 0.18 drain to the back
+# garden, big enough to drag the chicken through. Right gable wall: a 0.10 x 0.09 mouse hole from the kitchen passage.
+BACK_HOLE = (3.5, 0.30, 0.18)        # x centre, width, height
+SIDE_HOLE = (2.0, 0.10, 0.09)        # y centre, width, height
+
+
+def build_house(holes=False):
     plaster = tex_mat("plaster_t", "plaster.png", (1.5, 1.5), rough=0.95)
     tile = tex_mat("floor_tile_t", "floor_tile.png", (0.6, 0.6), rough=0.55)
     roof = tex_mat("roof_tile_t", "roof_tile.png", (0.8, 0.8), rough=0.8)
@@ -38,13 +44,28 @@ def build_house():
     m.box((10.4, 7.3, 0.22), (0, 3.55, 0), brick, 0.005)
     m.box((10.2, 7.1, 0.03), (0, 3.55, 0.22), tile, 0.0)
     # ---- back wall
-    m.box((10.4, 0.2, 2.6), (0, 7.15, FLOOR), plaster, 0.004)
+    if holes:
+        hx, hw, hh = BACK_HOLE
+        m.box((hx - hw / 2 + 5.2, 0.2, 2.6), ((-5.2 + hx - hw / 2) / 2, 7.15, FLOOR), plaster, 0.004)
+        m.box((5.2 - hx - hw / 2, 0.2, 2.6), ((hx + hw / 2 + 5.2) / 2, 7.15, FLOOR), plaster, 0.004)
+        m.box((hw, 0.2, 2.6 - hh), (hx, 7.15, FLOOR + hh), plaster, 0.004)
+    else:
+        m.box((10.4, 0.2, 2.6), (0, 7.15, FLOOR), plaster, 0.004)
     m.box((10.4, 0.06, 0.12), (0, 7.05, FLOOR), wd, 0.003)                          # skirting board
     # ---- gable side walls
     pts = [(0.0, FLOOR), (7.1, FLOOR), (7.1, roof_under(7.1)), (RY, roof_under(RY)), (0.0, roof_under(0.0))]
+    low = FLOOR + 0.12                     # with holes, the right gable starts higher and its foot is two blocks
+    pts_r = [(0.0, low), (7.1, low), (7.1, roof_under(7.1)), (RY, roof_under(RY)), (0.0, roof_under(0.0))]
     for sx in (-1, 1):
         x0, x1 = (sx * 5.0, sx * 5.2)
-        m.prism_yz(pts, min(x0, x1), max(x0, x1), plaster)
+        if holes and sx > 0:
+            m.prism_yz(pts_r, min(x0, x1), max(x0, x1), plaster)
+            hy, hw, hh = SIDE_HOLE
+            m.box((0.2, hy - hw / 2, 0.12), (5.1, (hy - hw / 2) / 2, FLOOR), plaster, 0.004)
+            m.box((0.2, 7.1 - hy - hw / 2, 0.12), (5.1, (hy + hw / 2 + 7.1) / 2, FLOOR), plaster, 0.004)
+            m.box((0.2, hw, 0.12 - hh), (5.1, hy, FLOOR + hh), plaster, 0.002)
+        else:
+            m.prism_yz(pts, min(x0, x1), max(x0, x1), plaster)
     # ---- front wall with three door openings
     top = 2.4
     for x0, x1 in ((-5.0, -3.0), (-1.8, -0.7), (0.7, 1.8), (3.0, 5.0)):
@@ -104,10 +125,29 @@ def build_house():
     # ---- collision (static): floor, back wall, side walls, plus the pieces collected above
     cols += [col_box("foundation", (10.4, 7.3, 0.22), (0, 3.55, 0)),
              col_box("floor_tiles", (10.2, 7.1, 0.03), (0, 3.55, 0.22)),
-             col_box("back_wall", (10.4, 0.2, 2.6), (0, 7.15, FLOOR)),
-             col_box("side_wall_l", (0.2, 7.1, 2.7), (-5.1, 3.55, FLOOR)),
-             col_box("side_wall_r", (0.2, 7.1, 2.7), (5.1, 3.55, FLOOR))]
+             col_box("side_wall_l", (0.2, 7.1, 2.7), (-5.1, 3.55, FLOOR))]
+    if holes:
+        hx, hw, hh = BACK_HOLE
+        cols += [col_box("back_wall_a", (hx - hw / 2 + 5.2, 0.2, 2.6), ((-5.2 + hx - hw / 2) / 2, 7.15, FLOOR)),
+                 col_box("back_wall_b", (5.2 - hx - hw / 2, 0.2, 2.6), ((hx + hw / 2 + 5.2) / 2, 7.15, FLOOR)),
+                 col_box("back_wall_over_hole", (hw, 0.2, 2.6 - hh), (hx, 7.15, FLOOR + hh))]
+        hy, hw, hh = SIDE_HOLE
+        cols += [col_box("side_wall_r_a", (0.2, hy - hw / 2, 2.7), (5.1, (hy - hw / 2) / 2, FLOOR)),
+                 col_box("side_wall_r_b", (0.2, 7.1 - hy - hw / 2, 2.7), (5.1, (hy + hw / 2 + 7.1) / 2, FLOOR)),
+                 col_box("side_wall_r_over_hole", (0.2, hw, 2.7 - hh), (5.1, hy, FLOOR + hh))]
+    else:
+        cols += [col_box("back_wall", (10.4, 0.2, 2.6), (0, 7.15, FLOOR)),
+                 col_box("side_wall_r", (0.2, 7.1, 2.7), (5.1, 3.55, FLOOR))]
     return ob, cols
+
+
+def export_ly():
+    """The Chapter 2 rebuild's house: same shell, with the two floor-level holes."""
+    clear_all()
+    ob, cols = build_house(holes=True)
+    ob.name = "house_ly"
+    path = export_glb([ob] + cols, "house_ly")
+    return stats(ob), len(cols), path
 
 
 def build_and_export():
