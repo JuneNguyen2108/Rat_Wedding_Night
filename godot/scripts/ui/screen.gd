@@ -74,7 +74,8 @@ func centered_panel(width := 720.0) -> VBoxContainer:
 func title(parent: Control, text: String, size := 54, color := UITheme.PAPER) -> Label:
 	var l := Label.new()
 	l.text = text
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_override("font", UITheme.title_font())
+	l.add_theme_font_size_override("font_size", int(size * 1.15))
 	l.add_theme_color_override("font_color", color)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	parent.add_child(l)

@@ -34,6 +34,7 @@ Owner: Albert (RMIT, Hanoi). He likes short answers, small tables, steps one at 
 | 2026-10-07 | Full rebuild of Ch1 + Ch2 approved in principle. **CC0 assets only** (Poly Haven, ambientCG, Kenney, Quaternius). Must run on **low/medium laptops**: quality presets, baked lightmaps. Both levels **redesigned**: see `docs/GAME_REQUIREMENTS.md` |
 | 2026-10-07 | **One connected world**: every map joins a known map at its start or end, the player can walk back any time (area streaming). **Weather** (clear, rain, storm with lightning/thunder) and **Blood Moon** nights (harder: no sleeping cats, faster cats, Ông Mèo's gaze). Requirements §3, §7 |
 | 2026-10-07 | Difficulty **Easy / Medium / Hard / Hell** scales cats, ghosts, traps, checkpoints, HUD. **`docs/GAME_REQUIREMENTS.md` is the single source of truth** for the rebuild; milestones M1–M6 in §14 |
+| 2026-10-08 | Village ghosts (Hồn làng) are **canon** (kept). Fonts: **OFL is OK** (Be Vietnam Pro, Cormorant Garamond; licence files shipped) |
 
 ## Status
 Prototype done: old Chapter 2 house/yard with physics, broom ramp, 3 cats (`docs/CHAPTER2_LEVEL.md`) — kept as reference.

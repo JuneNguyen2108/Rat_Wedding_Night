@@ -81,7 +81,7 @@ Requirement IDs (e.g. `MOV-3`) are used in commits and tests. Status of each mil
 | ENM-1 | **Cat scout** (patrol) | Patrol path → Suspicious (stops, ears, sniff) → Investigate (walks to the noise) → Chase → Swipe → Search the area → back to patrol. Jumps onto furniture; cannot pass mouse gaps. Hearing + sight cone + line of sight (cover blocks it) |
 | ENM-2 | **Guard cat** (sits) | Head sweeps; leaves its post only when it sees or hears something |
 | ENM-3 | **Sleeping cat** | Breathes/purrs. Wakes on noise above a threshold, then searches |
-| ENM-4 | **Hồn làng** (village ghosts) — *new, Albert to confirm canon* | Pale human shapes from the slaughtered village, walking their old routes. Harmless to touch, but passing through one chills you (stamina −40) and it **wails**, alerting cats nearby. They avoid incense |
+| ENM-4 | **Hồn làng** (village ghosts) — canon (Albert, 2026-10-08) | Pale human shapes from the slaughtered village, walking their old routes. Harmless to touch, but passing through one chills you (stamina −40) and it **wails**, alerting cats nearby. They avoid incense |
 | ENM-5 | **Ma trơi** (will-o'-wisps) | Drifting green lights; standing in their glow lights you up (cats see you from far) |
 | ENM-6 | **Heron** (Ch3, water) | Sees only movement; freeze to be safe |
 | ENM-7 | **Ông Mèo** (Ch6 boss; presence earlier) | Multi-phase boss; in Blood Moon nights his **gaze** marks you (see MOON-2) |
@@ -234,7 +234,6 @@ Chapters 3–6 maps (only their joins are blocked in), the Ông Mèo boss fight,
 
 ## 15. Decisions needed from Albert (non-blocking for M1)
 
-1. Village ghosts (ENM-4): canon?
 2. Character names (Tý, cô Út, cậu Cả, Thầy Cúng, ông Trưởng làng).
 3. Ending type (one tragic / several).
 4. Studio name and final title for the menu.

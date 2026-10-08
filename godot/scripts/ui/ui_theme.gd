@@ -9,12 +9,24 @@ const GOLD := Color("c9a040")
 const LANTERN := Color("ff5a20")
 
 static var _theme: Theme
+static var _title_font: Font
+
+## Titles: Cormorant Garamond semibold (the trailer's title face). Body: Be Vietnam Pro. Both OFL (assets/fonts/OFL_*.txt).
+static func title_font() -> Font:
+	if _title_font == null:
+		var v := FontVariation.new()
+		v.base_font = load("res://assets/fonts/CormorantGaramond.ttf")
+		v.variation_opentype = {"wght": 650}
+		_title_font = v
+	return _title_font
 
 static func get_theme() -> Theme:
 	if _theme:
 		return _theme
 	var t := Theme.new()
+	t.default_font = load("res://assets/fonts/BeVietnamPro-Regular.ttf")
 	t.default_font_size = 22
+	t.set_font("font", "Button", load("res://assets/fonts/BeVietnamPro-Medium.ttf"))
 	t.set_color("font_color", "Label", PAPER)
 	t.set_color("font_outline_color", "Label", Color(0, 0, 0, 0.8))
 	t.set_constant("outline_size", "Label", 4)
