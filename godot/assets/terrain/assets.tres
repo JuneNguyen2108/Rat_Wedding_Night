@@ -1,0 +1,44 @@
+[gd_resource type="Terrain3DAssets" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/red_dirt_mud_01_alb_h.res" id="1_384rv"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/red_dirt_mud_01_nrm_r.res" id="2_ljx4v"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/brown_mud_leaves_01_alb_h.res" id="3_shslb"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/brown_mud_leaves_01_nrm_r.res" id="4_gf1r5"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/leafy_grass_alb_h.res" id="5_x7urn"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/leafy_grass_nrm_r.res" id="6_c2d8i"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/brick_floor_003_alb_h.res" id="7_layfy"]
+[ext_resource type="Texture2D" path="res://assets/terrain/textures/brick_floor_003_nrm_r.res" id="8_782rv"]
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_hp22a"]
+name = "red_dirt_mud_01"
+albedo_texture = ExtResource("1_384rv")
+normal_texture = ExtResource("2_ljx4v")
+uv_scale = 0.5
+detiling_rotation = 0.3
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_lknmh"]
+name = "brown_mud_leaves_01"
+id = 1
+albedo_texture = ExtResource("3_shslb")
+normal_texture = ExtResource("4_gf1r5")
+uv_scale = 0.5
+detiling_rotation = 0.3
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_10ego"]
+name = "leafy_grass"
+id = 2
+albedo_texture = ExtResource("5_x7urn")
+normal_texture = ExtResource("6_c2d8i")
+uv_scale = 0.4
+detiling_rotation = 0.3
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_4g524"]
+name = "brick_floor_003"
+id = 3
+albedo_texture = ExtResource("7_layfy")
+normal_texture = ExtResource("8_782rv")
+uv_scale = 0.8333333
+detiling_rotation = 0.3
+
+[resource]
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_hp22a"), SubResource("Terrain3DTextureAsset_lknmh"), SubResource("Terrain3DTextureAsset_10ego"), SubResource("Terrain3DTextureAsset_4g524")])

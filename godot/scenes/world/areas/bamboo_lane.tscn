@@ -10,16 +10,15 @@
 [ext_resource type="Script" path="res://scripts/world/path_lock.gd" id="s4"]
 [ext_resource type="Script" path="res://scripts/hazards/mousetrap.gd" id="s5"]
 [ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s6"]
-[ext_resource type="Texture2D" path="res://assets/cc0/materials/brown_mud_leaves_01.tres" id="t1"]
-[ext_resource type="Texture2D" path="res://assets/cc0/materials/bamboo_wall.tres" id="t2"]
-[ext_resource type="Texture2D" path="res://assets/cc0/materials/weathered_planks.tres" id="t3"]
-[ext_resource type="Texture2D" path="res://assets/cc0/materials/dark_wooden_planks.tres" id="t4"]
+[ext_resource type="Texture2D" path="res://assets/cc0/materials/bamboo_wall.tres" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/cc0/materials/weathered_planks.tres" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/cc0/materials/dark_wooden_planks.tres" id="t3"]
 
 [sub_resource type="BoxShape3D" id="S1"]
-size = Vector3(10, 0.4, 42)
+size = Vector3(0.6, 3, 41.5)
 
 [sub_resource type="BoxMesh" id="M1"]
-size = Vector3(10, 0.4, 42)
+size = Vector3(0.6, 3, 41.5)
 material = ExtResource("t1")
 
 [sub_resource type="BoxShape3D" id="S2"]
@@ -27,27 +26,27 @@ size = Vector3(0.6, 3, 41.5)
 
 [sub_resource type="BoxMesh" id="M2"]
 size = Vector3(0.6, 3, 41.5)
-material = ExtResource("t2")
+material = ExtResource("t1")
 
 [sub_resource type="BoxShape3D" id="S3"]
-size = Vector3(0.6, 3, 41.5)
+size = Vector3(0.8, 0.35, 0.6)
 
 [sub_resource type="BoxMesh" id="M3"]
-size = Vector3(0.6, 3, 41.5)
-material = ExtResource("t2")
+size = Vector3(0.8, 0.35, 0.6)
+material = ExtResource("t1")
 
 [sub_resource type="BoxShape3D" id="S4"]
-size = Vector3(0.8, 0.35, 0.6)
+size = Vector3(0.9, 0.06, 0.7)
 
 [sub_resource type="BoxMesh" id="M4"]
-size = Vector3(0.8, 0.35, 0.6)
+size = Vector3(0.9, 0.06, 0.7)
 material = ExtResource("t2")
 
 [sub_resource type="BoxShape3D" id="S5"]
-size = Vector3(0.9, 0.06, 0.7)
+size = Vector3(0.06, 0.3, 0.6)
 
 [sub_resource type="BoxMesh" id="M5"]
-size = Vector3(0.9, 0.06, 0.7)
+size = Vector3(0.06, 0.3, 0.6)
 material = ExtResource("t3")
 
 [sub_resource type="BoxShape3D" id="S6"]
@@ -55,45 +54,38 @@ size = Vector3(0.06, 0.3, 0.6)
 
 [sub_resource type="BoxMesh" id="M6"]
 size = Vector3(0.06, 0.3, 0.6)
-material = ExtResource("t4")
+material = ExtResource("t3")
 
 [sub_resource type="BoxShape3D" id="S7"]
-size = Vector3(0.06, 0.3, 0.6)
-
-[sub_resource type="BoxMesh" id="M7"]
-size = Vector3(0.06, 0.3, 0.6)
-material = ExtResource("t4")
-
-[sub_resource type="BoxShape3D" id="S8"]
 size = Vector3(0.9, 0.12, 0.7)
 
-[sub_resource type="BoxShape3D" id="S9"]
+[sub_resource type="BoxShape3D" id="S8"]
 size = Vector3(0.8, 0.12, 0.6)
+
+[sub_resource type="BoxShape3D" id="S9"]
+size = Vector3(0.6, 0.12, 1.4)
 
 [sub_resource type="BoxShape3D" id="S10"]
 size = Vector3(0.6, 0.12, 1.4)
 
 [sub_resource type="BoxShape3D" id="S11"]
-size = Vector3(0.6, 0.12, 1.4)
+size = Vector3(1.6, 0.2, 30)
 
-[sub_resource type="BoxShape3D" id="S12"]
-size = Vector3(1.6, 0.1, 30)
-
-[sub_resource type="StandardMaterial3D" id="W12"]
+[sub_resource type="StandardMaterial3D" id="W11"]
 transparency = 1
 albedo_color = Color(0.04, 0.06, 0.07, 0.85)
 roughness = 0.04
 
-[sub_resource type="PlaneMesh" id="WM12"]
+[sub_resource type="PlaneMesh" id="WM11"]
 size = Vector2(1.6, 30.0)
-material = SubResource("W12")
+material = SubResource("W11")
 
-[sub_resource type="BoxShape3D" id="S13"]
+[sub_resource type="BoxShape3D" id="S12"]
 size = Vector3(0.15, 1.2, 30)
 
-[sub_resource type="BoxMesh" id="M13"]
+[sub_resource type="BoxMesh" id="M12"]
 size = Vector3(0.15, 1.2, 30)
-material = ExtResource("t3")
+material = ExtResource("t2")
 
 [node name="bamboo_lane" type="Node3D"]
 script = ExtResource("s1")
@@ -109,68 +101,59 @@ area_id = "bamboo_lane"
 
 [node name="Lights" type="Node3D" parent="."]
 
-[node name="ground_lane_mud" type="StaticBody3D" parent="Static"]
-position = Vector3(2, -0.2, -53)
-
-[node name="Shape" type="CollisionShape3D" parent="Static/ground_lane_mud"]
-shape = SubResource("S1")
-
-[node name="Mesh" type="MeshInstance3D" parent="Static/ground_lane_mud"]
-mesh = SubResource("M1")
-
 [node name="hedge_bamboo_lane_w" type="StaticBody3D" parent="Static"]
 position = Vector3(-0.2, 1.5, -53.25)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/hedge_bamboo_lane_w"]
-shape = SubResource("S2")
+shape = SubResource("S1")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/hedge_bamboo_lane_w"]
-mesh = SubResource("M2")
+mesh = SubResource("M1")
 
 [node name="hedge_bamboo_lane_e" type="StaticBody3D" parent="Static"]
 position = Vector3(2.4, 1.5, -53.25)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/hedge_bamboo_lane_e"]
-shape = SubResource("S3")
+shape = SubResource("S2")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/hedge_bamboo_lane_e"]
-mesh = SubResource("M3")
+mesh = SubResource("M2")
 
 [node name="straw_pile_straw_a" type="StaticBody3D" parent="Static"]
 position = Vector3(0.6, 0.17, -41)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/straw_pile_straw_a"]
-shape = SubResource("S4")
+shape = SubResource("S3")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/straw_pile_straw_a"]
-mesh = SubResource("M4")
+mesh = SubResource("M3")
 
 [node name="cart_lane_wood" type="StaticBody3D" parent="Static"]
 position = Vector3(1.5, 0.33, -50)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/cart_lane_wood"]
-shape = SubResource("S5")
+shape = SubResource("S4")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/cart_lane_wood"]
-mesh = SubResource("M5")
+mesh = SubResource("M4")
 
 [node name="cart_lane_wheel_wood_l" type="StaticBody3D" parent="Static"]
 position = Vector3(1.08, 0.15, -50)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/cart_lane_wheel_wood_l"]
-shape = SubResource("S6")
+shape = SubResource("S5")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/cart_lane_wheel_wood_l"]
-mesh = SubResource("M6")
+mesh = SubResource("M5")
 
 [node name="cart_lane_wheel_wood_r" type="StaticBody3D" parent="Static"]
 position = Vector3(1.92, 0.15, -50)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/cart_lane_wheel_wood_r"]
-shape = SubResource("S7")
+shape = SubResource("S6")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/cart_lane_wheel_wood_r"]
-mesh = SubResource("M7")
+mesh = SubResource("M6")
 
 [node name="hide_straw" type="Area3D" parent="Zones"]
 script = ExtResource("s2")
@@ -178,7 +161,7 @@ position = Vector3(0.6, 0.06, -41)
 needs_crouch = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/hide_straw"]
-shape = SubResource("S8")
+shape = SubResource("S7")
 
 [node name="hide_straw_grass0" parent="Zones" instance=ExtResource("1_grass_tuft_a")]
 position = Vector3(0.3, 0, -41.175)
@@ -215,7 +198,7 @@ script = ExtResource("s2")
 position = Vector3(1.5, 0.06, -50)
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/hide_cart"]
-shape = SubResource("S9")
+shape = SubResource("S8")
 
 [node name="hide_cart_grass0" parent="Zones" instance=ExtResource("1_grass_tuft_a")]
 position = Vector3(1.2333, 0, -50.15)
@@ -252,7 +235,7 @@ script = ExtResource("s2")
 position = Vector3(0.5, 0.06, -58)
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/hide_grass_lane_a"]
-shape = SubResource("S10")
+shape = SubResource("S9")
 
 [node name="hide_grass_lane_a_grass0" parent="Zones" instance=ExtResource("1_grass_tuft_a")]
 position = Vector3(0.3, 0, -58.35)
@@ -289,7 +272,7 @@ script = ExtResource("s2")
 position = Vector3(1.8, 0.06, -65)
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/hide_grass_lane_b"]
-shape = SubResource("S11")
+shape = SubResource("S10")
 
 [node name="hide_grass_lane_b_grass0" parent="Zones" instance=ExtResource("1_grass_tuft_a")]
 position = Vector3(1.6, 0, -65.35)
@@ -323,14 +306,14 @@ scale = Vector3(1.8, 1.8, 1.8)
 
 [node name="ditch" type="Area3D" parent="Zones"]
 script = ExtResource("s3")
-position = Vector3(4.5, -0.05, -55)
+position = Vector3(4.5, -0.12, -55)
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/ditch"]
-shape = SubResource("S12")
+shape = SubResource("S11")
 
 [node name="ditch_surface" type="MeshInstance3D" parent="Zones"]
-position = Vector3(4.5, -0.002, -55)
-mesh = SubResource("WM12")
+position = Vector3(4.5, -0.022, -55)
+mesh = SubResource("WM11")
 
 [node name="rice_fence_wood" type="StaticBody3D" parent="Static"]
 script = ExtResource("s4")
@@ -338,10 +321,10 @@ position = Vector3(6.9, 0.6, -55)
 unlock_chapter = 3
 
 [node name="Shape" type="CollisionShape3D" parent="Static/rice_fence_wood"]
-shape = SubResource("S13")
+shape = SubResource("S12")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/rice_fence_wood"]
-mesh = SubResource("M13")
+mesh = SubResource("M12")
 
 [node name="LaneScout" parent="Cats" instance=ExtResource("4_cat")]
 position = Vector3(1, 0, -60)

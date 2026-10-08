@@ -5,6 +5,35 @@ extends Node3D
 
 @export var area_id := ""
 
+const GROUND_RELATIVE := 0.3                 ## pieces authored below this height sit on the terrain (y = height above it)
+
+## Before anything is ready (cats read their patrol points in their own _ready), lift ground-level pieces onto the
+## terrain: the layout tables give their height ABOVE the ground. Pieces placed higher (on a stall, a table) keep
+## their absolute height. Static structures are never moved.
+func _enter_tree() -> void:
+	var terrain := get_tree().get_first_node_in_group("terrain")
+	if terrain == null:
+		return
+	for group in ["Zones", "Props", "Cats", "Lights"]:
+		var g := get_node_or_null(group)
+		if g == null:
+			continue
+		for n in g.get_children():
+			_snap(n, terrain)
+			if group == "Cats" and n.name.ends_with("Path"):
+				for m in n.get_children():
+					_snap(m, terrain)
+
+func _snap(n: Node, terrain: Node) -> void:
+	if not n is Node3D:
+		return
+	var p := (n as Node3D).position                  # the area root sits at the village origin: local = village coordinates
+	if p.y >= GROUND_RELATIVE and not n is OmniLight3D:
+		return
+	var h: float = terrain.data.get_height(Vector3(p.x, 0, p.z))
+	if not is_nan(h):
+		(n as Node3D).position.y = p.y + h
+
 func _ready() -> void:
 	add_to_group("village_area")
 	CC0Materials.apply(self)

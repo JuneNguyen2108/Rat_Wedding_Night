@@ -17,6 +17,9 @@ var player: Node3D
 
 func _ready() -> void:
 	add_to_group("village")
+	var terrain := get_node_or_null("Terrain")
+	if terrain:
+		terrain.add_to_group("terrain")
 	player = get_node("Player")
 	if start_transform != Transform3D.IDENTITY:
 		player.global_transform = start_transform
@@ -26,6 +29,16 @@ func _ready() -> void:
 	for id in needed_for(first):                       # the first areas load right away (behind the fade)
 		_instantiate(id, load(WorldMap.AREAS[id].scene))
 	_enter(first)
+	for arg in OS.get_cmdline_user_args():           # screenshots: -- --view=x,y,z,tx,ty,tz (a free camera)
+		if arg.begins_with("--view="):
+			var v := arg.get_slice("=", 1).split_floats(",")
+			var cam := Camera3D.new()
+			add_child(cam)
+			cam.look_at_from_position(Vector3(v[0], v[1], v[2]), Vector3(v[3], v[4], v[5]))
+			cam.fov = 60.0
+			cam.current = true
+			player.global_position = Vector3(v[3], 0.1, v[5])      # the mouse goes there too, so that area streams in
+			ensure_at(player.global_position)
 
 func chapter() -> int:
 	return int(SaveGame.data.get("chapter", 1)) if not SaveGame.data.is_empty() else 1

@@ -1,11 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://1pjbnu4cfqnl"]
 
 [ext_resource type="PackedScene" path="res://scenes/chapter2_level.tscn" id="1_chapter2_level"]
 [ext_resource type="PackedScene" path="res://scenes/mouse_player.tscn" id="2_mouse_player"]
 
-[node name="Root" type="Node3D"]
+[node name="Root" type="Node3D" unique_id=1048950777]
 
-[node name="Chapter2Level" parent="." instance=ExtResource("1_chapter2_level")]
+[node name="Chapter2Level" parent="." unique_id=849416767 instance=ExtResource("1_chapter2_level")]
+physics_interpolation_mode = 1
 
-[node name="MousePlayer" parent="." instance=ExtResource("2_mouse_player")]
-position = Vector3(-3.8, 0.002, 8)
+[node name="MousePlayer" parent="." unique_id=1130777072 instance=ExtResource("2_mouse_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0.002, 8)

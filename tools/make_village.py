@@ -38,7 +38,6 @@ def ground(name, x0, z0, x1, z1, mat):
 
 # ====================================================================== areas
 HAMLET = [
-    ground("ground_mud", -12, -6, 12, 12, "red_dirt_mud_01"),
     # the banyan: trunk + big roots radiating (climbable bark); the rat hamlet lives between them
     ("box", "banyan_trunk_bark", (2.4, 6.0, 2.4), (0.0, 3.0, 2.0), "bark_willow"),
     ("box", "banyan_root_bark_a", (4.0, 0.35, 0.4), (-2.6, 0.17, 2.6), "bark_willow"),
@@ -60,7 +59,6 @@ HAMLET = [
 ]
 
 WELL_SQUARE = [
-    ground("ground_paving", -12, -32, 12, -6, "brick_floor_003"),
     ("glb", "assets/models/well.glb", (2.0, 0.0, -18.0), 0, 1.0),
     ("box", "cart_wood", (2.2, 0.6, 1.2), (-4.0, 0.3, -14.0), "weathered_planks"),            # overturned ox cart
     ("box", "house_front_plaster_w", (0.5, 3.0, 18.0), (-11.5, 1.5, -19.0), "worn_mossy_plasterwall"),
@@ -85,7 +83,6 @@ WELL_SQUARE = [
 ]
 
 BAMBOO_LANE = [
-    ground("ground_lane_mud", -3, -74, 7, -32, "brown_mud_leaves_01"),
     wall("hedge_bamboo_lane_w", -0.2, -74, -0.2, -32.5, 3.0, "bamboo_wall", 0.6),
     wall("hedge_bamboo_lane_e", 2.4, -74, 2.4, -32.5, 3.0, "bamboo_wall", 0.6),
     ("box", "straw_pile_straw_a", (0.8, 0.35, 0.6), (0.6, 0.17, -41.0), "bamboo_wall"),
@@ -97,7 +94,7 @@ BAMBOO_LANE = [
     ("hide", "hide_grass_lane_a", (0.5, 0.06, -58.0), (0.6, 0.12, 1.4), {}),
     ("hide", "hide_grass_lane_b", (1.8, 0.06, -65.0), (0.6, 0.12, 1.4), {}),
     # the ditch beyond the east hedge, and a fence to the rice field (chapter 3)
-    ("water", "ditch", (4.5, -0.05, -55.0), (1.6, 0.1, 30.0), {}),
+    ("water", "ditch", (4.5, -0.12, -55.0), (1.6, 0.2, 30.0), {}),
     ("lock", "rice_fence_wood", (0.15, 1.2, 30.0), (6.9, 0.6, -55.0), "weathered_planks", 3),
     ("cat", "LaneScout", 0, GINGER, (1.0, 0.0, -60.0), 180, 0,
      [((1.0, 0.0, -60.0), False), ((1.0, 0.0, -44.0), False), ((1.2, 0.0, -52.0), False), ((1.0, 0.0, -68.0), False)]),
@@ -106,7 +103,6 @@ BAMBOO_LANE = [
 ]
 
 MARKET = [
-    ground("ground_market_mud", -8, -96, 18, -74, "red_dirt_mud_01"),
     wall("market_wall_brick_w", -8, -96, -8, -74, 1.8, "mossy_brick"),
     wall("market_wall_brick_e_a", 18, -96, 18, -86.2, 1.8, "mossy_brick"),
     wall("market_wall_brick_e_b", 18, -85.8, 18, -74, 1.8, "mossy_brick"),
@@ -131,7 +127,6 @@ MARKET = [
 ]
 
 DINH = [
-    ground("ground_dinh_stone", -10, -128, 22, -96, "brick_floor_003"),
     ("box", "dinh_floor_stone", (20.0, 0.6, 9.0), (6.0, 0.3, -119.0), "mossy_rock"),
     ("box", "dinh_hall_wood", (18.0, 4.0, 6.0), (6.0, 2.6, -120.5), "dark_wooden_planks"),
     *[("box", f"dinh_pillar_wood_{i}", (0.35, 3.4, 0.35), (x, 2.3, -116.0), "dark_wooden_planks")
@@ -252,6 +247,9 @@ def village_scene():
     s = Scene()
     s.node("Village", "Node3D", None, {"script": f'ExtResource("{s.script("scripts/world/village.gd")}")'})
     s.node("SkyRig", "Node3D", ".", {"script": f'ExtResource("{s.script("scripts/world/sky_rig.gd")}")'})
+    s.node("Terrain", "Terrain3D", ".", {"data_directory": '"res://assets/terrain/data"', "vertex_spacing": 0.25,
+                                         "assets": f'ExtResource("{s.resource("assets/terrain/assets.tres", "Terrain3DAssets")}")',
+                                         "collision_mode": 3})
     s.node("Areas", "Node3D", ".")
     s.pack("scenes/player/player.tscn")
     s.node("Player", None, ".", {"position": fmt((0.6, 0.05, 6.0))}, instance="scenes/player/player.tscn")

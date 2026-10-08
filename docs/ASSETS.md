@@ -21,20 +21,20 @@ All assets are **CC0** (public domain). Fetched by `tools/fetch_assets.py` into 
 | hdri | rogland_moonlit_night | 2k | moonlit night sky (main) | [Poly Haven](https://polyhaven.com/a/rogland_moonlit_night) | Greg Zaal |
 | hdri | qwantani_night_puresky | 2k | clear starry night, no ground | [Poly Haven](https://polyhaven.com/a/qwantani_night_puresky) | Greg Zaal, Jarod Guest |
 | model | mousetrap | 1k | spring mousetrap obstacle (OBS-1) | [Poly Haven](https://polyhaven.com/a/mousetrap) | GreenPixel |
-| model | street_rat | 1k | reference / base for NPC rats | [Poly Haven](https://polyhaven.com/a/street_rat) | ? |
-| model | wicker_basket_01 | 1k | basket | [Poly Haven](https://polyhaven.com/a/wicker_basket_01) | ? |
-| model | wooden_bucket_01 | 1k | bucket | [Poly Haven](https://polyhaven.com/a/wooden_bucket_01) | ? |
-| model | ceramic_pot | 1k | clay pot | [Poly Haven](https://polyhaven.com/a/ceramic_pot) | ? |
-| model | planter_pot_clay | 1k | clay planter | [Poly Haven](https://polyhaven.com/a/planter_pot_clay) | ? |
-| model | wooden_crate_01 | 1k | crate | [Poly Haven](https://polyhaven.com/a/wooden_crate_01) | ? |
-| model | rock_moss_set_01 | 1k | mossy rocks | [Poly Haven](https://polyhaven.com/a/rock_moss_set_01) | ? |
-| model | root_cluster_01 | 1k | roots (banyan hamlet) | [Poly Haven](https://polyhaven.com/a/root_cluster_01) | ? |
-| model | tree_stump_01 | 1k | stump | [Poly Haven](https://polyhaven.com/a/tree_stump_01) | ? |
-| model | grass_medium_01 | 1k | grass clump | [Poly Haven](https://polyhaven.com/a/grass_medium_01) | ? |
-| model | fern_02 | 1k | fern | [Poly Haven](https://polyhaven.com/a/fern_02) | ? |
-| model | shrub_01 | 1k | shrub | [Poly Haven](https://polyhaven.com/a/shrub_01) | ? |
-| model | wooden_broom | 1k | broom | [Poly Haven](https://polyhaven.com/a/wooden_broom) | ? |
-| model | chinese_tea_table | 1k | tea table | [Poly Haven](https://polyhaven.com/a/chinese_tea_table) | ? |
-| model | chinese_stool | 1k | stool | [Poly Haven](https://polyhaven.com/a/chinese_stool) | ? |
-| model | tea_set_01 | 1k | tea set | [Poly Haven](https://polyhaven.com/a/tea_set_01) | ? |
-| model | brass_candleholders | 1k | altar candle holders | [Poly Haven](https://polyhaven.com/a/brass_candleholders) | ? |
+| model | street_rat | 1k | reference / base for NPC rats | [Poly Haven](https://polyhaven.com/a/street_rat) | Sean Buckley |
+| model | wicker_basket_01 | 1k | basket | [Poly Haven](https://polyhaven.com/a/wicker_basket_01) | Kuutti Siitonen |
+| model | wooden_bucket_01 | 1k | bucket | [Poly Haven](https://polyhaven.com/a/wooden_bucket_01) | James Ray Cock |
+| model | ceramic_pot | 1k | clay pot | [Poly Haven](https://polyhaven.com/a/ceramic_pot) | Aron Łyczek |
+| model | planter_pot_clay | 1k | clay planter | [Poly Haven](https://polyhaven.com/a/planter_pot_clay) | Amal Kumar |
+| model | wooden_crate_01 | 1k | crate | [Poly Haven](https://polyhaven.com/a/wooden_crate_01) | James Ray Cock |
+| model | rock_moss_set_01 | 1k | mossy rocks | [Poly Haven](https://polyhaven.com/a/rock_moss_set_01) | Kless Gyzen |
+| model | root_cluster_01 | 1k | roots (banyan hamlet) | [Poly Haven](https://polyhaven.com/a/root_cluster_01) | Jenelle van Heerden, Rico Cilliers |
+| model | tree_stump_01 | 1k | stump | [Poly Haven](https://polyhaven.com/a/tree_stump_01) | Rob Tuytel |
+| model | grass_medium_01 | 1k | grass clump | [Poly Haven](https://polyhaven.com/a/grass_medium_01) | Rob Tuytel, Rico Cilliers |
+| model | fern_02 | 1k | fern | [Poly Haven](https://polyhaven.com/a/fern_02) | Rob Tuytel, Rico Cilliers |
+| model | shrub_01 | 1k | shrub | [Poly Haven](https://polyhaven.com/a/shrub_01) | Rico Cilliers |
+| model | wooden_broom | 1k | broom | [Poly Haven](https://polyhaven.com/a/wooden_broom) | Balen |
+| model | chinese_tea_table | 1k | tea table | [Poly Haven](https://polyhaven.com/a/chinese_tea_table) | Kirill Sannikov |
+| model | chinese_stool | 1k | stool | [Poly Haven](https://polyhaven.com/a/chinese_stool) | Kirill Sannikov |
+| model | tea_set_01 | 1k | tea set | [Poly Haven](https://polyhaven.com/a/tea_set_01) | James Ray Cock, Rico Cilliers, Jurita Burger |
+| model | brass_candleholders | 1k | altar candle holders | [Poly Haven](https://polyhaven.com/a/brass_candleholders) | Tina |

@@ -4,111 +4,103 @@
 [ext_resource type="Script" path="res://scripts/world/safe_zone.gd" id="s2"]
 [ext_resource type="Script" path="res://scripts/world/level_exit.gd" id="s3"]
 [ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s4"]
-[ext_resource type="Texture2D" path="res://assets/cc0/materials/brick_floor_003.tres" id="t1"]
-[ext_resource type="Texture2D" path="res://assets/cc0/materials/mossy_rock.tres" id="t2"]
-[ext_resource type="Texture2D" path="res://assets/cc0/materials/dark_wooden_planks.tres" id="t3"]
-[ext_resource type="Texture2D" path="res://assets/cc0/materials/clay_roof_tiles_02.tres" id="t4"]
-[ext_resource type="Texture2D" path="res://assets/cc0/materials/mossy_brick.tres" id="t5"]
+[ext_resource type="Texture2D" path="res://assets/cc0/materials/mossy_rock.tres" id="t1"]
+[ext_resource type="Texture2D" path="res://assets/cc0/materials/dark_wooden_planks.tres" id="t2"]
+[ext_resource type="Texture2D" path="res://assets/cc0/materials/clay_roof_tiles_02.tres" id="t3"]
+[ext_resource type="Texture2D" path="res://assets/cc0/materials/mossy_brick.tres" id="t4"]
 
 [sub_resource type="BoxShape3D" id="S1"]
-size = Vector3(32, 0.4, 32)
+size = Vector3(20, 0.6, 9)
 
 [sub_resource type="BoxMesh" id="M1"]
-size = Vector3(32, 0.4, 32)
+size = Vector3(20, 0.6, 9)
 material = ExtResource("t1")
 
 [sub_resource type="BoxShape3D" id="S2"]
-size = Vector3(20, 0.6, 9)
+size = Vector3(18, 4, 6)
 
 [sub_resource type="BoxMesh" id="M2"]
-size = Vector3(20, 0.6, 9)
+size = Vector3(18, 4, 6)
 material = ExtResource("t2")
 
 [sub_resource type="BoxShape3D" id="S3"]
-size = Vector3(18, 4, 6)
+size = Vector3(0.35, 3.4, 0.35)
 
 [sub_resource type="BoxMesh" id="M3"]
-size = Vector3(18, 4, 6)
-material = ExtResource("t3")
+size = Vector3(0.35, 3.4, 0.35)
+material = ExtResource("t2")
 
 [sub_resource type="BoxShape3D" id="S4"]
 size = Vector3(0.35, 3.4, 0.35)
 
 [sub_resource type="BoxMesh" id="M4"]
 size = Vector3(0.35, 3.4, 0.35)
-material = ExtResource("t3")
+material = ExtResource("t2")
 
 [sub_resource type="BoxShape3D" id="S5"]
 size = Vector3(0.35, 3.4, 0.35)
 
 [sub_resource type="BoxMesh" id="M5"]
 size = Vector3(0.35, 3.4, 0.35)
-material = ExtResource("t3")
+material = ExtResource("t2")
 
 [sub_resource type="BoxShape3D" id="S6"]
 size = Vector3(0.35, 3.4, 0.35)
 
 [sub_resource type="BoxMesh" id="M6"]
 size = Vector3(0.35, 3.4, 0.35)
-material = ExtResource("t3")
+material = ExtResource("t2")
 
 [sub_resource type="BoxShape3D" id="S7"]
 size = Vector3(0.35, 3.4, 0.35)
 
 [sub_resource type="BoxMesh" id="M7"]
 size = Vector3(0.35, 3.4, 0.35)
-material = ExtResource("t3")
+material = ExtResource("t2")
 
 [sub_resource type="BoxShape3D" id="S8"]
-size = Vector3(0.35, 3.4, 0.35)
+size = Vector3(22, 0.4, 11)
 
 [sub_resource type="BoxMesh" id="M8"]
-size = Vector3(0.35, 3.4, 0.35)
+size = Vector3(22, 0.4, 11)
 material = ExtResource("t3")
 
 [sub_resource type="BoxShape3D" id="S9"]
-size = Vector3(22, 0.4, 11)
+size = Vector3(1.2, 0.9, 1.2)
 
 [sub_resource type="BoxMesh" id="M9"]
-size = Vector3(22, 0.4, 11)
-material = ExtResource("t4")
+size = Vector3(1.2, 0.9, 1.2)
+material = ExtResource("t1")
 
 [sub_resource type="BoxShape3D" id="S10"]
-size = Vector3(1.2, 0.9, 1.2)
+size = Vector3(0.8, 1.2, 2)
 
 [sub_resource type="BoxMesh" id="M10"]
-size = Vector3(1.2, 0.9, 1.2)
-material = ExtResource("t2")
+size = Vector3(0.8, 1.2, 2)
+material = ExtResource("t1")
 
 [sub_resource type="BoxShape3D" id="S11"]
 size = Vector3(0.8, 1.2, 2)
 
 [sub_resource type="BoxMesh" id="M11"]
 size = Vector3(0.8, 1.2, 2)
-material = ExtResource("t2")
+material = ExtResource("t1")
 
 [sub_resource type="BoxShape3D" id="S12"]
-size = Vector3(0.8, 1.2, 2)
+size = Vector3(0.3, 2.2, 32)
 
 [sub_resource type="BoxMesh" id="M12"]
-size = Vector3(0.8, 1.2, 2)
-material = ExtResource("t2")
+size = Vector3(0.3, 2.2, 32)
+material = ExtResource("t4")
 
 [sub_resource type="BoxShape3D" id="S13"]
 size = Vector3(0.3, 2.2, 32)
 
 [sub_resource type="BoxMesh" id="M13"]
 size = Vector3(0.3, 2.2, 32)
-material = ExtResource("t5")
+material = ExtResource("t4")
 
-[sub_resource type="BoxShape3D" id="S14"]
-size = Vector3(0.3, 2.2, 32)
-
-[sub_resource type="BoxMesh" id="M14"]
-size = Vector3(0.3, 2.2, 32)
-material = ExtResource("t5")
-
-[sub_resource type="BoxShape3D" id="S19"]
+[sub_resource type="BoxShape3D" id="S18"]
 size = Vector3(2.4, 0.2, 1)
 
 [node name="dinh" type="Node3D"]
@@ -125,131 +117,122 @@ area_id = "dinh"
 
 [node name="Lights" type="Node3D" parent="."]
 
-[node name="ground_dinh_stone" type="StaticBody3D" parent="Static"]
-position = Vector3(6, -0.2, -112)
-
-[node name="Shape" type="CollisionShape3D" parent="Static/ground_dinh_stone"]
-shape = SubResource("S1")
-
-[node name="Mesh" type="MeshInstance3D" parent="Static/ground_dinh_stone"]
-mesh = SubResource("M1")
-
 [node name="dinh_floor_stone" type="StaticBody3D" parent="Static"]
 position = Vector3(6, 0.3, -119)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/dinh_floor_stone"]
-shape = SubResource("S2")
+shape = SubResource("S1")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/dinh_floor_stone"]
-mesh = SubResource("M2")
+mesh = SubResource("M1")
 
 [node name="dinh_hall_wood" type="StaticBody3D" parent="Static"]
 position = Vector3(6, 2.6, -120.5)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/dinh_hall_wood"]
-shape = SubResource("S3")
+shape = SubResource("S2")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/dinh_hall_wood"]
-mesh = SubResource("M3")
+mesh = SubResource("M2")
 
 [node name="dinh_pillar_wood_0" type="StaticBody3D" parent="Static"]
 position = Vector3(-2, 2.3, -116)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/dinh_pillar_wood_0"]
-shape = SubResource("S4")
+shape = SubResource("S3")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/dinh_pillar_wood_0"]
-mesh = SubResource("M4")
+mesh = SubResource("M3")
 
 [node name="dinh_pillar_wood_1" type="StaticBody3D" parent="Static"]
 position = Vector3(2, 2.3, -116)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/dinh_pillar_wood_1"]
-shape = SubResource("S5")
+shape = SubResource("S4")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/dinh_pillar_wood_1"]
-mesh = SubResource("M5")
+mesh = SubResource("M4")
 
 [node name="dinh_pillar_wood_2" type="StaticBody3D" parent="Static"]
 position = Vector3(6, 2.3, -116)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/dinh_pillar_wood_2"]
-shape = SubResource("S6")
+shape = SubResource("S5")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/dinh_pillar_wood_2"]
-mesh = SubResource("M6")
+mesh = SubResource("M5")
 
 [node name="dinh_pillar_wood_3" type="StaticBody3D" parent="Static"]
 position = Vector3(10, 2.3, -116)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/dinh_pillar_wood_3"]
-shape = SubResource("S7")
+shape = SubResource("S6")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/dinh_pillar_wood_3"]
-mesh = SubResource("M7")
+mesh = SubResource("M6")
 
 [node name="dinh_pillar_wood_4" type="StaticBody3D" parent="Static"]
 position = Vector3(14, 2.3, -116)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/dinh_pillar_wood_4"]
-shape = SubResource("S8")
+shape = SubResource("S7")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/dinh_pillar_wood_4"]
-mesh = SubResource("M8")
+mesh = SubResource("M7")
 
 [node name="dinh_roof_tile" type="StaticBody3D" parent="Static"]
 position = Vector3(6, 5.4, -119)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/dinh_roof_tile"]
-shape = SubResource("S9")
+shape = SubResource("S8")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/dinh_roof_tile"]
-mesh = SubResource("M9")
+mesh = SubResource("M8")
 
 [node name="incense_burner_stone" type="StaticBody3D" parent="Static"]
 position = Vector3(6, 0.45, -108)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/incense_burner_stone"]
-shape = SubResource("S10")
+shape = SubResource("S9")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/incense_burner_stone"]
-mesh = SubResource("M10")
+mesh = SubResource("M9")
 
 [node name="dragon_stone_l" type="StaticBody3D" parent="Static"]
 position = Vector3(1, 0.6, -112)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/dragon_stone_l"]
-shape = SubResource("S11")
+shape = SubResource("S10")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/dragon_stone_l"]
-mesh = SubResource("M11")
+mesh = SubResource("M10")
 
 [node name="dragon_stone_r" type="StaticBody3D" parent="Static"]
 position = Vector3(11, 0.6, -112)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/dragon_stone_r"]
-shape = SubResource("S12")
+shape = SubResource("S11")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/dragon_stone_r"]
-mesh = SubResource("M12")
+mesh = SubResource("M11")
 
 [node name="dinh_wall_brick_w" type="StaticBody3D" parent="Static"]
 position = Vector3(-10, 1.1, -112)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/dinh_wall_brick_w"]
-shape = SubResource("S13")
+shape = SubResource("S12")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/dinh_wall_brick_w"]
-mesh = SubResource("M13")
+mesh = SubResource("M12")
 
 [node name="dinh_wall_brick_e" type="StaticBody3D" parent="Static"]
 position = Vector3(22, 1.1, -112)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/dinh_wall_brick_e"]
-shape = SubResource("S14")
+shape = SubResource("S13")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/dinh_wall_brick_e"]
-mesh = SubResource("M14")
+mesh = SubResource("M13")
 
 [node name="incense" type="Node3D" parent="Zones"]
 script = ExtResource("s2")
@@ -282,7 +265,7 @@ script = ExtResource("s3")
 position = Vector3(6, 0.1, -110)
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/meet_thay_cung"]
-shape = SubResource("S19")
+shape = SubResource("S18")
 
 [node name="Nav" type="NavigationRegion3D" parent="."]
 script = ExtResource("s4")

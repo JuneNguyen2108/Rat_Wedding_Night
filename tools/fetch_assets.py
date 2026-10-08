@@ -37,6 +37,8 @@ TEXTURES = {
     "mossy_rock": ("1k", 1.5, "mossy stone"),
     "mossy_brick": ("2k", 1.5, "mossy brick walls, fences"),
 }
+# ground textures used by the Terrain3D terrain also need their height (displacement) map for height blending
+TERRAIN_HEIGHT = ["red_dirt_mud_01", "brown_mud_leaves_01", "leafy_grass", "brick_floor_003"]
 HDRIS = {
     "rogland_moonlit_night": ("2k", "moonlit night sky (main)"),
     "qwantani_night_puresky": ("2k", "clear starry night, no ground"),
@@ -135,6 +137,10 @@ def main():
         print("texture", tid)
         fetch_texture(tid, res, tile, force)
         rows.append(("texture", tid, res, note))
+    for tid in TERRAIN_HEIGHT:
+        f = get_json(f"{API}/files/{tid}")["Displacement"][TEXTURES[tid][0]]["png"]["url"]
+        print("height", tid)
+        download(f, os.path.join(CC0, "textures", tid, os.path.basename(f)), force)
     for hid, (res, note) in HDRIS.items():
         print("hdri", hid)
         fetch_hdri(hid, res, force)

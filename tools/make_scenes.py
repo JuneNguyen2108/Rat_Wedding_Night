@@ -48,6 +48,12 @@ class Scene:
     def texture(self, path):
         return self.textures.setdefault(path, f"t{len(self.textures) + 1}")
 
+    def resource(self, path, type_):
+        """Any other external resource (e.g. Terrain3DAssets)."""
+        if not hasattr(self, "others"):
+            self.others = {}
+        return self.others.setdefault(path, (f"r{len(self.others) + 1}", type_))[0]
+
     def sub(self, kind, id_, props):
         self.subs.append((kind, id_, props))
 
@@ -62,6 +68,7 @@ class Scene:
         out += [f'[ext_resource type="PackedScene" path="res://{p}" id="{i}"]' for p, i in self.scenes.items()]
         out += [f'[ext_resource type="Script" path="res://{p}" id="{i}"]' for p, i in self.scripts.items()]
         out += [f'[ext_resource type="Texture2D" path="res://{p}" id="{i}"]' for p, i in self.textures.items()]
+        out += [f'[ext_resource type="{t}" path="res://{p}" id="{i}"]' for p, (i, t) in getattr(self, "others", {}).items()]
         out.append("")
         for kind, id_, props in self.subs:
             out.append(f'[sub_resource type="{kind}" id="{id_}"]')

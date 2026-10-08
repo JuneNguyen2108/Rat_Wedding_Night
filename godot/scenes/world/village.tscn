@@ -3,12 +3,19 @@
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="Script" path="res://scripts/world/village.gd" id="s1"]
 [ext_resource type="Script" path="res://scripts/world/sky_rig.gd" id="s2"]
+[ext_resource type="Terrain3DAssets" path="res://assets/terrain/assets.tres" id="r1"]
 
 [node name="Village" type="Node3D"]
 script = ExtResource("s1")
 
 [node name="SkyRig" type="Node3D" parent="."]
 script = ExtResource("s2")
+
+[node name="Terrain" type="Terrain3D" parent="."]
+data_directory = "res://assets/terrain/data"
+vertex_spacing = 0.25
+assets = ExtResource("r1")
+collision_mode = 3
 
 [node name="Areas" type="Node3D" parent="."]
 
