@@ -139,6 +139,9 @@ BAMBOO_LANE = [
     ("cat", "LaneScout", 0, GINGER, (1.0, 0.0, -60.0), 180, 0,
      [((1.0, 0.0, -60.0), False), ((1.0, 0.0, -44.0), False), ((1.2, 0.0, -52.0), False), ((1.0, 0.0, -68.0), False)]),
     ("prop", "mousetrap_lane", None, (1.6, 0.0, -46.0), 0, {}),
+    ("cat", "LaneScoutHard", 0, BLACK, (1.2, 0.0, -38.0), 0, 2,
+     [((1.2, 0.0, -38.0), False), ((1.0, 0.0, -56.0), False)]),
+    ("trap", "mousetrap_lane_hard", (0.6, 0.0, -66.0), 2),
     ("light", "incense_pole", (1.9, 1.2, -56.0), (1.0, 0.55, 0.25), 0.9, 3.0),
     ("hint", "HINT_HIDE", (1.0, 0.06, -35.0), (2.4, 0.2, 1.5)),
     ("hint", "HINT_TRAP", (1.4, 0.06, -44.5), (2.0, 0.2, 1.0)),
@@ -158,7 +161,9 @@ MARKET = [
     ("box", "fallen_sign_wood", (3.0, 0.08, 0.6), (7.0, 0.3, -91.0), "dark_wooden_planks"),
     ("food", "crumbs_market_a", (1.0, 0.76, -80.0), (0.06, 0.04, 0.06), {"id": '"market_1"'}),
     ("food", "crumbs_market_b", (9.0, 0.02, -86.0), (0.06, 0.04, 0.06), {"id": '"market_2"'}),
-    ("cat", "MarketSleeper", 2, GREY, (3.0, 0.0, -84.0), 90, 0, []),
+    ("cat", "MarketSleeper", 2, GREY, (3.0, 0.0, -84.0), 90, 1, []),
+    ("cat", "MarketGuardHell", 1, BLACK, (11.0, 0.0, -87.0), 200, 3, []),
+    ("ghost", "MarketGhost", (-6.0, 0.0, -78.0), [(-6.0, 0.0, -78.0), (16.0, 0.0, -78.0), (16.0, 0.0, -93.0), (-6.0, 0.0, -93.0)], 2),
     ("note", "market", (-3.0, 0.761, -88.0), 0.0),
     ("checkpoint", "cp_market", (2.0, 0.1, -75.2), (4.0, 0.2, 0.4), {"id": '"market"', "kind": '"area"'}),
     ("light", "lamp_market", (5.0, 0.95, -80.0), (1.0, 0.6, 0.25), 0.9, 3.0),
@@ -291,14 +296,19 @@ def area_scene(area_id, pieces):
             s.node(f"Thread_{tid}", "Area3D", "Zones", {"position": fmt(pos), "id": f'"{tid}"',
                                                         "script": f'ExtResource("{s.script("scripts/world/red_thread.gd")}")'})
         elif kind == "ghost":
-            _, name, pos, route = p
+            _, name, pos, route = p[:4]
             s.node(name, "Node3D", "Cats", {"position": fmt(pos), "route_path": f'NodePath("../{name}Route")',
+                                            "min_level": p[4] if len(p) > 4 else 0,
                                             "script": f'ExtResource("{s.script("scripts/enemies/ghost.gd")}")'})
             s.pack("assets/models/ghost.glb")
             s.node("Model", None, f"Cats/{name}", {}, instance="assets/models/ghost.glb")
             s.node(f"{name}Route", "Node3D", "Cats")
             for i, pt in enumerate(route):
                 s.node(f"P{i}", "Marker3D", f"Cats/{name}Route", {"position": fmt(pt)})
+        elif kind == "trap":
+            _, name, pos, min_level = p
+            s.node(name, "Node3D", "Props", {"position": fmt(pos), "min_level": min_level,
+                                             "script": f'ExtResource("{s.script("scripts/hazards/mousetrap.gd")}")'})
         elif kind == "note":
             _, nid, pos, yaw = p
             s.node(f"Note_{nid}", "StaticBody3D", "Props", {"position": fmt(pos), "rotation": fmt((0, yaw, 0)), "id": f'"{nid}"',

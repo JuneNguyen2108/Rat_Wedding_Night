@@ -293,6 +293,7 @@ shape = SubResource("S25")
 script = ExtResource("s7")
 position = Vector3(-9, 0, -12)
 route_path = NodePath("../SquareGhostRoute")
+min_level = 0
 
 [node name="Model" parent="Cats/SquareGhost" instance=ExtResource("8_ghost")]
 

@@ -55,5 +55,14 @@ Prototype done: old Chapter 2 house/yard with physics, broom ramp, 3 cats (`docs
   (`Night.gaze*`, `Player.marked`), throw = Q. Test yard `scenes/lab/test_yard.tscn` (F6; `--show=ghost|cat|traps`).
   Tests: `tools/check.sh enemy` (38). All suites: core 12, player 36, physics 21, ui 24, enemy 38.
 - Scene generators: `Scene.node()` always writes `script` first (Godot drops exported values written before it).
-- Weak spots to replace later: prototype bamboo and banana plants are low-poly; no sounds yet; default Godot font.
-- Next: **M4** (the connected village: streaming areas and joins, paper map, Chapter 1 map, tutorial, scout cats, notes).
+- **M4 built (2026-10-08):** the connected village (`scripts/world/village.gd` streamer, `data/world_map.gd`, PathLock,
+  VillageArea state, paper map), Terrain3D ground (`tools/build_terrain.gd`, image aligned to the 64 m region grid),
+  Chapter 1 art (`blender/scripts/village_art.py`: banyan, rat houses, bamboo, gate, ruins, cart, stalls, dinh, burner,
+  dragons), layout `tools/make_village.py` (pieces: box/glb/hedge/zones/cat/ghost/npc/hint/thread/note/trap),
+  Chapter 1 story (`scripts/chapters/chapter1.gd`, RatNPC, TutorialHint, RedThread), Đông Hồ cut-scenes
+  (`scripts/art/dongho.gd`, `data/cutscenes.gd`). Tests: `check.sh world|ch1|route` (+ core, player, physics, ui, enemy).
+- Village rules: pieces below 0.3 m sit on the terrain; each area's cat navmesh stops 20 cm short of its border; the
+  village holds the mouse still until the ground under it has streamed in.
+- Weak spots to replace later: no sounds yet; Low preset on integrated GPUs needs lighter bamboo (M6); NPC rats are
+  the CC0 street rat (no clothes); the old Chapter 2 prototype still opens for chapter 2 until M5.
+- Next: **M5** (the new Chapter 2: Lý compound, altar climb per requirements §9.1, chicken push/drag, storm escape).

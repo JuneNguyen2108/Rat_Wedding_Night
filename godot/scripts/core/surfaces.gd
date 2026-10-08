@@ -30,7 +30,7 @@ const KINDS := {
 const MATERIAL_WORDS := {
 	"wood": "wood", "plank": "wood", "bamboo": "wood", "bark": "bark", "cloth": "cloth", "sack": "cloth", "straw": "straw",
 	"hay": "straw", "thatch": "straw", "rope": "rope", "brick": "brick", "stone": "stone", "rock": "stone",
-	"tile": "tile", "plaster": "plaster", "glazed": "glazed", "glaze": "glazed", "metal": "metal", "iron": "metal",
+	"tile": "tile", "plaster": "plaster", "glazed": "glazed", "glaze": "glazed", "lacquer": "glazed", "metal": "metal", "iron": "metal",
 	"glass": "glass", "mud": "mud", "dirt": "dirt", "grass": "grass", "mat": "mat", "water": "water",
 }
 const OBJECT_WORDS := {

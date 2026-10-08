@@ -31,14 +31,23 @@ func _ready() -> void:
 	_build_rain()
 	_build_post()
 	Quality.register(env, moon_light)
-	Quality.changed.connect(func(_p): _apply_rain_amount())
-	Night.weather_changed.connect(func(_w): _apply_look())
-	Night.moon_changed.connect(func(_m): _apply_look())
-	Settings.changed.connect(func(k, _v):
-		if k.begins_with("graphics/") or k.begins_with("access/"):
-			_apply_look())
+	# named methods (not lambdas): Godot disconnects them by itself when this area's sky is freed
+	Quality.changed.connect(_on_quality)
+	Night.weather_changed.connect(_on_night)
+	Night.moon_changed.connect(_on_night)
+	Settings.changed.connect(_on_setting)
 	_apply_look()
 	_apply_rain_amount()
+
+func _on_quality(_p: int) -> void:
+	_apply_rain_amount()
+
+func _on_night(_v: int) -> void:
+	_apply_look()
+
+func _on_setting(k: String, _v: Variant) -> void:
+	if k.begins_with("graphics/") or k.begins_with("access/"):
+		_apply_look()
 
 # ---------------------------------------------------------------- build
 func _build_environment() -> void:

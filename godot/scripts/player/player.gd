@@ -2,7 +2,7 @@ class_name Player
 extends CharacterBody3D
 ## Tý, the servant mouse (requirements MOV, STA, HP, CAR, LIT, HID, NOI, INT). Real scale: eye 7 cm, mass 30 g.
 ##
-## Space tap = jump · hold Space against a rough surface = climb · Shift sprint · C crouch · E interact / pick up / drop,
+## Space tap = jump · hold Space against a rough surface = climb (add C to slide down) · Shift sprint · C crouch · E interact / pick up / drop,
 ## hold E on a heavy object = drag · F lantern. In water: Space swims up.
 ## The scene is just a CharacterBody3D with this script: the collision shape, camera, lantern and sensors are built here.
 
@@ -149,10 +149,13 @@ func _ready() -> void:
 	_sense.add_child(ss)
 	add_child(_sense)
 	_apply_settings()
-	Settings.changed.connect(func(_k, _v): _apply_settings())
+	Settings.changed.connect(_on_setting)              # a method, so it disconnects when the player is freed
 	Night.gaze.connect(_on_gaze)
 	stamina = max_stamina
 	health = max_health
+
+func _on_setting(_k: String, _v: Variant) -> void:
+	_apply_settings()
 
 func _apply_settings() -> void:
 	cam.fov = Settings.get_value("graphics/fov")
@@ -308,10 +311,13 @@ func _try_climb(delta: float, wish: Vector3) -> bool:
 			_mantle = 0.18
 		return false
 	climbing = true
-	var cost := climb_cost * (1.5 if Night.wetness > 0.5 else 1.0)
-	_spend(cost * delta)
 	var n: Vector3 = hit.normal
 	var side := wish - n * wish.dot(n)
+	if _held("crouch"):                                      # Space + C: slide down (no stamina)
+		velocity = Vector3.DOWN * 0.4 - n * 0.05 + side * 0.08
+		return true
+	var cost := climb_cost * (1.5 if Night.wetness > 0.5 else 1.0)
+	_spend(cost * delta)
 	velocity = Vector3.UP * climb_speed - n * 0.05 + side * 0.08
 	return true
 

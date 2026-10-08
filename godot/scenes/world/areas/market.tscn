@@ -3,12 +3,14 @@
 [ext_resource type="PackedScene" path="res://assets/models/market_stall_1.glb" id="1_market_stall_1"]
 [ext_resource type="PackedScene" path="res://assets/models/market_stall_2.glb" id="2_market_stall_2"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/cat.tscn" id="3_cat"]
+[ext_resource type="PackedScene" path="res://assets/models/ghost.glb" id="4_ghost"]
 [ext_resource type="Script" path="res://scripts/world/area.gd" id="s1"]
 [ext_resource type="Script" path="res://scripts/world/path_lock.gd" id="s2"]
 [ext_resource type="Script" path="res://scripts/world/food.gd" id="s3"]
-[ext_resource type="Script" path="res://scripts/world/note.gd" id="s4"]
-[ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="s5"]
-[ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s6"]
+[ext_resource type="Script" path="res://scripts/enemies/ghost.gd" id="s4"]
+[ext_resource type="Script" path="res://scripts/world/note.gd" id="s5"]
+[ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="s6"]
+[ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s7"]
 [ext_resource type="Texture2D" path="res://assets/cc0/materials/mossy_brick_tri.tres" id="t1"]
 [ext_resource type="Texture2D" path="res://assets/cc0/materials/weathered_planks_tri.tres" id="t2"]
 [ext_resource type="Texture2D" path="res://assets/cc0/materials/dark_wooden_planks_tri.tres" id="t3"]
@@ -76,7 +78,7 @@ size = Vector3(0.06, 0.04, 0.06)
 radius = 0.004
 height = 0.006
 
-[sub_resource type="BoxShape3D" id="S20"]
+[sub_resource type="BoxShape3D" id="S22"]
 size = Vector3(4, 0.2, 0.4)
 
 [node name="market" type="Node3D"]
@@ -247,22 +249,51 @@ position = Vector3(3, 0, -84)
 rotation = Vector3(0, 1.5708, 0)
 start = 2
 fur = Color(0.45, 0.47, 0.52, 1)
-min_level = 0
+min_level = 1
+
+[node name="MarketGuardHell" parent="Cats" instance=ExtResource("3_cat")]
+position = Vector3(11, 0, -87)
+rotation = Vector3(0, 3.4907, 0)
+start = 1
+fur = Color(0.16, 0.15, 0.17, 1)
+min_level = 3
+
+[node name="MarketGhost" type="Node3D" parent="Cats"]
+script = ExtResource("s4")
+position = Vector3(-6, 0, -78)
+route_path = NodePath("../MarketGhostRoute")
+min_level = 2
+
+[node name="Model" parent="Cats/MarketGhost" instance=ExtResource("4_ghost")]
+
+[node name="MarketGhostRoute" type="Node3D" parent="Cats"]
+
+[node name="P0" type="Marker3D" parent="Cats/MarketGhostRoute"]
+position = Vector3(-6, 0, -78)
+
+[node name="P1" type="Marker3D" parent="Cats/MarketGhostRoute"]
+position = Vector3(16, 0, -78)
+
+[node name="P2" type="Marker3D" parent="Cats/MarketGhostRoute"]
+position = Vector3(16, 0, -93)
+
+[node name="P3" type="Marker3D" parent="Cats/MarketGhostRoute"]
+position = Vector3(-6, 0, -93)
 
 [node name="Note_market" type="StaticBody3D" parent="Props"]
-script = ExtResource("s4")
+script = ExtResource("s5")
 position = Vector3(-3, 0.761, -88)
 rotation = Vector3(0, 0, 0)
 id = "market"
 
 [node name="cp_market" type="Area3D" parent="Zones"]
-script = ExtResource("s5")
+script = ExtResource("s6")
 position = Vector3(2, 0.1, -75.2)
 id = "market"
 kind = "area"
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/cp_market"]
-shape = SubResource("S20")
+shape = SubResource("S22")
 
 [node name="lamp_market" type="OmniLight3D" parent="Lights"]
 position = Vector3(5, 0.95, -80)
@@ -272,4 +303,4 @@ omni_range = 3.0
 shadow_enabled = true
 
 [node name="Nav" type="NavigationRegion3D" parent="."]
-script = ExtResource("s6")
+script = ExtResource("s7")
