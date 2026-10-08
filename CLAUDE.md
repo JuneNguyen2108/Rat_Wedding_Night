@@ -63,7 +63,7 @@ Prototype done: old Chapter 2 house/yard with physics, broom ramp, 3 cats (`docs
   (`scripts/art/dongho.gd`, `data/cutscenes.gd`). Tests: `check.sh world|ch1|route` (+ core, player, physics, ui, enemy).
 - Village rules: pieces below 0.3 m sit on the terrain; each area's cat navmesh stops 20 cm short of its border; the
   village holds the mouse still until the ground under it has streamed in.
-- Weak spots to replace later: no sounds yet; Low preset on integrated GPUs needs lighter bamboo (M6); NPC rats are
+- Weak spots to replace later: Low preset not yet measured on an integrated GPU; NPC rats are
   the CC0 street rat (no clothes).
 - **M5 built (2026-10-08):** Chapter 2 in the village: areas `ly_alley`, `ly_yard`, `ly_house`, `ly_garden`
   (`tools/make_village.py`, house furniture placed with `hl(x, y, h)` = house-local -> village), `house_ly.glb` with a
@@ -71,4 +71,10 @@ Prototype done: old Chapter 2 house/yard with physics, broom ramp, 3 cats (`docs
   Altar chain per §9.1 (measured by the test: 0.50 / 0.52 / 0.72 / 0.80 / 1.05 / 1.10 m), cloth hem, pillar + beam + cord.
   `scripts/chapters/chapter2.gd` (stages alley → yard → house → altar → escape; storm when the chicken leaves the altar,
   saved as `ch2_storm`), `ChickenExit` zone, soft landings muffle props (PropBody). Tests: `check.sh ch2` (37).
-- Next: **M6** (sound pass, polish, Low-preset performance, Windows export).
+- **M6 built (2026-10-09):** `tools/fetch_sounds.py` (Kenney + Wikimedia Commons, licence checked through the API, CC0/PD
+  only, credits in `docs/ASSETS.md`), `Sound` autoload (`scripts/core/sound.gd`: `play` 3D, `ui` 2D, `music` crossfade,
+  weather loops, thunder, gaze growl, chase music, heartbeat), hooks in player/prop/cat/ghost/trap/screens/buttons.
+  Quality `grove_range` / `grove_shadows`. Windows export: templates in `%APPDATA%/Godot/export_templates/4.7.2.stable`,
+  `godot/export_presets.cfg`, `tools/build_windows.sh` -> `build/RatWeddingNight.zip` (gitignored). Tests: `check.sh sound`.
+  All 10 suites: core 12, player 36, physics 21, ui 26, enemy 38, world 16, ch1 19, ch2 37, route 9, sound 13.
+- Next (when Albert asks): Chapters 3–6 in the village (rice field, back alley, ...), playtest feedback on M5/M6.

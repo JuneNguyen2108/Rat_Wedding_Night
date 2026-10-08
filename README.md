@@ -34,7 +34,12 @@ The playable web version lives on the `main` branch (folder `Rat_Wedding_Night`)
 3. `python tools/make_scenes.py` rewrites the scenes. Then `godot --headless --path godot --import`.
 4. `tools/shot.sh scenes/preview/int_altar.tscn docs/previews/int_altar.png` to look at it.
 
-## Run it
+## Play the Windows build
+
+`tools/build_windows.sh` -> `build/RatWeddingNight.zip` (about 260 MB). Unzip, double-click `DamCuoiLangChuot.exe`.
+Controls and credits are in the `README.txt` / `CREDITS.md` next to it.
+
+## Run it in Godot
 
 1. Godot 4.7: Project Manager -> Import -> `godot/project.godot`.
 2. **F5** starts the game (`scenes/main.tscn`): language, graphics check, menu, new game. Chapters 1 and 2 are the new village
@@ -47,12 +52,14 @@ The playable web version lives on the `main` branch (folder `Rat_Wedding_Night`)
 
 Plan: `docs/GAME_REQUIREMENTS.md` (milestones M1–M6).
 
-| Done | Next |
+| Done | |
 |---|---|
-| M1: CC0 assets (Poly Haven), Terrain3D / LimboAI / ProtonScatter, Low–Ultra presets, rain / storm / fog / Blood Moon | M5: new Chapter 2 (Lý compound, logical altar climb, storm escape) |
-| M2: full mouse controls (climb, swim, stamina, health, carry, drag, hide, lantern, noise), HUD, menus, settings, saves, difficulty, Vietnamese + English | M6: sound, polish, Windows build |
+| M1: CC0 assets (Poly Haven), Terrain3D / LimboAI / ProtonScatter, Low–Ultra presets, rain / storm / fog / Blood Moon | |
+| M2: full mouse controls (climb, swim, stamina, health, carry, drag, hide, lantern, noise), HUD, menus, settings, saves, difficulty, Vietnamese + English | |
 | M3: animated cats with real AI (patrol, hear, see, chase, swipe, search), village ghosts, ma trơi, mousetraps, cage traps, fire ants, falling objects, Blood Moon gaze. Try `scenes/lab/test_yard.tscn` (F6) | |
 | M4: **Chapter 1 playable**: the connected village on real terrain (banyan hamlet, well square, bamboo lane, market, đình), rats to talk to, tutorial, notes, red threads, Đông Hồ cut-scenes | |
+| M5: **Chapter 2 playable**: the Lý compound (alley, yard, house, kitchen, garden), the altar climb from real furniture, push the chicken off, storm, drag it out | |
+| M6: CC0 / public-domain sounds and music, Low preset lighter, Windows build | Next: Chapters 3–6 (not started) |
 | Prototype Chapter 2 house and yard (kept as reference) | |
 
 See `docs/CHAPTER2_LEVEL.md` for the full inventory.
