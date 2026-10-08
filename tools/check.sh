@@ -11,6 +11,7 @@ case "${1:-physics}" in
   enemy) "$GODOT" --headless --path godot --script res://../tools/enemy_test.gd -- --profile=test 2>&1 | grep -v "^Godot Engine" ;;
   world) "$GODOT" --headless --path godot --script res://../tools/world_test.gd -- --profile=test 2>&1 | grep -v "^Godot Engine" ;;
   ch1) "$GODOT" --headless --path godot --script res://../tools/ch1_test.gd -- --profile=test 2>&1 | grep -v "^Godot Engine" ;;
+  ch2) "$GODOT" --headless --path godot --script res://../tools/ch2_test.gd -- --profile=test 2>&1 | grep -v "^Godot Engine" ;;
   route) "$GODOT" --headless --path godot --script res://../tools/route_test.gd -- --profile=test 2>&1 | grep -v "^Godot Engine" ;;
   addons) "$GODOT" --headless --path godot --script res://../tools/check_addons.gd -- --profile=test 2>&1 | grep -E "PASS|FAIL|RESULT" ;;
 esac

@@ -1,0 +1,548 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/house_ly.glb" id="1_house_ly"]
+[ext_resource type="PackedScene" path="res://assets/models/door_main.glb" id="2_door_main"]
+[ext_resource type="PackedScene" path="res://assets/models/door_right.glb" id="3_door_right"]
+[ext_resource type="PackedScene" path="res://assets/models/door_left.glb" id="4_door_left"]
+[ext_resource type="PackedScene" path="res://assets/models/altar_lacquer.glb" id="5_altar_lacquer"]
+[ext_resource type="PackedScene" path="res://assets/models/tu_che.glb" id="6_tu_che"]
+[ext_resource type="PackedScene" path="res://assets/models/banh_chung_stack.glb" id="7_banh_chung_stack"]
+[ext_resource type="PackedScene" path="res://assets/models/sap_gu.glb" id="8_sap_gu"]
+[ext_resource type="PackedScene" path="res://assets/models/blanket_stack.glb" id="9_blanket_stack"]
+[ext_resource type="PackedScene" path="res://assets/models/rice_sack.glb" id="10_rice_sack"]
+[ext_resource type="PackedScene" path="res://assets/models/incense_box.glb" id="11_incense_box"]
+[ext_resource type="PackedScene" path="res://assets/models/pillar_beam.glb" id="12_pillar_beam"]
+[ext_resource type="PackedScene" path="res://assets/models/portrait_a.glb" id="13_portrait_a"]
+[ext_resource type="PackedScene" path="res://assets/models/portrait_b.glb" id="14_portrait_b"]
+[ext_resource type="PackedScene" path="res://assets/models/sign_phuc.glb" id="15_sign_phuc"]
+[ext_resource type="PackedScene" path="res://assets/models/couplet_left.glb" id="16_couplet_left"]
+[ext_resource type="PackedScene" path="res://assets/models/couplet_right.glb" id="17_couplet_right"]
+[ext_resource type="PackedScene" path="res://assets/models/low_table.glb" id="18_low_table"]
+[ext_resource type="PackedScene" path="res://assets/models/chair.glb" id="19_chair"]
+[ext_resource type="PackedScene" path="res://assets/models/plank_bed.glb" id="20_plank_bed"]
+[ext_resource type="PackedScene" path="res://assets/models/wardrobe.glb" id="21_wardrobe"]
+[ext_resource type="PackedScene" path="res://assets/models/dresser.glb" id="22_dresser"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_chest.glb" id="23_wooden_chest"]
+[ext_resource type="PackedScene" path="res://assets/models/rice_bin.glb" id="24_rice_bin"]
+[ext_resource type="PackedScene" path="res://assets/models/bamboo_shelf.glb" id="25_bamboo_shelf"]
+[ext_resource type="PackedScene" path="res://assets/models/firewood_stack.glb" id="26_firewood_stack"]
+[ext_resource type="PackedScene" path="res://assets/models/lantern_hanging.glb" id="27_lantern_hanging"]
+[ext_resource type="PackedScene" path="res://assets/models/kitchen_house.glb" id="28_kitchen_house"]
+[ext_resource type="PackedScene" path="res://assets/models/clay_stove.glb" id="29_clay_stove"]
+[ext_resource type="PackedScene" path="res://assets/models/floor_mat.glb" id="30_floor_mat"]
+[ext_resource type="PackedScene" path="res://assets/models/bamboo_fence.glb" id="31_bamboo_fence"]
+[ext_resource type="PackedScene" path="res://assets/models/chicken_boiled.glb" id="32_chicken_boiled"]
+[ext_resource type="PackedScene" path="res://assets/models/plate.glb" id="33_plate"]
+[ext_resource type="PackedScene" path="res://assets/models/incense_bowl.glb" id="34_incense_bowl"]
+[ext_resource type="PackedScene" path="res://assets/models/ancestor_tablet.glb" id="35_ancestor_tablet"]
+[ext_resource type="PackedScene" path="res://assets/models/candlestick.glb" id="36_candlestick"]
+[ext_resource type="PackedScene" path="res://assets/models/fruit_tray.glb" id="37_fruit_tray"]
+[ext_resource type="PackedScene" path="res://assets/models/sap_cushion.glb" id="38_sap_cushion"]
+[ext_resource type="PackedScene" path="res://assets/models/tea_cup.glb" id="39_tea_cup"]
+[ext_resource type="PackedScene" path="res://assets/models/clay_pot.glb" id="40_clay_pot"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cat.tscn" id="41_cat"]
+[ext_resource type="Script" path="res://scripts/world/area.gd" id="s1"]
+[ext_resource type="Script" path="res://scripts/prop_body.gd" id="s2"]
+[ext_resource type="Script" path="res://scripts/world/food.gd" id="s3"]
+[ext_resource type="Script" path="res://scripts/world/note.gd" id="s4"]
+[ext_resource type="Script" path="res://scripts/world/red_thread.gd" id="s5"]
+[ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="s6"]
+[ext_resource type="Script" path="res://scripts/world/tutorial_hint.gd" id="s7"]
+[ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s8"]
+[ext_resource type="Texture2D" path="res://assets/cc0/materials/mossy_brick_tri.tres" id="t1"]
+
+[sub_resource type="BoxShape3D" id="S39"]
+size = Vector3(0.3, 1.6, 14)
+
+[sub_resource type="BoxMesh" id="M39"]
+size = Vector3(0.3, 1.6, 14)
+material = ExtResource("t1")
+
+[sub_resource type="BoxShape3D" id="S40"]
+size = Vector3(0.3, 1.6, 14)
+
+[sub_resource type="BoxMesh" id="M40"]
+size = Vector3(0.3, 1.6, 14)
+material = ExtResource("t1")
+
+[sub_resource type="BoxShape3D" id="S51"]
+size = Vector3(0.06, 0.04, 0.06)
+
+[sub_resource type="SphereMesh" id="Rice51"]
+radius = 0.004
+height = 0.006
+
+[sub_resource type="BoxShape3D" id="S58"]
+size = Vector3(3, 0.2, 1.5)
+
+[sub_resource type="BoxShape3D" id="S59"]
+size = Vector3(1.6, 0.2, 1.4)
+
+[sub_resource type="BoxShape3D" id="S60"]
+size = Vector3(0.5, 0.15, 0.4)
+
+[sub_resource type="BoxShape3D" id="S61"]
+size = Vector3(1.8, 0.2, 0.8)
+
+[sub_resource type="BoxShape3D" id="S62"]
+size = Vector3(1.6, 0.2, 0.6)
+
+[sub_resource type="BoxShape3D" id="S63"]
+size = Vector3(0.6, 0.2, 0.3)
+
+[node name="ly_house" type="Node3D"]
+script = ExtResource("s1")
+area_id = "ly_house"
+
+[node name="Static" type="Node3D" parent="."]
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Cats" type="Node3D" parent="."]
+
+[node name="NPCs" type="Node3D" parent="."]
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Model1" parent="Static" instance=ExtResource("1_house_ly")]
+position = Vector3(-24, 0, -49.6)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model2" parent="Static" instance=ExtResource("2_door_main")]
+position = Vector3(-24, 0.25, -50.4)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model3" parent="Static" instance=ExtResource("3_door_right")]
+position = Vector3(-21.6, 0.25, -50.4)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model4" parent="Static" instance=ExtResource("4_door_left")]
+position = Vector3(-26.4, 0.25, -50.4)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model5" parent="Static" instance=ExtResource("5_altar_lacquer")]
+position = Vector3(-24, 0.25, -56.05)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model6" parent="Static" instance=ExtResource("6_tu_che")]
+position = Vector3(-22.4, 0.25, -56.36)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model7" parent="Static" instance=ExtResource("7_banh_chung_stack")]
+position = Vector3(-23, 1.05, -56.3)
+rotation = Vector3(0, 0.2618, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model8" parent="Static" instance=ExtResource("8_sap_gu")]
+position = Vector3(-21.8, 0.25, -55.45)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model9" parent="Static" instance=ExtResource("9_blanket_stack")]
+position = Vector3(-22.45, 0.77, -55.75)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model10" parent="Static" instance=ExtResource("10_rice_sack")]
+position = Vector3(-20.55, 0.25, -55.1)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model11" parent="Static" instance=ExtResource("11_incense_box")]
+position = Vector3(-24, 0.25, -55.55)
+rotation = Vector3(0, 0.1745, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model12" parent="Static" instance=ExtResource("12_pillar_beam")]
+position = Vector3(-25.6, 0.25, -56.05)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model13" parent="Static" instance=ExtResource("13_portrait_a")]
+position = Vector3(-24.45, 1.84, -56.6375)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model14" parent="Static" instance=ExtResource("14_portrait_b")]
+position = Vector3(-23.55, 1.84, -56.6375)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model15" parent="Static" instance=ExtResource("15_sign_phuc")]
+position = Vector3(-24, 2.3, -56.63)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model16" parent="Static" instance=ExtResource("16_couplet_left")]
+position = Vector3(-25.35, 0.7, -56.6375)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model17" parent="Static" instance=ExtResource("17_couplet_right")]
+position = Vector3(-22.65, 0.7, -56.6375)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model18" parent="Static" instance=ExtResource("18_low_table")]
+position = Vector3(-24, 0.25, -53.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model19" parent="Static" instance=ExtResource("19_chair")]
+position = Vector3(-25.25, 0.25, -53.2)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model20" parent="Static" instance=ExtResource("19_chair")]
+position = Vector3(-22.75, 0.25, -53.2)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model21" parent="Static" instance=ExtResource("20_plank_bed")]
+position = Vector3(-27.5, 0.25, -55)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model22" parent="Static" instance=ExtResource("21_wardrobe")]
+position = Vector3(-28.72, 0.25, -51.6)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model23" parent="Static" instance=ExtResource("22_dresser")]
+position = Vector3(-28.72, 0.25, -53)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model24" parent="Static" instance=ExtResource("23_wooden_chest")]
+position = Vector3(-28.35, 0.25, -56.32)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model25" parent="Static" instance=ExtResource("24_rice_bin")]
+position = Vector3(-19.6, 0.25, -56.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model26" parent="Static" instance=ExtResource("10_rice_sack")]
+position = Vector3(-19.6, 0.25, -55.2)
+rotation = Vector3(0, 0.6981, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model27" parent="Static" instance=ExtResource("10_rice_sack")]
+position = Vector3(-19.4, 0.25, -54.5)
+rotation = Vector3(0, 1.7453, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model28" parent="Static" instance=ExtResource("25_bamboo_shelf")]
+position = Vector3(-19.22, 0.25, -52.6)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model29" parent="Static" instance=ExtResource("26_firewood_stack")]
+position = Vector3(-21.4, 0.25, -56.3)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model30" parent="Static" instance=ExtResource("27_lantern_hanging")]
+position = Vector3(-27.6, 2.665, -51.6)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model31" parent="Static" instance=ExtResource("27_lantern_hanging")]
+position = Vector3(-20.4, 2.665, -51.6)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model32" parent="Static" instance=ExtResource("28_kitchen_house")]
+position = Vector3(-13.5, 0, -53)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model33" parent="Static" instance=ExtResource("29_clay_stove")]
+position = Vector3(-12.6, 0.04, -55.3)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model34" parent="Static" instance=ExtResource("26_firewood_stack")]
+position = Vector3(-14.6, 0.04, -55.4)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model35" parent="Static" instance=ExtResource("25_bamboo_shelf")]
+position = Vector3(-11.9, 0.04, -51.8)
+rotation = Vector3(0, 4.7124, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model36" parent="Static" instance=ExtResource("30_floor_mat")]
+position = Vector3(-13.5, 0.045, -52.8)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.6, 0.6, 0.6)
+
+[node name="Model37" parent="Static" instance=ExtResource("31_bamboo_fence")]
+position = Vector3(-17.15, 0, -50.4)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.33, 0.33, 0.33)
+
+[node name="Model38" parent="Static" instance=ExtResource("31_bamboo_fence")]
+position = Vector3(-17.15, 0, -56.6)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.33, 0.33, 0.33)
+
+[node name="compound_wall_brick_w_house" type="StaticBody3D" parent="Static"]
+position = Vector3(-40, 0.8, -57)
+
+[node name="Shape" type="CollisionShape3D" parent="Static/compound_wall_brick_w_house"]
+shape = SubResource("S39")
+
+[node name="Mesh" type="MeshInstance3D" parent="Static/compound_wall_brick_w_house"]
+mesh = SubResource("M39")
+
+[node name="compound_wall_brick_e_house" type="StaticBody3D" parent="Static"]
+position = Vector3(-3, 0.8, -57)
+
+[node name="Shape" type="CollisionShape3D" parent="Static/compound_wall_brick_e_house"]
+shape = SubResource("S40")
+
+[node name="Mesh" type="MeshInstance3D" parent="Static/compound_wall_brick_e_house"]
+mesh = SubResource("M40")
+
+[node name="Chicken" type="RigidBody3D" parent="Props"]
+script = ExtResource("s2")
+position = Vector3(-23.66, 1.371, -56)
+rotation = Vector3(0, 0, 0)
+prop_mass = 1.0
+kind = "soft"
+draggable = true
+
+[node name="Model" parent="Props/Chicken" instance=ExtResource("32_chicken_boiled")]
+
+[node name="Plate" type="RigidBody3D" parent="Props"]
+script = ExtResource("s2")
+position = Vector3(-23.66, 1.35, -56)
+rotation = Vector3(0, 0, 0)
+prop_mass = 0.5
+kind = "clack"
+
+[node name="Model" parent="Props/Plate" instance=ExtResource("33_plate")]
+
+[node name="IncenseBowl" type="RigidBody3D" parent="Props"]
+script = ExtResource("s2")
+position = Vector3(-24, 1.35, -56.2)
+rotation = Vector3(0, 0, 0)
+prop_mass = 0.9
+kind = "clack"
+
+[node name="Model" parent="Props/IncenseBowl" instance=ExtResource("34_incense_bowl")]
+
+[node name="Tablet" type="RigidBody3D" parent="Props"]
+script = ExtResource("s2")
+position = Vector3(-24, 1.35, -56.3)
+rotation = Vector3(0, 0, 0)
+prop_mass = 0.25
+kind = "wood"
+
+[node name="Model" parent="Props/Tablet" instance=ExtResource("35_ancestor_tablet")]
+
+[node name="CandleL" type="RigidBody3D" parent="Props"]
+script = ExtResource("s2")
+position = Vector3(-24.68, 1.35, -56.17)
+rotation = Vector3(0, 0, 0)
+prop_mass = 0.4
+kind = "clack"
+
+[node name="Model" parent="Props/CandleL" instance=ExtResource("36_candlestick")]
+
+[node name="CandleR" type="RigidBody3D" parent="Props"]
+script = ExtResource("s2")
+position = Vector3(-23.32, 1.35, -56.17)
+rotation = Vector3(0, 0, 0)
+prop_mass = 0.4
+kind = "clack"
+
+[node name="Model" parent="Props/CandleR" instance=ExtResource("36_candlestick")]
+
+[node name="FruitTray" type="RigidBody3D" parent="Props"]
+script = ExtResource("s2")
+position = Vector3(-24.38, 1.35, -56)
+rotation = Vector3(0, 0, 0)
+prop_mass = 0.4
+kind = "clack"
+
+[node name="Model" parent="Props/FruitTray" instance=ExtResource("37_fruit_tray")]
+
+[node name="Cushion" type="RigidBody3D" parent="Props"]
+script = ExtResource("s2")
+position = Vector3(-21.4, 0.77, -55.3)
+rotation = Vector3(0, 0, 0)
+prop_mass = 0.4
+kind = "soft"
+draggable = true
+
+[node name="Model" parent="Props/Cushion" instance=ExtResource("38_sap_cushion")]
+
+[node name="TeaCup" type="RigidBody3D" parent="Props"]
+script = ExtResource("s2")
+position = Vector3(-23.7, 0.7, -53.1)
+rotation = Vector3(0, 0, 0)
+prop_mass = 0.08
+kind = "clack"
+
+[node name="Model" parent="Props/TeaCup" instance=ExtResource("39_tea_cup")]
+
+[node name="KitchenPot" type="RigidBody3D" parent="Props"]
+script = ExtResource("s2")
+position = Vector3(-12.6, 0.45, -55.3)
+rotation = Vector3(0, 0, 0)
+prop_mass = 0.9
+kind = "clack"
+
+[node name="Model" parent="Props/KitchenPot" instance=ExtResource("40_clay_pot")]
+
+[node name="crumbs_kitchen" type="Area3D" parent="Zones"]
+script = ExtResource("s3")
+position = Vector3(-13, 0.06, -53.6)
+id = "kitchen_1"
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/crumbs_kitchen"]
+shape = SubResource("S51")
+
+[node name="Rice0" type="MeshInstance3D" parent="Zones/crumbs_kitchen"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Rice51")
+
+[node name="Rice1" type="MeshInstance3D" parent="Zones/crumbs_kitchen"]
+position = Vector3(0.012, 0, 0.008)
+mesh = SubResource("Rice51")
+
+[node name="Rice2" type="MeshInstance3D" parent="Zones/crumbs_kitchen"]
+position = Vector3(-0.01, 0, 0.01)
+mesh = SubResource("Rice51")
+
+[node name="KitchenSleeper" parent="Cats" instance=ExtResource("41_cat")]
+position = Vector3(-13.4, 0.04, -55)
+rotation = Vector3(0, 0.5236, 0)
+start = 2
+fur = Color(0.45, 0.47, 0.52, 1)
+min_level = 0
+
+[node name="HallSleeper" parent="Cats" instance=ExtResource("41_cat")]
+position = Vector3(-25.4, 0.25, -53.2)
+rotation = Vector3(0, 2.0944, 0)
+start = 2
+fur = Color(1.0, 0.55, 0.22, 1)
+min_level = 1
+
+[node name="Note_kitchen" type="StaticBody3D" parent="Props"]
+script = ExtResource("s4")
+position = Vector3(-14.4, 0.05, -51)
+rotation = Vector3(0, 0.3, 0)
+id = "kitchen"
+
+[node name="Note_bedroom" type="StaticBody3D" parent="Props"]
+script = ExtResource("s4")
+position = Vector3(-27.5, 0.61, -55)
+rotation = Vector3(0, 0.2, 0)
+id = "bedroom"
+
+[node name="Note_altar" type="StaticBody3D" parent="Props"]
+script = ExtResource("s4")
+position = Vector3(-23.55, 1.4, -56.58)
+rotation = Vector3(0, 0, 0)
+id = "altar"
+
+[node name="Thread_ch2_house" type="Area3D" parent="Zones"]
+script = ExtResource("s5")
+position = Vector3(-19.4, 0.25, -56.4)
+id = "ch2_house"
+
+[node name="cp_ly_house" type="Area3D" parent="Zones"]
+script = ExtResource("s6")
+position = Vector3(-24, 0.3, -51.6)
+id = "ly_house"
+kind = "area"
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/cp_ly_house"]
+shape = SubResource("S58")
+
+[node name="cp_ly_kitchen" type="Area3D" parent="Zones"]
+script = ExtResource("s6")
+position = Vector3(-13.5, 0.15, -52)
+id = "ly_kitchen"
+kind = "extra"
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/cp_ly_kitchen"]
+shape = SubResource("S59")
+
+[node name="cp_ly_altar" type="Area3D" parent="Zones"]
+script = ExtResource("s6")
+position = Vector3(-24.4, 1.4, -56)
+id = "ly_altar"
+kind = "extra"
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/cp_ly_altar"]
+shape = SubResource("S60")
+
+[node name="Hint_HINT_LACQUER" type="Area3D" parent="Zones"]
+script = ExtResource("s7")
+position = Vector3(-24, 0.25, -55)
+key = "HINT_LACQUER"
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/Hint_HINT_LACQUER"]
+shape = SubResource("S61")
+
+[node name="Hint_HINT_SLIDE" type="Area3D" parent="Zones"]
+script = ExtResource("s7")
+position = Vector3(-24, 1.37, -56.05)
+key = "HINT_SLIDE"
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/Hint_HINT_SLIDE"]
+shape = SubResource("S62")
+
+[node name="Hint_HINT_DRAG" type="Area3D" parent="Zones"]
+script = ExtResource("s7")
+position = Vector3(-23.66, 1.37, -55.8)
+key = "HINT_DRAG"
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/Hint_HINT_DRAG"]
+shape = SubResource("S63")
+
+[node name="candle_l" type="OmniLight3D" parent="Lights"]
+position = Vector3(-24.68, 1.77, -56.17)
+light_color = Color(1.0, 0.6, 0.25, 1)
+light_energy = 1.4
+omni_range = 3.8
+shadow_enabled = true
+
+[node name="candle_r" type="OmniLight3D" parent="Lights"]
+position = Vector3(-23.32, 1.77, -56.17)
+light_color = Color(1.0, 0.6, 0.25, 1)
+light_energy = 1.4
+omni_range = 3.8
+shadow_enabled = true
+
+[node name="hall_lantern" type="OmniLight3D" parent="Lights"]
+position = Vector3(-24, 2.2, -51.6)
+light_color = Color(1.0, 0.42, 0.16, 1)
+light_energy = 0.9
+omni_range = 3.6
+shadow_enabled = true
+
+[node name="stove_glow" type="OmniLight3D" parent="Lights"]
+position = Vector3(-12.6, 0.25, -54.9)
+light_color = Color(1.0, 0.35, 0.08, 1)
+light_energy = 0.8
+omni_range = 2.0
+shadow_enabled = true
+
+[node name="Nav" type="NavigationRegion3D" parent="."]
+script = ExtResource("s8")

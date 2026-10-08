@@ -88,8 +88,11 @@ func _pack_textures() -> Terrain3DAssets:
 
 ## Height (metres) and texture painting for a ground point, from the village layout (tools/make_village.py).
 func _height(x: float, z: float) -> float:
-	if _in(x, z, -12, -32, 12, -6) or _in(x, z, -10, -128, 22, -96):
-		return 0.0                                                       # paved: the well square, the đình
+	if _in(x, z, -30, -73, -26, -66):                                    # the Lý garden pond: a hollow 0.3 m deep
+		var e := minf(minf(x + 30, -26 - x), minf(z + 73, -66 - z))
+		return -0.3 * smoothstep(0.0, 0.8, e)
+	if _in(x, z, -12, -32, 12, -6) or _in(x, z, -10, -128, 22, -96) or _in(x, z, -40, -64, -3, -32) or _in(x, z, -24, -32, -12, -14):
+		return 0.0                                                       # flat: square, đình, the Lý compound and alley
 	var h := noise.get_noise_2d(x, z) * 0.025 + noise2.get_noise_2d(x, z) * 0.008
 	if _in(x, z, -0.5, -74, 2.6, -32):
 		h *= 0.4                                                         # the lane's beaten path
@@ -107,6 +110,10 @@ func _texture(x: float, z: float) -> Array:                              # [base
 		return [BRICK, MUD, clampf((n - 0.72) * 4.0, 0.0, 0.6)]          # brick paving with mud in the cracks
 	if _in(x, z, -3, -74, 7, -32):
 		return [LEAVES, GRASS, clampf((n - 0.55) * 3.0, 0.0, 1.0)]
+	if _in(x, z, -40, -64, -3, -32) or _in(x, z, -24, -32, -12, -14):
+		return [MUD, LEAVES, clampf((n - 0.6) * 3.0, 0.0, 0.8)]        # the Lý yard and alley: beaten mud
+	if _in(x, z, -40, -74, -3, -64):
+		return [GRASS, MUD, clampf((n - 0.55) * 3.0, 0.0, 1.0)]        # the back garden
 	if _in(x, z, -12, -6, 12, 12) or _in(x, z, -8, -96, 18, -74):
 		return [MUD, GRASS, clampf((n - 0.6) * 3.0, 0.0, 1.0)]
 	return [GRASS, MUD, clampf((n - 0.5) * 2.5, 0.0, 1.0)]

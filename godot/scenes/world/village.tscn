@@ -25,1664 +25,1704 @@ collision_mode = 3
 [node name="Surroundings" type="Node3D" parent="."]
 
 [node name="Grove0_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-40.0509, 0, 20.3149)
+position = Vector3(-46.0509, 0, 20.3149)
 rotation = Vector3(0, 0.8955, 0)
 scale = Vector3(1.1666, 1.1666, 1.1666)
 
 [node name="Grove0_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-43.9783, 0, 22.7495)
+position = Vector3(-49.9783, 0, 22.7495)
 rotation = Vector3(0, 5.089, 0)
 scale = Vector3(1.0096, 1.0096, 1.0096)
 
 [node name="Grove1_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-39.6188, 0, -135.7971)
+position = Vector3(-45.6188, 0, -135.7971)
 rotation = Vector3(0, 4.1531, 0)
 scale = Vector3(1.1233, 1.1233, 1.1233)
 
 [node name="Grove1_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-43.7094, 0, -139.1199)
+position = Vector3(-49.7094, 0, -139.1199)
 rotation = Vector3(0, 5.6895, 0)
 scale = Vector3(0.9649, 0.9649, 0.9649)
 
 [node name="Grove2_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-37.8824, 0, 20.6376)
+position = Vector3(-43.8824, 0, 20.6376)
 rotation = Vector3(0, 4.314, 0)
 scale = Vector3(0.9298, 0.9298, 0.9298)
 
 [node name="Grove2_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-37.326, 0, 22.8092)
+position = Vector3(-43.326, 0, 22.8092)
 rotation = Vector3(0, 0.1168, 0)
 scale = Vector3(1.237, 1.237, 1.237)
 
 [node name="Grove3_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-37.8784, 0, -135.1699)
+position = Vector3(-43.8784, 0, -135.1699)
 rotation = Vector3(0, 0.5713, 0)
 scale = Vector3(1.1036, 1.1036, 1.1036)
 
 [node name="Grove3_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-36.0257, 0, -138.1066)
+position = Vector3(-42.0257, 0, -138.1066)
 rotation = Vector3(0, 2.6577, 0)
 scale = Vector3(0.945, 0.945, 0.945)
 
 [node name="Grove4_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-34.7299, 0, 19.6251)
+position = Vector3(-40.7299, 0, 19.6251)
 rotation = Vector3(0, 1.0269, 0)
 scale = Vector3(1.1486, 1.1486, 1.1486)
 
 [node name="Grove4_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-33.6063, 0, 22.1027)
+position = Vector3(-39.6063, 0, 22.1027)
 rotation = Vector3(0, 5.1226, 0)
 scale = Vector3(0.9685, 0.9685, 0.9685)
 
 [node name="Grove5_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-34.199, 0, -136.1623)
+position = Vector3(-40.199, 0, -136.1623)
 rotation = Vector3(0, 2.9941, 0)
 scale = Vector3(1.1384, 1.1384, 1.1384)
 
 [node name="Grove5_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-34.2308, 0, -139.939)
+position = Vector3(-40.2308, 0, -139.939)
 rotation = Vector3(0, 6.0756, 0)
 scale = Vector3(1.1905, 1.1905, 1.1905)
 
 [node name="Grove6_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-30.0474, 0, 20.3272)
+position = Vector3(-36.0474, 0, 20.3272)
 rotation = Vector3(0, 2.2804, 0)
 scale = Vector3(1.0425, 1.0425, 1.0425)
 
 [node name="Grove6_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-30.6198, 0, 23.3475)
+position = Vector3(-36.6198, 0, 23.3475)
 rotation = Vector3(0, 1.4756, 0)
 scale = Vector3(0.9455, 0.9455, 0.9455)
 
 [node name="Grove7_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-31.2734, 0, -135.9773)
+position = Vector3(-37.2734, 0, -135.9773)
 rotation = Vector3(0, 3.1401, 0)
 scale = Vector3(1.224, 1.224, 1.224)
 
 [node name="Grove7_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-31.9437, 0, -138.3549)
+position = Vector3(-37.9437, 0, -138.3549)
 rotation = Vector3(0, 3.2593, 0)
 scale = Vector3(1.0721, 1.0721, 1.0721)
 
 [node name="Grove8_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-28.5557, 0, 19.8545)
+position = Vector3(-34.5557, 0, 19.8545)
 rotation = Vector3(0, 4.8476, 0)
 scale = Vector3(1.0553, 1.0553, 1.0553)
 
 [node name="Grove8_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-28.7948, 0, 23.0999)
+position = Vector3(-34.7948, 0, 23.0999)
 rotation = Vector3(0, 4.3702, 0)
 scale = Vector3(0.9712, 0.9712, 0.9712)
 
 [node name="Grove9_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-28.9263, 0, -136.4469)
+position = Vector3(-34.9263, 0, -136.4469)
 rotation = Vector3(0, 3.9999, 0)
 scale = Vector3(1.0377, 1.0377, 1.0377)
 
 [node name="Grove9_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-28.8959, 0, -139.0815)
+position = Vector3(-34.8959, 0, -139.0815)
 rotation = Vector3(0, 1.7703, 0)
 scale = Vector3(0.9835, 0.9835, 0.9835)
 
 [node name="Grove10_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-25.0475, 0, 20.9175)
+position = Vector3(-31.0475, 0, 20.9175)
 rotation = Vector3(0, 6.003, 0)
 scale = Vector3(1.0924, 1.0924, 1.0924)
 
 [node name="Grove10_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-25.6649, 0, 23.8485)
+position = Vector3(-31.6649, 0, 23.8485)
 rotation = Vector3(0, 1.1884, 0)
 scale = Vector3(1.0457, 1.0457, 1.0457)
 
 [node name="Grove11_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-24.5029, 0, -135.1759)
+position = Vector3(-30.5029, 0, -135.1759)
 rotation = Vector3(0, 1.6846, 0)
 scale = Vector3(0.9027, 0.9027, 0.9027)
 
 [node name="Grove11_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-24.4587, 0, -139.3164)
+position = Vector3(-30.4587, 0, -139.3164)
 rotation = Vector3(0, 0.0542, 0)
 scale = Vector3(0.9966, 0.9966, 0.9966)
 
 [node name="Grove12_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-22.92, 0, 20.2382)
+position = Vector3(-28.92, 0, 20.2382)
 rotation = Vector3(0, 6.2705, 0)
 scale = Vector3(1.2935, 1.2935, 1.2935)
 
 [node name="Grove12_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-21.9928, 0, 22.0478)
+position = Vector3(-27.9928, 0, 22.0478)
 rotation = Vector3(0, 4.9449, 0)
 scale = Vector3(1.029, 1.029, 1.029)
 
 [node name="Grove13_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-21.3361, 0, -135.7212)
+position = Vector3(-27.3361, 0, -135.7212)
 rotation = Vector3(0, 3.311, 0)
 scale = Vector3(0.9918, 0.9918, 0.9918)
 
 [node name="Grove13_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-22.0452, 0, -138.746)
+position = Vector3(-28.0452, 0, -138.746)
 rotation = Vector3(0, 5.9451, 0)
 scale = Vector3(1.0051, 1.0051, 1.0051)
 
 [node name="Grove14_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-18.2114, 0, 19.3243)
+position = Vector3(-24.2114, 0, 19.3243)
 rotation = Vector3(0, 5.4835, 0)
 scale = Vector3(1.0165, 1.0165, 1.0165)
 
 [node name="Grove14_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-19.4434, 0, 23.8878)
+position = Vector3(-25.4434, 0, 23.8878)
 rotation = Vector3(0, 4.3707, 0)
 scale = Vector3(1.1061, 1.1061, 1.1061)
 
 [node name="Grove15_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-18.5906, 0, -136.5719)
+position = Vector3(-24.5906, 0, -136.5719)
 rotation = Vector3(0, 1.601, 0)
 scale = Vector3(1.014, 1.014, 1.014)
 
 [node name="Grove15_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-18.6334, 0, -138.6118)
+position = Vector3(-24.6334, 0, -138.6118)
 rotation = Vector3(0, 5.5668, 0)
 scale = Vector3(0.9527, 0.9527, 0.9527)
 
 [node name="Grove16_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-16.1594, 0, 19.4825)
+position = Vector3(-22.1594, 0, 19.4825)
 rotation = Vector3(0, 6.1511, 0)
 scale = Vector3(1.0741, 1.0741, 1.0741)
 
 [node name="Grove16_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-15.8801, 0, 23.2495)
+position = Vector3(-21.8801, 0, 23.2495)
 rotation = Vector3(0, 6.0413, 0)
 scale = Vector3(1.268, 1.268, 1.268)
 
 [node name="Grove17_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-15.4791, 0, -136.1647)
+position = Vector3(-21.4791, 0, -136.1647)
 rotation = Vector3(0, 5.658, 0)
 scale = Vector3(1.1354, 1.1354, 1.1354)
 
 [node name="Grove17_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-15.4215, 0, -138.8397)
+position = Vector3(-21.4215, 0, -138.8397)
 rotation = Vector3(0, 2.314, 0)
 scale = Vector3(1.039, 1.039, 1.039)
 
 [node name="Grove18_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-12.5283, 0, 20.1267)
+position = Vector3(-18.5283, 0, 20.1267)
 rotation = Vector3(0, 4.4596, 0)
 scale = Vector3(0.9068, 0.9068, 0.9068)
 
 [node name="Grove18_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-12.1924, 0, 23.5955)
+position = Vector3(-18.1924, 0, 23.5955)
 rotation = Vector3(0, 5.718, 0)
 scale = Vector3(1.259, 1.259, 1.259)
 
 [node name="Grove19_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-12.9301, 0, -135.4218)
+position = Vector3(-18.9301, 0, -135.4218)
 rotation = Vector3(0, 0.6173, 0)
 scale = Vector3(1.0518, 1.0518, 1.0518)
 
 [node name="Grove19_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-13.2937, 0, -139.3758)
+position = Vector3(-19.2937, 0, -139.3758)
 rotation = Vector3(0, 4.3276, 0)
 scale = Vector3(1.2736, 1.2736, 1.2736)
 
 [node name="Grove20_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-9.9168, 0, 20.2442)
+position = Vector3(-15.9168, 0, 20.2442)
 rotation = Vector3(0, 3.3551, 0)
 scale = Vector3(0.9499, 0.9499, 0.9499)
 
 [node name="Grove20_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-9.5988, 0, 22.7883)
+position = Vector3(-15.5988, 0, 22.7883)
 rotation = Vector3(0, 2.5552, 0)
 scale = Vector3(0.9983, 0.9983, 0.9983)
 
 [node name="Grove21_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-10.3528, 0, -135.6294)
+position = Vector3(-16.3528, 0, -135.6294)
 rotation = Vector3(0, 0.5686, 0)
 scale = Vector3(0.9567, 0.9567, 0.9567)
 
 [node name="Grove21_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-10.375, 0, -138.6085)
+position = Vector3(-16.375, 0, -138.6085)
 rotation = Vector3(0, 4.141, 0)
 scale = Vector3(1.2039, 1.2039, 1.2039)
 
 [node name="Grove22_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-6.1306, 0, 19.7312)
+position = Vector3(-12.1306, 0, 19.7312)
 rotation = Vector3(0, 3.0635, 0)
 scale = Vector3(0.9119, 0.9119, 0.9119)
 
 [node name="Grove22_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-7.1126, 0, 22.3587)
+position = Vector3(-13.1126, 0, 22.3587)
 rotation = Vector3(0, 2.1431, 0)
 scale = Vector3(1.167, 1.167, 1.167)
 
 [node name="Grove23_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-7.5233, 0, -136.3451)
+position = Vector3(-13.5233, 0, -136.3451)
 rotation = Vector3(0, 0.0485, 0)
 scale = Vector3(1.2775, 1.2775, 1.2775)
 
 [node name="Grove23_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-7.2794, 0, -139.4406)
+position = Vector3(-13.2794, 0, -139.4406)
 rotation = Vector3(0, 2.7158, 0)
 scale = Vector3(0.9805, 0.9805, 0.9805)
 
 [node name="Grove24_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-4.5592, 0, 20.8377)
+position = Vector3(-10.5592, 0, 20.8377)
 rotation = Vector3(0, 4.384, 0)
 scale = Vector3(1.1004, 1.1004, 1.1004)
 
 [node name="Grove24_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-4.6753, 0, 22.9293)
+position = Vector3(-10.6753, 0, 22.9293)
 rotation = Vector3(0, 5.2933, 0)
 scale = Vector3(1.1426, 1.1426, 1.1426)
 
 [node name="Grove25_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-4.5002, 0, -136.0807)
+position = Vector3(-10.5002, 0, -136.0807)
 rotation = Vector3(0, 5.2229, 0)
 scale = Vector3(1.2419, 1.2419, 1.2419)
 
 [node name="Grove25_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-4.545, 0, -138.924)
+position = Vector3(-10.545, 0, -138.924)
 rotation = Vector3(0, 2.4824, 0)
 scale = Vector3(1.2045, 1.2045, 1.2045)
 
 [node name="Grove26_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-0.6532, 0, 20.3265)
+position = Vector3(-6.6532, 0, 20.3265)
 rotation = Vector3(0, 3.4784, 0)
 scale = Vector3(1.289, 1.289, 1.289)
 
 [node name="Grove26_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-0.6384, 0, 22.7005)
+position = Vector3(-6.6384, 0, 22.7005)
 rotation = Vector3(0, 2.0238, 0)
 scale = Vector3(1.1929, 1.1929, 1.1929)
 
 [node name="Grove27_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-1.0002, 0, -136.2783)
+position = Vector3(-7.0002, 0, -136.2783)
 rotation = Vector3(0, 0.8535, 0)
 scale = Vector3(1.0229, 1.0229, 1.0229)
 
 [node name="Grove27_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-1.5487, 0, -138.9114)
+position = Vector3(-7.5487, 0, -138.9114)
 rotation = Vector3(0, 0.2883, 0)
 scale = Vector3(1.0007, 1.0007, 1.0007)
 
 [node name="Grove28_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(2.6072, 0, 19.5713)
+position = Vector3(-3.3928, 0, 19.5713)
 rotation = Vector3(0, 3.7604, 0)
 scale = Vector3(1.2745, 1.2745, 1.2745)
 
 [node name="Grove28_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(1.7782, 0, 23.7462)
+position = Vector3(-4.2218, 0, 23.7462)
 rotation = Vector3(0, 2.0157, 0)
 scale = Vector3(1.2589, 1.2589, 1.2589)
 
 [node name="Grove29_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(1.2517, 0, -135.7181)
+position = Vector3(-4.7483, 0, -135.7181)
 rotation = Vector3(0, 3.8214, 0)
 scale = Vector3(1.2371, 1.2371, 1.2371)
 
 [node name="Grove29_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(2.5687, 0, -139.1752)
+position = Vector3(-3.4313, 0, -139.1752)
 rotation = Vector3(0, 1.6529, 0)
 scale = Vector3(1.1471, 1.1471, 1.1471)
 
 [node name="Grove30_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(4.8138, 0, 19.7594)
+position = Vector3(-1.1862, 0, 19.7594)
 rotation = Vector3(0, 2.5092, 0)
 scale = Vector3(1.0539, 1.0539, 1.0539)
 
 [node name="Grove30_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(5.6144, 0, 22.3397)
+position = Vector3(-0.3856, 0, 22.3397)
 rotation = Vector3(0, 1.5993, 0)
 scale = Vector3(0.982, 0.982, 0.982)
 
 [node name="Grove31_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(5.9421, 0, -135.9545)
+position = Vector3(-0.0579, 0, -135.9545)
 rotation = Vector3(0, 5.2463, 0)
 scale = Vector3(0.9212, 0.9212, 0.9212)
 
 [node name="Grove31_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(5.7471, 0, -138.3577)
+position = Vector3(-0.2529, 0, -138.3577)
 rotation = Vector3(0, 4.6136, 0)
 scale = Vector3(1.0435, 1.0435, 1.0435)
 
 [node name="Grove32_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(7.611, 0, 19.2746)
+position = Vector3(1.611, 0, 19.2746)
 rotation = Vector3(0, 5.2315, 0)
 scale = Vector3(1.2461, 1.2461, 1.2461)
 
 [node name="Grove32_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(7.4224, 0, 23.7596)
+position = Vector3(1.4224, 0, 23.7596)
 rotation = Vector3(0, 1.9368, 0)
 scale = Vector3(0.9098, 0.9098, 0.9098)
 
 [node name="Grove33_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(7.0259, 0, -136.6579)
+position = Vector3(1.0259, 0, -136.6579)
 rotation = Vector3(0, 4.4954, 0)
 scale = Vector3(0.9653, 0.9653, 0.9653)
 
 [node name="Grove33_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(7.5932, 0, -139.6199)
+position = Vector3(1.5932, 0, -139.6199)
 rotation = Vector3(0, 1.9591, 0)
 scale = Vector3(0.9736, 0.9736, 0.9736)
 
 [node name="Grove34_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(11.7243, 0, 20.2137)
+position = Vector3(5.7243, 0, 20.2137)
 rotation = Vector3(0, 4.3018, 0)
 scale = Vector3(0.9409, 0.9409, 0.9409)
 
 [node name="Grove34_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(11.0725, 0, 22.8969)
+position = Vector3(5.0725, 0, 22.8969)
 rotation = Vector3(0, 4.0914, 0)
 scale = Vector3(1.111, 1.111, 1.111)
 
 [node name="Grove35_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(11.6014, 0, -135.9894)
+position = Vector3(5.6014, 0, -135.9894)
 rotation = Vector3(0, 2.9346, 0)
 scale = Vector3(1.1542, 1.1542, 1.1542)
 
 [node name="Grove35_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(11.2681, 0, -139.223)
+position = Vector3(5.2681, 0, -139.223)
 rotation = Vector3(0, 3.2446, 0)
 scale = Vector3(1.0659, 1.0659, 1.0659)
 
 [node name="Grove36_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(14.43, 0, 19.557)
+position = Vector3(8.43, 0, 19.557)
 rotation = Vector3(0, 3.0869, 0)
 scale = Vector3(1.2699, 1.2699, 1.2699)
 
 [node name="Grove36_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(14.711, 0, 23.3808)
+position = Vector3(8.711, 0, 23.3808)
 rotation = Vector3(0, 4.2858, 0)
 scale = Vector3(1.2825, 1.2825, 1.2825)
 
 [node name="Grove37_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(13.8537, 0, -136.1883)
+position = Vector3(7.8537, 0, -136.1883)
 rotation = Vector3(0, 4.7343, 0)
 scale = Vector3(1.1431, 1.1431, 1.1431)
 
 [node name="Grove37_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(14.6781, 0, -139.7414)
+position = Vector3(8.6781, 0, -139.7414)
 rotation = Vector3(0, 0.6791, 0)
 scale = Vector3(0.925, 0.925, 0.925)
 
 [node name="Grove38_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(16.1685, 0, 19.1129)
+position = Vector3(10.1685, 0, 19.1129)
 rotation = Vector3(0, 1.567, 0)
 scale = Vector3(0.9034, 0.9034, 0.9034)
 
 [node name="Grove38_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(16.2263, 0, 23.3705)
+position = Vector3(10.2263, 0, 23.3705)
 rotation = Vector3(0, 6.0643, 0)
 scale = Vector3(1.1463, 1.1463, 1.1463)
 
 [node name="Grove39_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(17.921, 0, -135.5066)
+position = Vector3(11.921, 0, -135.5066)
 rotation = Vector3(0, 0.1763, 0)
 scale = Vector3(1.2798, 1.2798, 1.2798)
 
 [node name="Grove39_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(16.4559, 0, -138.1477)
+position = Vector3(10.4559, 0, -138.1477)
 rotation = Vector3(0, 1.2974, 0)
 scale = Vector3(1.0902, 1.0902, 1.0902)
 
 [node name="Grove40_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(20.5136, 0, 19.8471)
+position = Vector3(14.5136, 0, 19.8471)
 rotation = Vector3(0, 1.984, 0)
 scale = Vector3(1.1172, 1.1172, 1.1172)
 
 [node name="Grove40_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(19.4834, 0, 22.1744)
+position = Vector3(13.4834, 0, 22.1744)
 rotation = Vector3(0, 5.9833, 0)
 scale = Vector3(1.1427, 1.1427, 1.1427)
 
 [node name="Grove41_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(20.9735, 0, -135.4695)
+position = Vector3(14.9735, 0, -135.4695)
 rotation = Vector3(0, 2.2748, 0)
 scale = Vector3(1.2734, 1.2734, 1.2734)
 
 [node name="Grove41_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(19.5964, 0, -138.153)
+position = Vector3(13.5964, 0, -138.153)
 rotation = Vector3(0, 4.202, 0)
 scale = Vector3(1.14, 1.14, 1.14)
 
 [node name="Grove42_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(22.0251, 0, 19.4571)
+position = Vector3(16.0251, 0, 19.4571)
 rotation = Vector3(0, 4.5907, 0)
 scale = Vector3(1.093, 1.093, 1.093)
 
 [node name="Grove42_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(23.6516, 0, 23.5146)
+position = Vector3(17.6516, 0, 23.5146)
 rotation = Vector3(0, 2.3966, 0)
 scale = Vector3(1.0359, 1.0359, 1.0359)
 
 [node name="Grove43_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(23.7247, 0, -135.0209)
+position = Vector3(17.7247, 0, -135.0209)
 rotation = Vector3(0, 1.2231, 0)
 scale = Vector3(1.094, 1.094, 1.094)
 
 [node name="Grove43_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(23.2489, 0, -138.9282)
+position = Vector3(17.2489, 0, -138.9282)
 rotation = Vector3(0, 1.4476, 0)
 scale = Vector3(1.0447, 1.0447, 1.0447)
 
 [node name="Grove44_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(25.7707, 0, 20.2248)
+position = Vector3(19.7707, 0, 20.2248)
 rotation = Vector3(0, 3.397, 0)
 scale = Vector3(0.9507, 0.9507, 0.9507)
 
 [node name="Grove44_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(26.9046, 0, 23.4899)
+position = Vector3(20.9046, 0, 23.4899)
 rotation = Vector3(0, 2.628, 0)
 scale = Vector3(1.0009, 1.0009, 1.0009)
 
 [node name="Grove45_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(25.2047, 0, -135.5259)
+position = Vector3(19.2047, 0, -135.5259)
 rotation = Vector3(0, 1.0853, 0)
 scale = Vector3(1.1527, 1.1527, 1.1527)
 
 [node name="Grove45_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(26.0961, 0, -138.8083)
+position = Vector3(20.0961, 0, -138.8083)
 rotation = Vector3(0, 2.3763, 0)
 scale = Vector3(1.1309, 1.1309, 1.1309)
 
 [node name="Grove46_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(28.6197, 0, 19.7097)
+position = Vector3(22.6197, 0, 19.7097)
 rotation = Vector3(0, 2.0746, 0)
 scale = Vector3(1.299, 1.299, 1.299)
 
 [node name="Grove46_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(29.0049, 0, 22.9198)
+position = Vector3(23.0049, 0, 22.9198)
 rotation = Vector3(0, 2.5105, 0)
 scale = Vector3(0.9692, 0.9692, 0.9692)
 
 [node name="Grove47_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(28.4099, 0, -136.3553)
+position = Vector3(22.4099, 0, -136.3553)
 rotation = Vector3(0, 2.1973, 0)
 scale = Vector3(1.0469, 1.0469, 1.0469)
 
 [node name="Grove47_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(29.8759, 0, -139.4063)
+position = Vector3(23.8759, 0, -139.4063)
 rotation = Vector3(0, 4.1294, 0)
 scale = Vector3(1.033, 1.033, 1.033)
 
 [node name="Grove48_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(31.7945, 0, 20.0315)
+position = Vector3(25.7945, 0, 20.0315)
 rotation = Vector3(0, 0.4627, 0)
 scale = Vector3(1.159, 1.159, 1.159)
 
 [node name="Grove48_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(32.3431, 0, 22.2023)
+position = Vector3(26.3431, 0, 22.2023)
 rotation = Vector3(0, 5.0854, 0)
 scale = Vector3(1.0001, 1.0001, 1.0001)
 
 [node name="Grove49_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(32.9791, 0, -135.6525)
+position = Vector3(26.9791, 0, -135.6525)
 rotation = Vector3(0, 2.7523, 0)
 scale = Vector3(0.9686, 0.9686, 0.9686)
 
 [node name="Grove49_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(31.5653, 0, -138.3177)
+position = Vector3(25.5653, 0, -138.3177)
 rotation = Vector3(0, 1.2324, 0)
 scale = Vector3(0.9933, 0.9933, 0.9933)
 
 [node name="Grove50_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(35.2762, 0, 20.2744)
+position = Vector3(29.2762, 0, 20.2744)
 rotation = Vector3(0, 3.0071, 0)
 scale = Vector3(1.1359, 1.1359, 1.1359)
 
 [node name="Grove50_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(35.9181, 0, 22.9169)
+position = Vector3(29.9181, 0, 22.9169)
 rotation = Vector3(0, 2.4601, 0)
 scale = Vector3(1.2748, 1.2748, 1.2748)
 
 [node name="Grove51_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(34.9307, 0, -136.2812)
+position = Vector3(28.9307, 0, -136.2812)
 rotation = Vector3(0, 4.7194, 0)
 scale = Vector3(1.186, 1.186, 1.186)
 
 [node name="Grove51_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(34.4784, 0, -138.948)
+position = Vector3(28.4784, 0, -138.948)
 rotation = Vector3(0, 3.1498, 0)
 scale = Vector3(1.1906, 1.1906, 1.1906)
 
 [node name="Grove52_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(38.3248, 0, 20.2324)
+position = Vector3(32.3248, 0, 20.2324)
 rotation = Vector3(0, 2.2311, 0)
 scale = Vector3(1.1857, 1.1857, 1.1857)
 
 [node name="Grove52_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(37.6131, 0, 22.0493)
+position = Vector3(31.6131, 0, 22.0493)
 rotation = Vector3(0, 4.9604, 0)
 scale = Vector3(1.2561, 1.2561, 1.2561)
 
 [node name="Grove53_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(37.7806, 0, -135.0656)
+position = Vector3(31.7806, 0, -135.0656)
 rotation = Vector3(0, 0.9515, 0)
 scale = Vector3(1.261, 1.261, 1.261)
 
 [node name="Grove53_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(38.6734, 0, -139.1583)
+position = Vector3(32.6734, 0, -139.1583)
 rotation = Vector3(0, 1.6274, 0)
 scale = Vector3(1.0257, 1.0257, 1.0257)
 
 [node name="Grove54_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(40.8276, 0, 19.1036)
+position = Vector3(34.8276, 0, 19.1036)
 rotation = Vector3(0, 0.7339, 0)
 scale = Vector3(0.9202, 0.9202, 0.9202)
 
 [node name="Grove54_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(40.6146, 0, 22.317)
+position = Vector3(34.6146, 0, 22.317)
 rotation = Vector3(0, 5.2243, 0)
 scale = Vector3(0.9487, 0.9487, 0.9487)
 
 [node name="Grove55_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(40.7593, 0, -136.0194)
+position = Vector3(34.7593, 0, -136.0194)
 rotation = Vector3(0, 5.8591, 0)
 scale = Vector3(1.1405, 1.1405, 1.1405)
 
 [node name="Grove55_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(40.2922, 0, -139.5438)
+position = Vector3(34.2922, 0, -139.5438)
 rotation = Vector3(0, 5.7126, 0)
 scale = Vector3(1.2441, 1.2441, 1.2441)
 
 [node name="Grove56_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(44.8636, 0, 20.0568)
+position = Vector3(38.8636, 0, 20.0568)
 rotation = Vector3(0, 1.1847, 0)
 scale = Vector3(1.0468, 1.0468, 1.0468)
 
 [node name="Grove56_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(44.8213, 0, 23.5307)
+position = Vector3(38.8213, 0, 23.5307)
 rotation = Vector3(0, 4.9699, 0)
 scale = Vector3(1.1207, 1.1207, 1.1207)
 
 [node name="Grove57_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(43.5214, 0, -135.9325)
+position = Vector3(37.5214, 0, -135.9325)
 rotation = Vector3(0, 0.6819, 0)
 scale = Vector3(1.2626, 1.2626, 1.2626)
 
 [node name="Grove57_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(44.2347, 0, -139.6293)
+position = Vector3(38.2347, 0, -139.6293)
 rotation = Vector3(0, 5.2705, 0)
 scale = Vector3(1.2351, 1.2351, 1.2351)
 
 [node name="Grove58_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(47.2882, 0, 19.8719)
+position = Vector3(41.2882, 0, 19.8719)
 rotation = Vector3(0, 3.1026, 0)
 scale = Vector3(0.9086, 0.9086, 0.9086)
 
 [node name="Grove58_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(46.7184, 0, 22.8003)
+position = Vector3(40.7184, 0, 22.8003)
 rotation = Vector3(0, 5.7794, 0)
 scale = Vector3(0.9311, 0.9311, 0.9311)
 
 [node name="Grove59_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(47.044, 0, -135.8766)
+position = Vector3(41.044, 0, -135.8766)
 rotation = Vector3(0, 5.629, 0)
 scale = Vector3(1.2369, 1.2369, 1.2369)
 
 [node name="Grove59_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(47.0994, 0, -138.912)
+position = Vector3(41.0994, 0, -138.912)
 rotation = Vector3(0, 2.3396, 0)
 scale = Vector3(1.2388, 1.2388, 1.2388)
 
 [node name="Grove60_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-39.1992, 0, -136.9513)
+position = Vector3(44.8008, 0, 19.0487)
 rotation = Vector3(0, 3.3143, 0)
 scale = Vector3(1.2184, 1.2184, 1.2184)
 
 [node name="Grove60_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-42.7552, 0, -138.0192)
+position = Vector3(44.2448, 0, 23.9808)
 rotation = Vector3(0, 2.5583, 0)
 scale = Vector3(0.9879, 0.9879, 0.9879)
 
 [node name="Grove61_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(48.5992, 0, -135.5066)
+position = Vector3(44.5992, 0, -135.5066)
 rotation = Vector3(0, 4.8798, 0)
 scale = Vector3(1.1097, 1.1097, 1.1097)
 
 [node name="Grove61_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(51.3545, 0, -138.2617)
+position = Vector3(44.3545, 0, -138.2617)
 rotation = Vector3(0, 2.2814, 0)
 scale = Vector3(1.1601, 1.1601, 1.1601)
 
 [node name="Grove62_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-40.4264, 0, -133.8359)
+position = Vector3(46.5736, 0, 19.1641)
 rotation = Vector3(0, 0.267, 0)
 scale = Vector3(0.9493, 0.9493, 0.9493)
 
 [node name="Grove62_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-42.0487, 0, -133.7186)
+position = Vector3(47.9513, 0, 22.2814)
 rotation = Vector3(0, 0.8422, 0)
 scale = Vector3(1.1411, 1.1411, 1.1411)
 
 [node name="Grove63_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(48.9324, 0, -132.9345)
+position = Vector3(47.9324, 0, -135.9345)
 rotation = Vector3(0, 5.1912, 0)
 scale = Vector3(0.9708, 0.9708, 0.9708)
 
 [node name="Grove63_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(51.7202, 0, -132.0442)
+position = Vector3(47.7202, 0, -138.0442)
 rotation = Vector3(0, 2.528, 0)
 scale = Vector3(0.9893, 0.9893, 0.9893)
 
 [node name="Grove64_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-39.6784, 0, -130.435)
+position = Vector3(-45.6784, 0, -136.435)
 rotation = Vector3(0, 4.403, 0)
 scale = Vector3(1.1277, 1.1277, 1.1277)
 
 [node name="Grove64_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-42.4969, 0, -129.3521)
+position = Vector3(-48.4969, 0, -138.3521)
 rotation = Vector3(0, 1.7924, 0)
 scale = Vector3(1.2004, 1.2004, 1.2004)
 
 [node name="Grove65_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(48.5111, 0, -130.1326)
+position = Vector3(48.5111, 0, -136.1326)
 rotation = Vector3(0, 0.1301, 0)
 scale = Vector3(0.9678, 0.9678, 0.9678)
 
 [node name="Grove65_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(51.2445, 0, -130.2841)
+position = Vector3(51.2445, 0, -139.2841)
 rotation = Vector3(0, 3.0776, 0)
 scale = Vector3(0.9376, 0.9376, 0.9376)
 
 [node name="Grove66_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-40.1702, 0, -127.3495)
+position = Vector3(-46.1702, 0, -133.3495)
 rotation = Vector3(0, 3.3836, 0)
 scale = Vector3(1.1265, 1.1265, 1.1265)
 
 [node name="Grove66_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-42.9404, 0, -126.0255)
+position = Vector3(-48.9404, 0, -132.0255)
 rotation = Vector3(0, 1.8758, 0)
 scale = Vector3(1.2619, 1.2619, 1.2619)
 
 [node name="Grove67_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(48.744, 0, -127.3697)
+position = Vector3(48.744, 0, -133.3697)
 rotation = Vector3(0, 0.3617, 0)
 scale = Vector3(1.2748, 1.2748, 1.2748)
 
 [node name="Grove67_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(50.6361, 0, -126.1362)
+position = Vector3(50.6361, 0, -132.1362)
 rotation = Vector3(0, 4.4367, 0)
 scale = Vector3(1.1646, 1.1646, 1.1646)
 
 [node name="Grove68_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-40.5911, 0, -124.7567)
+position = Vector3(-46.5911, 0, -130.7567)
 rotation = Vector3(0, 0.414, 0)
 scale = Vector3(1.2839, 1.2839, 1.2839)
 
 [node name="Grove68_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-43.6492, 0, -124.1384)
+position = Vector3(-49.6492, 0, -130.1384)
 rotation = Vector3(0, 4.2656, 0)
 scale = Vector3(1.2277, 1.2277, 1.2277)
 
 [node name="Grove69_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(48.9968, 0, -123.4415)
+position = Vector3(48.9968, 0, -129.4415)
 rotation = Vector3(0, 5.7239, 0)
 scale = Vector3(1.0749, 1.0749, 1.0749)
 
 [node name="Grove69_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(50.6333, 0, -124.897)
+position = Vector3(50.6333, 0, -130.897)
 rotation = Vector3(0, 5.5339, 0)
 scale = Vector3(1.2838, 1.2838, 1.2838)
 
 [node name="Grove70_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-39.6794, 0, -121.04)
+position = Vector3(-45.6794, 0, -127.04)
 rotation = Vector3(0, 1.3773, 0)
 scale = Vector3(0.9815, 0.9815, 0.9815)
 
 [node name="Grove70_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-43.8651, 0, -121.8121)
+position = Vector3(-49.8651, 0, -127.8121)
 rotation = Vector3(0, 5.6286, 0)
 scale = Vector3(1.0916, 1.0916, 1.0916)
 
 [node name="Grove71_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(48.8645, 0, -120.9713)
+position = Vector3(48.8645, 0, -126.9713)
 rotation = Vector3(0, 2.9384, 0)
 scale = Vector3(1.1694, 1.1694, 1.1694)
 
 [node name="Grove71_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(51.5524, 0, -120.5874)
+position = Vector3(51.5524, 0, -126.5874)
 rotation = Vector3(0, 5.3106, 0)
 scale = Vector3(1.2939, 1.2939, 1.2939)
 
 [node name="Grove72_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-39.6441, 0, -117.8193)
+position = Vector3(-45.6441, 0, -123.8193)
 rotation = Vector3(0, 2.9615, 0)
 scale = Vector3(0.9675, 0.9675, 0.9675)
 
 [node name="Grove72_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-43.1047, 0, -118.6914)
+position = Vector3(-49.1047, 0, -124.6914)
 rotation = Vector3(0, 2.5831, 0)
 scale = Vector3(0.9807, 0.9807, 0.9807)
 
 [node name="Grove73_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(47.3516, 0, -117.7517)
+position = Vector3(47.3516, 0, -123.7517)
 rotation = Vector3(0, 6.2039, 0)
 scale = Vector3(1.0312, 1.0312, 1.0312)
 
 [node name="Grove73_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(51.3682, 0, -117.9668)
+position = Vector3(51.3682, 0, -123.9668)
 rotation = Vector3(0, 2.4595, 0)
 scale = Vector3(1.0736, 1.0736, 1.0736)
 
 [node name="Grove74_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-40.5992, 0, -114.0743)
+position = Vector3(-46.5992, 0, -120.0743)
 rotation = Vector3(0, 4.0825, 0)
 scale = Vector3(1.2654, 1.2654, 1.2654)
 
 [node name="Grove74_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-42.6998, 0, -115.7118)
+position = Vector3(-48.6998, 0, -121.7118)
 rotation = Vector3(0, 1.0486, 0)
 scale = Vector3(1.1166, 1.1166, 1.1166)
 
 [node name="Grove75_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(47.6486, 0, -114.8258)
+position = Vector3(47.6486, 0, -120.8258)
 rotation = Vector3(0, 1.4642, 0)
 scale = Vector3(0.9681, 0.9681, 0.9681)
 
 [node name="Grove75_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(51.4609, 0, -115.0305)
+position = Vector3(51.4609, 0, -121.0305)
 rotation = Vector3(0, 0.9999, 0)
 scale = Vector3(1.2559, 1.2559, 1.2559)
 
 [node name="Grove76_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-40.823, 0, -111.1232)
+position = Vector3(-46.823, 0, -117.1232)
 rotation = Vector3(0, 4.355, 0)
 scale = Vector3(1.1435, 1.1435, 1.1435)
 
 [node name="Grove76_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-42.8874, 0, -112.7028)
+position = Vector3(-48.8874, 0, -118.7028)
 rotation = Vector3(0, 3.1118, 0)
 scale = Vector3(1.2911, 1.2911, 1.2911)
 
 [node name="Grove77_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(48.8183, 0, -112.7075)
+position = Vector3(48.8183, 0, -118.7075)
 rotation = Vector3(0, 3.4483, 0)
 scale = Vector3(1.0101, 1.0101, 1.0101)
 
 [node name="Grove77_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(50.4952, 0, -111.2807)
+position = Vector3(50.4952, 0, -117.2807)
 rotation = Vector3(0, 0.4965, 0)
 scale = Vector3(1.0043, 1.0043, 1.0043)
 
 [node name="Grove78_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-40.674, 0, -109.4563)
+position = Vector3(-46.674, 0, -115.4563)
 rotation = Vector3(0, 5.516, 0)
 scale = Vector3(1.2791, 1.2791, 1.2791)
 
 [node name="Grove78_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-42.6607, 0, -109.147)
+position = Vector3(-48.6607, 0, -115.147)
 rotation = Vector3(0, 5.222, 0)
 scale = Vector3(0.9166, 0.9166, 0.9166)
 
 [node name="Grove79_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(47.2519, 0, -109.5999)
+position = Vector3(47.2519, 0, -115.5999)
 rotation = Vector3(0, 5.4164, 0)
 scale = Vector3(1.074, 1.074, 1.074)
 
 [node name="Grove79_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(50.3657, 0, -109.8751)
+position = Vector3(50.3657, 0, -115.8751)
 rotation = Vector3(0, 0.0521, 0)
 scale = Vector3(1.2629, 1.2629, 1.2629)
 
 [node name="Grove80_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-39.5315, 0, -106.7186)
+position = Vector3(-45.5315, 0, -112.7186)
 rotation = Vector3(0, 1.3038, 0)
 scale = Vector3(1.0196, 1.0196, 1.0196)
 
 [node name="Grove80_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-43.1222, 0, -105.1571)
+position = Vector3(-49.1222, 0, -111.1571)
 rotation = Vector3(0, 3.3657, 0)
 scale = Vector3(1.236, 1.236, 1.236)
 
 [node name="Grove81_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(47.1754, 0, -106.6486)
+position = Vector3(47.1754, 0, -112.6486)
 rotation = Vector3(0, 4.9862, 0)
 scale = Vector3(1.0182, 1.0182, 1.0182)
 
 [node name="Grove81_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(51.8319, 0, -106.9491)
+position = Vector3(51.8319, 0, -112.9491)
 rotation = Vector3(0, 6.0296, 0)
 scale = Vector3(1.0337, 1.0337, 1.0337)
 
 [node name="Grove82_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-40.6981, 0, -103.8402)
+position = Vector3(-46.6981, 0, -109.8402)
 rotation = Vector3(0, 5.584, 0)
 scale = Vector3(1.0063, 1.0063, 1.0063)
 
 [node name="Grove82_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-43.4737, 0, -102.5576)
+position = Vector3(-49.4737, 0, -108.5576)
 rotation = Vector3(0, 4.1322, 0)
 scale = Vector3(0.9475, 0.9475, 0.9475)
 
 [node name="Grove83_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(47.3381, 0, -102.81)
+position = Vector3(47.3381, 0, -108.81)
 rotation = Vector3(0, 5.518, 0)
 scale = Vector3(1.197, 1.197, 1.197)
 
 [node name="Grove83_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(50.8721, 0, -102.0303)
+position = Vector3(50.8721, 0, -108.0303)
 rotation = Vector3(0, 5.9632, 0)
 scale = Vector3(1.0625, 1.0625, 1.0625)
 
 [node name="Grove84_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-39.1721, 0, -99.0028)
+position = Vector3(-45.1721, 0, -105.0028)
 rotation = Vector3(0, 1.7174, 0)
 scale = Vector3(0.9423, 0.9423, 0.9423)
 
 [node name="Grove84_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-42.6078, 0, -99.2291)
+position = Vector3(-48.6078, 0, -105.2291)
 rotation = Vector3(0, 4.8248, 0)
 scale = Vector3(1.0027, 1.0027, 1.0027)
 
 [node name="Grove85_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(47.9539, 0, -100.9919)
+position = Vector3(47.9539, 0, -106.9919)
 rotation = Vector3(0, 0.0457, 0)
 scale = Vector3(0.934, 0.934, 0.934)
 
 [node name="Grove85_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(50.4571, 0, -99.1345)
+position = Vector3(50.4571, 0, -105.1345)
 rotation = Vector3(0, 5.4204, 0)
 scale = Vector3(1.1718, 1.1718, 1.1718)
 
 [node name="Grove86_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-39.1675, 0, -97.2145)
+position = Vector3(-45.1675, 0, -103.2145)
 rotation = Vector3(0, 4.1103, 0)
 scale = Vector3(1.1785, 1.1785, 1.1785)
 
 [node name="Grove86_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-42.6161, 0, -97.8148)
+position = Vector3(-48.6161, 0, -103.8148)
 rotation = Vector3(0, 0.9859, 0)
 scale = Vector3(1.2554, 1.2554, 1.2554)
 
 [node name="Grove87_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(47.8908, 0, -96.6248)
+position = Vector3(47.8908, 0, -102.6248)
 rotation = Vector3(0, 5.1893, 0)
 scale = Vector3(1.1979, 1.1979, 1.1979)
 
 [node name="Grove87_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(50.6246, 0, -97.404)
+position = Vector3(50.6246, 0, -103.404)
 rotation = Vector3(0, 0.2954, 0)
 scale = Vector3(1.191, 1.191, 1.191)
 
 [node name="Grove88_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-39.253, 0, -94.3694)
+position = Vector3(-45.253, 0, -100.3694)
 rotation = Vector3(0, 1.9649, 0)
 scale = Vector3(1.057, 1.057, 1.057)
 
 [node name="Grove88_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-42.5728, 0, -94.6522)
+position = Vector3(-48.5728, 0, -100.6522)
 rotation = Vector3(0, 0.4156, 0)
 scale = Vector3(0.9542, 0.9542, 0.9542)
 
 [node name="Grove89_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(47.2618, 0, -93.7537)
+position = Vector3(47.2618, 0, -99.7537)
 rotation = Vector3(0, 0.037, 0)
 scale = Vector3(1.2956, 1.2956, 1.2956)
 
 [node name="Grove89_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(50.9245, 0, -94.2891)
+position = Vector3(50.9245, 0, -100.2891)
 rotation = Vector3(0, 2.1583, 0)
 scale = Vector3(1.024, 1.024, 1.024)
 
 [node name="Grove90_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-40.784, 0, -91.1524)
+position = Vector3(-46.784, 0, -97.1524)
 rotation = Vector3(0, 0.3747, 0)
 scale = Vector3(1.0065, 1.0065, 1.0065)
 
 [node name="Grove90_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-43.7303, 0, -90.144)
+position = Vector3(-49.7303, 0, -96.144)
 rotation = Vector3(0, 6.1733, 0)
 scale = Vector3(1.1873, 1.1873, 1.1873)
 
 [node name="Grove91_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(48.6278, 0, -90.5231)
+position = Vector3(48.6278, 0, -96.5231)
 rotation = Vector3(0, 0.6834, 0)
 scale = Vector3(0.9907, 0.9907, 0.9907)
 
 [node name="Grove91_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(51.9683, 0, -90.631)
+position = Vector3(51.9683, 0, -96.631)
 rotation = Vector3(0, 0.9015, 0)
 scale = Vector3(1.1892, 1.1892, 1.1892)
 
 [node name="Grove92_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-39.4165, 0, -87.9293)
+position = Vector3(-45.4165, 0, -93.9293)
 rotation = Vector3(0, 1.3211, 0)
 scale = Vector3(0.9352, 0.9352, 0.9352)
 
 [node name="Grove92_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-42.0647, 0, -87.7546)
+position = Vector3(-48.0647, 0, -93.7546)
 rotation = Vector3(0, 0.5085, 0)
 scale = Vector3(0.9363, 0.9363, 0.9363)
 
 [node name="Grove93_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(48.5008, 0, -88.2956)
+position = Vector3(48.5008, 0, -94.2956)
 rotation = Vector3(0, 0.8607, 0)
 scale = Vector3(1.0912, 1.0912, 1.0912)
 
 [node name="Grove93_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(50.3564, 0, -88.0055)
+position = Vector3(50.3564, 0, -94.0055)
 rotation = Vector3(0, 1.1677, 0)
 scale = Vector3(1.071, 1.071, 1.071)
 
 [node name="Grove94_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-40.6989, 0, -85.1104)
+position = Vector3(-46.6989, 0, -91.1104)
 rotation = Vector3(0, 0.3894, 0)
 scale = Vector3(0.9454, 0.9454, 0.9454)
 
 [node name="Grove94_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-43.0529, 0, -85.8976)
+position = Vector3(-49.0529, 0, -91.8976)
 rotation = Vector3(0, 4.8218, 0)
 scale = Vector3(1.1937, 1.1937, 1.1937)
 
 [node name="Grove95_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(48.4108, 0, -84.0971)
+position = Vector3(48.4108, 0, -90.0971)
 rotation = Vector3(0, 2.649, 0)
 scale = Vector3(0.9663, 0.9663, 0.9663)
 
 [node name="Grove95_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(50.8297, 0, -85.8553)
+position = Vector3(50.8297, 0, -91.8553)
 rotation = Vector3(0, 0.2557, 0)
 scale = Vector3(1.2439, 1.2439, 1.2439)
 
 [node name="Grove96_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-39.0339, 0, -81.6486)
+position = Vector3(-45.0339, 0, -87.6486)
 rotation = Vector3(0, 0.3771, 0)
 scale = Vector3(1.2939, 1.2939, 1.2939)
 
 [node name="Grove96_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-42.213, 0, -81.0725)
+position = Vector3(-48.213, 0, -87.0725)
 rotation = Vector3(0, 3.6425, 0)
 scale = Vector3(1.2113, 1.2113, 1.2113)
 
 [node name="Grove97_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(48.2966, 0, -82.0364)
+position = Vector3(48.2966, 0, -88.0364)
 rotation = Vector3(0, 3.6321, 0)
 scale = Vector3(1.2413, 1.2413, 1.2413)
 
 [node name="Grove97_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(51.095, 0, -82.1899)
+position = Vector3(51.095, 0, -88.1899)
 rotation = Vector3(0, 3.6838, 0)
 scale = Vector3(1.1513, 1.1513, 1.1513)
 
 [node name="Grove98_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-39.1196, 0, -78.4542)
+position = Vector3(-45.1196, 0, -84.4542)
 rotation = Vector3(0, 4.5221, 0)
 scale = Vector3(1.0319, 1.0319, 1.0319)
 
 [node name="Grove98_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-43.5326, 0, -79.0369)
+position = Vector3(-49.5326, 0, -85.0369)
 rotation = Vector3(0, 4.5652, 0)
 scale = Vector3(1.1104, 1.1104, 1.1104)
 
 [node name="Grove99_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(47.145, 0, -79.7068)
+position = Vector3(47.145, 0, -85.7068)
 rotation = Vector3(0, 3.8923, 0)
 scale = Vector3(0.9731, 0.9731, 0.9731)
 
 [node name="Grove99_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(50.341, 0, -78.8807)
+position = Vector3(50.341, 0, -84.8807)
 rotation = Vector3(0, 2.6847, 0)
 scale = Vector3(1.2527, 1.2527, 1.2527)
 
 [node name="Grove100_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-40.553, 0, -75.8057)
+position = Vector3(-46.553, 0, -81.8057)
 rotation = Vector3(0, 2.7435, 0)
 scale = Vector3(1.0646, 1.0646, 1.0646)
 
 [node name="Grove100_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-43.6435, 0, -75.6348)
+position = Vector3(-49.6435, 0, -81.6348)
 rotation = Vector3(0, 6.1867, 0)
 scale = Vector3(1.038, 1.038, 1.038)
 
 [node name="Grove101_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(47.993, 0, -75.6356)
+position = Vector3(47.993, 0, -81.6356)
 rotation = Vector3(0, 6.179, 0)
 scale = Vector3(1.2698, 1.2698, 1.2698)
 
 [node name="Grove101_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(50.0426, 0, -75.1446)
+position = Vector3(50.0426, 0, -81.1446)
 rotation = Vector3(0, 5.9586, 0)
 scale = Vector3(0.9414, 0.9414, 0.9414)
 
 [node name="Grove102_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-39.4224, 0, -73.487)
+position = Vector3(-45.4224, 0, -79.487)
 rotation = Vector3(0, 3.5354, 0)
 scale = Vector3(1.1861, 1.1861, 1.1861)
 
 [node name="Grove102_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-43.0954, 0, -72.7462)
+position = Vector3(-49.0954, 0, -78.7462)
 rotation = Vector3(0, 4.1277, 0)
 scale = Vector3(1.0826, 1.0826, 1.0826)
 
 [node name="Grove103_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(48.3902, 0, -73.9888)
+position = Vector3(48.3902, 0, -79.9888)
 rotation = Vector3(0, 4.427, 0)
 scale = Vector3(1.1557, 1.1557, 1.1557)
 
 [node name="Grove103_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(51.7332, 0, -72.928)
+position = Vector3(51.7332, 0, -78.928)
 rotation = Vector3(0, 0.9104, 0)
 scale = Vector3(1.1165, 1.1165, 1.1165)
 
 [node name="Grove104_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-40.6084, 0, -69.209)
+position = Vector3(-46.6084, 0, -75.209)
 rotation = Vector3(0, 5.6568, 0)
 scale = Vector3(0.9249, 0.9249, 0.9249)
 
 [node name="Grove104_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-43.7528, 0, -70.2318)
+position = Vector3(-49.7528, 0, -76.2318)
 rotation = Vector3(0, 0.1873, 0)
 scale = Vector3(1.1489, 1.1489, 1.1489)
 
 [node name="Grove105_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(47.894, 0, -69.4033)
+position = Vector3(47.894, 0, -75.4033)
 rotation = Vector3(0, 1.1044, 0)
 scale = Vector3(1.0537, 1.0537, 1.0537)
 
 [node name="Grove105_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(50.1193, 0, -69.1036)
+position = Vector3(50.1193, 0, -75.1036)
 rotation = Vector3(0, 4.2043, 0)
 scale = Vector3(0.9418, 0.9418, 0.9418)
 
 [node name="Grove106_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-39.7246, 0, -67.4402)
+position = Vector3(-45.7246, 0, -73.4402)
 rotation = Vector3(0, 4.3083, 0)
 scale = Vector3(1.1231, 1.1231, 1.1231)
 
 [node name="Grove106_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-43.5841, 0, -67.5107)
+position = Vector3(-49.5841, 0, -73.5107)
 rotation = Vector3(0, 1.3045, 0)
 scale = Vector3(1.2696, 1.2696, 1.2696)
 
 [node name="Grove107_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(47.9772, 0, -67.0905)
+position = Vector3(47.9772, 0, -73.0905)
 rotation = Vector3(0, 5.3825, 0)
 scale = Vector3(1.2111, 1.2111, 1.2111)
 
 [node name="Grove107_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(51.5275, 0, -66.7473)
+position = Vector3(51.5275, 0, -72.7473)
 rotation = Vector3(0, 0.5756, 0)
 scale = Vector3(1.1163, 1.1163, 1.1163)
 
 [node name="Grove108_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-39.8518, 0, -64.1339)
+position = Vector3(-45.8518, 0, -70.1339)
 rotation = Vector3(0, 2.3618, 0)
 scale = Vector3(1.2023, 1.2023, 1.2023)
 
 [node name="Grove108_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-43.7558, 0, -64.2333)
+position = Vector3(-49.7558, 0, -70.2333)
 rotation = Vector3(0, 3.1182, 0)
 scale = Vector3(1.2325, 1.2325, 1.2325)
 
 [node name="Grove109_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(48.3369, 0, -64.8869)
+position = Vector3(48.3369, 0, -70.8869)
 rotation = Vector3(0, 1.6702, 0)
 scale = Vector3(0.9886, 0.9886, 0.9886)
 
 [node name="Grove109_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(50.9687, 0, -64.762)
+position = Vector3(50.9687, 0, -70.762)
 rotation = Vector3(0, 2.0802, 0)
 scale = Vector3(1.2782, 1.2782, 1.2782)
 
 [node name="Grove110_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-40.9981, 0, -61.5204)
+position = Vector3(-46.9981, 0, -67.5204)
 rotation = Vector3(0, 3.8673, 0)
 scale = Vector3(1.1007, 1.1007, 1.1007)
 
 [node name="Grove110_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-42.3708, 0, -61.8268)
+position = Vector3(-48.3708, 0, -67.8268)
 rotation = Vector3(0, 5.373, 0)
 scale = Vector3(1.2882, 1.2882, 1.2882)
 
 [node name="Grove111_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(48.0291, 0, -60.7058)
+position = Vector3(48.0291, 0, -66.7058)
 rotation = Vector3(0, 0.9343, 0)
 scale = Vector3(1.0227, 1.0227, 1.0227)
 
 [node name="Grove111_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(50.0204, 0, -60.0775)
+position = Vector3(50.0204, 0, -66.0775)
 rotation = Vector3(0, 2.8023, 0)
 scale = Vector3(1.2561, 1.2561, 1.2561)
 
 [node name="Grove112_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-39.7963, 0, -58.0466)
+position = Vector3(-45.7963, 0, -64.0466)
 rotation = Vector3(0, 0.6246, 0)
 scale = Vector3(1.1754, 1.1754, 1.1754)
 
 [node name="Grove112_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-42.4918, 0, -58.6497)
+position = Vector3(-48.4918, 0, -64.6497)
 rotation = Vector3(0, 3.9103, 0)
 scale = Vector3(1.1364, 1.1364, 1.1364)
 
 [node name="Grove113_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(48.6958, 0, -57.7707)
+position = Vector3(48.6958, 0, -63.7707)
 rotation = Vector3(0, 5.1205, 0)
 scale = Vector3(0.9713, 0.9713, 0.9713)
 
 [node name="Grove113_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(50.7482, 0, -57.8735)
+position = Vector3(50.7482, 0, -63.8735)
 rotation = Vector3(0, 6.1378, 0)
 scale = Vector3(1.2202, 1.2202, 1.2202)
 
 [node name="Grove114_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-40.7917, 0, -55.0906)
+position = Vector3(-46.7917, 0, -61.0906)
 rotation = Vector3(0, 5.3185, 0)
 scale = Vector3(1.0257, 1.0257, 1.0257)
 
 [node name="Grove114_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-43.2045, 0, -54.1792)
+position = Vector3(-49.2045, 0, -60.1792)
 rotation = Vector3(0, 2.6325, 0)
 scale = Vector3(1.2175, 1.2175, 1.2175)
 
 [node name="Grove115_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(48.5265, 0, -54.6413)
+position = Vector3(48.5265, 0, -60.6413)
 rotation = Vector3(0, 1.8639, 0)
 scale = Vector3(0.9469, 0.9469, 0.9469)
 
 [node name="Grove115_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(50.2714, 0, -54.3353)
+position = Vector3(50.2714, 0, -60.3353)
 rotation = Vector3(0, 1.8883, 0)
 scale = Vector3(1.0582, 1.0582, 1.0582)
 
 [node name="Grove116_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-39.5655, 0, -51.0272)
+position = Vector3(-45.5655, 0, -57.0272)
 rotation = Vector3(0, 4.3424, 0)
 scale = Vector3(0.9565, 0.9565, 0.9565)
 
 [node name="Grove116_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-43.543, 0, -51.4177)
+position = Vector3(-49.543, 0, -57.4177)
 rotation = Vector3(0, 4.8261, 0)
 scale = Vector3(1.1984, 1.1984, 1.1984)
 
 [node name="Grove117_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(48.1662, 0, -52.7547)
+position = Vector3(48.1662, 0, -58.7547)
 rotation = Vector3(0, 0.6945, 0)
 scale = Vector3(1.2407, 1.2407, 1.2407)
 
 [node name="Grove117_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(51.1602, 0, -51.0817)
+position = Vector3(51.1602, 0, -57.0817)
 rotation = Vector3(0, 3.0179, 0)
 scale = Vector3(1.0074, 1.0074, 1.0074)
 
 [node name="Grove118_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-39.6482, 0, -48.7077)
+position = Vector3(-45.6482, 0, -54.7077)
 rotation = Vector3(0, 2.6148, 0)
 scale = Vector3(1.0294, 1.0294, 1.0294)
 
 [node name="Grove118_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-42.2079, 0, -48.5679)
+position = Vector3(-48.2079, 0, -54.5679)
 rotation = Vector3(0, 4.269, 0)
 scale = Vector3(0.9695, 0.9695, 0.9695)
 
 [node name="Grove119_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(48.7041, 0, -48.7969)
+position = Vector3(48.7041, 0, -54.7969)
 rotation = Vector3(0, 1.6636, 0)
 scale = Vector3(1.2578, 1.2578, 1.2578)
 
 [node name="Grove119_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(50.579, 0, -48.2685)
+position = Vector3(50.579, 0, -54.2685)
 rotation = Vector3(0, 0.7956, 0)
 scale = Vector3(1.0027, 1.0027, 1.0027)
 
 [node name="Grove120_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-40.7035, 0, -45.2356)
+position = Vector3(-46.7035, 0, -51.2356)
 rotation = Vector3(0, 1.2439, 0)
 scale = Vector3(1.2291, 1.2291, 1.2291)
 
 [node name="Grove120_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-42.5165, 0, -46.6053)
+position = Vector3(-48.5165, 0, -52.6053)
 rotation = Vector3(0, 0.0661, 0)
 scale = Vector3(1.1486, 1.1486, 1.1486)
 
 [node name="Grove121_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(48.1536, 0, -45.499)
+position = Vector3(48.1536, 0, -51.499)
 rotation = Vector3(0, 3.9433, 0)
 scale = Vector3(1.102, 1.102, 1.102)
 
 [node name="Grove121_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(50.2354, 0, -46.0845)
+position = Vector3(50.2354, 0, -52.0845)
 rotation = Vector3(0, 2.3434, 0)
 scale = Vector3(1.2134, 1.2134, 1.2134)
 
 [node name="Grove122_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-39.5124, 0, -42.8021)
+position = Vector3(-45.5124, 0, -48.8021)
 rotation = Vector3(0, 4.6404, 0)
 scale = Vector3(1.2232, 1.2232, 1.2232)
 
 [node name="Grove122_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-43.3901, 0, -42.3618)
+position = Vector3(-49.3901, 0, -48.3618)
 rotation = Vector3(0, 2.6824, 0)
 scale = Vector3(1.2267, 1.2267, 1.2267)
 
 [node name="Grove123_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(48.4374, 0, -43.1715)
+position = Vector3(48.4374, 0, -49.1715)
 rotation = Vector3(0, 2.0389, 0)
 scale = Vector3(1.1304, 1.1304, 1.1304)
 
 [node name="Grove123_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(50.9236, 0, -43.3834)
+position = Vector3(50.9236, 0, -49.3834)
 rotation = Vector3(0, 3.8502, 0)
 scale = Vector3(1.2578, 1.2578, 1.2578)
 
 [node name="Grove124_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-39.7725, 0, -39.9544)
+position = Vector3(-45.7725, 0, -45.9544)
 rotation = Vector3(0, 1.095, 0)
 scale = Vector3(1.0857, 1.0857, 1.0857)
 
 [node name="Grove124_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-42.7063, 0, -40.1079)
+position = Vector3(-48.7063, 0, -46.1079)
 rotation = Vector3(0, 3.2199, 0)
 scale = Vector3(1.0376, 1.0376, 1.0376)
 
 [node name="Grove125_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(47.2612, 0, -39.7033)
+position = Vector3(47.2612, 0, -45.7033)
 rotation = Vector3(0, 2.3015, 0)
 scale = Vector3(1.2132, 1.2132, 1.2132)
 
 [node name="Grove125_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(50.3229, 0, -39.0635)
+position = Vector3(50.3229, 0, -45.0635)
 rotation = Vector3(0, 2.0006, 0)
 scale = Vector3(1.1479, 1.1479, 1.1479)
 
 [node name="Grove126_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-40.8195, 0, -36.8534)
+position = Vector3(-46.8195, 0, -42.8534)
 rotation = Vector3(0, 5.6427, 0)
 scale = Vector3(0.9877, 0.9877, 0.9877)
 
 [node name="Grove126_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-42.5667, 0, -37.4465)
+position = Vector3(-48.5667, 0, -43.4465)
 rotation = Vector3(0, 0.5446, 0)
 scale = Vector3(1.0628, 1.0628, 1.0628)
 
 [node name="Grove127_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(47.449, 0, -36.8834)
+position = Vector3(47.449, 0, -42.8834)
 rotation = Vector3(0, 2.6797, 0)
 scale = Vector3(1.2531, 1.2531, 1.2531)
 
 [node name="Grove127_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(51.9252, 0, -37.4879)
+position = Vector3(51.9252, 0, -43.4879)
 rotation = Vector3(0, 5.2713, 0)
 scale = Vector3(0.9413, 0.9413, 0.9413)
 
 [node name="Grove128_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-40.2448, 0, -34.4395)
+position = Vector3(-46.2448, 0, -40.4395)
 rotation = Vector3(0, 3.8423, 0)
 scale = Vector3(1.0777, 1.0777, 1.0777)
 
 [node name="Grove128_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-43.5601, 0, -34.7872)
+position = Vector3(-49.5601, 0, -40.7872)
 rotation = Vector3(0, 4.1301, 0)
 scale = Vector3(1.1389, 1.1389, 1.1389)
 
 [node name="Grove129_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(48.1209, 0, -34.6803)
+position = Vector3(48.1209, 0, -40.6803)
 rotation = Vector3(0, 2.6997, 0)
 scale = Vector3(1.2443, 1.2443, 1.2443)
 
 [node name="Grove129_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(51.0841, 0, -33.2294)
+position = Vector3(51.0841, 0, -39.2294)
 rotation = Vector3(0, 3.1147, 0)
 scale = Vector3(0.9535, 0.9535, 0.9535)
 
 [node name="Grove130_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-40.1525, 0, -30.7231)
+position = Vector3(-46.1525, 0, -36.7231)
 rotation = Vector3(0, 1.5125, 0)
 scale = Vector3(0.9902, 0.9902, 0.9902)
 
 [node name="Grove130_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-43.5461, 0, -30.8831)
+position = Vector3(-49.5461, 0, -36.8831)
 rotation = Vector3(0, 5.8236, 0)
 scale = Vector3(1.0201, 1.0201, 1.0201)
 
 [node name="Grove131_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(48.742, 0, -30.5458)
+position = Vector3(48.742, 0, -36.5458)
 rotation = Vector3(0, 5.1787, 0)
 scale = Vector3(1.0626, 1.0626, 1.0626)
 
 [node name="Grove131_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(51.148, 0, -30.4347)
+position = Vector3(51.148, 0, -36.4347)
 rotation = Vector3(0, 0.7616, 0)
 scale = Vector3(1.2819, 1.2819, 1.2819)
 
 [node name="Grove132_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-39.4772, 0, -27.1923)
+position = Vector3(-45.4772, 0, -33.1923)
 rotation = Vector3(0, 2.1462, 0)
 scale = Vector3(1.062, 1.062, 1.062)
 
 [node name="Grove132_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-43.9369, 0, -27.2081)
+position = Vector3(-49.9369, 0, -33.2081)
 rotation = Vector3(0, 0.0536, 0)
 scale = Vector3(0.9827, 0.9827, 0.9827)
 
 [node name="Grove133_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(47.1782, 0, -27.9694)
+position = Vector3(47.1782, 0, -33.9694)
 rotation = Vector3(0, 5.6877, 0)
 scale = Vector3(1.1731, 1.1731, 1.1731)
 
 [node name="Grove133_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(51.3281, 0, -28.7968)
+position = Vector3(51.3281, 0, -34.7968)
 rotation = Vector3(0, 5.4728, 0)
 scale = Vector3(1.272, 1.272, 1.272)
 
 [node name="Grove134_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-39.3857, 0, -24.1998)
+position = Vector3(-45.3857, 0, -30.1998)
 rotation = Vector3(0, 4.2937, 0)
 scale = Vector3(1.2342, 1.2342, 1.2342)
 
 [node name="Grove134_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-42.4657, 0, -25.9544)
+position = Vector3(-48.4657, 0, -31.9544)
 rotation = Vector3(0, 0.0276, 0)
 scale = Vector3(1.296, 1.296, 1.296)
 
 [node name="Grove135_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(47.851, 0, -24.861)
+position = Vector3(47.851, 0, -30.861)
 rotation = Vector3(0, 2.1294, 0)
 scale = Vector3(1.1041, 1.1041, 1.1041)
 
 [node name="Grove135_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(51.0162, 0, -25.3683)
+position = Vector3(51.0162, 0, -31.3683)
 rotation = Vector3(0, 0.1889, 0)
 scale = Vector3(1.1647, 1.1647, 1.1647)
 
 [node name="Grove136_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-40.3106, 0, -21.6973)
+position = Vector3(-46.3106, 0, -27.6973)
 rotation = Vector3(0, 0.1242, 0)
 scale = Vector3(1.0827, 1.0827, 1.0827)
 
 [node name="Grove136_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-43.0815, 0, -21.1443)
+position = Vector3(-49.0815, 0, -27.1443)
 rotation = Vector3(0, 4.5882, 0)
 scale = Vector3(1.1089, 1.1089, 1.1089)
 
 [node name="Grove137_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(47.7658, 0, -21.0393)
+position = Vector3(47.7658, 0, -27.0393)
 rotation = Vector3(0, 5.0908, 0)
 scale = Vector3(1.1101, 1.1101, 1.1101)
 
 [node name="Grove137_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(51.252, 0, -21.373)
+position = Vector3(51.252, 0, -27.373)
 rotation = Vector3(0, 5.8302, 0)
 scale = Vector3(1.057, 1.057, 1.057)
 
 [node name="Grove138_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-39.0238, 0, -18.2038)
+position = Vector3(-45.0238, 0, -24.2038)
 rotation = Vector3(0, 2.2882, 0)
 scale = Vector3(1.263, 1.263, 1.263)
 
 [node name="Grove138_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-43.3228, 0, -18.2151)
+position = Vector3(-49.3228, 0, -24.2151)
 rotation = Vector3(0, 3.7113, 0)
 scale = Vector3(1.2303, 1.2303, 1.2303)
 
 [node name="Grove139_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(48.1196, 0, -19.9764)
+position = Vector3(48.1196, 0, -25.9764)
 rotation = Vector3(0, 0.3666, 0)
 scale = Vector3(1.1237, 1.1237, 1.1237)
 
 [node name="Grove139_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(51.0527, 0, -19.553)
+position = Vector3(51.0527, 0, -25.553)
 rotation = Vector3(0, 0.991, 0)
 scale = Vector3(1.143, 1.143, 1.143)
 
 [node name="Grove140_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-40.345, 0, -15.4598)
+position = Vector3(-46.345, 0, -21.4598)
 rotation = Vector3(0, 0.8359, 0)
 scale = Vector3(1.1318, 1.1318, 1.1318)
 
 [node name="Grove140_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-42.0305, 0, -16.9567)
+position = Vector3(-48.0305, 0, -22.9567)
 rotation = Vector3(0, 4.4826, 0)
 scale = Vector3(1.0651, 1.0651, 1.0651)
 
 [node name="Grove141_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(48.1622, 0, -15.6953)
+position = Vector3(48.1622, 0, -21.6953)
 rotation = Vector3(0, 0.6029, 0)
 scale = Vector3(1.2613, 1.2613, 1.2613)
 
 [node name="Grove141_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(51.0165, 0, -16.4966)
+position = Vector3(51.0165, 0, -22.4966)
 rotation = Vector3(0, 2.9173, 0)
 scale = Vector3(1.1397, 1.1397, 1.1397)
 
 [node name="Grove142_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-39.7416, 0, -12.399)
+position = Vector3(-45.7416, 0, -18.399)
 rotation = Vector3(0, 2.657, 0)
 scale = Vector3(1.1007, 1.1007, 1.1007)
 
 [node name="Grove142_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-42.8872, 0, -13.6639)
+position = Vector3(-48.8872, 0, -19.6639)
 rotation = Vector3(0, 2.45, 0)
 scale = Vector3(1.2651, 1.2651, 1.2651)
 
 [node name="Grove143_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(47.9975, 0, -12.3192)
+position = Vector3(47.9975, 0, -18.3192)
 rotation = Vector3(0, 6.2633, 0)
 scale = Vector3(1.2334, 1.2334, 1.2334)
 
 [node name="Grove143_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(51.4167, 0, -12.9368)
+position = Vector3(51.4167, 0, -18.9368)
 rotation = Vector3(0, 4.8857, 0)
 scale = Vector3(1.0719, 1.0719, 1.0719)
 
 [node name="Grove144_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-39.7586, 0, -10.9791)
+position = Vector3(-45.7586, 0, -16.9791)
 rotation = Vector3(0, 4.201, 0)
 scale = Vector3(1.1252, 1.1252, 1.1252)
 
 [node name="Grove144_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-43.2824, 0, -9.3401)
+position = Vector3(-49.2824, 0, -15.3401)
 rotation = Vector3(0, 5.563, 0)
 scale = Vector3(1.1966, 1.1966, 1.1966)
 
 [node name="Grove145_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(47.5843, 0, -9.6764)
+position = Vector3(47.5843, 0, -15.6764)
 rotation = Vector3(0, 2.1407, 0)
 scale = Vector3(1.1245, 1.1245, 1.1245)
 
 [node name="Grove145_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(50.5952, 0, -10.8237)
+position = Vector3(50.5952, 0, -16.8237)
 rotation = Vector3(0, 1.7323, 0)
 scale = Vector3(1.2344, 1.2344, 1.2344)
 
 [node name="Grove146_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-40.3071, 0, -7.491)
+position = Vector3(-46.3071, 0, -13.491)
 rotation = Vector3(0, 3.1051, 0)
 scale = Vector3(1.1227, 1.1227, 1.1227)
 
 [node name="Grove146_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-42.2672, 0, -7.8409)
+position = Vector3(-48.2672, 0, -13.8409)
 rotation = Vector3(0, 5.2465, 0)
 scale = Vector3(1.0372, 1.0372, 1.0372)
 
 [node name="Grove147_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(48.5876, 0, -7.8721)
+position = Vector3(48.5876, 0, -13.8721)
 rotation = Vector3(0, 6.2361, 0)
 scale = Vector3(1.0786, 1.0786, 1.0786)
 
 [node name="Grove147_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(51.9589, 0, -7.3638)
+position = Vector3(51.9589, 0, -13.3638)
 rotation = Vector3(0, 2.078, 0)
 scale = Vector3(1.1976, 1.1976, 1.1976)
 
 [node name="Grove148_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-40.8708, 0, -3.2058)
+position = Vector3(-46.8708, 0, -9.2058)
 rotation = Vector3(0, 6.231, 0)
 scale = Vector3(0.9501, 0.9501, 0.9501)
 
 [node name="Grove148_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-43.0969, 0, -3.2946)
+position = Vector3(-49.0969, 0, -9.2946)
 rotation = Vector3(0, 5.6556, 0)
 scale = Vector3(1.0906, 1.0906, 1.0906)
 
 [node name="Grove149_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(48.4928, 0, -4.655)
+position = Vector3(48.4928, 0, -10.655)
 rotation = Vector3(0, 1.0695, 0)
 scale = Vector3(0.9096, 0.9096, 0.9096)
 
 [node name="Grove149_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(51.2127, 0, -4.7798)
+position = Vector3(51.2127, 0, -10.7798)
 rotation = Vector3(0, 2.3991, 0)
 scale = Vector3(0.9294, 0.9294, 0.9294)
 
 [node name="Grove150_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-40.8929, 0, -1.3855)
+position = Vector3(-46.8929, 0, -7.3855)
 rotation = Vector3(0, 1.4258, 0)
 scale = Vector3(1.1522, 1.1522, 1.1522)
 
 [node name="Grove150_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-42.4185, 0, -1.4786)
+position = Vector3(-48.4185, 0, -7.4786)
 rotation = Vector3(0, 2.5383, 0)
 scale = Vector3(1.0459, 1.0459, 1.0459)
 
 [node name="Grove151_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(48.6986, 0, -1.9043)
+position = Vector3(48.6986, 0, -7.9043)
 rotation = Vector3(0, 0.5939, 0)
 scale = Vector3(1.2245, 1.2245, 1.2245)
 
 [node name="Grove151_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(51.9414, 0, -0.8889)
+position = Vector3(51.9414, 0, -6.8889)
 rotation = Vector3(0, 3.2327, 0)
 scale = Vector3(1.2, 1.2, 1.2)
 
 [node name="Grove152_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-39.6593, 0, 2.3736)
+position = Vector3(-45.6593, 0, -3.6264)
 rotation = Vector3(0, 1.2163, 0)
 scale = Vector3(0.9584, 0.9584, 0.9584)
 
 [node name="Grove152_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-42.1817, 0, 1.4386)
+position = Vector3(-48.1817, 0, -4.5614)
 rotation = Vector3(0, 0.3259, 0)
 scale = Vector3(0.9972, 0.9972, 0.9972)
 
 [node name="Grove153_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(48.4267, 0, 2.5758)
+position = Vector3(48.4267, 0, -3.4242)
 rotation = Vector3(0, 5.4117, 0)
 scale = Vector3(0.9149, 0.9149, 0.9149)
 
 [node name="Grove153_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(50.2294, 0, 1.992)
+position = Vector3(50.2294, 0, -4.008)
 rotation = Vector3(0, 1.5867, 0)
 scale = Vector3(1.1056, 1.1056, 1.1056)
 
 [node name="Grove154_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-40.3523, 0, 4.9825)
+position = Vector3(-46.3523, 0, -1.0175)
 rotation = Vector3(0, 1.5975, 0)
 scale = Vector3(1.2133, 1.2133, 1.2133)
 
 [node name="Grove154_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-43.5348, 0, 5.9532)
+position = Vector3(-49.5348, 0, -0.0468)
 rotation = Vector3(0, 0.6496, 0)
 scale = Vector3(1.006, 1.006, 1.006)
 
 [node name="Grove155_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(48.863, 0, 5.8515)
+position = Vector3(48.863, 0, -0.1485)
 rotation = Vector3(0, 3.3237, 0)
 scale = Vector3(0.9857, 0.9857, 0.9857)
 
 [node name="Grove155_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(51.7464, 0, 4.6423)
+position = Vector3(51.7464, 0, -1.3577)
 rotation = Vector3(0, 0.0267, 0)
 scale = Vector3(1.0364, 1.0364, 1.0364)
 
 [node name="Grove156_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-40.7411, 0, 8.2143)
+position = Vector3(-46.7411, 0, 2.2143)
 rotation = Vector3(0, 5.4163, 0)
 scale = Vector3(1.0986, 1.0986, 1.0986)
 
 [node name="Grove156_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-43.1092, 0, 7.5427)
+position = Vector3(-49.1092, 0, 1.5427)
 rotation = Vector3(0, 0.8775, 0)
 scale = Vector3(1.0574, 1.0574, 1.0574)
 
 [node name="Grove157_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(47.9602, 0, 8.3839)
+position = Vector3(47.9602, 0, 2.3839)
 rotation = Vector3(0, 3.6659, 0)
 scale = Vector3(0.9738, 0.9738, 0.9738)
 
 [node name="Grove157_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(51.9956, 0, 8.3934)
+position = Vector3(51.9956, 0, 2.3934)
 rotation = Vector3(0, 4.0508, 0)
 scale = Vector3(1.0271, 1.0271, 1.0271)
 
 [node name="Grove158_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-40.7802, 0, 10.2182)
+position = Vector3(-46.7802, 0, 4.2182)
 rotation = Vector3(0, 4.4418, 0)
 scale = Vector3(1.2235, 1.2235, 1.2235)
 
 [node name="Grove158_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-42.7511, 0, 11.1227)
+position = Vector3(-48.7511, 0, 5.1227)
 rotation = Vector3(0, 5.2571, 0)
 scale = Vector3(1.0403, 1.0403, 1.0403)
 
 [node name="Grove159_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(48.0301, 0, 11.6503)
+position = Vector3(48.0301, 0, 5.6503)
 rotation = Vector3(0, 2.0995, 0)
 scale = Vector3(1.1938, 1.1938, 1.1938)
 
 [node name="Grove159_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(51.6306, 0, 10.6997)
+position = Vector3(51.6306, 0, 4.6997)
 rotation = Vector3(0, 5.2929, 0)
 scale = Vector3(1.1464, 1.1464, 1.1464)
 
 [node name="Grove160_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-39.0945, 0, 14.2435)
+position = Vector3(-45.0945, 0, 8.2435)
 rotation = Vector3(0, 1.0109, 0)
 scale = Vector3(0.98, 0.98, 0.98)
 
 [node name="Grove160_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-42.3393, 0, 13.6156)
+position = Vector3(-48.3393, 0, 7.6156)
 rotation = Vector3(0, 3.6324, 0)
 scale = Vector3(0.9584, 0.9584, 0.9584)
 
 [node name="Grove161_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(47.8351, 0, 14.4792)
+position = Vector3(47.8351, 0, 8.4792)
 rotation = Vector3(0, 3.2122, 0)
 scale = Vector3(0.9719, 0.9719, 0.9719)
 
 [node name="Grove161_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(51.9118, 0, 13.3443)
+position = Vector3(51.9118, 0, 7.3443)
 rotation = Vector3(0, 2.4733, 0)
 scale = Vector3(1.0555, 1.0555, 1.0555)
 
 [node name="Grove162_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-40.74, 0, 16.2882)
+position = Vector3(-46.74, 0, 10.2882)
 rotation = Vector3(0, 3.4483, 0)
 scale = Vector3(1.0256, 1.0256, 1.0256)
 
 [node name="Grove162_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(-43.7258, 0, 17.269)
+position = Vector3(-49.7258, 0, 11.269)
 rotation = Vector3(0, 1.8859, 0)
 scale = Vector3(1.0497, 1.0497, 1.0497)
 
 [node name="Grove163_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(48.7013, 0, 17.4837)
+position = Vector3(48.7013, 0, 11.4837)
 rotation = Vector3(0, 1.6316, 0)
 scale = Vector3(1.0781, 1.0781, 1.0781)
 
 [node name="Grove163_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(51.0194, 0, 17.2969)
+position = Vector3(51.0194, 0, 11.2969)
 rotation = Vector3(0, 4.158, 0)
 scale = Vector3(1.2042, 1.2042, 1.2042)
 
 [node name="Grove164_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
-position = Vector3(-40.9979, 0, 19.3172)
+position = Vector3(-46.9979, 0, 13.3172)
 rotation = Vector3(0, 3.4319, 0)
 scale = Vector3(1.2984, 1.2984, 1.2984)
 
 [node name="Grove164_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(-42.9727, 0, 22.2289)
+position = Vector3(-48.9727, 0, 13.2289)
 rotation = Vector3(0, 5.1896, 0)
 scale = Vector3(1.2146, 1.2146, 1.2146)
 
 [node name="Grove165_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
-position = Vector3(47.6207, 0, 19.5424)
+position = Vector3(47.6207, 0, 13.5424)
 rotation = Vector3(0, 1.9225, 0)
 scale = Vector3(0.9292, 0.9292, 0.9292)
 
 [node name="Grove165_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
-position = Vector3(51.0254, 0, 22.8936)
+position = Vector3(51.0254, 0, 13.8936)
 rotation = Vector3(0, 0.6149, 0)
 scale = Vector3(0.9034, 0.9034, 0.9034)
+
+[node name="Grove166_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(-46.5285, 0, 17.6615)
+rotation = Vector3(0, 5.4127, 0)
+scale = Vector3(1.2859, 1.2859, 1.2859)
+
+[node name="Grove166_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(-49.0133, 0, 16.7248)
+rotation = Vector3(0, 4.7454, 0)
+scale = Vector3(1.2582, 1.2582, 1.2582)
+
+[node name="Grove167_0" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(48.2926, 0, 17.401)
+rotation = Vector3(0, 3.3037, 0)
+scale = Vector3(1.2751, 1.2751, 1.2751)
+
+[node name="Grove167_1" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(50.5109, 0, 17.4678)
+rotation = Vector3(0, 1.4218, 0)
+scale = Vector3(1.2722, 1.2722, 1.2722)
+
+[node name="Grove168_0" parent="Surroundings" instance=ExtResource("1_bamboo_clump_1")]
+position = Vector3(-46.2308, 0, 20.525)
+rotation = Vector3(0, 0.325, 0)
+scale = Vector3(1.2202, 1.2202, 1.2202)
+
+[node name="Grove168_1" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(-48.3865, 0, 22.4858)
+rotation = Vector3(0, 0.3051, 0)
+scale = Vector3(0.9507, 0.9507, 0.9507)
+
+[node name="Grove169_0" parent="Surroundings" instance=ExtResource("2_bamboo_clump_2")]
+position = Vector3(47.9228, 0, 19.9063)
+rotation = Vector3(0, 4.4764, 0)
+scale = Vector3(0.9744, 0.9744, 0.9744)
+
+[node name="Grove169_1" parent="Surroundings" instance=ExtResource("3_bamboo_clump_3")]
+position = Vector3(50.3712, 0, 23.857)
+rotation = Vector3(0, 2.0911, 0)
+scale = Vector3(1.2994, 1.2994, 1.2994)
 
 [node name="Player" parent="." instance=ExtResource("4_player")]
 position = Vector3(0.6, 0.05, 6)

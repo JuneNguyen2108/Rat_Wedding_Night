@@ -1,0 +1,615 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/compound_wall_10_drain.glb" id="1_compound_wall_10_drain"]
+[ext_resource type="PackedScene" path="res://assets/models/well.glb" id="2_well"]
+[ext_resource type="PackedScene" path="res://assets/models/jar_large.glb" id="3_jar_large"]
+[ext_resource type="PackedScene" path="res://assets/models/jar_medium.glb" id="4_jar_medium"]
+[ext_resource type="PackedScene" path="res://assets/models/haystack.glb" id="5_haystack"]
+[ext_resource type="PackedScene" path="res://assets/models/chicken_coop.glb" id="6_chicken_coop"]
+[ext_resource type="PackedScene" path="res://assets/models/hand_cart.glb" id="7_hand_cart"]
+[ext_resource type="PackedScene" path="res://assets/models/grass_tuft_a.glb" id="8_grass_tuft_a"]
+[ext_resource type="PackedScene" path="res://assets/models/grass_tuft_b.glb" id="9_grass_tuft_b"]
+[ext_resource type="PackedScene" path="res://assets/models/grass_tuft_c.glb" id="10_grass_tuft_c"]
+[ext_resource type="PackedScene" path="res://assets/models/straw_pile.glb" id="11_straw_pile"]
+[ext_resource type="PackedScene" path="res://assets/models/basket_upturned.glb" id="12_basket_upturned"]
+[ext_resource type="PackedScene" path="res://assets/models/sack_pile.glb" id="13_sack_pile"]
+[ext_resource type="PackedScene" path="res://assets/models/tile_ramp.glb" id="14_tile_ramp"]
+[ext_resource type="PackedScene" path="res://assets/models/pebble_b.glb" id="15_pebble_b"]
+[ext_resource type="PackedScene" path="res://assets/models/bucket.glb" id="16_bucket"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cat.tscn" id="17_cat"]
+[ext_resource type="PackedScene" path="res://assets/models/ghost.glb" id="18_ghost"]
+[ext_resource type="Script" path="res://scripts/world/area.gd" id="s1"]
+[ext_resource type="Script" path="res://scripts/world/hide_zone.gd" id="s2"]
+[ext_resource type="Script" path="res://scripts/prop_body.gd" id="s3"]
+[ext_resource type="Script" path="res://scripts/enemies/ghost.gd" id="s4"]
+[ext_resource type="Script" path="res://scripts/world/red_thread.gd" id="s5"]
+[ext_resource type="Script" path="res://scripts/world/tutorial_hint.gd" id="s6"]
+[ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s7"]
+[ext_resource type="Texture2D" path="res://assets/cc0/materials/mossy_brick_tri.tres" id="t1"]
+
+[sub_resource type="BoxShape3D" id="S2"]
+size = Vector3(17, 1.6, 0.3)
+
+[sub_resource type="BoxMesh" id="M2"]
+size = Vector3(17, 1.6, 0.3)
+material = ExtResource("t1")
+
+[sub_resource type="BoxShape3D" id="S3"]
+size = Vector3(10, 1.6, 0.3)
+
+[sub_resource type="BoxMesh" id="M3"]
+size = Vector3(10, 1.6, 0.3)
+material = ExtResource("t1")
+
+[sub_resource type="BoxShape3D" id="S4"]
+size = Vector3(0.3, 1.6, 18)
+
+[sub_resource type="BoxMesh" id="M4"]
+size = Vector3(0.3, 1.6, 18)
+material = ExtResource("t1")
+
+[sub_resource type="BoxShape3D" id="S5"]
+size = Vector3(0.3, 1.6, 18)
+
+[sub_resource type="BoxMesh" id="M5"]
+size = Vector3(0.3, 1.6, 18)
+material = ExtResource("t1")
+
+[sub_resource type="BoxShape3D" id="S14"]
+size = Vector3(0.7, 0.12, 1.3)
+
+[sub_resource type="BoxShape3D" id="S16"]
+size = Vector3(1, 0.12, 0.8)
+
+[sub_resource type="BoxShape3D" id="S18"]
+size = Vector3(0.4, 0.12, 0.4)
+
+[sub_resource type="BoxShape3D" id="S20"]
+size = Vector3(0.4, 0.12, 0.4)
+
+[sub_resource type="BoxShape3D" id="S22"]
+size = Vector3(1.4, 0.12, 0.8)
+
+[sub_resource type="BoxShape3D" id="S23"]
+size = Vector3(1.6, 0.12, 0.8)
+
+[sub_resource type="BoxShape3D" id="S24"]
+size = Vector3(2, 0.12, 0.6)
+
+[sub_resource type="BoxShape3D" id="S34"]
+size = Vector3(3, 0.2, 1.5)
+
+[node name="ly_yard" type="Node3D"]
+script = ExtResource("s1")
+area_id = "ly_yard"
+
+[node name="Static" type="Node3D" parent="."]
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Cats" type="Node3D" parent="."]
+
+[node name="NPCs" type="Node3D" parent="."]
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Model1" parent="Static" instance=ExtResource("1_compound_wall_10_drain")]
+position = Vector3(-18, 0, -32)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="compound_wall_brick_s_a" type="StaticBody3D" parent="Static"]
+position = Vector3(-31.5, 0.8, -32)
+
+[node name="Shape" type="CollisionShape3D" parent="Static/compound_wall_brick_s_a"]
+shape = SubResource("S2")
+
+[node name="Mesh" type="MeshInstance3D" parent="Static/compound_wall_brick_s_a"]
+mesh = SubResource("M2")
+
+[node name="compound_wall_brick_s_b" type="StaticBody3D" parent="Static"]
+position = Vector3(-8, 0.8, -32)
+
+[node name="Shape" type="CollisionShape3D" parent="Static/compound_wall_brick_s_b"]
+shape = SubResource("S3")
+
+[node name="Mesh" type="MeshInstance3D" parent="Static/compound_wall_brick_s_b"]
+mesh = SubResource("M3")
+
+[node name="compound_wall_brick_w_yard" type="StaticBody3D" parent="Static"]
+position = Vector3(-40, 0.8, -41)
+
+[node name="Shape" type="CollisionShape3D" parent="Static/compound_wall_brick_w_yard"]
+shape = SubResource("S4")
+
+[node name="Mesh" type="MeshInstance3D" parent="Static/compound_wall_brick_w_yard"]
+mesh = SubResource("M4")
+
+[node name="compound_wall_brick_e_yard" type="StaticBody3D" parent="Static"]
+position = Vector3(-3, 0.8, -41)
+
+[node name="Shape" type="CollisionShape3D" parent="Static/compound_wall_brick_e_yard"]
+shape = SubResource("S5")
+
+[node name="Mesh" type="MeshInstance3D" parent="Static/compound_wall_brick_e_yard"]
+mesh = SubResource("M5")
+
+[node name="Model6" parent="Decor" instance=ExtResource("2_well")]
+position = Vector3(-34, 0, -40)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model7" parent="Decor" instance=ExtResource("3_jar_large")]
+position = Vector3(-38.8, 0, -35.5)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model8" parent="Decor" instance=ExtResource("4_jar_medium")]
+position = Vector3(-38.9, 0, -37)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model9" parent="Decor" instance=ExtResource("3_jar_large")]
+position = Vector3(-38.6, 0, -43)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model10" parent="Decor" instance=ExtResource("4_jar_medium")]
+position = Vector3(-38, 0, -46.5)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model11" parent="Decor" instance=ExtResource("5_haystack")]
+position = Vector3(-8.5, 0, -37)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model12" parent="Decor" instance=ExtResource("6_chicken_coop")]
+position = Vector3(-6.5, 0, -45)
+rotation = Vector3(0, 3.1416, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Model13" parent="Decor" instance=ExtResource("7_hand_cart")]
+position = Vector3(-27, 0, -36)
+rotation = Vector3(0, 1.309, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="yard_cart_hide" type="Area3D" parent="Zones"]
+script = ExtResource("s2")
+position = Vector3(-27, 0.06, -36)
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/yard_cart_hide"]
+shape = SubResource("S14")
+
+[node name="yard_cart_hide_grass0" parent="Zones" instance=ExtResource("8_grass_tuft_a")]
+position = Vector3(-27.2333, 0, -36.325)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_cart_hide_grass1" parent="Zones" instance=ExtResource("9_grass_tuft_b")]
+position = Vector3(-27, 0, -36.325)
+rotation = Vector3(0, 1.1, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_cart_hide_grass2" parent="Zones" instance=ExtResource("10_grass_tuft_c")]
+position = Vector3(-26.7667, 0, -36.325)
+rotation = Vector3(0, 2.2, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_cart_hide_grass3" parent="Zones" instance=ExtResource("8_grass_tuft_a")]
+position = Vector3(-27.2333, 0, -35.675)
+rotation = Vector3(0, 3.3, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_cart_hide_grass4" parent="Zones" instance=ExtResource("9_grass_tuft_b")]
+position = Vector3(-27, 0, -35.675)
+rotation = Vector3(0, 4.4, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_cart_hide_grass5" parent="Zones" instance=ExtResource("10_grass_tuft_c")]
+position = Vector3(-26.7667, 0, -35.675)
+rotation = Vector3(0, 5.5, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="Model15" parent="Decor" instance=ExtResource("11_straw_pile")]
+position = Vector3(-16, 0, -44)
+rotation = Vector3(0, 0.3491, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="yard_straw_hide" type="Area3D" parent="Zones"]
+script = ExtResource("s2")
+position = Vector3(-16, 0.06, -44)
+needs_crouch = false
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/yard_straw_hide"]
+shape = SubResource("S16")
+
+[node name="yard_straw_hide_grass0" parent="Zones" instance=ExtResource("8_grass_tuft_a")]
+position = Vector3(-16.3333, 0, -44.2)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_straw_hide_grass1" parent="Zones" instance=ExtResource("9_grass_tuft_b")]
+position = Vector3(-16, 0, -44.2)
+rotation = Vector3(0, 1.1, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_straw_hide_grass2" parent="Zones" instance=ExtResource("10_grass_tuft_c")]
+position = Vector3(-15.6667, 0, -44.2)
+rotation = Vector3(0, 2.2, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_straw_hide_grass3" parent="Zones" instance=ExtResource("8_grass_tuft_a")]
+position = Vector3(-16.3333, 0, -43.8)
+rotation = Vector3(0, 3.3, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_straw_hide_grass4" parent="Zones" instance=ExtResource("9_grass_tuft_b")]
+position = Vector3(-16, 0, -43.8)
+rotation = Vector3(0, 4.4, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_straw_hide_grass5" parent="Zones" instance=ExtResource("10_grass_tuft_c")]
+position = Vector3(-15.6667, 0, -43.8)
+rotation = Vector3(0, 5.5, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="Model17" parent="Decor" instance=ExtResource("12_basket_upturned")]
+position = Vector3(-20, 0, -41)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="yard_basket_hide" type="Area3D" parent="Zones"]
+script = ExtResource("s2")
+position = Vector3(-20, 0.06, -41)
+needs_crouch = false
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/yard_basket_hide"]
+shape = SubResource("S18")
+
+[node name="yard_basket_hide_grass0" parent="Zones" instance=ExtResource("8_grass_tuft_a")]
+position = Vector3(-20.1333, 0, -41.1)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_basket_hide_grass1" parent="Zones" instance=ExtResource("9_grass_tuft_b")]
+position = Vector3(-20, 0, -41.1)
+rotation = Vector3(0, 1.1, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_basket_hide_grass2" parent="Zones" instance=ExtResource("10_grass_tuft_c")]
+position = Vector3(-19.8667, 0, -41.1)
+rotation = Vector3(0, 2.2, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_basket_hide_grass3" parent="Zones" instance=ExtResource("8_grass_tuft_a")]
+position = Vector3(-20.1333, 0, -40.9)
+rotation = Vector3(0, 3.3, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_basket_hide_grass4" parent="Zones" instance=ExtResource("9_grass_tuft_b")]
+position = Vector3(-20, 0, -40.9)
+rotation = Vector3(0, 4.4, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_basket_hide_grass5" parent="Zones" instance=ExtResource("10_grass_tuft_c")]
+position = Vector3(-19.8667, 0, -40.9)
+rotation = Vector3(0, 5.5, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="Model19" parent="Decor" instance=ExtResource("12_basket_upturned")]
+position = Vector3(-11, 0, -47.5)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="yard_basket_hide_b" type="Area3D" parent="Zones"]
+script = ExtResource("s2")
+position = Vector3(-11, 0.06, -47.5)
+needs_crouch = false
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/yard_basket_hide_b"]
+shape = SubResource("S20")
+
+[node name="yard_basket_hide_b_grass0" parent="Zones" instance=ExtResource("8_grass_tuft_a")]
+position = Vector3(-11.1333, 0, -47.6)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_basket_hide_b_grass1" parent="Zones" instance=ExtResource("9_grass_tuft_b")]
+position = Vector3(-11, 0, -47.6)
+rotation = Vector3(0, 1.1, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_basket_hide_b_grass2" parent="Zones" instance=ExtResource("10_grass_tuft_c")]
+position = Vector3(-10.8667, 0, -47.6)
+rotation = Vector3(0, 2.2, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_basket_hide_b_grass3" parent="Zones" instance=ExtResource("8_grass_tuft_a")]
+position = Vector3(-11.1333, 0, -47.4)
+rotation = Vector3(0, 3.3, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_basket_hide_b_grass4" parent="Zones" instance=ExtResource("9_grass_tuft_b")]
+position = Vector3(-11, 0, -47.4)
+rotation = Vector3(0, 4.4, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_basket_hide_b_grass5" parent="Zones" instance=ExtResource("10_grass_tuft_c")]
+position = Vector3(-10.8667, 0, -47.4)
+rotation = Vector3(0, 5.5, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="Model21" parent="Decor" instance=ExtResource("13_sack_pile")]
+position = Vector3(-31, 0, -46.8)
+rotation = Vector3(0, 0.5236, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="yard_grass_a" type="Area3D" parent="Zones"]
+script = ExtResource("s2")
+position = Vector3(-36, 0.06, -33.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/yard_grass_a"]
+shape = SubResource("S22")
+
+[node name="yard_grass_a_grass0" parent="Zones" instance=ExtResource("8_grass_tuft_a")]
+position = Vector3(-36.4667, 0, -33.7)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_grass_a_grass1" parent="Zones" instance=ExtResource("9_grass_tuft_b")]
+position = Vector3(-36, 0, -33.7)
+rotation = Vector3(0, 1.1, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_grass_a_grass2" parent="Zones" instance=ExtResource("10_grass_tuft_c")]
+position = Vector3(-35.5333, 0, -33.7)
+rotation = Vector3(0, 2.2, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_grass_a_grass3" parent="Zones" instance=ExtResource("8_grass_tuft_a")]
+position = Vector3(-36.4667, 0, -33.3)
+rotation = Vector3(0, 3.3, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_grass_a_grass4" parent="Zones" instance=ExtResource("9_grass_tuft_b")]
+position = Vector3(-36, 0, -33.3)
+rotation = Vector3(0, 4.4, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_grass_a_grass5" parent="Zones" instance=ExtResource("10_grass_tuft_c")]
+position = Vector3(-35.5333, 0, -33.3)
+rotation = Vector3(0, 5.5, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_grass_b" type="Area3D" parent="Zones"]
+script = ExtResource("s2")
+position = Vector3(-5, 0.06, -33.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/yard_grass_b"]
+shape = SubResource("S23")
+
+[node name="yard_grass_b_grass0" parent="Zones" instance=ExtResource("8_grass_tuft_a")]
+position = Vector3(-5.5333, 0, -33.8)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_grass_b_grass1" parent="Zones" instance=ExtResource("9_grass_tuft_b")]
+position = Vector3(-5, 0, -33.8)
+rotation = Vector3(0, 1.1, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_grass_b_grass2" parent="Zones" instance=ExtResource("10_grass_tuft_c")]
+position = Vector3(-4.4667, 0, -33.8)
+rotation = Vector3(0, 2.2, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_grass_b_grass3" parent="Zones" instance=ExtResource("8_grass_tuft_a")]
+position = Vector3(-5.5333, 0, -33.4)
+rotation = Vector3(0, 3.3, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_grass_b_grass4" parent="Zones" instance=ExtResource("9_grass_tuft_b")]
+position = Vector3(-5, 0, -33.4)
+rotation = Vector3(0, 4.4, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_grass_b_grass5" parent="Zones" instance=ExtResource("10_grass_tuft_c")]
+position = Vector3(-4.4667, 0, -33.4)
+rotation = Vector3(0, 5.5, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_grass_c" type="Area3D" parent="Zones"]
+script = ExtResource("s2")
+position = Vector3(-23, 0.06, -33.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/yard_grass_c"]
+shape = SubResource("S24")
+
+[node name="yard_grass_c_grass0" parent="Zones" instance=ExtResource("8_grass_tuft_a")]
+position = Vector3(-23.6667, 0, -33.55)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_grass_c_grass1" parent="Zones" instance=ExtResource("9_grass_tuft_b")]
+position = Vector3(-23, 0, -33.55)
+rotation = Vector3(0, 1.1, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_grass_c_grass2" parent="Zones" instance=ExtResource("10_grass_tuft_c")]
+position = Vector3(-22.3333, 0, -33.55)
+rotation = Vector3(0, 2.2, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_grass_c_grass3" parent="Zones" instance=ExtResource("8_grass_tuft_a")]
+position = Vector3(-23.6667, 0, -33.25)
+rotation = Vector3(0, 3.3, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_grass_c_grass4" parent="Zones" instance=ExtResource("9_grass_tuft_b")]
+position = Vector3(-23, 0, -33.25)
+rotation = Vector3(0, 4.4, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="yard_grass_c_grass5" parent="Zones" instance=ExtResource("10_grass_tuft_c")]
+position = Vector3(-22.3333, 0, -33.25)
+rotation = Vector3(0, 5.5, 0)
+scale = Vector3(1.8, 1.8, 1.8)
+
+[node name="Model25" parent="Static" instance=ExtResource("14_tile_ramp")]
+position = Vector3(-27.3, 0.0959, -49.097)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="yard_pebble_a" type="RigidBody3D" parent="Props"]
+script = ExtResource("s3")
+position = Vector3(-18.5, 0, -35)
+rotation = Vector3(0, 0, 0)
+prop_mass = 0.04
+carryable = true
+
+[node name="Model" parent="Props/yard_pebble_a" instance=ExtResource("15_pebble_b")]
+
+[node name="yard_pebble_b" type="RigidBody3D" parent="Props"]
+script = ExtResource("s3")
+position = Vector3(-25, 0, -43)
+rotation = Vector3(0, 0, 0)
+prop_mass = 0.04
+carryable = true
+
+[node name="Model" parent="Props/yard_pebble_b" instance=ExtResource("15_pebble_b")]
+
+[node name="yard_bucket" type="RigidBody3D" parent="Props"]
+script = ExtResource("s3")
+position = Vector3(-33, 0, -41.4)
+rotation = Vector3(0, 0.5236, 0)
+prop_mass = 0.6
+kind = "wood"
+
+[node name="Model" parent="Props/yard_bucket" instance=ExtResource("16_bucket")]
+
+[node name="YardGuardA" parent="Cats" instance=ExtResource("17_cat")]
+position = Vector3(-30, 0, -38)
+rotation = Vector3(0, 1.5708, 0)
+start = 0
+fur = Color(1.0, 0.55, 0.22, 1)
+min_level = 0
+patrol_path = NodePath("../YardGuardAPath")
+
+[node name="YardGuardAPath" type="Node3D" parent="Cats"]
+
+[node name="P0" type="Marker3D" parent="Cats/YardGuardAPath"]
+position = Vector3(-30, 0, -38)
+
+[node name="P1" type="Marker3D" parent="Cats/YardGuardAPath"]
+position = Vector3(-14, 0, -38)
+
+[node name="P2" type="Marker3D" parent="Cats/YardGuardAPath"]
+position = Vector3(-14, 0, -46)
+
+[node name="P3" type="Marker3D" parent="Cats/YardGuardAPath"]
+position = Vector3(-30, 0, -46)
+
+[node name="P4" type="Marker3D" parent="Cats/YardGuardAPath"]
+position = Vector3(-27, 0, -49.5)
+metadata/sheltered = true
+
+[node name="P5" type="Marker3D" parent="Cats/YardGuardAPath"]
+position = Vector3(-21, 0, -49.5)
+metadata/sheltered = true
+
+[node name="YardGuardB" parent="Cats" instance=ExtResource("17_cat")]
+position = Vector3(-12, 0, -41)
+rotation = Vector3(0, 4.7124, 0)
+start = 0
+fur = Color(0.16, 0.15, 0.17, 1)
+min_level = 0
+patrol_path = NodePath("../YardGuardBPath")
+
+[node name="YardGuardBPath" type="Node3D" parent="Cats"]
+
+[node name="P0" type="Marker3D" parent="Cats/YardGuardBPath"]
+position = Vector3(-12, 0, -41)
+
+[node name="P1" type="Marker3D" parent="Cats/YardGuardBPath"]
+position = Vector3(-24, 0, -42)
+
+[node name="P2" type="Marker3D" parent="Cats/YardGuardBPath"]
+position = Vector3(-24, 0, -35)
+
+[node name="P3" type="Marker3D" parent="Cats/YardGuardBPath"]
+position = Vector3(-17, 0, -49.5)
+metadata/sheltered = true
+
+[node name="P4" type="Marker3D" parent="Cats/YardGuardBPath"]
+position = Vector3(-29, 0, -49.5)
+metadata/sheltered = true
+
+[node name="YardGuardHard" parent="Cats" instance=ExtResource("17_cat")]
+position = Vector3(-36, 0, -44)
+rotation = Vector3(0, 0, 0)
+start = 0
+fur = Color(0.45, 0.47, 0.52, 1)
+min_level = 2
+patrol_path = NodePath("../YardGuardHardPath")
+
+[node name="YardGuardHardPath" type="Node3D" parent="Cats"]
+
+[node name="P0" type="Marker3D" parent="Cats/YardGuardHardPath"]
+position = Vector3(-36, 0, -44)
+
+[node name="P1" type="Marker3D" parent="Cats/YardGuardHardPath"]
+position = Vector3(-36, 0, -34)
+
+[node name="P2" type="Marker3D" parent="Cats/YardGuardHardPath"]
+position = Vector3(-32, 0, -49.5)
+metadata/sheltered = true
+
+[node name="YardGhost" type="Node3D" parent="Cats"]
+script = ExtResource("s4")
+position = Vector3(-38, 0, -48)
+route_path = NodePath("../YardGhostRoute")
+min_level = 2
+
+[node name="Model" parent="Cats/YardGhost" instance=ExtResource("18_ghost")]
+
+[node name="YardGhostRoute" type="Node3D" parent="Cats"]
+
+[node name="P0" type="Marker3D" parent="Cats/YardGhostRoute"]
+position = Vector3(-38, 0, -48)
+
+[node name="P1" type="Marker3D" parent="Cats/YardGhostRoute"]
+position = Vector3(-6, 0, -48)
+
+[node name="P2" type="Marker3D" parent="Cats/YardGhostRoute"]
+position = Vector3(-6, 0, -34)
+
+[node name="P3" type="Marker3D" parent="Cats/YardGhostRoute"]
+position = Vector3(-38, 0, -34)
+
+[node name="Thread_ch2_yard" type="Area3D" parent="Zones"]
+script = ExtResource("s5")
+position = Vector3(-39.4, 0.01, -49.5)
+id = "ch2_yard"
+
+[node name="Hint_HINT_RAIN" type="Area3D" parent="Zones"]
+script = ExtResource("s6")
+position = Vector3(-18, 0.06, -33.5)
+key = "HINT_RAIN"
+
+[node name="Shape" type="CollisionShape3D" parent="Zones/Hint_HINT_RAIN"]
+shape = SubResource("S34")
+
+[node name="yard_lantern" type="OmniLight3D" parent="Lights"]
+position = Vector3(-24, 2.6, -49.3)
+light_color = Color(1.0, 0.42, 0.16, 1)
+light_energy = 0.8
+omni_range = 4.0
+shadow_enabled = true
+
+[node name="Nav" type="NavigationRegion3D" parent="."]
+script = ExtResource("s7")

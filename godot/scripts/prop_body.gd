@@ -69,7 +69,21 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		_cooldown = 0.12
 		# loudness = how far (metres) the sound carries; heavier and faster = louder
 		var loudness := dv * sqrt(mass) * 3.0
+		if _soft_landing(state):
+			loudness *= SOFT_DAMP
 		_on_impact(state.transform.origin, loudness, dv)
+
+## Landing on a cushion, blankets, straw or a mat is muffled (requirements §9.1: push the chicken onto the cushion).
+const SOFT_DAMP := 0.2
+const SOFT_SURFACES := ["cloth", "straw", "mat", "grass"]
+func _soft_landing(state: PhysicsDirectBodyState3D) -> bool:
+	for i in state.get_contact_count():
+		var other := state.get_contact_collider_object(i)
+		if other is PropBody and other.kind == "soft":
+			return true
+		if other is Node and not (other is PropBody) and Surfaces.of(other) in SOFT_SURFACES:
+			return true
+	return false
 
 ## Something heavy landing on the mouse hurts it (requirements OBS-4): damage = mass x speed x 12.
 var _crush_cd := 0.0

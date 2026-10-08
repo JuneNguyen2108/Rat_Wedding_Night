@@ -64,5 +64,11 @@ Prototype done: old Chapter 2 house/yard with physics, broom ramp, 3 cats (`docs
 - Village rules: pieces below 0.3 m sit on the terrain; each area's cat navmesh stops 20 cm short of its border; the
   village holds the mouse still until the ground under it has streamed in.
 - Weak spots to replace later: no sounds yet; Low preset on integrated GPUs needs lighter bamboo (M6); NPC rats are
-  the CC0 street rat (no clothes); the old Chapter 2 prototype still opens for chapter 2 until M5.
-- Next: **M5** (the new Chapter 2: Lý compound, altar climb per requirements §9.1, chicken push/drag, storm escape).
+  the CC0 street rat (no clothes).
+- **M5 built (2026-10-08):** Chapter 2 in the village: areas `ly_alley`, `ly_yard`, `ly_house`, `ly_garden`
+  (`tools/make_village.py`, house furniture placed with `hl(x, y, h)` = house-local -> village), `house_ly.glb` with a
+  0.32 x 0.24 storeroom drain and a gable mouse hole, kitchen house, pond, broken fence slat at x -7 into the market.
+  Altar chain per §9.1 (measured by the test: 0.50 / 0.52 / 0.72 / 0.80 / 1.05 / 1.10 m), cloth hem, pillar + beam + cord.
+  `scripts/chapters/chapter2.gd` (stages alley → yard → house → altar → escape; storm when the chicken leaves the altar,
+  saved as `ch2_storm`), `ChickenExit` zone, soft landings muffle props (PropBody). Tests: `check.sh ch2` (37).
+- Next: **M6** (sound pass, polish, Low-preset performance, Windows export).

@@ -109,7 +109,7 @@ WELL_SQUARE = [
     ("prop", "cup", "tea_cup", (0.6, 0.0, -19.0), 0, {"prop_mass": 0.08, "kind": '"clack"'}),
     ("prop", "pebble_square", "pebble_b", (-0.5, 0.0, -17.0), 0, {"prop_mass": 0.04, "carryable": "true"}),
     # west: the wired-shut gate to the Lý alley (chapter 2)
-    ("lock", "gate_ly_wood", (0.3, 2.0, 2.4), (-12.0, 1.0, -20.0), "weathered_planks", 2),
+    ("lock", "gate_ly_wood", (0.3, 2.0, 1.6), (-12.0, 1.0, -21.6), "weathered_planks", 2),
     # north: the village gate (cổng làng) to the bamboo lane, 5 cm gap under its doors
     wall("gate_wall_brick_w", -12, -32, -1.4, -32, 2.6, "mossy_brick", 0.5),
     wall("gate_wall_brick_e", 3.4, -32, 12, -32, 2.6, "mossy_brick", 0.5),
@@ -154,7 +154,7 @@ MARKET = [
     wall("market_wall_brick_w", -8, -96, -8, -74, 1.8, "mossy_brick"),
     wall("market_wall_brick_e_a", 18, -96, 18, -86.2, 1.8, "mossy_brick"),
     wall("market_wall_brick_e_b", 18, -85.8, 18, -74, 1.8, "mossy_brick"),
-    ("lock", "back_alley_boards_wood", (0.3, 0.3, 0.6), (18.0, 0.15, -86.0), "weathered_planks", 2),
+    ("lock", "back_alley_boards_wood", (0.3, 0.3, 0.6), (18.0, 0.15, -86.0), "weathered_planks", 4),
     wall("market_wall_brick_n_a", -8, -96, 4.0, -96, 1.8, "mossy_brick"),
     wall("market_wall_brick_n_b", 8.0, -96, 18, -96, 1.8, "mossy_brick"),
     *[("glb", f"assets/models/market_stall_{1 + i % 2}.glb", (x, 0.0, z), 180 if i % 3 else 0, 1.0) for i, (x, z) in enumerate(STALLS)],
@@ -183,7 +183,173 @@ DINH = [
     ("npc", "ThayCung", "thay_cung", (6.0, 0.0, -109.3), 180, ["SAY_THAY_1", "SAY_THAY_2", "SAY_THAY_3"], 1.15),
 ]
 
-AREAS = {"hamlet": HAMLET, "well_square": WELL_SQUARE, "bamboo_lane": BAMBOO_LANE, "market": MARKET, "dinh": DINH}
+
+# ====================================================================== Chapter 2: the Lý compound (M5)
+HOUSE_O = (-24.0, -49.6)            # village position of house_ly's origin (centre of the front edge of its floor)
+FL = 0.25                          # house floor height
+
+
+def hl(x, y, h=0.0):
+    """House-local (Blender x across, y into the house, h above the floor) -> village (x, height, z)."""
+    return (HOUSE_O[0] + x, FL + h, HOUSE_O[1] - y)
+
+
+ALT_TOP = 1.10
+LY_ALLEY = [
+    wall("alley_wall_brick_s", -24, -14, -12, -14, 1.6, "mossy_brick"),
+    wall("alley_wall_brick_w", -24, -32, -24, -14, 1.6, "mossy_brick"),
+    wall("alley_wall_brick_e_a", -12.3, -32, -12.3, -22.6, 1.6, "mossy_brick"),
+    wall("alley_wall_brick_e_b", -12.3, -20.6, -12.3, -14, 1.6, "mossy_brick"),
+    ("water", "alley_puddle_a", (-16.0, 0.005, -24.0), (1.4, 0.012, 1.0), {}),
+    ("water", "alley_puddle_b", (-20.0, 0.005, -28.5), (1.0, 0.012, 1.6), {}),
+    ("glb", "assets/models/crate.glb", (-22.6, 0.0, -18.0), 20, 1.0, True),
+    ("glb", "assets/models/basket_upturned.glb", (-14.0, 0.0, -29.0), 0, 1.0, True),
+    ("hide", "alley_basket_hide", (-14.0, 0.06, -29.0), (0.4, 0.12, 0.4), {"needs_crouch": "false"}),
+    ("glb", "assets/models/straw_pile.glb", (-22.5, 0.0, -26.0), 0, 0.7, True),
+    ("hide", "alley_straw_hide", (-22.5, 0.06, -26.0), (0.8, 0.12, 0.6), {"needs_crouch": "false"}),
+    ("light", "alley_lantern", (-18.0, 1.8, -30.5), (1.0, 0.4, 0.15), 0.6, 3.0),
+    ("thread", "ch2_alley", (-23.4, 0.01, -15.0)),
+    ("checkpoint", "cp_ly_alley", (-18.0, 0.1, -29.5), (3.0, 0.2, 1.0), {"id": '"ly_alley"', "kind": '"area"'}),
+    ("hint", "HINT_DRAIN", (-18.0, 0.06, -30.6), (2.0, 0.2, 1.4)),
+]
+
+LY_YARD = [
+    ("glb", "assets/models/compound_wall_10_drain.glb", (-18.0, 0.0, -32.0), 0, 1.0),
+    wall("compound_wall_brick_s_a", -40, -32, -23, -32, 1.6, "mossy_brick"),
+    wall("compound_wall_brick_s_b", -13, -32, -3, -32, 1.6, "mossy_brick"),
+    wall("compound_wall_brick_w_yard", -40, -50, -40, -32, 1.6, "mossy_brick"),
+    wall("compound_wall_brick_e_yard", -3, -50, -3, -32, 1.6, "mossy_brick"),
+    ("glb", "assets/models/well.glb", (-34.0, 0.0, -40.0), 0, 1.0, True),
+    *[("glb", f"assets/models/{j}.glb", (x, 0.0, z), 0, 1.0, True) for j, x, z in
+      [("jar_large", -38.8, -35.5), ("jar_medium", -38.9, -37.0), ("jar_large", -38.6, -43.0), ("jar_medium", -38.0, -46.5)]],
+    ("glb", "assets/models/haystack.glb", (-8.5, 0.0, -37.0), 0, 1.0, True),
+    ("glb", "assets/models/chicken_coop.glb", (-6.5, 0.0, -45.0), 180, 1.0, True),
+    ("glb", "assets/models/hand_cart.glb", (-27.0, 0.0, -36.0), 75, 1.0, True),
+    ("hide", "yard_cart_hide", (-27.0, 0.06, -36.0), (0.7, 0.12, 1.3), {}),
+    ("glb", "assets/models/straw_pile.glb", (-16.0, 0.0, -44.0), 20, 1.0, True),
+    ("hide", "yard_straw_hide", (-16.0, 0.06, -44.0), (1.0, 0.12, 0.8), {"needs_crouch": "false"}),
+    ("glb", "assets/models/basket_upturned.glb", (-20.0, 0.0, -41.0), 0, 1.0, True),
+    ("hide", "yard_basket_hide", (-20.0, 0.06, -41.0), (0.4, 0.12, 0.4), {"needs_crouch": "false"}),
+    ("glb", "assets/models/basket_upturned.glb", (-11.0, 0.0, -47.5), 0, 1.0, True),
+    ("hide", "yard_basket_hide_b", (-11.0, 0.06, -47.5), (0.4, 0.12, 0.4), {"needs_crouch": "false"}),
+    ("glb", "assets/models/sack_pile.glb", (-31.0, 0.0, -46.8), 30, 1.0, True),
+    ("hide", "yard_grass_a", (-36.0, 0.06, -33.5), (1.4, 0.12, 0.8), {}),
+    ("hide", "yard_grass_b", (-5.0, 0.06, -33.6), (1.6, 0.12, 0.8), {}),
+    ("hide", "yard_grass_c", (-23.0, 0.06, -33.4), (2.0, 0.12, 0.6), {}),
+    ("glb", "assets/models/tile_ramp.glb", (-27.3, 0.0959, -49.097), 0, 1.0),
+    ("prop", "yard_pebble_a", "pebble_b", (-18.5, 0.0, -35.0), 0, {"prop_mass": 0.04, "carryable": "true"}),
+    ("prop", "yard_pebble_b", "pebble_b", (-25.0, 0.0, -43.0), 0, {"prop_mass": 0.04, "carryable": "true"}),
+    ("prop", "yard_bucket", "bucket", (-33.0, 0.0, -41.4), 30, {"prop_mass": 0.6, "kind": '"wood"'}),
+    ("cat", "YardGuardA", 0, GINGER, (-30.0, 0.0, -38.0), 90, 0,
+     [((-30.0, 0.0, -38.0), False), ((-14.0, 0.0, -38.0), False), ((-14.0, 0.0, -46.0), False), ((-30.0, 0.0, -46.0), False),
+      ((-27.0, 0.0, -49.5), True), ((-21.0, 0.0, -49.5), True)]),
+    ("cat", "YardGuardB", 0, BLACK, (-12.0, 0.0, -41.0), 270, 0,
+     [((-12.0, 0.0, -41.0), False), ((-24.0, 0.0, -42.0), False), ((-24.0, 0.0, -35.0), False),
+      ((-17.0, 0.0, -49.5), True), ((-29.0, 0.0, -49.5), True)]),
+    ("cat", "YardGuardHard", 0, GREY, (-36.0, 0.0, -44.0), 0, 2,
+     [((-36.0, 0.0, -44.0), False), ((-36.0, 0.0, -34.0), False), ((-32.0, 0.0, -49.5), True)]),
+    ("ghost", "YardGhost", (-38.0, 0.0, -48.0), [(-38.0, 0.0, -48.0), (-6.0, 0.0, -48.0), (-6.0, 0.0, -34.0), (-38.0, 0.0, -34.0)], 2),
+    ("thread", "ch2_yard", (-39.4, 0.01, -49.5)),
+    ("hint", "HINT_RAIN", (-18.0, 0.06, -33.5), (3.0, 0.2, 1.5)),
+    ("light", "yard_lantern", (-24.0, 2.6, -49.3), (1.0, 0.42, 0.16), 0.8, 4.0),
+]
+
+# the altar room (requirements §9.1): rice sack -> sập gụ -> blankets -> tủ chè -> bánh chưng -> altar;
+# the cloth hem from the incense box; the pillar, beam and lantern cord
+LY_HOUSE = [
+    ("glb", "assets/models/house_ly.glb", (HOUSE_O[0], 0.0, HOUSE_O[1]), 0, 1.0),
+    ("glb", "assets/models/door_main.glb", hl(0.0, 0.8), 0, 1.0),
+    ("glb", "assets/models/door_right.glb", hl(2.4, 0.8), 0, 1.0),
+    ("glb", "assets/models/door_left.glb", hl(-2.4, 0.8), 0, 1.0),
+    ("glb", "assets/models/altar_lacquer.glb", hl(0.0, 6.45), 0, 1.0),
+    ("glb", "assets/models/tu_che.glb", hl(1.6, 6.76), 0, 1.0),
+    ("glb", "assets/models/banh_chung_stack.glb", hl(1.0, 6.7, 0.80), 15, 1.0),
+    ("glb", "assets/models/sap_gu.glb", hl(2.2, 5.85), 0, 1.0),
+    ("glb", "assets/models/blanket_stack.glb", hl(1.55, 6.15, 0.52), 0, 1.0),
+    ("glb", "assets/models/rice_sack.glb", hl(3.45, 5.5), 0, 1.0),
+    ("glb", "assets/models/incense_box.glb", hl(0.0, 5.95), 10, 1.0),
+    ("glb", "assets/models/pillar_beam.glb", hl(-1.6, 6.45), 0, 1.0),
+    ("glb", "assets/models/portrait_a.glb", hl(-0.45, 7.0375, 1.59), 0, 1.0),
+    ("glb", "assets/models/portrait_b.glb", hl(0.45, 7.0375, 1.59), 0, 1.0),
+    ("glb", "assets/models/sign_phuc.glb", hl(0.0, 7.03, 2.05), 0, 1.0),
+    ("glb", "assets/models/couplet_left.glb", hl(-1.35, 7.0375, 0.45), 0, 1.0),
+    ("glb", "assets/models/couplet_right.glb", hl(1.35, 7.0375, 0.45), 0, 1.0),
+    ("glb", "assets/models/low_table.glb", hl(0.0, 3.6), 0, 1.0),
+    ("glb", "assets/models/chair.glb", hl(-1.25, 3.6), 90, 1.0),
+    ("glb", "assets/models/chair.glb", hl(1.25, 3.6), -90, 1.0),
+    # bedroom (left) and storeroom (right)
+    ("glb", "assets/models/plank_bed.glb", hl(-3.5, 5.4), 0, 1.0),
+    ("glb", "assets/models/wardrobe.glb", hl(-4.72, 2.0), 90, 1.0),
+    ("glb", "assets/models/dresser.glb", hl(-4.72, 3.4), 90, 1.0),
+    ("glb", "assets/models/wooden_chest.glb", hl(-4.35, 6.72), 0, 1.0),
+    ("glb", "assets/models/rice_bin.glb", hl(4.4, 6.6), 0, 1.0),
+    ("glb", "assets/models/rice_sack.glb", hl(4.4, 5.6), 40, 1.0),
+    ("glb", "assets/models/rice_sack.glb", hl(4.6, 4.9), 100, 1.0),
+    ("glb", "assets/models/bamboo_shelf.glb", hl(4.78, 3.0), -90, 1.0),
+    ("glb", "assets/models/firewood_stack.glb", hl(2.6, 6.7), 0, 1.0),
+    ("glb", "assets/models/lantern_hanging.glb", hl(-3.6, 2.0, 2.415), 0, 1.0),
+    ("glb", "assets/models/lantern_hanging.glb", hl(3.6, 2.0, 2.415), 0, 1.0),
+    # the kitchen house (nhà ngang), turned side-on; its back door opens into a fenced passage with the mouse hole
+    ("glb", "assets/models/kitchen_house.glb", (-13.5, 0.0, -53.0), 90, 1.0),
+    ("glb", "assets/models/clay_stove.glb", (-12.6, 0.04, -55.3), 180, 1.0),
+    ("glb", "assets/models/firewood_stack.glb", (-14.6, 0.04, -55.4), 0, 1.0),
+    ("glb", "assets/models/bamboo_shelf.glb", (-11.9, 0.04, -51.8), 270, 1.0),
+    ("glb", "assets/models/floor_mat.glb", (-13.5, 0.045, -52.8), 90, 0.6),
+    ("glb", "assets/models/bamboo_fence.glb", (-17.15, 0.0, -50.4), 0, 0.33),
+    ("glb", "assets/models/bamboo_fence.glb", (-17.15, 0.0, -56.6), 0, 0.33),
+    wall("compound_wall_brick_w_house", -40, -64, -40, -50, 1.6, "mossy_brick"),
+    wall("compound_wall_brick_e_house", -3, -64, -3, -50, 1.6, "mossy_brick"),
+    # loose things: the offerings, the chicken, the cushion
+    ("prop", "Chicken", "chicken_boiled", hl(0.34, 6.40, ALT_TOP + 0.021), 0, {"prop_mass": 1.0, "kind": '"soft"', "draggable": "true"}),
+    ("prop", "Plate", "plate", hl(0.34, 6.40, ALT_TOP), 0, {"prop_mass": 0.5, "kind": '"clack"'}),
+    ("prop", "IncenseBowl", "incense_bowl", hl(0.0, 6.6, ALT_TOP), 0, {"prop_mass": 0.9, "kind": '"clack"'}),
+    ("prop", "Tablet", "ancestor_tablet", hl(0.0, 6.70, ALT_TOP), 0, {"prop_mass": 0.25, "kind": '"wood"'}),
+    ("prop", "CandleL", "candlestick", hl(-0.68, 6.57, ALT_TOP), 0, {"prop_mass": 0.4, "kind": '"clack"'}),
+    ("prop", "CandleR", "candlestick", hl(0.68, 6.57, ALT_TOP), 0, {"prop_mass": 0.4, "kind": '"clack"'}),
+    ("prop", "FruitTray", "fruit_tray", hl(-0.38, 6.40, ALT_TOP), 0, {"prop_mass": 0.4, "kind": '"clack"'}),
+    ("prop", "Cushion", "sap_cushion", hl(2.6, 5.7, 0.52), 0, {"prop_mass": 0.4, "kind": '"soft"', "draggable": "true"}),
+    ("prop", "TeaCup", "tea_cup", hl(0.3, 3.5, 0.45), 0, {"prop_mass": 0.08, "kind": '"clack"'}),
+    ("prop", "KitchenPot", "clay_pot", (-12.6, 0.45, -55.3), 0, {"prop_mass": 0.9, "kind": '"clack"'}),
+    ("food", "crumbs_kitchen", (-13.0, 0.06, -53.6), (0.06, 0.04, 0.06), {"id": '"kitchen_1"'}),
+    ("cat", "KitchenSleeper", 2, GREY, (-13.4, 0.04, -55.0), 30, 0, []),
+    ("cat", "HallSleeper", 2, GINGER, hl(-1.4, 3.6)[0:1] + (0.25,) + hl(-1.4, 3.6)[2:], 120, 1, []),
+    ("note", "kitchen", (-14.4, 0.05, -51.0), 0.3),
+    ("note", "bedroom", hl(-3.5, 5.4, 0.36), 0.2),
+    ("note", "altar", hl(0.45, 6.98, 1.15), 0.0),
+    ("thread", "ch2_house", hl(4.6, 6.8, 0.0)),
+    ("checkpoint", "cp_ly_house", hl(0.0, 2.0, 0.05), (3.0, 0.2, 1.5), {"id": '"ly_house"', "kind": '"area"'}),
+    ("checkpoint", "cp_ly_kitchen", (-13.5, 0.15, -52.0), (1.6, 0.2, 1.4), {"id": '"ly_kitchen"', "kind": '"extra"'}),
+    ("checkpoint", "cp_ly_altar", hl(-0.4, 6.4, ALT_TOP + 0.05), (0.5, 0.15, 0.4), {"id": '"ly_altar"', "kind": '"extra"'}),
+    ("hint", "HINT_LACQUER", hl(0.0, 5.4, 0.0), (1.8, 0.2, 0.8)),
+    ("hint", "HINT_SLIDE", hl(0.0, 6.45, ALT_TOP + 0.02), (1.6, 0.2, 0.6)),
+    ("hint", "HINT_DRAG", hl(0.34, 6.2, ALT_TOP + 0.02), (0.6, 0.2, 0.3)),
+    ("light", "candle_l", hl(-0.68, 6.57, ALT_TOP + 0.42), (1.0, 0.6, 0.25), 1.4, 3.8),
+    ("light", "candle_r", hl(0.68, 6.57, ALT_TOP + 0.42), (1.0, 0.6, 0.25), 1.4, 3.8),
+    ("light", "hall_lantern", hl(0.0, 2.0, 1.95), (1.0, 0.42, 0.16), 0.9, 3.6),
+    ("light", "stove_glow", (-12.6, 0.25, -54.9), (1.0, 0.35, 0.08), 0.8, 2.0),
+]
+
+LY_GARDEN = [
+    wall("compound_wall_brick_w_garden", -40, -74, -40, -64, 1.6, "mossy_brick"),
+    wall("compound_wall_brick_e_garden", -3, -74, -3, -64, 1.6, "mossy_brick"),
+    # the back fence: one slat broken out at x -7 (0.34 m), wide enough to drag the chicken through
+    wall("garden_fence_bamboo_a", -40, -74, -7.17, -74, 1.2, "bamboo_wall", 0.1),
+    wall("garden_fence_bamboo_b", -6.83, -74, -3, -74, 1.2, "bamboo_wall", 0.1),
+    wall("garden_fence_bamboo_slat", -7.17, -74, -6.83, -74, 0.95, "bamboo_wall", 0.1, 0.3),
+    ("water", "pond", (-28.0, -0.16, -69.5), (3.6, 0.28, 6.6), {}),
+    ("glb", "assets/models/pig_sty.glb", (-14.0, 0.0, -69.0), 0, 1.0, True),
+    *[("glb", "assets/models/banana_plant.glb", (x, 0.0, z), r, 1.1, True) for x, z, r in
+      [(-35.0, -66.0, 10), (-33.0, -72.0, 80), (-22.0, -72.5, 150), (-9.0, -66.5, 200)]],
+    ("glb", "assets/models/bush.glb", (-20.0, 0.0, -66.5), 30, 1.0, True),
+    ("hide", "garden_grass_a", (-24.0, 0.06, -70.0), (2.0, 0.12, 1.0), {}),
+    ("hide", "garden_grass_b", (-10.0, 0.06, -72.0), (1.6, 0.12, 0.8), {}),
+    ("chicken_exit", "garden_hole_exit", (-7.0, 0.1, -74.2), (0.6, 0.3, 0.5)),
+    ("note", "garden", (-14.0, 0.75, -68.2), 0.0),
+    ("thread", "ch2_garden", (-29.0, 0.01, -64.6)),
+]
+
+AREAS = {"hamlet": HAMLET, "well_square": WELL_SQUARE, "bamboo_lane": BAMBOO_LANE, "market": MARKET, "dinh": DINH,
+         "ly_alley": LY_ALLEY, "ly_yard": LY_YARD, "ly_house": LY_HOUSE, "ly_garden": LY_GARDEN}
 ZONE_SCRIPTS = {"hide": "scripts/world/hide_zone.gd", "water": "scripts/world/water_volume.gd",
                 "checkpoint": "scripts/world/checkpoint.gd", "food": "scripts/world/food.gd", "exit": "scripts/world/level_exit.gd"}
 
@@ -309,6 +475,11 @@ def area_scene(area_id, pieces):
             _, name, pos, min_level = p
             s.node(name, "Node3D", "Props", {"position": fmt(pos), "min_level": min_level,
                                              "script": f'ExtResource("{s.script("scripts/hazards/mousetrap.gd")}")'})
+        elif kind == "chicken_exit":
+            _, name, pos, size = p
+            s.sub("BoxShape3D", f"S{n}", {"size": fmt(size)})
+            s.node(name, "Area3D", "Zones", {"position": fmt(pos), "script": f'ExtResource("{s.script("scripts/world/chicken_exit.gd")}")'})
+            s.node("Shape", "CollisionShape3D", f"Zones/{name}", {"shape": f'SubResource("S{n}")'})
         elif kind == "note":
             _, nid, pos, yaw = p
             s.node(f"Note_{nid}", "StaticBody3D", "Props", {"position": fmt(pos), "rotation": fmt((0, yaw, 0)), "id": f'"{nid}"',
@@ -329,16 +500,16 @@ def village_scene():
     s.node("Surroundings", "Node3D", ".")
     rnd = random.Random(12)
     ring = []
-    for x in range(-40, 49, 3):
+    for x in range(-46, 49, 3):
         ring += [(x, 20.0), (x, -136.0)]
     for z in range(-136, 21, 3):
-        ring += [(-40.0, z), (48.0, z)]
+        ring += [(-46.0, z), (48.0, z)]
     for i, (x, z) in enumerate(ring):
         for row in range(2):
             path = f"assets/models/bamboo_clump_{1 + (i + row) % 3}.glb"
             s.pack(path)
             off = 3.0 * row
-            px = x + rnd.uniform(-1, 1) + (off if x >= 48 else -off if x <= -40 else 0)
+            px = x + rnd.uniform(-1, 1) + (off if x >= 48 else -off if x <= -46 else 0)
             pz = z + rnd.uniform(-1, 1) + (off if z >= 20 else -off if z <= -136 else 0)
             sc = rnd.uniform(0.9, 1.3)
             s.node(f"Grove{i}_{row}", None, "Surroundings", {"position": fmt((px, 0.0, pz)), "rotation": fmt((0, rnd.uniform(0, 6.28), 0)),

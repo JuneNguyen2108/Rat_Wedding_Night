@@ -24,6 +24,7 @@ var mouse: Node3D
 
 func _ready() -> void:
 	if Difficulty.level < min_level or Difficulty.level > max_level:
+		set_physics_process(false)
 		queue_free()
 		return
 	add_to_group("ghosts")

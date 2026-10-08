@@ -129,7 +129,7 @@ mesh = SubResource("M3")
 [node name="back_alley_boards_wood" type="StaticBody3D" parent="Static"]
 script = ExtResource("s2")
 position = Vector3(18, 0.15, -86)
-unlock_chapter = 2
+unlock_chapter = 4
 
 [node name="Shape" type="CollisionShape3D" parent="Static/back_alley_boards_wood"]
 shape = SubResource("S4")

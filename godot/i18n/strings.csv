@@ -193,3 +193,33 @@ NOTE_LANE_TITLE,Scratched on a bamboo,Khắc trên thân tre
 NOTE_LANE_BODY,They drowned Mun's kitten in the ditch for stealing fish. He watched from the bamboo all night.,Người ta dìm chết mèo con của Mun dưới mương vì tội ăn vụng cá. Nó ngồi nhìn trong bụi tre suốt đêm.
 NOTE_MARKET_TITLE,A torn price list,Mảnh bảng giá rách
 NOTE_MARKET_BODY,...after the market night the stalls stayed empty. Nobody came back for their baskets. Nobody came back at all.,"...sau phiên chợ đêm ấy, các sạp bỏ trống. Không ai quay lại lấy quang gánh. Không ai quay lại nữa."
+AREA_LY_YARD,Lý family yard,Sân nhà họ Lý
+AREA_LY_HOUSE,The Lý house,Nhà họ Lý
+AREA_LY_GARDEN,Lý back garden,Vườn sau nhà họ Lý
+CS_CH2_INTRO_1,"The third night. The Lý house, three rooms wide, at the end of the village.","Mùng Ba. Nhà họ Lý, ngôi nhà ba gian cuối làng."
+CS_CH2_INTRO_2,"The altar still holds the Tết feast: boiled chicken, bánh chưng, candles still burning.","Bàn thờ vẫn còn mâm cỗ ngày Tết: gà luộc, bánh chưng, nến vẫn cháy."
+CS_CH2_INTRO_3,No one lives here any more. So who lit the candles?,Nhà không còn ai. Vậy ai đã thắp nến?
+CS_CH2_INTRO_4,Cats guard the yard. One sleeps inside. Don't knock anything over.,Mèo canh ngoài sân. Một con ngủ trong nhà. Đừng làm rơi thứ gì.
+CS_CH2_OUTRO_1,I drag the chicken back to the banyan just before dawn.,Ta kéo con gà về đến gốc đa khi trời gần sáng.
+CS_CH2_OUTRO_2,Cô Út looks at me. She says nothing. But she looked at me.,Cô Út nhìn ta. Nàng không nói gì. Nhưng nàng đã nhìn ta.
+CS_CH2_OUTRO_3,"The ritual master ties a red thread around the chicken's neck. ""The first offering,"" he says.","Thầy Cúng buộc một sợi chỉ đỏ quanh cổ con gà. “Lễ thứ nhất,” lão nói."
+CS_CH2_OUTRO_4,The fifth night: the fish.,Đêm mùng Năm: cá.
+OBJ2_ALLEY,Go west from the well square into the Lý alley.,"Từ sân giếng đi về phía tây, vào ngõ nhà họ Lý."
+OBJ2_YARD,"Get into the yard through the drain, then into the house: the kitchen or the veranda.","Chui qua lỗ cống vào sân, rồi vào nhà: qua bếp hoặc hiên."
+OBJ2_HOUSE,Get up onto the altar. Lacquer is too slippery: find rough things to climb.,Lên bàn thờ. Sơn mài quá trơn: tìm thứ gì nhám mà leo.
+OBJ2_PUSH,"The chicken is too heavy to carry. Push it off: something soft below, or a thunder clap, hides the thud.","Gà quá nặng, không tha được. Đẩy nó xuống: có gì mềm bên dưới, hoặc chờ sấm, thì không ai nghe tiếng rơi."
+OBJ2_ESCAPE,Drag the chicken out. The storeroom drain leads to the back garden and the fence hole.,Kéo con gà ra ngoài. Lỗ cống nhà kho dẫn ra vườn sau và lỗ hàng rào.
+HUD_STORM,A storm breaks over the village.,Giông nổi lên trên làng.
+HINT_DRAIN,"Drains and holes at the foot of walls: rats fit, cats don't.","Lỗ cống, lỗ chân tường: chuột chui lọt, mèo thì không."
+HINT_RAIN,"Cats hate rain. They wait under the eaves, where it stays dry.","Mèo ghét mưa. Chúng nấp dưới mái hiên, chỗ khô ráo."
+HINT_LACQUER,"Lacquer and glaze are too slippery to climb. Sacks, cloth, rope and raw wood are not.","Sơn mài và men sứ quá trơn để leo. Bao tải, vải, dây và gỗ mộc thì leo được."
+HINT_SLIDE,Hold {jump} + {crouch} to slide down cloth or a cord.,Giữ {jump} + {crouch} để tuột xuống theo vải hoặc dây.
+HINT_DRAG,Hold {interact} to drag something heavy. Dragging is slow and noisy on tiles.,Giữ {interact} để kéo vật nặng. Kéo rất chậm và ồn trên nền gạch.
+NOTE_KITCHEN_TITLE,A soot-black recipe card,Tờ công thức ám khói
+NOTE_KITCHEN_BODY,"Boil the cock whole, legs tied, head up. Grandmother says: on the 3rd, it goes back on the altar. Don't ask why.","Luộc nguyên con gà trống, buộc chân, ngẩng đầu. Bà dặn: mùng Ba phải đặt lại lên bàn thờ. Đừng hỏi tại sao."
+NOTE_BEDROOM_TITLE,A letter under the pillow,Lá thư dưới gối
+NOTE_BEDROOM_BODY,The ginger cat came back again. It sat by the cradle and would not leave. Father threw it in the river.,"Con mèo mướp lại về. Nó ngồi cạnh nôi, đuổi mãi không đi. Bố đã ném nó xuống sông."
+NOTE_ALTAR_TITLE,Behind the portrait,Sau bức chân dung
+NOTE_ALTAR_BODY,We have paid. We have paid. Let him take the rats this year and not the children.,"Chúng tôi đã nộp. Chúng tôi đã nộp rồi. Năm nay xin ngài bắt lũ chuột, tha cho lũ trẻ."
+NOTE_GARDEN_TITLE,Scratches on the sty post,Vết cào trên cột chuồng lợn
+NOTE_GARDEN_BODY,"Three long marks, higher than any cat could reach. Fresh.","Ba vết cào dài, cao hơn bất kỳ con mèo nào với tới. Còn mới."

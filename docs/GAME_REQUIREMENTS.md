@@ -187,7 +187,7 @@ or glazed things are too slippery. Every step is an object that belongs in a Vie
 | **C · The roof beam (hard)** | Climb the **raw wooden house pillar** next to the altar (2.6 m) → walk the **cross beam** → slide down the **cord of the hanging lantern** over the altar → drop 25 cm onto the altar | Pillars, beams and lanterns are part of every old house | Hard: most stamina, a cat below can see you on the beam |
 | Coming down with the chicken | The chicken is too heavy to carry: **push it off** the altar. First drag the straw mat (or a sập cushion) underneath for a quiet landing, or wait for a thunder clap. The mouse goes down route A or B backwards | | |
 
-The old prototype's plank and broom ramps are removed in the rebuilt Chapter 2 (M5).
+The old prototype's plank and broom ramps are removed in the rebuilt Chapter 2 (M5). Exits for the dragged chicken: the storeroom drain (0.32 x 0.24 m) to the back garden, then a broken slat in the garden fence (0.34 m) into the market.
 
 ## 10. Menus, save, settings
 
@@ -243,7 +243,7 @@ Chapters 3–6 maps (only their joins are blocked in), the Ông Mèo boss fight,
 | M2 ✅ | Player complete (MOV, STA, HP, CAR, LIT, HID, NOI, INT), HUD, menus, settings, saves, difficulty select | Test course: every move works; tests green |
 | M3 ✅ | Cats + ghosts + wisps + traps with LimboAI, animations, difficulty table, weather/moon rules | Test yard: one cat per state, rain/storm/Blood Moon rules verified by tests |
 | M4 ✅ | World streaming + joins + map; **Chapter 1** all areas, tutorial, notes, cut-scenes | Ch1 playable start to end on all 4 difficulties |
-| M5 | **Chapter 2** compound (new), chicken puzzle, drag, storm escape, joins back to Ch1 | Ch2 playable start to end; can walk back to Ch1 areas |
+| M5 ✅ | **Chapter 2** compound (new), chicken puzzle, drag, storm escape, joins back to Ch1 | Ch2 playable start to end; can walk back to Ch1 areas |
 | M6 | Sound pass, polish, performance on Low, Windows export | Installer/zip Albert can share |
 
 ## 15. Decisions needed from Albert (non-blocking for M1)

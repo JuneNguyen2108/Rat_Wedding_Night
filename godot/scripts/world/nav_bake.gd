@@ -41,4 +41,6 @@ func _add_terrain(src: NavigationMeshSourceGeometryData3D) -> void:
 	const INSET := 0.2                                   # stop short of the border (the next area's walls are not here)
 	var box := AABB(Vector3(b[0] + INSET, -2.0, b[1] + INSET), Vector3(b[2] - b[0] - 2 * INSET, 4.0, b[3] - b[1] - 2 * INSET))
 	var faces: PackedVector3Array = terrain.generate_nav_mesh_source_geometry(box, false)
+	if faces.is_empty():                                 # terrain region not ready yet: the static colliders still bake
+		return
 	src.add_faces(faces, Transform3D.IDENTITY)

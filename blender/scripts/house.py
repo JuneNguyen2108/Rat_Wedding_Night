@@ -21,9 +21,9 @@ def roof_under(y):
     return BZ + (BY - y) * (RZ - BZ) / (BY - RY) - 0.06
 
 
-# Chapter 2 rebuild (M5): holes at floor level. Back wall of the storeroom (right room): 0.30 x 0.18 drain to the back
+# Chapter 2 rebuild (M5): holes at floor level. Back wall of the storeroom (right room): 0.32 x 0.24 drain to the back
 # garden, big enough to drag the chicken through. Right gable wall: a 0.10 x 0.09 mouse hole from the kitchen passage.
-BACK_HOLE = (3.5, 0.30, 0.18)        # x centre, width, height
+BACK_HOLE = (3.5, 0.32, 0.24)        # x centre, width, height
 SIDE_HOLE = (2.0, 0.10, 0.09)        # y centre, width, height
 
 

@@ -220,6 +220,20 @@ static func dinh(ci: CanvasItem, x: float, y: float, s := 1.0) -> void:
 		shape(ci, Color("6a4030"), pen(t).move(side * 380, -190).quad(side * 420, -220, side * 430, -270).line(side * 350, -205), 4.0)
 	shape(ci, Color("6a4030"), pen(t).rect(-260, -340, 520, 22), 4.0)
 
+## The family altar at Tết: red cloth, candles, the boiled chicken on its plate, bánh chưng.
+static func altar(ci: CanvasItem, x: float, y: float, s := 1.0) -> void:
+	var t := Transform2D(0, Vector2(s, s), 0, Vector2(x, y))
+	shape(ci, Color("3a1a12"), pen(t).rect(-260, -230, 520, 230))
+	shape(ci, RED, pen(t).rect(-200, -220, 400, 200))
+	shape(ci, YELLOW, pen(t).rect(-70, -170, 140, 100), 3.0)
+	shape(ci, Color("2a1008"), pen(t).rect(-280, -250, 560, 24))
+	for cx in [-220, 220]:
+		shape(ci, RED, pen(t).rect(cx - 12, -340, 24, 90), 3.0)
+		shape(ci, YELLOW, pen(t).move(cx, -380).quad(cx + 14, -355, cx, -340).quad(cx - 14, -355, cx, -380), 2.0)
+	chicken(ci, x - 40 * s, y - 256 * s, 0.9 * s)
+	shape(ci, GREEN, pen(t).rect(90, -330, 80, 80), 3.0)
+	stroke(ci, pen(t).move(130, -330).line(130, -250), YELLOW, 3.0)
+
 static func incense_burner(ci: CanvasItem, x: float, y: float, s := 1.0) -> void:
 	var t := Transform2D(0, Vector2(s, s), 0, Vector2(x, y))
 	shape(ci, Color("9a8a70"), pen(t).rect(-60, -80, 120, 80))

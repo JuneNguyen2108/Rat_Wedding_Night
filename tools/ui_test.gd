@@ -104,7 +104,7 @@ func _initialize() -> void:
 	check("Continue is enabled", not find_button(main.stack.back(), "Continue").disabled)
 	find_button(main.stack.back(), "Continue").pressed.emit()
 	await secs(0.3)
-	check("Continue goes to chapter 2", top() == "chapter_intro" and main.chapter == 2, "chapter %d" % main.chapter)
+	check("Continue goes to chapter 2 (its intro cut-scene)", top() == "cutscene" and main.chapter == 2, "%s, chapter %d" % [top(), main.chapter])
 	main.go_menu()
 	await secs(1.5)
 
