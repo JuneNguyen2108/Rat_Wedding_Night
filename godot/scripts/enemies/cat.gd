@@ -139,6 +139,7 @@ func _build_hsm() -> void:
 	hsm.initialize(self)
 	hsm.active_state_changed.connect(func(cur, _prev):
 		state_name = String(cur.name)
+		_voice(state_name)
 		state_changed.emit(state_name))
 	hsm.set_active(true)
 
@@ -265,6 +266,16 @@ func hear_noise(at: Vector3, radius: float) -> void:
 	hsm.dispatch(&"heard")
 
 ## Called on other cats (Hell) and by the Blood Moon gaze: go and look there.
+## Cats talk when their mood changes: a questioning meow, a hiss when they charge, a yowl when they strike.
+func _voice(s: String) -> void:
+	match s:
+		"Suspicious", "Investigate", "Search":
+			Sound.play("cat_meow", global_position + Vector3(0, 0.2, 0), -4.0)
+		"Chase":
+			Sound.play("cat_hiss", global_position + Vector3(0, 0.2, 0), 0.0)
+		"Attack":
+			Sound.play("hit_punch", global_position + Vector3(0, 0.1, 0), -2.0, 1.2)
+
 func alert_to(at: Vector3, urgent := false) -> void:
 	if state_name in ["Chase", "Attack"]:
 		return

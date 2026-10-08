@@ -60,7 +60,17 @@ func push(script: Variant, args := {}) -> Screen:
 		s.set(k, args[k])
 	ui.add_child(s)
 	stack.append(s)
+	_screen_sound((script as Script).resource_path.get_file().get_basename())
 	return s
+
+const SCREEN_MUSIC := {"main_menu": "music_menu", "language": "music_menu", "cutscene": "dizi", "chapter_complete": ""}
+const SCREEN_STING := {"chapter_intro": "gong", "chapter_complete": "gong", "death": "growl", "note_reader": "ui_note",
+	"journal": "ui_note", "map": "ui_note", "pause": "ui_open"}
+func _screen_sound(id: String) -> void:
+	if SCREEN_MUSIC.has(id):
+		Sound.music(SCREEN_MUSIC[id])
+	if SCREEN_STING.has(id):
+		Sound.ui(SCREEN_STING[id], -4.0)
 
 func back() -> void:
 	if stack.is_empty():

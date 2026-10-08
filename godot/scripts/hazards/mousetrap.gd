@@ -62,6 +62,7 @@ func snap(victim: Node) -> void:
 	if is_instance_valid(_bait_light):
 		_bait_light.queue_free()
 	NoiseBus.emit(global_position, NOISE, self)
+	Sound.play("trap_snap", global_position, 0.0, 1.3)
 	if victim:
 		victim.damage(damage, "trap")
 	snapped.emit(victim != null)

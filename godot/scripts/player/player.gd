@@ -386,9 +386,18 @@ func _after_move(delta: float) -> void:
 				r *= 1.3
 			var kind := "water" if (swimming or in_puddle) else surface
 			make_noise(r * Surfaces.step_noise(kind))
+			_step_sound(kind, r)
+
+## Footstep sounds: the CC0 human footsteps, pitched up and quiet for a mouse.
+const STEP_SETS := {"wood": "step_wood", "bark": "step_wood", "rope": "step_wood", "cloth": "step_soft", "mat": "step_soft",
+	"straw": "step_soft", "grass": "step_grass", "mud": "step_mud", "dirt": "step_mud", "water": "step_mud"}
+func _step_sound(kind: String, loud: float) -> void:
+	var id: String = STEP_SETS.get(kind, "step_stone")
+	Sound.play(id, global_position, linear_to_db(clampf(loud, 0.2, 3.0) * 0.12), 1.9, 0.6)
 
 func _land(height: float) -> void:
 	if height > 0.08:
+		_step_sound(surface, clampf(1.0 + height * 4.0, 1.0, 4.0))
 		make_noise(clampf(1.0 + height * 4.0, 1.0, 5.0) * Surfaces.step_noise(surface))
 		_shake = clampf(height, 0.0, 1.0) * 0.6
 	if height > safe_fall:

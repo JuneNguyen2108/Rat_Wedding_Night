@@ -24,6 +24,7 @@ Controls="*res://scripts/core/controls.gd"
 Difficulty="*res://scripts/core/difficulty.gd"
 NoiseBus="*res://scripts/core/noise.gd"
 SaveGame="*res://scripts/core/save_game.gd"
+Sound="*res://scripts/core/sound.gd"
 
 [display]
 

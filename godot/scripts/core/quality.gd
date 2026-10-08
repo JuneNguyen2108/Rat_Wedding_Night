@@ -14,6 +14,7 @@ const PRESETS := [
 		"sun_shadow_size": 1024, "sun_shadow_mode": DirectionalLight3D.SHADOW_ORTHOGONAL, "sun_shadow_dist": 14.0,
 		"local_shadows": 0, "shadow_atlas": 1024, "soft_shadows": RenderingServer.SHADOW_QUALITY_HARD,
 		"lod_threshold": 4.0, "rain_drops": 900, "splashes": false, "grass": 0.35, "film_grain": true,
+		"grove_range": 35.0, "grove_shadows": false,
 	},
 	{   # MEDIUM: GTX 1650 class, 60 fps at 1080p
 		"scale": 0.77, "fsr": true, "aa": Viewport.SCREEN_SPACE_AA_FXAA, "taa": false,
@@ -21,6 +22,7 @@ const PRESETS := [
 		"sun_shadow_size": 2048, "sun_shadow_mode": DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS, "sun_shadow_dist": 20.0,
 		"local_shadows": 2, "shadow_atlas": 2048, "soft_shadows": RenderingServer.SHADOW_QUALITY_SOFT_LOW,
 		"lod_threshold": 2.0, "rain_drops": 2200, "splashes": true, "grass": 0.65, "film_grain": true,
+		"grove_range": 50.0, "grove_shadows": false,
 	},
 	{   # HIGH
 		"scale": 1.0, "fsr": false, "aa": Viewport.SCREEN_SPACE_AA_FXAA, "taa": false,
@@ -28,6 +30,7 @@ const PRESETS := [
 		"sun_shadow_size": 4096, "sun_shadow_mode": DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS, "sun_shadow_dist": 30.0,
 		"local_shadows": 4, "shadow_atlas": 4096, "soft_shadows": RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM,
 		"lod_threshold": 1.0, "rain_drops": 4000, "splashes": true, "grass": 1.0, "film_grain": true,
+		"grove_range": 70.0, "grove_shadows": true,
 	},
 	{   # ULTRA: real-time GI
 		"scale": 1.0, "fsr": false, "aa": Viewport.SCREEN_SPACE_AA_DISABLED, "taa": true,
@@ -35,6 +38,7 @@ const PRESETS := [
 		"sun_shadow_size": 4096, "sun_shadow_mode": DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS, "sun_shadow_dist": 40.0,
 		"local_shadows": 8, "shadow_atlas": 4096, "soft_shadows": RenderingServer.SHADOW_QUALITY_SOFT_HIGH,
 		"lod_threshold": 1.0, "rain_drops": 6000, "splashes": true, "grass": 1.0, "film_grain": true,
+		"grove_range": 90.0, "grove_shadows": true,
 	},
 ]
 

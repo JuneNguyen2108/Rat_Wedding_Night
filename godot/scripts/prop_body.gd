@@ -15,7 +15,7 @@ extends RigidBody3D
 
 signal made_noise(position: Vector3, loudness: float)
 
-const SOUND := preload("res://assets/audio/thud.ogg")
+const SOUNDS := {"clack": "hit_plate", "soft": "hit_soft", "wood": "hit_wood"}
 const MIN_IMPACT := 0.45                   ## m/s change in speed that counts as a hit
 
 var _last_velocity := Vector3.ZERO
@@ -35,7 +35,9 @@ func _ready() -> void:
 	physics_material_override = pm
 	_build_hulls()
 	_sound = AudioStreamPlayer3D.new()
-	_sound.stream = SOUND
+	_sound.bus = "Sfx"
+	var ss: Array = Sound.streams(SOUNDS.get(kind, "hit_wood")) if prop_mass < 0.5 or kind == "soft" else Sound.streams("hit_wood_heavy")
+	_sound.stream = ss[0] if not ss.is_empty() else preload("res://assets/audio/thud.ogg")
 	_sound.unit_size = 2.5
 	_sound.max_distance = 18.0
 	add_child(_sound)
@@ -101,6 +103,6 @@ func _check_crush(state: PhysicsDirectBodyState3D, speed_before: float) -> void:
 func _on_impact(at: Vector3, loudness: float, speed: float) -> void:
 	made_noise.emit(at, loudness)
 	NoiseBus.emit(at, loudness, self)
-	_sound.pitch_scale = (2.2 if kind == "clack" else (1.1 if kind == "soft" else 1.4)) * clampf(0.35 / maxf(mass, 0.05) + 0.7, 0.8, 1.6)
+	_sound.pitch_scale = clampf(0.35 / maxf(mass, 0.05) + 0.7, 0.8, 1.6) * randf_range(0.94, 1.06)   # small things ring higher
 	_sound.volume_db = clampf(-22.0 + loudness * 3.0, -22.0, 2.0)
 	_sound.play()

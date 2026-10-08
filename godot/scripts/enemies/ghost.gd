@@ -75,6 +75,7 @@ func _touch() -> void:
 	if mouse.stamina <= 0.0:
 		mouse.exhausted = true
 	NoiseBus.emit(global_position + Vector3(0, 1.0, 0), WAIL_RADIUS, self)
+	Sound.play("ghost_moan", global_position + Vector3(0, 0.8, 0), 2.0, 0.85, 4.0)
 	wailed.emit(global_position)
 
 func _in_safe_zone(p: Vector3) -> bool:

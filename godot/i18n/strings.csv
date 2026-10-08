@@ -108,13 +108,13 @@ CREDITS_BODY,"A game by Albert.
 
 Inspired by the Đông Hồ folk print ""Đám cưới chuột"" (The Rats' Wedding).
 
-Textures, skies and models: Poly Haven (CC0). Engine: Godot 4 (MIT). Terrain3D, LimboAI, ProtonScatter (MIT).
-Full list: docs/ASSETS.md","Trò chơi của Albert.
+Textures, skies and models: Poly Haven (CC0). Sounds: Kenney (CC0) and Wikimedia Commons (CC0 / public domain); music: John Bartmann (CC0). Engine: Godot 4 (MIT). Terrain3D, LimboAI, ProtonScatter (MIT).
+Full list: CREDITS.md (next to the game)","Trò chơi của Albert.
 
 Lấy cảm hứng từ tranh Đông Hồ ""Đám cưới chuột"".
 
-Vân bề mặt, bầu trời và mô hình: Poly Haven (CC0). Engine: Godot 4 (MIT). Terrain3D, LimboAI, ProtonScatter (MIT).
-Danh sách đầy đủ: docs/ASSETS.md"
+Vân bề mặt, bầu trời và mô hình: Poly Haven (CC0). Âm thanh: Kenney (CC0) và Wikimedia Commons (CC0 / phạm vi công cộng); nhạc: John Bartmann (CC0). Engine: Godot 4 (MIT). Terrain3D, LimboAI, ProtonScatter (MIT).
+Danh sách đầy đủ: CREDITS.md (cạnh file trò chơi)"
 PROMPT_PICK_UP,[{interact}] Pick up,[{interact}] Nhặt
 PROMPT_DROP,[{interact}] Put down,[{interact}] Đặt xuống
 PROMPT_DRAG,Hold [{interact}] to drag,Giữ [{interact}] để kéo

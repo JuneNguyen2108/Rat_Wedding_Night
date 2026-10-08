@@ -38,3 +38,30 @@ All assets are **CC0** (public domain). Fetched by `tools/fetch_assets.py` into 
 | model | chinese_stool | 1k | stool | [Poly Haven](https://polyhaven.com/a/chinese_stool) | Kirill Sannikov |
 | model | tea_set_01 | 1k | tea set | [Poly Haven](https://polyhaven.com/a/tea_set_01) | James Ray Cock, Rico Cilliers, Jurita Burger |
 | model | brass_candleholders | 1k | altar candle holders | [Poly Haven](https://polyhaven.com/a/brass_candleholders) | Tina |
+
+## Sounds
+
+CC0 or public domain only (checked by `tools/fetch_sounds.py`).
+
+| Source | Used as | Licence | Link | Author |
+|---|---|---|---|---|
+| impact-sounds (Kenney) | step_wood_0, step_wood_1, step_wood_2, step_wood_3, step_wood_4, step_stone_0, step_stone_1, step_stone_2, step_stone_3, step_stone_4, step_soft_0, step_soft_1, step_soft_2, step_soft_3, step_soft_4, step_grass_0, step_grass_1, step_grass_2, step_grass_3, step_grass_4, step_mud_0, step_mud_1, step_mud_2, step_mud_3, step_mud_4, hit_wood, hit_wood_heavy, hit_plate, hit_soft, hit_metal, hit_punch, trap_snap | CC0 | [kenney.nl](https://kenney.nl/assets/impact-sounds) | Kenney |
+| interface-sounds (Kenney) | ui_select, ui_click, ui_back, ui_open | CC0 | [kenney.nl](https://kenney.nl/assets/interface-sounds) | Kenney |
+| rpg-audio (Kenney) | ui_note, cloth, creak, drag | CC0 | [kenney.nl](https://kenney.nl/assets/rpg-audio) | Kenney |
+| Rain (1).ogg | rain_loop | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Rain_(1).ogg) | ezwa |
+| Thunderstorm after hot summer day 17 minutes 01 of 04.ogg | storm_loop | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Thunderstorm_after_hot_summer_day_17_minutes_01_of_04.ogg) | stephan |
+| Thunderstorm after hot summer day 17 minutes 02 of 04.ogg | thunder | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Thunderstorm_after_hot_summer_day_17_minutes_02_of_04.ogg) | stephan |
+| Howling wind.ogg | wind_loop | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Howling_wind.ogg) | Tvabutzku1234 |
+| Maullido de gata hembra joven.ogg | cat_meow_1 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Maullido_de_gata_hembra_joven.ogg) | George Miquilena |
+| Meow of a Siamese cat - freemaster2.wav | cat_meow_2 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav) | freemaster2 |
+| Kcg-nyan (scar).ogg | cat_meow_3 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Kcg-nyan_(scar).ogg) | Danjuma Anthony |
+| Cat hissing - Zabuhailo.wav | cat_hiss | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Cat_hissing_-_Zabuhailo.wav) | Zabuhailo |
+| Monster growls.ogg | growl | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Monster_growls.ogg) | stilgar |
+| Zombie moan.ogg | ghost_moan | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Zombie_moan.ogg) | gregoryweir |
+| Whispering-example.ogg | ghost_whisper | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Whispering-example.ogg) | Mx. Granger |
+| Gong55.ogg | gong | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Gong55.ogg) | stephan |
+| Heartbeat mitral valve 150 bpm.ogg | heartbeat | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Heartbeat_mitral_valve_150_bpm.ogg) | ezwa |
+| DiZi Chinese Flute Sample.ogg | dizi | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:DiZi_Chinese_Flute_Sample.ogg) | Gorgoroth6669 |
+| John Bartmann - bowed-voices-master.ogg | music_menu | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:John_Bartmann_-_bowed-voices-master.ogg) | John Bartmann |
+| John Bartmann - dark-highway-master.ogg | music_night | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:John_Bartmann_-_dark-highway-master.ogg) | John Bartmann |
+| John Bartmann - breathing-down-my-neck-master.ogg | music_chase | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:John_Bartmann_-_breathing-down-my-neck-master.ogg) | John Bartmann |

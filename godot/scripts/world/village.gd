@@ -25,10 +25,8 @@ func _ready() -> void:
 		player.global_transform = start_transform
 		player.spawn_transform = start_transform
 		player.yaw = start_transform.basis.get_euler().y
-	for mi in $Surroundings.find_children("*", "MeshInstance3D", true, false):     # far groves: only drawn nearby
-		(mi as MeshInstance3D).visibility_range_end = 70.0
-		(mi as MeshInstance3D).visibility_range_end_margin = 5.0
-		(mi as MeshInstance3D).visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	_on_quality(Quality.preset)
+	Quality.changed.connect(_on_quality)
 	var first := WorldMap.area_at(player.global_position)
 	for id in needed_for(first):                       # the first areas load right away (behind the fade)
 		_instantiate(id, load(WorldMap.AREAS[id].scene))
@@ -136,6 +134,15 @@ func _bench_tick(delta: float) -> void:
 		get_tree().quit()
 
 ## Load the areas around `pos` right now (respawning at a checkpoint far away).
+## Far bamboo groves are the heaviest geometry: drawn only nearby, and without shadows on Low / Medium (Quality presets).
+func _on_quality(_p: int) -> void:
+	var shadows := Quality.value("grove_shadows") as bool
+	for mi in $Surroundings.find_children("*", "MeshInstance3D", true, false):
+		(mi as MeshInstance3D).visibility_range_end = Quality.value("grove_range")
+		(mi as MeshInstance3D).visibility_range_end_margin = 5.0
+		(mi as MeshInstance3D).visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
 func ensure_at(pos: Vector3) -> void:
 	var id := WorldMap.area_at(pos)
 	for n in needed_for(id):

@@ -95,7 +95,10 @@ func button(parent: Control, label: String, on_press: Callable, enabled := true)
 	b.text = label
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.disabled = not enabled
+	b.pressed.connect(func(): Sound.ui("ui_click", -6.0))
 	b.pressed.connect(on_press)
+	b.focus_entered.connect(func(): Sound.ui("ui_select", -14.0))
+	b.mouse_entered.connect(func(): if not b.disabled: Sound.ui("ui_select", -14.0))
 	parent.add_child(b)
 	return b
 
