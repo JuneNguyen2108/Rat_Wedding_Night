@@ -127,3 +127,10 @@ NOTE_COURSE_TITLE,A torn page,Trang giấy rách
 NOTE_COURSE_BODY,"...the first night the cats came, the lamps went out one by one. By the third night nobody lit them any more...","...đêm đầu tiên lũ mèo kéo đến, những ngọn đèn lần lượt tắt. Đến đêm thứ ba thì chẳng còn ai thắp đèn nữa..."
 CLOSE,Close,Đóng
 COURSE_HELP,Test course: R = last checkpoint · K = hurt 25,Đường thử: R = điểm lưu gần nhất · K = mất 25 máu
+PROMPT_THROW,[{throw}] Throw,[{throw}] Ném
+ACT_throw,Throw,Ném
+HUD_MARKED,Ông Mèo sees you!,Ông Mèo đã thấy bạn!
+HUD_GAZE,The moon is watching…,Trăng đang nhìn…
+DIED_TRAP,A trap snapped shut on you.,Bạn bị bẫy kẹp.
+DIED_CRUSH,Something heavy fell on you.,Một vật nặng đè lên bạn.
+DIED_ANTS,The fire ants were too many.,Lũ kiến lửa quá đông.

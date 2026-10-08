@@ -46,5 +46,12 @@ Prototype done: old Chapter 2 house/yard with physics, broom ramp, 3 cats (`docs
   UI: `scripts/ui/` (theme, Screen base, HUD, 16 screens), text in `godot/i18n/strings.csv` (vi/en, edit directly).
   Tests: `tools/check.sh core|player|physics|ui` (12 + 36 + 21 + 24, all green; they run with `--profile=test`, separate files).
   Screenshots `docs/m2/`.
+- **M3 built (2026-10-08):** rigged cat `blender/scripts/cat_rig.py` -> `cat.glb` (10 animations, fur colour per cat);
+  `scripts/enemies/cat.gd` (LimboHSM: Sleep/Guard/Patrol/Suspicious/Investigate/Chase/Attack/Search/Return, sight + hearing,
+  difficulty, weather, Blood Moon), `NavBake` (cat navmesh at load), `ghost.gd` (+ `shaders/ghost.gdshader`), `wisp.gd`,
+  `scripts/hazards/` (mousetrap, cage trap, fire ants), `SafeZone` (incense), falling props hurt (PropBody), Blood Moon gaze
+  (`Night.gaze*`, `Player.marked`), throw = Q. Test yard `scenes/lab/test_yard.tscn` (F6; `--show=ghost|cat|traps`).
+  Tests: `tools/check.sh enemy` (38). All suites: core 12, player 36, physics 21, ui 24, enemy 38.
+- Scene generators: `Scene.node()` always writes `script` first (Godot drops exported values written before it).
 - Weak spots to replace later: prototype bamboo and banana plants are low-poly; no sounds yet; default Godot font.
-- Next: **M3** (cat models + animations + LimboAI behaviour, ghosts, wisps, traps, difficulty and weather rules for enemies).
+- Next: **M4** (the connected village: streaming areas and joins, paper map, Chapter 1 map, tutorial, scout cats, notes).

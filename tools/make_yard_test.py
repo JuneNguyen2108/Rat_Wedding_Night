@@ -72,6 +72,33 @@ def yard_scene():
                 if dry:
                     pp["metadata/sheltered"] = "true"
                 s.node(f"P{i}", "Marker3D", f"Cats/{name}Path", pp)
+    # ---- hazards (M3 part 2)
+    s.node("Hazards", "Node3D", ".")
+    s.node("Ghost", "Node3D", "Hazards", {"position": fmt((-3.0, 0.0, -0.4)), "route_path": 'NodePath("../GhostRoute")',
+                                          "script": f'ExtResource("{s.script("scripts/enemies/ghost.gd")}")'})
+    s.pack("assets/models/ghost.glb")
+    s.node("Model", None, "Hazards/Ghost", {}, instance="assets/models/ghost.glb")
+    s.node("GhostRoute", "Node3D", "Hazards")
+    for i, pt in enumerate([(-3.0, 0.0, -0.4), (2.6, 0.0, -0.4), (2.6, 0.0, 0.3), (-3.0, 0.0, 0.3)]):
+        s.node(f"P{i}", "Marker3D", "Hazards/GhostRoute", {"position": fmt(pt)})
+    s.node("Wisp", "Node3D", "Hazards", {"position": fmt((-1.0, 0.0, 3.4)), "wander_radius": 0.4,
+                                         "script": f'ExtResource("{s.script("scripts/enemies/wisp.gd")}")'})
+    s.node("Mousetrap", "Node3D", "Hazards", {"position": fmt((1.8, 0.0, 3.0)),
+                                              "script": f'ExtResource("{s.script("scripts/hazards/mousetrap.gd")}")'})
+    s.node("Cage", "Node3D", "Hazards", {"position": fmt((-1.6, 0.0, 3.6)),
+                                         "script": f'ExtResource("{s.script("scripts/hazards/cage_trap.gd")}")'})
+    s.sub("BoxShape3D", "AntsShape", {"size": fmt((1.2, 0.04, 0.15))})
+    s.node("FireAnts", "Area3D", "Hazards", {"position": fmt((0.0, 0.02, 3.85)),
+                                             "script": f'ExtResource("{s.script("scripts/hazards/fire_ants.gd")}")'})
+    s.node("Shape", "CollisionShape3D", "Hazards/FireAnts", {"shape": 'SubResource("AntsShape")'})
+    s.node("HeavyPot", "RigidBody3D", "Hazards", {"position": fmt((0.8, 0.401, 2.2)), "prop_mass": 0.9,
+                                                  "script": f'ExtResource("{s.script("scripts/prop_body.gd")}")'})
+    s.pack("assets/models/clay_pot.glb")
+    s.node("Model", None, "Hazards/HeavyPot", {}, instance="assets/models/clay_pot.glb")
+    s.node("Pebble", "RigidBody3D", "Hazards", {"position": fmt((1.5, 0.002, 3.4)), "prop_mass": 0.04, "carryable": "true",
+                                                "script": f'ExtResource("{s.script("scripts/prop_body.gd")}")'})
+    s.pack("assets/models/pebble_b.glb")
+    s.node("Model", None, "Hazards/Pebble", {}, instance="assets/models/pebble_b.glb")
     cam, tgt = (3.2, 2.6, 4.6), (-0.4, 0.1, -0.6)
     pitch, yaw = look(cam, tgt)
     s.node("Overview", "Camera3D", ".", {"position": fmt(cam), "rotation": fmt((pitch, yaw, 0)), "fov": 62})

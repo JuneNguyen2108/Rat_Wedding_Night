@@ -13,7 +13,8 @@ func build() -> void:
 	add_child(center)
 	var v := column(center, 16)
 	title(v, tr("CAUGHT"), 76, UITheme.RED.lightened(0.2))
-	var why := {"fall": "DIED_FALL", "drown": "DIED_DROWN"}.get(kind, "DIED_HIT") as String
+	var why := {"fall": "DIED_FALL", "drown": "DIED_DROWN", "trap": "DIED_TRAP", "crush": "DIED_CRUSH",
+		"ants": "DIED_ANTS"}.get(kind, "DIED_HIT") as String
 	text(v, tr(why), 22, UITheme.PAPER).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button(v, tr("RETRY"), game.retry)
 	button(v, tr("MAIN_MENU"), game.go_menu)

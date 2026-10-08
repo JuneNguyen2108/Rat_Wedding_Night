@@ -227,7 +227,7 @@ Chapters 3–6 maps (only their joins are blocked in), the Ông Mèo boss fight,
 |---|---|---|
 | M1 ✅ | Add-ons, asset pipeline, presets, **look test**: one yard corner in clear / rain / storm / Blood Moon | Screenshots on Low and High approved by Albert; Low ≥ 30 fps on the benchmark |
 | M2 ✅ | Player complete (MOV, STA, HP, CAR, LIT, HID, NOI, INT), HUD, menus, settings, saves, difficulty select | Test course: every move works; tests green |
-| M3 | Cats + ghosts + wisps + traps with LimboAI, animations, difficulty table, weather/moon rules | Test yard: one cat per state, rain/storm/Blood Moon rules verified by tests |
+| M3 ✅ | Cats + ghosts + wisps + traps with LimboAI, animations, difficulty table, weather/moon rules | Test yard: one cat per state, rain/storm/Blood Moon rules verified by tests |
 | M4 | World streaming + joins + map; **Chapter 1** all areas, tutorial, notes, cut-scenes | Ch1 playable start to end on all 4 difficulties |
 | M5 | **Chapter 2** compound (new), chicken puzzle, drag, storm escape, joins back to Ch1 | Ch2 playable start to end; can walk back to Ch1 areas |
 | M6 | Sound pass, polish, performance on Low, Windows export | Installer/zip Albert can share |

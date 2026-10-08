@@ -5,12 +5,21 @@
 [ext_resource type="PackedScene" path="res://assets/models/grass_tuft_b.glb" id="3_grass_tuft_b"]
 [ext_resource type="PackedScene" path="res://assets/models/grass_tuft_c.glb" id="4_grass_tuft_c"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/cat.tscn" id="5_cat"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="6_player"]
+[ext_resource type="PackedScene" path="res://assets/models/ghost.glb" id="6_ghost"]
+[ext_resource type="PackedScene" path="res://assets/models/clay_pot.glb" id="7_clay_pot"]
+[ext_resource type="PackedScene" path="res://assets/models/pebble_b.glb" id="8_pebble_b"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="9_player"]
 [ext_resource type="Script" path="res://scripts/lab/test_yard.gd" id="s1"]
 [ext_resource type="Script" path="res://scripts/world/sky_rig.gd" id="s2"]
 [ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s3"]
 [ext_resource type="Script" path="res://scripts/world/hide_zone.gd" id="s4"]
 [ext_resource type="Script" path="res://scripts/world/safe_zone.gd" id="s5"]
+[ext_resource type="Script" path="res://scripts/enemies/ghost.gd" id="s6"]
+[ext_resource type="Script" path="res://scripts/enemies/wisp.gd" id="s7"]
+[ext_resource type="Script" path="res://scripts/hazards/mousetrap.gd" id="s8"]
+[ext_resource type="Script" path="res://scripts/hazards/cage_trap.gd" id="s9"]
+[ext_resource type="Script" path="res://scripts/hazards/fire_ants.gd" id="s10"]
+[ext_resource type="Script" path="res://scripts/prop_body.gd" id="s11"]
 [ext_resource type="Texture2D" path="res://assets/cc0/materials/weathered_planks.tres" id="t1"]
 
 [sub_resource type="BoxShape3D" id="Crate_woodShape"]
@@ -22,6 +31,9 @@ material = ExtResource("t1")
 
 [sub_resource type="BoxShape3D" id="GrassHideShape"]
 size = Vector3(0.9, 0.12, 0.9)
+
+[sub_resource type="BoxShape3D" id="AntsShape"]
+size = Vector3(1.2, 0.04, 0.15)
 
 [node name="TestYard" type="Node3D"]
 script = ExtResource("s1")
@@ -46,8 +58,8 @@ script = ExtResource("s3")
 [node name="Zones" type="Node3D" parent="."]
 
 [node name="GrassHide" type="Area3D" parent="Zones"]
-position = Vector3(-2.6, 0.06, 1.2)
 script = ExtResource("s4")
+position = Vector3(-2.6, 0.06, 1.2)
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/GrassHide"]
 shape = SubResource("GrassHideShape")
@@ -98,8 +110,8 @@ rotation = Vector3(0, 7.2, 0)
 scale = Vector3(1.8, 1.8, 1.8)
 
 [node name="Incense" type="Node3D" parent="."]
-position = Vector3(2.8, 0, 3.2)
 script = ExtResource("s5")
+position = Vector3(2.8, 0, 3.2)
 
 [node name="Cats" type="Node3D" parent="."]
 
@@ -147,10 +159,68 @@ start = 1
 fur = Color(0.16, 0.15, 0.17, 1)
 min_level = 2
 
+[node name="Hazards" type="Node3D" parent="."]
+
+[node name="Ghost" type="Node3D" parent="Hazards"]
+script = ExtResource("s6")
+position = Vector3(-3, 0, -0.4)
+route_path = NodePath("../GhostRoute")
+
+[node name="Model" parent="Hazards/Ghost" instance=ExtResource("6_ghost")]
+
+[node name="GhostRoute" type="Node3D" parent="Hazards"]
+
+[node name="P0" type="Marker3D" parent="Hazards/GhostRoute"]
+position = Vector3(-3, 0, -0.4)
+
+[node name="P1" type="Marker3D" parent="Hazards/GhostRoute"]
+position = Vector3(2.6, 0, -0.4)
+
+[node name="P2" type="Marker3D" parent="Hazards/GhostRoute"]
+position = Vector3(2.6, 0, 0.3)
+
+[node name="P3" type="Marker3D" parent="Hazards/GhostRoute"]
+position = Vector3(-3, 0, 0.3)
+
+[node name="Wisp" type="Node3D" parent="Hazards"]
+script = ExtResource("s7")
+position = Vector3(-1, 0, 3.4)
+wander_radius = 0.4
+
+[node name="Mousetrap" type="Node3D" parent="Hazards"]
+script = ExtResource("s8")
+position = Vector3(1.8, 0, 3)
+
+[node name="Cage" type="Node3D" parent="Hazards"]
+script = ExtResource("s9")
+position = Vector3(-1.6, 0, 3.6)
+
+[node name="FireAnts" type="Area3D" parent="Hazards"]
+script = ExtResource("s10")
+position = Vector3(0, 0.02, 3.85)
+
+[node name="Shape" type="CollisionShape3D" parent="Hazards/FireAnts"]
+shape = SubResource("AntsShape")
+
+[node name="HeavyPot" type="RigidBody3D" parent="Hazards"]
+script = ExtResource("s11")
+position = Vector3(0.8, 0.401, 2.2)
+prop_mass = 0.9
+
+[node name="Model" parent="Hazards/HeavyPot" instance=ExtResource("7_clay_pot")]
+
+[node name="Pebble" type="RigidBody3D" parent="Hazards"]
+script = ExtResource("s11")
+position = Vector3(1.5, 0.002, 3.4)
+prop_mass = 0.04
+carryable = true
+
+[node name="Model" parent="Hazards/Pebble" instance=ExtResource("8_pebble_b")]
+
 [node name="Overview" type="Camera3D" parent="."]
 position = Vector3(3.2, 2.6, 4.6)
 rotation = Vector3(-0.3764, 0.6055, 0)
 fov = 62
 
-[node name="Player" parent="." instance=ExtResource("6_player")]
+[node name="Player" parent="." instance=ExtResource("9_player")]
 position = Vector3(0, 0.05, 2.6)

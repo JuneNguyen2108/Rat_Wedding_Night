@@ -99,6 +99,7 @@ func go_menu() -> void:
 	if in_game:
 		SaveGame.save()
 	in_game = false
+	Night.gaze_enabled = false
 	get_tree().paused = false
 	await _fade_to(1.0)
 	Night.set_weather(Night.Weather.RAIN)
@@ -157,6 +158,7 @@ func enter_chapter(id: int) -> void:
 				player.set_checkpoint(cp_id, cp.global_transform)
 	clear_screens()
 	in_game = true
+	Night.gaze_enabled = true
 	hud.visible = true
 	SaveGame.data.chapter = id
 	SaveGame.save()
@@ -170,6 +172,7 @@ func complete_chapter() -> void:
 		return
 	SaveGame.complete_chapter(chapter)
 	in_game = false
+	Night.gaze_enabled = false
 	hud.visible = false
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

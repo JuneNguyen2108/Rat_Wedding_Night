@@ -1,15 +1,16 @@
-[gd_scene format=3 uid="uid://di4uf04qhqttf"]
+[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/chapter2_level.tscn" id="1_chapter2_level"]
-[ext_resource type="Script" uid="uid://bcm4qwxodweyi" path="res://scripts/free_cam.gd" id="s1"]
+[ext_resource type="Script" path="res://scripts/free_cam.gd" id="s1"]
 
-[node name="Root" type="Node3D" unique_id=615345656]
+[node name="Root" type="Node3D"]
 
-[node name="Chapter2Level" parent="." unique_id=197495713 instance=ExtResource("1_chapter2_level")]
+[node name="Chapter2Level" parent="." instance=ExtResource("1_chapter2_level")]
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=666208711]
-transform = Transform3D(0.9593518, 0.02221537, -0.28133717, 0, 0.99689686, 0.078718476, 0.2822129, -0.07551871, 0.95637476, -2.5, 1.7, 11.5)
-current = true
-fov = 70.0
-near = 0.01
+[node name="Camera3D" type="Camera3D" parent="."]
 script = ExtResource("s1")
+position = Vector3(-2.5, 1.7, 11.5)
+rotation = Vector3(-0.0788, -0.2861, 0)
+fov = 70
+current = true
+near = 0.01

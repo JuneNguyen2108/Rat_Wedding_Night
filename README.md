@@ -49,8 +49,9 @@ Plan: `docs/GAME_REQUIREMENTS.md` (milestones M1–M6).
 
 | Done | Next |
 |---|---|
-| M1: CC0 assets (Poly Haven), Terrain3D / LimboAI / ProtonScatter, Low–Ultra presets, rain / storm / fog / Blood Moon | M3: cats with animations and real AI, village ghosts, ma trơi, traps |
-| M2: full mouse controls (climb, swim, stamina, health, carry, drag, hide, lantern, noise), HUD, menus, settings, saves, difficulty, Vietnamese + English | M4: the connected village and Chapter 1 |
-| Prototype Chapter 2 house and yard (kept as reference) | M5: new Chapter 2; M6: sound, polish, Windows build |
+| M1: CC0 assets (Poly Haven), Terrain3D / LimboAI / ProtonScatter, Low–Ultra presets, rain / storm / fog / Blood Moon | M4: the connected village and Chapter 1 |
+| M2: full mouse controls (climb, swim, stamina, health, carry, drag, hide, lantern, noise), HUD, menus, settings, saves, difficulty, Vietnamese + English | M5: new Chapter 2 |
+| M3: animated cats with real AI (patrol, hear, see, chase, swipe, search), village ghosts, ma trơi, mousetraps, cage traps, fire ants, falling objects, Blood Moon gaze. Try `scenes/lab/test_yard.tscn` (F6) | M6: sound, polish, Windows build |
+| Prototype Chapter 2 house and yard (kept as reference) | |
 
 See `docs/CHAPTER2_LEVEL.md` for the full inventory.

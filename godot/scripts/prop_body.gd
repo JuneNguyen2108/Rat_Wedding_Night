@@ -59,15 +59,30 @@ func _build_hulls() -> void:
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	var v := state.linear_velocity
 	var dv := (v - _last_velocity).length()
+	var before := _last_velocity
 	_last_velocity = v
 	if _cooldown > 0.0:
 		_cooldown -= state.step
 		return
+	_check_crush(state, before.length())
 	if dv > MIN_IMPACT and state.get_contact_count() > 0:
 		_cooldown = 0.12
 		# loudness = how far (metres) the sound carries; heavier and faster = louder
 		var loudness := dv * sqrt(mass) * 3.0
 		_on_impact(state.transform.origin, loudness, dv)
+
+## Something heavy landing on the mouse hurts it (requirements OBS-4): damage = mass x speed x 12.
+var _crush_cd := 0.0
+func _check_crush(state: PhysicsDirectBodyState3D, speed_before: float) -> void:
+	_crush_cd = maxf(0.0, _crush_cd - state.step)
+	if mass < 0.15 or _crush_cd > 0.0:
+		return
+	for i in state.get_contact_count():
+		var other := state.get_contact_collider_object(i)
+		if other is Player and speed_before > 1.0:          # speed just before the hit (the solver has already stopped it)
+			_crush_cd = 0.5
+			other.damage(mass * speed_before * 12.0, "crush")
+			return
 
 func _on_impact(at: Vector3, loudness: float, speed: float) -> void:
 	made_noise.emit(at, loudness)

@@ -64,6 +64,13 @@ func bind(p: Node) -> void:
 			_rings.append([clampf(r * 34.0, 10.0, 180.0), 0.0]))
 	p.damaged.connect(func(_a, _k): _flash = 1.0; _show_bars())
 	p.hidden_changed.connect(func(_h): _show_bars())
+	p.marked.connect(func(): toast(tr("HUD_MARKED")))
+	if not Night.gaze_warning.is_connected(_on_gaze_warning):
+		Night.gaze_warning.connect(_on_gaze_warning)
+
+func _on_gaze_warning(_s: float) -> void:
+	if visible:
+		toast(tr("HUD_GAZE"))
 
 func set_objective(t: String, hint := "") -> void:
 	_objective.text = t

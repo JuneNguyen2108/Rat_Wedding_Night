@@ -16,6 +16,7 @@ signal prompt_changed(text: String)
 signal lantern_changed(on: bool)
 signal carrying_changed(item: Node3D)
 signal checkpoint_set(id: String)
+signal marked                                    ## caught in the open by Ông Mèo's gaze (Blood Moon)
 
 const MASS := 0.03
 const RADIUS := 0.016
@@ -149,6 +150,7 @@ func _ready() -> void:
 	add_child(_sense)
 	_apply_settings()
 	Settings.changed.connect(func(_k, _v): _apply_settings())
+	Night.gaze.connect(_on_gaze)
 	stamina = max_stamina
 	health = max_health
 
@@ -404,7 +406,8 @@ func _update_stamina_health(delta: float) -> void:
 		exhausted = false
 	stamina_changed.emit(stamina, max_stamina, exhausted)
 	var delay: float = Difficulty.value("regen_delay")
-	if delay >= 0.0 and _hurt_timer > delay and health < max_health:
+	var blood := Night.moon == Night.Moon.BLOOD          # no healing under a Blood Moon (MOON-2)
+	if delay >= 0.0 and not blood and _hurt_timer > delay and health < max_health:
 		health = minf(max_health, health + health_regen * delta)
 		health_changed.emit(health, max_health)
 
@@ -486,7 +489,7 @@ func _update_interact() -> void:
 	var target := _interact_target()
 	var prompt := ""
 	if carrying:
-		prompt = tr("PROMPT_DROP")
+		prompt = tr("PROMPT_DROP") + "   " + tr("PROMPT_THROW")
 	elif dragging:
 		prompt = tr("PROMPT_DRAGGING")
 	elif target:
@@ -499,7 +502,9 @@ func _update_interact() -> void:
 	if prompt != _prompt:
 		_prompt = prompt
 		prompt_changed.emit(prompt)
-	if _just("interact"):
+	if _just("throw") and carrying:
+		throw_item()
+	elif _just("interact"):
 		if carrying:
 			drop_item()
 		elif target is PropBody and target.carryable and target.mass <= CARRY_MAX_MASS:
@@ -559,6 +564,27 @@ func drop_item() -> void:
 	item.linear_velocity = velocity
 	item.sleeping = false
 	carrying_changed.emit(null)
+
+## Q: toss the carried item forward (e.g. a pebble onto a trap, or away to make a noise there).
+func throw_item() -> void:
+	var item := carrying
+	drop_item()
+	item.global_position = cam.global_position - cam.global_basis.z * 0.03
+	item.linear_velocity = velocity - cam.global_basis.z * 2.2 + Vector3.UP * 0.8
+
+## Blood Moon gaze: out in the open (not hidden, under the moon) = marked; every cat comes to look.
+func _on_gaze() -> void:
+	if dead or hidden:
+		return
+	var moon := get_tree().get_first_node_in_group("moon_light") as DirectionalLight3D
+	if moon == null:
+		return
+	var p := global_position + Vector3(0, 0.03, 0)
+	var open := get_world_3d().direct_space_state.intersect_ray(
+		PhysicsRayQueryParameters3D.create(p, p + moon.global_basis.z * 40.0, 1, [get_rid()])).is_empty()
+	if open:
+		marked.emit()
+		get_tree().call_group("cats", "alert_to", global_position, true)
 
 func _start_drag(item: RigidBody3D) -> void:
 	dragging = item

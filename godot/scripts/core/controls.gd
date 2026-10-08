@@ -12,12 +12,13 @@ const DEFAULTS := {
 	"crouch": [KEY_C, KEY_CTRL],
 	"jump": [KEY_SPACE],                 # tap = jump, hold against a rough surface = climb
 	"interact": [KEY_E],                 # tap = pick up / read / talk, hold = drag
+	"throw": [KEY_Q],                    # toss what you carry
 	"lantern": [KEY_F],
 	"map": [KEY_M],
 	"journal": [KEY_J],
 	"pause": [KEY_ESCAPE],
 }
-const REBINDABLE := ["move_forward", "move_back", "move_left", "move_right", "sprint", "crouch", "jump", "interact",
+const REBINDABLE := ["move_forward", "move_back", "move_left", "move_right", "sprint", "crouch", "jump", "interact", "throw",
 	"lantern", "map", "journal"]
 
 var _cfg := ConfigFile.new()

@@ -234,7 +234,7 @@ func _process(delta: float) -> void:
 			_ground_y = hit.position.y if hit else p.y - 0.07
 		_splash.global_position = Vector3(p.x, _ground_y + 0.002, p.z)
 	_apply_wetness()
-	_post.set_shader_parameter("red_pulse", red_pulse)
+	_post.set_shader_parameter("red_pulse", maxf(red_pulse, Night.gaze_charge * float(Settings.get_value("access/blood_tint"))))
 	if Night.weather == Night.Weather.STORM:
 		_next_lightning -= delta
 		if _next_lightning <= 2.0 and _next_lightning + delta > 2.0:

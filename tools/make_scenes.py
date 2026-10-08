@@ -52,7 +52,10 @@ class Scene:
         self.subs.append((kind, id_, props))
 
     def node(self, name, type_=None, parent=None, props=None, instance=None):
-        self.nodes.append((name, type_, parent, dict(props or {}), instance))
+        props = dict(props or {})
+        if "script" in props:                   # Godot drops exported values written before the script line
+            props = {"script": props.pop("script"), **props}
+        self.nodes.append((name, type_, parent, props, instance))
 
     def text(self):
         out = ["[gd_scene format=3]", ""]

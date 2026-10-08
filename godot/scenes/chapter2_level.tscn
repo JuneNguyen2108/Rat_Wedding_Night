@@ -1186,526 +1186,526 @@ scale = Vector3(1.083, 1.083, 1.083)
 [node name="Props" type="Node3D" parent="."]
 
 [node name="IncenseBowl" type="RigidBody3D" parent="Props"]
-position = Vector3(0, 1.35, -6.43)
 script = ExtResource("s1")
+position = Vector3(0, 1.35, -6.43)
 prop_mass = 0.9
 kind = "clack"
 
 [node name="Model" parent="Props/IncenseBowl" instance=ExtResource("36_incense_bowl")]
 
 [node name="AncestorTablet" type="RigidBody3D" parent="Props"]
-position = Vector3(0, 1.35, -6.62)
 script = ExtResource("s1")
+position = Vector3(0, 1.35, -6.62)
 prop_mass = 0.25
 kind = "wood"
 
 [node name="Model" parent="Props/AncestorTablet" instance=ExtResource("37_ancestor_tablet")]
 
 [node name="CandlestickL" type="RigidBody3D" parent="Props"]
-position = Vector3(-0.68, 1.35, -6.57)
 script = ExtResource("s1")
+position = Vector3(-0.68, 1.35, -6.57)
 prop_mass = 0.4
 kind = "clack"
 
 [node name="Model" parent="Props/CandlestickL" instance=ExtResource("38_candlestick")]
 
 [node name="CandlestickR" type="RigidBody3D" parent="Props"]
-position = Vector3(0.68, 1.35, -6.57)
 script = ExtResource("s1")
+position = Vector3(0.68, 1.35, -6.57)
 prop_mass = 0.4
 kind = "clack"
 
 [node name="Model" parent="Props/CandlestickR" instance=ExtResource("38_candlestick")]
 
 [node name="FruitTray" type="RigidBody3D" parent="Props"]
-position = Vector3(-0.38, 1.35, -6.4)
 script = ExtResource("s1")
+position = Vector3(-0.38, 1.35, -6.4)
 prop_mass = 0.4
 kind = "clack"
 
 [node name="Model" parent="Props/FruitTray" instance=ExtResource("39_fruit_tray")]
 
 [node name="Orange1" type="RigidBody3D" parent="Props"]
-position = Vector3(-0.308, 1.425, -6.4)
 script = ExtResource("s1")
+position = Vector3(-0.308, 1.425, -6.4)
 prop_mass = 0.17
 kind = "soft"
 
 [node name="Model" parent="Props/Orange1" instance=ExtResource("40_orange")]
 
 [node name="Orange2" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-0.452, 1.425, -6.4)
 rotation = Vector3(0, 0.6981, 0)
-script = ExtResource("s1")
 prop_mass = 0.17
 kind = "soft"
 
 [node name="Model" parent="Props/Orange2" instance=ExtResource("40_orange")]
 
 [node name="Orange3" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-0.38, 1.425, -6.472)
 rotation = Vector3(0, 1.3963, 0)
-script = ExtResource("s1")
 prop_mass = 0.17
 kind = "soft"
 
 [node name="Model" parent="Props/Orange3" instance=ExtResource("40_orange")]
 
 [node name="Orange4" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-0.38, 1.425, -6.328)
 rotation = Vector3(0, 2.0944, 0)
-script = ExtResource("s1")
 prop_mass = 0.17
 kind = "soft"
 
 [node name="Model" parent="Props/Orange4" instance=ExtResource("40_orange")]
 
 [node name="Orange5" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-0.38, 1.427, -6.4)
 rotation = Vector3(0, 0.3491, 0)
-script = ExtResource("s1")
 prop_mass = 0.17
 kind = "soft"
 
 [node name="Model" parent="Props/Orange5" instance=ExtResource("40_orange")]
 
 [node name="Plate" type="RigidBody3D" parent="Props"]
-position = Vector3(0.34, 1.35, -6.4)
 script = ExtResource("s1")
+position = Vector3(0.34, 1.35, -6.4)
 prop_mass = 0.5
 kind = "clack"
 
 [node name="Model" parent="Props/Plate" instance=ExtResource("41_plate")]
 
 [node name="ChickenBoiled" type="RigidBody3D" parent="Props"]
-position = Vector3(0.34, 1.371, -6.4)
 script = ExtResource("s1")
+position = Vector3(0.34, 1.371, -6.4)
 prop_mass = 1.0
 kind = "soft"
 
 [node name="Model" parent="Props/ChickenBoiled" instance=ExtResource("42_chicken_boiled")]
 
 [node name="Teapot" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-0.15, 0.7, -4.88)
 rotation = Vector3(0, 0.3491, 0)
-script = ExtResource("s1")
 prop_mass = 0.55
 kind = "clack"
 
 [node name="Model" parent="Props/Teapot" instance=ExtResource("43_teapot")]
 
 [node name="TeaCup1" type="RigidBody3D" parent="Props"]
-position = Vector3(0.35, 0.7, -4.8)
 script = ExtResource("s1")
+position = Vector3(0.35, 0.7, -4.8)
 prop_mass = 0.08
 kind = "clack"
 
 [node name="Model" parent="Props/TeaCup1" instance=ExtResource("44_tea_cup")]
 
 [node name="TeaCup2" type="RigidBody3D" parent="Props"]
-position = Vector3(0.45, 0.7, -5)
 script = ExtResource("s1")
+position = Vector3(0.45, 0.7, -5)
 prop_mass = 0.08
 kind = "clack"
 
 [node name="Model" parent="Props/TeaCup2" instance=ExtResource("44_tea_cup")]
 
 [node name="TeaCup3" type="RigidBody3D" parent="Props"]
-position = Vector3(0.25, 0.7, -5.05)
 script = ExtResource("s1")
+position = Vector3(0.25, 0.7, -5.05)
 prop_mass = 0.08
 kind = "clack"
 
 [node name="Model" parent="Props/TeaCup3" instance=ExtResource("44_tea_cup")]
 
 [node name="ChestLamp" type="RigidBody3D" parent="Props"]
-position = Vector3(-4.35, 0.75, -6.72)
 script = ExtResource("s1")
+position = Vector3(-4.35, 0.75, -6.72)
 prop_mass = 0.3
 kind = "clack"
 
 [node name="Model" parent="Props/ChestLamp" instance=ExtResource("45_oil_lamp")]
 
 [node name="DresserLamp" type="RigidBody3D" parent="Props"]
-position = Vector3(-4.6, 0.991, -3.2)
 script = ExtResource("s1")
+position = Vector3(-4.6, 0.991, -3.2)
 prop_mass = 0.3
 kind = "clack"
 
 [node name="Model" parent="Props/DresserLamp" instance=ExtResource("45_oil_lamp")]
 
 [node name="BedroomPot" type="RigidBody3D" parent="Props"]
-position = Vector3(-2.5, 0.25, -1.15)
 script = ExtResource("s1")
+position = Vector3(-2.5, 0.25, -1.15)
 prop_mass = 0.9
 kind = "clack"
 
 [node name="Model" parent="Props/BedroomPot" instance=ExtResource("46_clay_pot")]
 
 [node name="BedroomStick1" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-3.9, 0.2615, -3.9)
 rotation = Vector3(1.5708, 0.3491, 0)
-script = ExtResource("s1")
 prop_mass = 0.05
 kind = "wood"
 
 [node name="Model" parent="Props/BedroomStick1" instance=ExtResource("47_bamboo_stick")]
 
 [node name="BedroomStick2" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-3.6, 0.2615, -4.1)
 rotation = Vector3(1.5708, -1.2217, 0)
-script = ExtResource("s1")
 prop_mass = 0.05
 kind = "wood"
 
 [node name="Model" parent="Props/BedroomStick2" instance=ExtResource("47_bamboo_stick")]
 
 [node name="StovePot" type="RigidBody3D" parent="Props"]
-position = Vector3(4.65, 0.664, -1.5)
 script = ExtResource("s1")
+position = Vector3(4.65, 0.664, -1.5)
 prop_mass = 1.6
 kind = "clack"
 
 [node name="Model" parent="Props/StovePot" instance=ExtResource("48_iron_pot")]
 
 [node name="KitchenPestle" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(2.9, 0.297, -5.9)
 rotation = Vector3(1.5708, 0, 0)
-script = ExtResource("s1")
 prop_mass = 0.9
 kind = "wood"
 
 [node name="Model" parent="Props/KitchenPestle" instance=ExtResource("49_pestle")]
 
 [node name="ShelfPot" type="RigidBody3D" parent="Props"]
-position = Vector3(4.78, 0.527, -3.3)
 script = ExtResource("s1")
+position = Vector3(4.78, 0.527, -3.3)
 prop_mass = 0.9
 kind = "clack"
 
 [node name="Model" parent="Props/ShelfPot" instance=ExtResource("46_clay_pot")]
 
 [node name="ShelfLamp" type="RigidBody3D" parent="Props"]
-position = Vector3(4.78, 0.827, -3.9)
 script = ExtResource("s1")
+position = Vector3(4.78, 0.827, -3.9)
 prop_mass = 0.3
 kind = "clack"
 
 [node name="Model" parent="Props/ShelfLamp" instance=ExtResource("45_oil_lamp")]
 
 [node name="TablePlate" type="RigidBody3D" parent="Props"]
-position = Vector3(3.2, 0.7, -2.4)
 script = ExtResource("s1")
+position = Vector3(3.2, 0.7, -2.4)
 prop_mass = 0.5
 kind = "clack"
 
 [node name="Model" parent="Props/TablePlate" instance=ExtResource("41_plate")]
 
 [node name="TableCup1" type="RigidBody3D" parent="Props"]
-position = Vector3(3.1, 0.7, -3.05)
 script = ExtResource("s1")
+position = Vector3(3.1, 0.7, -3.05)
 prop_mass = 0.08
 kind = "clack"
 
 [node name="Model" parent="Props/TableCup1" instance=ExtResource("44_tea_cup")]
 
 [node name="TableCup2" type="RigidBody3D" parent="Props"]
-position = Vector3(3.35, 0.7, -3.1)
 script = ExtResource("s1")
+position = Vector3(3.35, 0.7, -3.1)
 prop_mass = 0.08
 kind = "clack"
 
 [node name="Model" parent="Props/TableCup2" instance=ExtResource("44_tea_cup")]
 
 [node name="PebbleA1" type="RigidBody3D" parent="Props"]
-position = Vector3(-2.2, 0.001, 6)
 script = ExtResource("s1")
+position = Vector3(-2.2, 0.001, 6)
 prop_mass = 0.09
 kind = "clack"
 
 [node name="Model" parent="Props/PebbleA1" instance=ExtResource("50_pebble_a")]
 
 [node name="PebbleB1" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(1.2, 0.001, 4.6)
 rotation = Vector3(0, 0.5236, 0)
-script = ExtResource("s1")
 prop_mass = 0.04
 kind = "clack"
 
 [node name="Model" parent="Props/PebbleB1" instance=ExtResource("51_pebble_b")]
 
 [node name="PebbleC1" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-0.6, 0.001, 1.8)
 rotation = Vector3(0, 1.0472, 0)
-script = ExtResource("s1")
 prop_mass = 0.17
 kind = "clack"
 
 [node name="Model" parent="Props/PebbleC1" instance=ExtResource("52_pebble_c")]
 
 [node name="PebbleA2" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(2.2, 0.001, 1)
 rotation = Vector3(0, 1.5708, 0)
-script = ExtResource("s1")
 prop_mass = 0.09
 kind = "clack"
 
 [node name="Model" parent="Props/PebbleA2" instance=ExtResource("50_pebble_a")]
 
 [node name="PebbleB2" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-4, 0.001, 3.2)
 rotation = Vector3(0, 2.0944, 0)
-script = ExtResource("s1")
 prop_mass = 0.04
 kind = "clack"
 
 [node name="Model" parent="Props/PebbleB2" instance=ExtResource("51_pebble_b")]
 
 [node name="PebbleA3" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-3.9, 0.001, 6.9)
 rotation = Vector3(0, 0.1745, 0)
-script = ExtResource("s1")
 prop_mass = 0.09
 kind = "clack"
 
 [node name="Model" parent="Props/PebbleA3" instance=ExtResource("50_pebble_a")]
 
 [node name="PebbleB3" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-3.7, 0.001, 6.7)
 rotation = Vector3(0, 0.3491, 0)
-script = ExtResource("s1")
 prop_mass = 0.04
 kind = "clack"
 
 [node name="Model" parent="Props/PebbleB3" instance=ExtResource("51_pebble_b")]
 
 [node name="PebbleC2" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(0.4, 0.001, 6.6)
 rotation = Vector3(0, 0.6981, 0)
-script = ExtResource("s1")
 prop_mass = 0.17
 kind = "clack"
 
 [node name="Model" parent="Props/PebbleC2" instance=ExtResource("52_pebble_c")]
 
 [node name="PebbleB4" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(1.9, 0.001, 2.4)
 rotation = Vector3(0, 1.2217, 0)
-script = ExtResource("s1")
 prop_mass = 0.04
 kind = "clack"
 
 [node name="Model" parent="Props/PebbleB4" instance=ExtResource("51_pebble_b")]
 
 [node name="PebbleA4" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(3.6, 0.001, 3.7)
 rotation = Vector3(0, 2.618, 0)
-script = ExtResource("s1")
 prop_mass = 0.09
 kind = "clack"
 
 [node name="Model" parent="Props/PebbleA4" instance=ExtResource("50_pebble_a")]
 
 [node name="PebbleB5" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-1.4, 0.001, 3.1)
 rotation = Vector3(0, 0.0873, 0)
-script = ExtResource("s1")
 prop_mass = 0.04
 kind = "clack"
 
 [node name="Model" parent="Props/PebbleB5" instance=ExtResource("51_pebble_b")]
 
 [node name="Sandal1" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(0.9, 0.001, 0.3)
 rotation = Vector3(0, 0.2618, 0)
-script = ExtResource("s1")
 prop_mass = 0.12
 kind = "soft"
 
 [node name="Model" parent="Props/Sandal1" instance=ExtResource("53_sandal")]
 
 [node name="Sandal2" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(1.05, 0.001, 0.25)
 rotation = Vector3(0, 2.7925, 0)
-script = ExtResource("s1")
 prop_mass = 0.12
 kind = "soft"
 
 [node name="Model" parent="Props/Sandal2" instance=ExtResource("53_sandal")]
 
 [node name="Sandal3" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-1.6, 0.001, 0.35)
 rotation = Vector3(0, -0.3491, 0)
-script = ExtResource("s1")
 prop_mass = 0.12
 kind = "soft"
 
 [node name="Model" parent="Props/Sandal3" instance=ExtResource("53_sandal")]
 
 [node name="ClayBowl1" type="RigidBody3D" parent="Props"]
-position = Vector3(2.2, 0.001, 5.9)
 script = ExtResource("s1")
+position = Vector3(2.2, 0.001, 5.9)
 prop_mass = 0.22
 kind = "clack"
 
 [node name="Model" parent="Props/ClayBowl1" instance=ExtResource("54_clay_bowl")]
 
 [node name="ClayBowl2" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-1.3, 0.001, 2.4)
 rotation = Vector3(0, 0.6981, 0)
-script = ExtResource("s1")
 prop_mass = 0.22
 kind = "clack"
 
 [node name="Model" parent="Props/ClayBowl2" instance=ExtResource("54_clay_bowl")]
 
 [node name="Bucket" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(3.7, 0.001, 4.3)
 rotation = Vector3(0, 0.5236, 0)
-script = ExtResource("s1")
 prop_mass = 0.6
 kind = "wood"
 
 [node name="Model" parent="Props/Bucket" instance=ExtResource("55_bucket")]
 
 [node name="Egg1" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(3.4, 0.134, 1.62)
 rotation = Vector3(1.5708, 0, 0)
-script = ExtResource("s1")
 prop_mass = 0.06
 kind = "soft"
 
 [node name="Model" parent="Props/Egg1" instance=ExtResource("56_egg")]
 
 [node name="Egg2" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(3.55, 0.134, 1.78)
 rotation = Vector3(1.5708, 1.5708, 0)
-script = ExtResource("s1")
 prop_mass = 0.06
 kind = "soft"
 
 [node name="Model" parent="Props/Egg2" instance=ExtResource("56_egg")]
 
 [node name="YardPot" type="RigidBody3D" parent="Props"]
-position = Vector3(-2.8, 0.001, 5.4)
 script = ExtResource("s1")
+position = Vector3(-2.8, 0.001, 5.4)
 prop_mass = 0.9
 kind = "clack"
 
 [node name="Model" parent="Props/YardPot" instance=ExtResource("46_clay_pot")]
 
 [node name="YardIronPot" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(0.6, 0.001, 6.2)
 rotation = Vector3(0, 0.5236, 0)
-script = ExtResource("s1")
 prop_mass = 1.6
 kind = "clack"
 
 [node name="Model" parent="Props/YardIronPot" instance=ExtResource("48_iron_pot")]
 
 [node name="YardStick1" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-1.9, 0.0115, 3.3)
 rotation = Vector3(1.5708, 0.3491, 0)
-script = ExtResource("s1")
 prop_mass = 0.05
 kind = "wood"
 
 [node name="Model" parent="Props/YardStick1" instance=ExtResource("47_bamboo_stick")]
 
 [node name="YardStick2" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-1.6, 0.0115, 3.5)
 rotation = Vector3(1.5708, 1.309, 0)
-script = ExtResource("s1")
 prop_mass = 0.05
 kind = "wood"
 
 [node name="Model" parent="Props/YardStick2" instance=ExtResource("47_bamboo_stick")]
 
 [node name="YardStick3" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(2.9, 0.0115, 2.5)
 rotation = Vector3(1.5708, -0.6981, 0)
-script = ExtResource("s1")
 prop_mass = 0.05
 kind = "wood"
 
 [node name="Model" parent="Props/YardStick3" instance=ExtResource("47_bamboo_stick")]
 
 [node name="YardStick4" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(0.9, 0.0115, 3.6)
 rotation = Vector3(1.5708, 1.9199, 0)
-script = ExtResource("s1")
 prop_mass = 0.05
 kind = "wood"
 
 [node name="Model" parent="Props/YardStick4" instance=ExtResource("47_bamboo_stick")]
 
 [node name="YardStick5" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-3.2, 0.0115, 4.2)
 rotation = Vector3(1.5708, 0.0873, 0)
-script = ExtResource("s1")
 prop_mass = 0.05
 kind = "wood"
 
 [node name="Model" parent="Props/YardStick5" instance=ExtResource("47_bamboo_stick")]
 
 [node name="YardStick6" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(3.4, 0.0115, 6.3)
 rotation = Vector3(1.5708, 1.0472, 0)
-script = ExtResource("s1")
 prop_mass = 0.05
 kind = "wood"
 
 [node name="Model" parent="Props/YardStick6" instance=ExtResource("47_bamboo_stick")]
 
 [node name="PebbleA5" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(0.9, 0.001, 4)
 rotation = Vector3(0, 0.6981, 0)
-script = ExtResource("s1")
 prop_mass = 0.09
 kind = "clack"
 
 [node name="Model" parent="Props/PebbleA5" instance=ExtResource("50_pebble_a")]
 
 [node name="PebbleB6" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-0.4, 0.001, 5)
 rotation = Vector3(0, 1.3963, 0)
-script = ExtResource("s1")
 prop_mass = 0.04
 kind = "clack"
 
 [node name="Model" parent="Props/PebbleB6" instance=ExtResource("51_pebble_b")]
 
 [node name="PebbleC3" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(2.3, 0.001, 2.1)
 rotation = Vector3(0, 0.2618, 0)
-script = ExtResource("s1")
 prop_mass = 0.17
 kind = "clack"
 
 [node name="Model" parent="Props/PebbleC3" instance=ExtResource("52_pebble_c")]
 
 [node name="PebbleA6" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-2.9, 0.001, 1.9)
 rotation = Vector3(0, 2.2689, 0)
-script = ExtResource("s1")
 prop_mass = 0.09
 kind = "clack"
 
 [node name="Model" parent="Props/PebbleA6" instance=ExtResource("50_pebble_a")]
 
 [node name="PebbleB7" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(1.6, 0.001, 0.9)
 rotation = Vector3(0, 1.0472, 0)
-script = ExtResource("s1")
 prop_mass = 0.04
 kind = "clack"
 
 [node name="Model" parent="Props/PebbleB7" instance=ExtResource("51_pebble_b")]
 
 [node name="PebbleA7" type="RigidBody3D" parent="Props"]
+script = ExtResource("s1")
 position = Vector3(-1.1, 0.001, 6.4)
 rotation = Vector3(0, 1.7453, 0)
-script = ExtResource("s1")
 prop_mass = 0.09
 kind = "clack"
 
@@ -1714,9 +1714,9 @@ kind = "clack"
 [node name="Cats" type="Node3D" parent="."]
 
 [node name="GuardGinger" type="Node3D" parent="Cats"]
+script = ExtResource("s2")
 position = Vector3(-2.2, 0, 4.5)
 rotation = Vector3(0, -0.6458, 0)
-script = ExtResource("s2")
 
 [node name="Body" parent="Cats/GuardGinger" instance=ExtResource("57_cat_ginger_body")]
 
@@ -1731,9 +1731,9 @@ position = Vector3(0, 0.05, -0.17)
 [node name="Model" parent="Cats/GuardGinger/Tail" instance=ExtResource("59_cat_ginger_tail")]
 
 [node name="GuardBlack" type="Node3D" parent="Cats"]
+script = ExtResource("s2")
 position = Vector3(0.6, 0, 1.6)
 rotation = Vector3(0, -0.6458, 0)
-script = ExtResource("s2")
 
 [node name="Body" parent="Cats/GuardBlack" instance=ExtResource("60_cat_black_body")]
 
@@ -1748,9 +1748,9 @@ position = Vector3(0, 0.05, -0.17)
 [node name="Model" parent="Cats/GuardBlack/Tail" instance=ExtResource("62_cat_black_tail")]
 
 [node name="SleepingGrey" type="Node3D" parent="Cats"]
+script = ExtResource("s2")
 position = Vector3(3.55, 0.25, -1.45)
 rotation = Vector3(0, 0.5236, 0)
-script = ExtResource("s2")
 sleeping = true
 
 [node name="Body" parent="Cats/SleepingGrey" instance=ExtResource("63_cat_grey_sleep")]

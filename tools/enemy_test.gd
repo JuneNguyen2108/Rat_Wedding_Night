@@ -181,6 +181,140 @@ func _initialize() -> void:
 	check("in rain the cat keeps to its 2 sheltered patrol points", cat._patrol_points().size() == 2, str(cat._patrol_points().size()))
 	reset_world()
 
+	await hazards(cat)
 	print("")
 	print("RESULT: %d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 else 0)
+
+func hazards(cat) -> void:
+	var bus = root.get_node("NoiseBus")
+	var noises := []
+	bus.made.connect(func(_pos, r, _src): noises.append(r))
+
+	print("[9] village ghost")
+	var ghost = yard.get_node("Hazards/Ghost")
+	var g0: Vector3 = ghost.global_position
+	place_mouse(Vector3(3.3, 0.02, 3.8))
+	await secs(2.0)
+	check("the ghost walks its route", ghost.global_position.distance_to(g0) > 0.3, "moved %.2f m" % ghost.global_position.distance_to(g0))
+	place_mouse(Vector3(0.0, 0.04, -0.4))
+	place_cat(cat, Vector3(-1.0, 0.0, 2.2), Vector3(-1.0, 0.0, 4.0))       # facing away, 3 m off
+	await frames(10)
+	noises.clear()
+	ghost._cooldown = 0.0
+	ghost.global_position = Vector3(0.1, 0.0, -0.4)
+	await frames(6)
+	check("passing through a ghost chills you (stamina -40)", absf(p.stamina - 60.0) < 3.0, "stamina %.0f" % p.stamina)
+	check("and it wails (6 m)", noises.has(6.0), str(noises))
+	await frames(5)
+	check("the wail brings the cat", cat.state_name == "Investigate", cat.state_name)
+	diff.set_level(diff.HELL)
+	place_cat(cat, Vector3(-3.0, 0.0, 3.8), Vector3(-3.0, 0.0, 4.5))
+	ghost._cooldown = 0.0
+	ghost._follow = 0.0
+	ghost.global_position = Vector3(-2.0, 0.0, -0.4)
+	place_mouse(Vector3(0.0, 0.04, -0.4))
+	await secs(1.0)
+	check("Hell: the ghost follows you", ghost.global_position.distance_to(p.global_position) < 1.8,
+		"%.2f m away" % ghost.global_position.distance_to(p.global_position))
+	diff.set_level(diff.MEDIUM)
+	ghost.global_position = Vector3(-3.0, 0.0, -0.4)
+	ghost._follow = 0.0
+	ghost.process_mode = Node.PROCESS_MODE_DISABLED
+
+	print("[10] ma trơi")
+	var wisp = yard.get_node("Hazards/Wisp")
+	wisp.process_mode = Node.PROCESS_MODE_DISABLED
+	place_mouse(Vector3(wisp.global_position.x, 0.02, wisp.global_position.z))
+	await secs(0.6)
+	check("standing in a wisp's glow makes you very visible", p.visibility > 1.2, "visibility %.2f" % p.visibility)
+
+	print("[11] traps")
+	var trap = yard.get_node("Hazards/Mousetrap")
+	noises.clear()
+	place_mouse(Vector3(1.8, 0.03, 3.03))
+	await frames(10)
+	check("stepping on the bait snaps the trap (-40)", not trap.armed and absf(p.health - 60.0) < 1.0, "health %.0f" % p.health)
+	check("with a loud 5 m snap", noises.has(5.0))
+	var trap2: Node3D = load("res://scripts/hazards/mousetrap.gd").new()
+	trap2.position = Vector3(2.4, 0.0, 3.0)
+	yard.get_node("Hazards").add_child(trap2)
+	place_mouse(Vector3(2.4, 0.02, 3.3))                 # facing -z, the trap 0.3 m ahead
+	var pebble = yard.get_node("Hazards/Pebble")
+	pebble.global_position = Vector3(2.4, 0.08, 3.03)
+	pebble.sleeping = false
+	await secs(0.5)
+	check("a dropped pebble snaps it harmlessly", not trap2.armed and p.health == p.max_health)
+	var cage = yard.get_node("Hazards/Cage")
+	place_mouse(Vector3(-1.6, 0.02, 3.85))
+	p.test_walk = Vector2(0, 1)
+	await secs(1.2)
+	p.test_walk = Vector2.ZERO
+	await secs(0.7)
+	check("walking in for the bait drops the cage door", not cage.open, "mouse z %.2f" % p.global_position.z)
+	p.global_position = Vector3(-1.6, 0.03, 3.47)        # at the back wall, inside
+	p.test_walk = Vector2(0, 1)
+	p.test_held = {"jump": true}
+	var top := 0.0
+	for i in 480:
+		await physics_frame
+		top = maxf(top, p.global_position.y)
+		if p.global_position.z < 3.38:
+			break
+	p.test_held = {}
+	await secs(1.0)
+	p.test_walk = Vector2.ZERO
+	check("climbing the back wall gets you out through the window", p.global_position.z < 3.42, "z %.2f, climbed to %.2f" % [p.global_position.z, top])
+	place_mouse(Vector3(0.0, 0.02, 3.85))
+	await secs(1.0)
+	check("standing in fire ants hurts (~8/s)", p.health < 95.0 and p.health > 85.0, "health %.1f" % p.health)
+	place_mouse(Vector3(0.0, 0.02, 2.9))
+	var pot = yard.get_node("Hazards/HeavyPot")
+	pot.global_position = Vector3(0.0, 0.5, 2.9)
+	pot.linear_velocity = Vector3.ZERO
+	pot.sleeping = false
+	await secs(0.8)
+	check("a 0.9 kg pot falling on you hurts", p.health < 85.0, "health %.0f" % p.health)
+
+	print("[12] Blood Moon gaze")
+	ghost.process_mode = Node.PROCESS_MODE_DISABLED
+	night.set_moon(night.Moon.BLOOD)
+	night.gaze_enabled = true
+	place_mouse(Vector3(0.0, 0.04, -0.8))
+	place_cat(cat, Vector3(-1.5, 0.0, 3.0), Vector3(-1.5, 0.0, 4.5))
+	await secs(0.3)
+	var marked := [false]
+	p.marked.connect(func(): marked[0] = true)
+	night.gaze.emit()
+	await frames(3)
+	check("in the open under the gaze: marked, the cat comes", marked[0] and cat.state_name == "Investigate", cat.state_name)
+	place_mouse(Vector3(-2.6, 0.02, 1.2), true)
+	place_cat(cat, Vector3(-1.5, 0.0, 3.0), Vector3(-1.5, 0.0, 4.5))
+	await secs(0.5)
+	marked[0] = false
+	night.gaze.emit()
+	await frames(3)
+	check("hidden in the grass: not marked", not marked[0] and cat.state_name == "Guard", cat.state_name)
+	p.health = 50.0
+	await secs(8.0)
+	check("no healing under a Blood Moon", p.health == 50.0, "health %.1f" % p.health)
+	night.gaze_enabled = false
+	reset_world()
+
+	print("[13] throwing")
+	place_mouse(Vector3(1.0, 0.02, 3.6))
+	pebble.global_position = Vector3(1.0, 0.01, 3.47)
+	pebble.sleeping = false
+	await secs(0.3)
+	p.look(0.0, 0.3)
+	await frames(2)
+	p.test_pressed = {"interact": true}
+	await frames(3)
+	var had: bool = p.carrying == pebble
+	p.look(0.0, -0.3)
+	p.test_pressed = {"throw": true}
+	await frames(3)
+	var from: Vector3 = pebble.global_position
+	await secs(0.6)
+	check("Q throws what you carry", had and p.carrying == null and pebble.global_position.distance_to(from) > 0.3,
+		"flew %.2f m" % pebble.global_position.distance_to(from))

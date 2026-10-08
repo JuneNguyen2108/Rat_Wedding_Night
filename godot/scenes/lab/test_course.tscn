@@ -75,53 +75,53 @@ mesh = SubResource("PuddleSurfaceMesh")
 [node name="Zones" type="Node3D" parent="."]
 
 [node name="Pool" type="Area3D" parent="Zones"]
-position = Vector3(0, -0.08, -7.7)
 script = ExtResource("s3")
+position = Vector3(0, -0.08, -7.7)
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/Pool"]
 shape = SubResource("PoolShape")
 
 [node name="Puddle" type="Area3D" parent="Zones"]
-position = Vector3(0.9, 0.005, -6.2)
 script = ExtResource("s3")
+position = Vector3(0.9, 0.005, -6.2)
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/Puddle"]
 shape = SubResource("PuddleShape")
 
 [node name="GrassHide" type="Area3D" parent="Zones"]
-position = Vector3(-0.6, 0.06, -10.9)
 script = ExtResource("s4")
+position = Vector3(-0.6, 0.06, -10.9)
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/GrassHide"]
 shape = SubResource("GrassHideShape")
 
 [node name="BasketHide" type="Area3D" parent="Zones"]
-position = Vector3(0.6, 0.08, -10.9)
 script = ExtResource("s4")
+position = Vector3(0.6, 0.08, -10.9)
 needs_crouch = false
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/BasketHide"]
 shape = SubResource("BasketHideShape")
 
 [node name="Checkpoint" type="Area3D" parent="Zones"]
-position = Vector3(0, 0.1, -12.1)
 script = ExtResource("s5")
+position = Vector3(0, 0.1, -12.1)
 id = "course_end"
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/Checkpoint"]
 shape = SubResource("CheckpointShape")
 
 [node name="Crumbs" type="Area3D" parent="Zones"]
-position = Vector3(-0.4, 0.02, -12.6)
 script = ExtResource("s6")
+position = Vector3(-0.4, 0.02, -12.6)
 heal = 30.0
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/Crumbs"]
 shape = SubResource("CrumbsShape")
 
 [node name="Exit" type="Area3D" parent="Zones"]
-position = Vector3(0, 0.1, -14.8)
 script = ExtResource("s7")
+position = Vector3(0, 0.1, -14.8)
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/Exit"]
 shape = SubResource("ExitShape")
@@ -141,9 +141,9 @@ mesh = SubResource("RiceMesh")
 [node name="Props" type="Node3D" parent="."]
 
 [node name="Pebble" type="RigidBody3D" parent="Props"]
+script = ExtResource("s8")
 position = Vector3(0, 0.002, -8.7)
 rotation = Vector3(0, 0, 0)
-script = ExtResource("s8")
 prop_mass = 0.04
 kind = "clack"
 carryable = true
@@ -151,9 +151,9 @@ carryable = true
 [node name="Model" parent="Props/Pebble" instance=ExtResource("2_pebble_b")]
 
 [node name="HeavyOnTile" type="RigidBody3D" parent="Props"]
+script = ExtResource("s8")
 position = Vector3(-0.5, 0.012, -9.15)
 rotation = Vector3(0, 0, 0)
-script = ExtResource("s8")
 prop_mass = 1.0
 kind = "soft"
 draggable = true
@@ -161,9 +161,9 @@ draggable = true
 [node name="Model" parent="Props/HeavyOnTile" instance=ExtResource("3_chicken_boiled")]
 
 [node name="HeavyOnMat" type="RigidBody3D" parent="Props"]
+script = ExtResource("s8")
 position = Vector3(0.5, 0.012, -9.15)
 rotation = Vector3(0, 0, 0)
-script = ExtResource("s8")
 prop_mass = 1.0
 kind = "soft"
 draggable = true
@@ -248,9 +248,9 @@ omni_range = 1.4
 shadow_enabled = true
 
 [node name="Note" type="StaticBody3D" parent="."]
+script = ExtResource("s9")
 position = Vector3(0.4, 0.001, -13.2)
 rotation = Vector3(0, 0.4, 0)
-script = ExtResource("s9")
 id = "course"
 
 [node name="Player" parent="." instance=ExtResource("7_player")]
