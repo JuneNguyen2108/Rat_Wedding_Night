@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" path="res://assets/models/well.glb" id="1_well"]
 [ext_resource type="PackedScene" path="res://assets/models/ox_cart.glb" id="2_ox_cart"]
-[ext_resource type="PackedScene" path="res://assets/models/house_ruin_1.glb" id="3_house_ruin_1"]
-[ext_resource type="PackedScene" path="res://assets/models/house_ruin_2.glb" id="4_house_ruin_2"]
+[ext_resource type="PackedScene" path="res://assets/models/house_ruin_2.glb" id="3_house_ruin_2"]
+[ext_resource type="PackedScene" path="res://assets/models/house_ruin_1.glb" id="4_house_ruin_1"]
 [ext_resource type="PackedScene" path="res://assets/models/tea_cup.glb" id="5_tea_cup"]
 [ext_resource type="PackedScene" path="res://assets/models/pebble_b.glb" id="6_pebble_b"]
 [ext_resource type="PackedScene" path="res://assets/models/village_gate.glb" id="7_village_gate"]
@@ -20,72 +20,72 @@
 [ext_resource type="Texture2D" path="res://assets/cc0/materials/mossy_brick_tri.tres" id="t1"]
 [ext_resource type="Texture2D" path="res://assets/cc0/materials/weathered_planks_tri.tres" id="t2"]
 
-[sub_resource type="BoxShape3D" id="S9"]
+[sub_resource type="BoxShape3D" id="S7"]
 size = Vector3(0.1, 0.045, 0.3)
 
-[sub_resource type="BoxMesh" id="M9"]
+[sub_resource type="BoxMesh" id="M7"]
 size = Vector3(0.1, 0.045, 0.3)
 material = ExtResource("t1")
 
-[sub_resource type="BoxShape3D" id="S10"]
+[sub_resource type="BoxShape3D" id="S8"]
 size = Vector3(0.1, 0.045, 0.3)
 
-[sub_resource type="BoxMesh" id="M10"]
+[sub_resource type="BoxMesh" id="M8"]
 size = Vector3(0.1, 0.045, 0.3)
+material = ExtResource("t1")
+
+[sub_resource type="BoxShape3D" id="S9"]
+size = Vector3(3.2, 0.06, 1)
+
+[sub_resource type="BoxMesh" id="M9"]
+size = Vector3(3.2, 0.06, 1)
+material = ExtResource("t2")
+
+[sub_resource type="BoxShape3D" id="S10"]
+size = Vector3(8, 0.8, 0.6)
+
+[sub_resource type="BoxMesh" id="M10"]
+size = Vector3(8, 0.8, 0.6)
 material = ExtResource("t1")
 
 [sub_resource type="BoxShape3D" id="S11"]
-size = Vector3(3.2, 0.06, 1)
-
-[sub_resource type="BoxMesh" id="M11"]
-size = Vector3(3.2, 0.06, 1)
-material = ExtResource("t2")
-
-[sub_resource type="BoxShape3D" id="S12"]
 size = Vector3(8, 0.8, 0.6)
 
-[sub_resource type="BoxMesh" id="M12"]
+[sub_resource type="BoxMesh" id="M11"]
 size = Vector3(8, 0.8, 0.6)
 material = ExtResource("t1")
 
-[sub_resource type="BoxShape3D" id="S13"]
-size = Vector3(8, 0.8, 0.6)
+[sub_resource type="BoxShape3D" id="S14"]
+size = Vector3(0.3, 2, 1.2)
 
-[sub_resource type="BoxMesh" id="M13"]
-size = Vector3(8, 0.8, 0.6)
+[sub_resource type="BoxMesh" id="M14"]
+size = Vector3(0.3, 2, 1.2)
+material = ExtResource("t2")
+
+[sub_resource type="BoxShape3D" id="S15"]
+size = Vector3(10.6, 2.7, 0.5)
+
+[sub_resource type="BoxMesh" id="M15"]
+size = Vector3(10.6, 2.7, 0.5)
 material = ExtResource("t1")
 
 [sub_resource type="BoxShape3D" id="S16"]
-size = Vector3(0.3, 2, 1.6)
+size = Vector3(8.6, 2.7, 0.5)
 
 [sub_resource type="BoxMesh" id="M16"]
-size = Vector3(0.3, 2, 1.6)
-material = ExtResource("t2")
-
-[sub_resource type="BoxShape3D" id="S17"]
-size = Vector3(10.6, 2.6, 0.5)
-
-[sub_resource type="BoxMesh" id="M17"]
-size = Vector3(10.6, 2.6, 0.5)
+size = Vector3(8.6, 2.7, 0.5)
 material = ExtResource("t1")
 
 [sub_resource type="BoxShape3D" id="S18"]
-size = Vector3(8.6, 2.6, 0.5)
-
-[sub_resource type="BoxMesh" id="M18"]
-size = Vector3(8.6, 2.6, 0.5)
-material = ExtResource("t1")
-
-[sub_resource type="BoxShape3D" id="S20"]
 size = Vector3(3, 0.2, 0.4)
 
-[sub_resource type="BoxShape3D" id="S23"]
+[sub_resource type="BoxShape3D" id="S21"]
 size = Vector3(6, 0.2, 1.5)
 
-[sub_resource type="BoxShape3D" id="S24"]
+[sub_resource type="BoxShape3D" id="S22"]
 size = Vector3(4, 0.2, 1.2)
 
-[sub_resource type="BoxShape3D" id="S25"]
+[sub_resource type="BoxShape3D" id="S23"]
 size = Vector3(1.5, 0.2, 1.5)
 
 [node name="well_square" type="Node3D"]
@@ -107,93 +107,83 @@ area_id = "well_square"
 [node name="Lights" type="Node3D" parent="."]
 
 [node name="Model1" parent="Static" instance=ExtResource("1_well")]
-position = Vector3(2, 0, -18)
+position = Vector3(2, 0, -12.5)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model2" parent="Static" instance=ExtResource("2_ox_cart")]
-position = Vector3(-4, 0, -14)
+position = Vector3(-4, 0, -9.5)
 rotation = Vector3(0, 0.3491, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Model3" parent="Static" instance=ExtResource("3_house_ruin_1")]
-position = Vector3(-11.4, 0, -10)
+[node name="Model3" parent="Static" instance=ExtResource("3_house_ruin_2")]
+position = Vector3(-11.4, 0, -10.4)
 rotation = Vector3(0, 1.5708, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Model4" parent="Static" instance=ExtResource("4_house_ruin_2")]
-position = Vector3(-11.4, 0, -17)
+[node name="Model4" parent="Static" instance=ExtResource("4_house_ruin_1")]
+position = Vector3(-11.4, 0, -19.3)
 rotation = Vector3(0, 1.5708, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Model5" parent="Static" instance=ExtResource("3_house_ruin_1")]
-position = Vector3(-11.4, 0, -25.5)
-rotation = Vector3(0, 1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Model6" parent="Static" instance=ExtResource("4_house_ruin_2")]
-position = Vector3(11.4, 0, -9.5)
+[node name="Model5" parent="Static" instance=ExtResource("3_house_ruin_2")]
+position = Vector3(11.4, 0, -10)
 rotation = Vector3(0, -1.5708, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Model7" parent="Static" instance=ExtResource("3_house_ruin_1")]
-position = Vector3(11.4, 0, -17.5)
-rotation = Vector3(0, -1.5708, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Model8" parent="Static" instance=ExtResource("4_house_ruin_2")]
-position = Vector3(11.4, 0, -25)
+[node name="Model6" parent="Static" instance=ExtResource("4_house_ruin_1")]
+position = Vector3(11.4, 0, -18.6)
 rotation = Vector3(0, -1.5708, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="fallen_door_block_brick_a" type="StaticBody3D" parent="Static"]
-position = Vector3(-1.55, 0.0225, -22)
+position = Vector3(-1.55, 0.0225, -16.5)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/fallen_door_block_brick_a"]
-shape = SubResource("S9")
+shape = SubResource("S7")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/fallen_door_block_brick_a"]
-mesh = SubResource("M9")
+mesh = SubResource("M7")
 
 [node name="fallen_door_block_brick_b" type="StaticBody3D" parent="Static"]
-position = Vector3(1.55, 0.0225, -22)
+position = Vector3(1.55, 0.0225, -16.5)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/fallen_door_block_brick_b"]
-shape = SubResource("S10")
+shape = SubResource("S8")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/fallen_door_block_brick_b"]
-mesh = SubResource("M10")
+mesh = SubResource("M8")
 
 [node name="fallen_door_wood" type="StaticBody3D" parent="Static"]
-position = Vector3(0, 0.075, -22)
+position = Vector3(0, 0.075, -16.5)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/fallen_door_wood"]
-shape = SubResource("S11")
+shape = SubResource("S9")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/fallen_door_wood"]
-mesh = SubResource("M11")
+mesh = SubResource("M9")
 
 [node name="rubble_brick_l" type="StaticBody3D" parent="Static"]
-position = Vector3(-6, 0.4, -22)
+position = Vector3(-6, 0.4, -16.5)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/rubble_brick_l"]
-shape = SubResource("S12")
+shape = SubResource("S10")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/rubble_brick_l"]
-mesh = SubResource("M12")
+mesh = SubResource("M10")
 
 [node name="rubble_brick_r" type="StaticBody3D" parent="Static"]
-position = Vector3(6, 0.4, -22)
+position = Vector3(6, 0.4, -16.5)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/rubble_brick_r"]
-shape = SubResource("S13")
+shape = SubResource("S11")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/rubble_brick_r"]
-mesh = SubResource("M13")
+mesh = SubResource("M11")
 
 [node name="cup" type="RigidBody3D" parent="Props"]
 script = ExtResource("s2")
-position = Vector3(0.6, 0, -19)
+position = Vector3(0.6, 0, -13.5)
 rotation = Vector3(0, 0, 0)
 prop_mass = 0.08
 kind = "clack"
@@ -202,7 +192,7 @@ kind = "clack"
 
 [node name="pebble_square" type="RigidBody3D" parent="Props"]
 script = ExtResource("s2")
-position = Vector3(-0.5, 0, -17)
+position = Vector3(-0.5, 0, -11.5)
 rotation = Vector3(0, 0, 0)
 prop_mass = 0.04
 carryable = true
@@ -211,49 +201,49 @@ carryable = true
 
 [node name="gate_ly_wood" type="StaticBody3D" parent="Static"]
 script = ExtResource("s3")
-position = Vector3(-12, 1, -21.6)
+position = Vector3(-12, 1, -14.9)
 unlock_chapter = 2
 
 [node name="Shape" type="CollisionShape3D" parent="Static/gate_ly_wood"]
-shape = SubResource("S16")
+shape = SubResource("S14")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/gate_ly_wood"]
-mesh = SubResource("M16")
+mesh = SubResource("M14")
 
 [node name="gate_wall_brick_w" type="StaticBody3D" parent="Static"]
-position = Vector3(-6.7, 1.3, -32)
+position = Vector3(-6.7, 1.25, -24)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/gate_wall_brick_w"]
-shape = SubResource("S17")
+shape = SubResource("S15")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/gate_wall_brick_w"]
-mesh = SubResource("M17")
+mesh = SubResource("M15")
 
 [node name="gate_wall_brick_e" type="StaticBody3D" parent="Static"]
-position = Vector3(7.7, 1.3, -32)
+position = Vector3(7.7, 1.25, -24)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/gate_wall_brick_e"]
-shape = SubResource("S18")
+shape = SubResource("S16")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/gate_wall_brick_e"]
-mesh = SubResource("M18")
+mesh = SubResource("M16")
 
-[node name="Model19" parent="Static" instance=ExtResource("7_village_gate")]
-position = Vector3(1, 0, -32)
+[node name="Model17" parent="Static" instance=ExtResource("7_village_gate")]
+position = Vector3(1, 0, -24)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="cp_gate" type="Area3D" parent="Zones"]
 script = ExtResource("s4")
-position = Vector3(1, 0.1, -30.8)
+position = Vector3(1, 0.1, -22.8)
 id = "village_gate"
 kind = "area"
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/cp_gate"]
-shape = SubResource("S20")
+shape = SubResource("S18")
 
 [node name="lamp_square" type="OmniLight3D" parent="Lights"]
-position = Vector3(2, 0.9, -18)
+position = Vector3(2, 0.9, -12.5)
 light_color = Color(1.0, 0.6, 0.25, 1)
 light_energy = 0.8
 omni_range = 2.5
@@ -261,37 +251,37 @@ shadow_enabled = true
 
 [node name="Note_square" type="StaticBody3D" parent="Props"]
 script = ExtResource("s5")
-position = Vector3(3.2, 0.001, -18.6)
+position = Vector3(3.2, 0.001, -13.1)
 rotation = Vector3(0, 0.5, 0)
 id = "square"
 
 [node name="Hint_HINT_SPRINT" type="Area3D" parent="Zones"]
 script = ExtResource("s6")
-position = Vector3(0, 0.06, -8)
+position = Vector3(0, 0.06, -7.5)
 key = "HINT_SPRINT"
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/Hint_HINT_SPRINT"]
-shape = SubResource("S23")
+shape = SubResource("S21")
 
 [node name="Hint_HINT_CROUCH" type="Area3D" parent="Zones"]
 script = ExtResource("s6")
-position = Vector3(0, 0.06, -21)
+position = Vector3(0, 0.06, -15.5)
 key = "HINT_CROUCH"
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/Hint_HINT_CROUCH"]
-shape = SubResource("S24")
+shape = SubResource("S22")
 
 [node name="Hint_HINT_NOISE" type="Area3D" parent="Zones"]
 script = ExtResource("s6")
-position = Vector3(0.6, 0.06, -18.6)
+position = Vector3(0.6, 0.06, -13.1)
 key = "HINT_NOISE"
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/Hint_HINT_NOISE"]
-shape = SubResource("S25")
+shape = SubResource("S23")
 
 [node name="SquareGhost" type="Node3D" parent="Cats"]
 script = ExtResource("s7")
-position = Vector3(-9, 0, -12)
+position = Vector3(-9, 0, -8.5)
 route_path = NodePath("../SquareGhostRoute")
 min_level = 0
 
@@ -300,20 +290,20 @@ min_level = 0
 [node name="SquareGhostRoute" type="Node3D" parent="Cats"]
 
 [node name="P0" type="Marker3D" parent="Cats/SquareGhostRoute"]
-position = Vector3(-9, 0, -12)
+position = Vector3(-9, 0, -8.5)
 
 [node name="P1" type="Marker3D" parent="Cats/SquareGhostRoute"]
-position = Vector3(8, 0, -13)
+position = Vector3(8, 0, -9)
 
 [node name="P2" type="Marker3D" parent="Cats/SquareGhostRoute"]
-position = Vector3(8, 0, -27)
+position = Vector3(8, 0, -21)
 
 [node name="P3" type="Marker3D" parent="Cats/SquareGhostRoute"]
-position = Vector3(-9, 0, -27)
+position = Vector3(-9, 0, -21)
 
 [node name="Thread_ch1_square" type="Area3D" parent="Zones"]
 script = ExtResource("s8")
-position = Vector3(-10.6, 0.01, -29.5)
+position = Vector3(-10.6, 0.01, -22.5)
 id = "ch1_square"
 
 [node name="Nav" type="NavigationRegion3D" parent="."]

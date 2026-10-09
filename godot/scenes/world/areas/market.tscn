@@ -16,53 +16,53 @@
 [ext_resource type="Texture2D" path="res://assets/cc0/materials/dark_wooden_planks_tri.tres" id="t3"]
 
 [sub_resource type="BoxShape3D" id="S1"]
-size = Vector3(0.3, 1.8, 22)
+size = Vector3(0.3, 1.9, 7.1273)
 
 [sub_resource type="BoxMesh" id="M1"]
-size = Vector3(0.3, 1.8, 22)
+size = Vector3(0.3, 1.9, 7.1273)
 material = ExtResource("t1")
 
 [sub_resource type="BoxShape3D" id="S2"]
-size = Vector3(0.3, 1.8, 9.8)
+size = Vector3(0.3, 1.9, 8.5818)
 
 [sub_resource type="BoxMesh" id="M2"]
-size = Vector3(0.3, 1.8, 9.8)
+size = Vector3(0.3, 1.9, 8.5818)
 material = ExtResource("t1")
 
 [sub_resource type="BoxShape3D" id="S3"]
-size = Vector3(0.3, 1.8, 11.8)
-
-[sub_resource type="BoxMesh" id="M3"]
-size = Vector3(0.3, 1.8, 11.8)
-material = ExtResource("t1")
-
-[sub_resource type="BoxShape3D" id="S4"]
 size = Vector3(0.3, 0.3, 0.6)
 
-[sub_resource type="BoxMesh" id="M4"]
+[sub_resource type="BoxMesh" id="M3"]
 size = Vector3(0.3, 0.3, 0.6)
 material = ExtResource("t2")
 
+[sub_resource type="BoxShape3D" id="S4"]
+size = Vector3(12, 1.9, 0.3)
+
+[sub_resource type="BoxMesh" id="M4"]
+size = Vector3(12, 1.9, 0.3)
+material = ExtResource("t1")
+
 [sub_resource type="BoxShape3D" id="S5"]
-size = Vector3(12, 1.8, 0.3)
+size = Vector3(10, 1.9, 0.3)
 
 [sub_resource type="BoxMesh" id="M5"]
-size = Vector3(12, 1.8, 0.3)
+size = Vector3(10, 1.9, 0.3)
 material = ExtResource("t1")
 
-[sub_resource type="BoxShape3D" id="S6"]
-size = Vector3(10, 1.8, 0.3)
-
-[sub_resource type="BoxMesh" id="M6"]
-size = Vector3(10, 1.8, 0.3)
-material = ExtResource("t1")
-
-[sub_resource type="BoxShape3D" id="S15"]
+[sub_resource type="BoxShape3D" id="S14"]
 size = Vector3(3, 0.08, 0.6)
 
-[sub_resource type="BoxMesh" id="M15"]
+[sub_resource type="BoxMesh" id="M14"]
 size = Vector3(3, 0.08, 0.6)
 material = ExtResource("t3")
+
+[sub_resource type="BoxShape3D" id="S15"]
+size = Vector3(0.06, 0.04, 0.06)
+
+[sub_resource type="SphereMesh" id="Rice15"]
+radius = 0.004
+height = 0.006
 
 [sub_resource type="BoxShape3D" id="S16"]
 size = Vector3(0.06, 0.04, 0.06)
@@ -71,15 +71,36 @@ size = Vector3(0.06, 0.04, 0.06)
 radius = 0.004
 height = 0.006
 
-[sub_resource type="BoxShape3D" id="S17"]
-size = Vector3(0.06, 0.04, 0.06)
-
-[sub_resource type="SphereMesh" id="Rice17"]
-radius = 0.004
-height = 0.006
-
-[sub_resource type="BoxShape3D" id="S22"]
+[sub_resource type="BoxShape3D" id="S21"]
 size = Vector3(4, 0.2, 0.4)
+
+[sub_resource type="BoxShape3D" id="S23"]
+size = Vector3(0.3, 1.9, 5.13)
+
+[sub_resource type="BoxMesh" id="M23"]
+size = Vector3(0.3, 1.9, 5.13)
+material = ExtResource("t1")
+
+[sub_resource type="BoxShape3D" id="S24"]
+size = Vector3(0.3, 1.9, 10.53)
+
+[sub_resource type="BoxMesh" id="M24"]
+size = Vector3(0.3, 1.9, 10.53)
+material = ExtResource("t1")
+
+[sub_resource type="BoxShape3D" id="S25"]
+size = Vector3(0.3, 1.5, 0.34)
+
+[sub_resource type="BoxMesh" id="M25"]
+size = Vector3(0.3, 1.5, 0.34)
+material = ExtResource("t1")
+
+[sub_resource type="BoxShape3D" id="S26"]
+size = Vector3(0.08, 0.3, 0.5)
+
+[sub_resource type="BoxMesh" id="M26"]
+size = Vector3(0.08, 0.3, 0.5)
+material = ExtResource("t2")
 
 [node name="market" type="Node3D"]
 script = ExtResource("s1")
@@ -99,160 +120,151 @@ area_id = "market"
 
 [node name="Lights" type="Node3D" parent="."]
 
-[node name="market_wall_brick_w" type="StaticBody3D" parent="Static"]
-position = Vector3(-8, 0.9, -85)
-
-[node name="Shape" type="CollisionShape3D" parent="Static/market_wall_brick_w"]
-shape = SubResource("S1")
-
-[node name="Mesh" type="MeshInstance3D" parent="Static/market_wall_brick_w"]
-mesh = SubResource("M1")
-
 [node name="market_wall_brick_e_a" type="StaticBody3D" parent="Static"]
-position = Vector3(18, 0.9, -91.1)
+position = Vector3(23, 0.85, -58.4364)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/market_wall_brick_e_a"]
-shape = SubResource("S2")
+shape = SubResource("S1")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/market_wall_brick_e_a"]
-mesh = SubResource("M2")
+mesh = SubResource("M1")
 
 [node name="market_wall_brick_e_b" type="StaticBody3D" parent="Static"]
-position = Vector3(18, 0.9, -79.9)
+position = Vector3(23, 0.85, -50.2909)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/market_wall_brick_e_b"]
-shape = SubResource("S3")
+shape = SubResource("S2")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/market_wall_brick_e_b"]
-mesh = SubResource("M3")
+mesh = SubResource("M2")
 
 [node name="back_alley_boards_wood" type="StaticBody3D" parent="Static"]
 script = ExtResource("s2")
-position = Vector3(18, 0.15, -86)
+position = Vector3(23, 0.15, -54.7273)
 unlock_chapter = 4
 
 [node name="Shape" type="CollisionShape3D" parent="Static/back_alley_boards_wood"]
-shape = SubResource("S4")
+shape = SubResource("S3")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/back_alley_boards_wood"]
-mesh = SubResource("M4")
+mesh = SubResource("M3")
 
 [node name="market_wall_brick_n_a" type="StaticBody3D" parent="Static"]
-position = Vector3(-2, 0.9, -96)
+position = Vector3(3, 0.85, -62)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/market_wall_brick_n_a"]
-shape = SubResource("S5")
+shape = SubResource("S4")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/market_wall_brick_n_a"]
-mesh = SubResource("M5")
+mesh = SubResource("M4")
 
 [node name="market_wall_brick_n_b" type="StaticBody3D" parent="Static"]
-position = Vector3(13, 0.9, -96)
+position = Vector3(18, 0.85, -62)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/market_wall_brick_n_b"]
-shape = SubResource("S6")
+shape = SubResource("S5")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/market_wall_brick_n_b"]
-mesh = SubResource("M6")
+mesh = SubResource("M5")
 
-[node name="Model7" parent="Static" instance=ExtResource("1_market_stall_1")]
-position = Vector3(-3, 0, -80)
+[node name="Model6" parent="Static" instance=ExtResource("1_market_stall_1")]
+position = Vector3(2, 0, -50.3636)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Model8" parent="Static" instance=ExtResource("2_market_stall_2")]
-position = Vector3(1, 0, -80)
+[node name="Model7" parent="Static" instance=ExtResource("2_market_stall_2")]
+position = Vector3(6, 0, -50.3636)
 rotation = Vector3(0, 3.1416, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Model9" parent="Static" instance=ExtResource("1_market_stall_1")]
-position = Vector3(5, 0, -80)
+[node name="Model8" parent="Static" instance=ExtResource("1_market_stall_1")]
+position = Vector3(10, 0, -50.3636)
 rotation = Vector3(0, 3.1416, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Model10" parent="Static" instance=ExtResource("2_market_stall_2")]
-position = Vector3(-3, 0, -88)
+[node name="Model9" parent="Static" instance=ExtResource("2_market_stall_2")]
+position = Vector3(2, 0, -56.1818)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Model11" parent="Static" instance=ExtResource("1_market_stall_1")]
-position = Vector3(1, 0, -88)
+[node name="Model10" parent="Static" instance=ExtResource("1_market_stall_1")]
+position = Vector3(6, 0, -56.1818)
 rotation = Vector3(0, 3.1416, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Model12" parent="Static" instance=ExtResource("2_market_stall_2")]
-position = Vector3(9, 0, -84)
+[node name="Model11" parent="Static" instance=ExtResource("2_market_stall_2")]
+position = Vector3(14, 0, -53.2727)
 rotation = Vector3(0, 3.1416, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Model13" parent="Static" instance=ExtResource("1_market_stall_1")]
-position = Vector3(13, 0, -84)
+[node name="Model12" parent="Static" instance=ExtResource("1_market_stall_1")]
+position = Vector3(18, 0, -53.2727)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="Model14" parent="Static" instance=ExtResource("2_market_stall_2")]
-position = Vector3(13, 0, -90)
+[node name="Model13" parent="Static" instance=ExtResource("2_market_stall_2")]
+position = Vector3(18, 0, -57.6364)
 rotation = Vector3(0, 3.1416, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="fallen_sign_wood" type="StaticBody3D" parent="Static"]
-position = Vector3(7, 0.3, -91)
+position = Vector3(12, 0.3, -58.3636)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/fallen_sign_wood"]
-shape = SubResource("S15")
+shape = SubResource("S14")
 
 [node name="Mesh" type="MeshInstance3D" parent="Static/fallen_sign_wood"]
-mesh = SubResource("M15")
+mesh = SubResource("M14")
 
 [node name="crumbs_market_a" type="Area3D" parent="Zones"]
 script = ExtResource("s3")
-position = Vector3(1, 0.76, -80)
+position = Vector3(6, 0.76, -50.3636)
 id = "market_1"
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/crumbs_market_a"]
-shape = SubResource("S16")
+shape = SubResource("S15")
 
 [node name="Rice0" type="MeshInstance3D" parent="Zones/crumbs_market_a"]
 position = Vector3(0, 0, 0)
-mesh = SubResource("Rice16")
+mesh = SubResource("Rice15")
 
 [node name="Rice1" type="MeshInstance3D" parent="Zones/crumbs_market_a"]
 position = Vector3(0.012, 0, 0.008)
-mesh = SubResource("Rice16")
+mesh = SubResource("Rice15")
 
 [node name="Rice2" type="MeshInstance3D" parent="Zones/crumbs_market_a"]
 position = Vector3(-0.01, 0, 0.01)
-mesh = SubResource("Rice16")
+mesh = SubResource("Rice15")
 
 [node name="crumbs_market_b" type="Area3D" parent="Zones"]
 script = ExtResource("s3")
-position = Vector3(9, 0.02, -86)
+position = Vector3(14, 0.02, -54.7273)
 id = "market_2"
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/crumbs_market_b"]
-shape = SubResource("S17")
+shape = SubResource("S16")
 
 [node name="Rice0" type="MeshInstance3D" parent="Zones/crumbs_market_b"]
 position = Vector3(0, 0, 0)
-mesh = SubResource("Rice17")
+mesh = SubResource("Rice16")
 
 [node name="Rice1" type="MeshInstance3D" parent="Zones/crumbs_market_b"]
 position = Vector3(0.012, 0, 0.008)
-mesh = SubResource("Rice17")
+mesh = SubResource("Rice16")
 
 [node name="Rice2" type="MeshInstance3D" parent="Zones/crumbs_market_b"]
 position = Vector3(-0.01, 0, 0.01)
-mesh = SubResource("Rice17")
+mesh = SubResource("Rice16")
 
 [node name="MarketSleeper" parent="Cats" instance=ExtResource("3_cat")]
-position = Vector3(3, 0, -84)
+position = Vector3(8, 0, -53.2727)
 rotation = Vector3(0, 1.5708, 0)
 start = 2
 fur = Color(0.45, 0.47, 0.52, 1)
 min_level = 1
 
 [node name="MarketGuardHell" parent="Cats" instance=ExtResource("3_cat")]
-position = Vector3(11, 0, -87)
+position = Vector3(16, 0, -55.4545)
 rotation = Vector3(0, 3.4907, 0)
 start = 1
 fur = Color(0.16, 0.15, 0.17, 1)
@@ -260,7 +272,7 @@ min_level = 3
 
 [node name="MarketGhost" type="Node3D" parent="Cats"]
 script = ExtResource("s4")
-position = Vector3(-6, 0, -78)
+position = Vector3(-1, 0, -48.9091)
 route_path = NodePath("../MarketGhostRoute")
 min_level = 2
 
@@ -269,38 +281,76 @@ min_level = 2
 [node name="MarketGhostRoute" type="Node3D" parent="Cats"]
 
 [node name="P0" type="Marker3D" parent="Cats/MarketGhostRoute"]
-position = Vector3(-6, 0, -78)
+position = Vector3(-1, 0, -48.9091)
 
 [node name="P1" type="Marker3D" parent="Cats/MarketGhostRoute"]
-position = Vector3(16, 0, -78)
+position = Vector3(21, 0, -48.9091)
 
 [node name="P2" type="Marker3D" parent="Cats/MarketGhostRoute"]
-position = Vector3(16, 0, -93)
+position = Vector3(21, 0, -59.8182)
 
 [node name="P3" type="Marker3D" parent="Cats/MarketGhostRoute"]
-position = Vector3(-6, 0, -93)
+position = Vector3(-1, 0, -59.8182)
 
 [node name="Note_market" type="StaticBody3D" parent="Props"]
 script = ExtResource("s5")
-position = Vector3(-3, 0.761, -88)
+position = Vector3(2, 0.761, -56.1818)
 rotation = Vector3(0, 0, 0)
 id = "market"
 
 [node name="cp_market" type="Area3D" parent="Zones"]
 script = ExtResource("s6")
-position = Vector3(2, 0.1, -75.2)
+position = Vector3(7, 0.1, -46.8727)
 id = "market"
 kind = "area"
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/cp_market"]
-shape = SubResource("S22")
+shape = SubResource("S21")
 
 [node name="lamp_market" type="OmniLight3D" parent="Lights"]
-position = Vector3(5, 0.95, -80)
+position = Vector3(10, 0.95, -50.3636)
 light_color = Color(1.0, 0.6, 0.25, 1)
 light_energy = 0.9
 omni_range = 3.0
 shadow_enabled = true
+
+[node name="market_wall_brick_w_a" type="StaticBody3D" parent="Static"]
+position = Vector3(-2.85, 0.85, -59.435)
+
+[node name="Shape" type="CollisionShape3D" parent="Static/market_wall_brick_w_a"]
+shape = SubResource("S23")
+
+[node name="Mesh" type="MeshInstance3D" parent="Static/market_wall_brick_w_a"]
+mesh = SubResource("M23")
+
+[node name="market_wall_brick_w_b" type="StaticBody3D" parent="Static"]
+position = Vector3(-2.85, 0.85, -51.265)
+
+[node name="Shape" type="CollisionShape3D" parent="Static/market_wall_brick_w_b"]
+shape = SubResource("S24")
+
+[node name="Mesh" type="MeshInstance3D" parent="Static/market_wall_brick_w_b"]
+mesh = SubResource("M24")
+
+[node name="market_wall_brick_w_over_hole" type="StaticBody3D" parent="Static"]
+position = Vector3(-2.85, 1.05, -56.7)
+
+[node name="Shape" type="CollisionShape3D" parent="Static/market_wall_brick_w_over_hole"]
+shape = SubResource("S25")
+
+[node name="Mesh" type="MeshInstance3D" parent="Static/market_wall_brick_w_over_hole"]
+mesh = SubResource("M25")
+
+[node name="garden_hole_boards_wood" type="StaticBody3D" parent="Static"]
+script = ExtResource("s2")
+position = Vector3(-2.65, 0.15, -56.7)
+unlock_chapter = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Static/garden_hole_boards_wood"]
+shape = SubResource("S26")
+
+[node name="Mesh" type="MeshInstance3D" parent="Static/garden_hole_boards_wood"]
+mesh = SubResource("M26")
 
 [node name="Nav" type="NavigationRegion3D" parent="."]
 script = ExtResource("s7")

@@ -63,8 +63,8 @@ func _initialize() -> void:
 	check("cô Út waits on the root bridge", ut.global_position.y > 0.28, "y %.2f" % ut.global_position.y)
 
 	print("[across the village]")
-	for step in [["well_square", Vector3(0.0, 0.05, -16.0), "square"], ["bamboo_lane", Vector3(1.0, 0.05, -40.0), "lane"],
-			["market", Vector3(2.0, 0.05, -78.0), "market"], ["dinh", Vector3(6.0, 0.05, -102.0), "dinh"]]:
+	for step in [["well_square", Vector3(0.0, 0.05, -12.0), "square"], ["bamboo_lane", Vector3(1.0, 0.05, -35.0), "lane"],
+			["market", Vector3(8.0, 0.05, -50.0), "market"], ["dinh", Vector3(11.0, 0.05, -65.0), "dinh"]]:
 		await goto(step[1])
 		check("reaching the %s updates the objective" % step[0], story.stage == step[2], story.stage)
 	check("the lantern is remembered in the save", save.data.get("ch1_lantern", false))

@@ -26,8 +26,11 @@ GINGER, BLACK, GREY = (1.0, 0.55, 0.22), (0.16, 0.15, 0.17), (0.45, 0.47, 0.52)
 
 
 def wall(name, x0, z0, x1, z1, h, mat, t=0.3, y=0.0):
-    """A straight wall from (x0, z0) to (x1, z1) as a box piece."""
+    """A straight wall from (x0, z0) to (x1, z1) as a box piece. Walls standing on the ground go 10 cm into it, so
+    the terrain's small bumps never leave a gap underneath (tools/wall_probe.gd)."""
     cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
+    if y == 0.0:
+        y, h = -0.1, h + 0.1
     if abs(x1 - x0) >= abs(z1 - z0):
         return ("box", name, (abs(x1 - x0), h, t), (cx, y + h / 2, cz), mat)
     return ("box", name, (t, h, abs(z1 - z0)), (cx, y + h / 2, cz), mat)
@@ -96,57 +99,73 @@ HAMLET = [
 ]
 
 WELL_SQUARE = [
-    ("glb", "assets/models/well.glb", (2.0, 0.0, -18.0), 0, 1.0),
-    ("glb", "assets/models/ox_cart.glb", (-4.0, 0.0, -14.0), 20, 1.0),
-    *ruins(-1, [-10.0, -17.0, -25.5], [6.0, 7.5, 6.0]),
-    *ruins(1, [-9.5, -17.5, -25.0], [7.5, 6.0, 7.5]),
+    ("glb", "assets/models/well.glb", (2.0, 0.0, -12.5), 0, 1.0),
+    ("glb", "assets/models/ox_cart.glb", (-4.0, 0.0, -9.5), 20, 1.0),
+    *ruins(-1, [-10.4, -19.3], [7.5, 6.0]),
+    *ruins(1, [-10.0, -18.6], [7.5, 6.0]),
     # a fallen door resting on two bricks: 4.5 cm gap to crawl under (teaches crouch)
-    ("box", "fallen_door_block_brick_a", (0.1, 0.045, 0.3), (-1.55, 0.0225, -22.0), "mossy_brick"),
-    ("box", "fallen_door_block_brick_b", (0.1, 0.045, 0.3), (1.55, 0.0225, -22.0), "mossy_brick"),
-    ("box", "fallen_door_wood", (3.2, 0.06, 1.0), (0.0, 0.075, -22.0), "weathered_planks"),
-    ("box", "rubble_brick_l", (8.0, 0.8, 0.6), (-6.0, 0.4, -22.0), "mossy_brick"),
-    ("box", "rubble_brick_r", (8.0, 0.8, 0.6), (6.0, 0.4, -22.0), "mossy_brick"),
-    ("prop", "cup", "tea_cup", (0.6, 0.0, -19.0), 0, {"prop_mass": 0.08, "kind": '"clack"'}),
-    ("prop", "pebble_square", "pebble_b", (-0.5, 0.0, -17.0), 0, {"prop_mass": 0.04, "carryable": "true"}),
-    # west: the wired-shut gate to the Lý alley (chapter 2)
-    ("lock", "gate_ly_wood", (0.3, 2.0, 1.6), (-12.0, 1.0, -21.6), "weathered_planks", 2),
+    ("box", "fallen_door_block_brick_a", (0.1, 0.045, 0.3), (-1.55, 0.0225, -16.5), "mossy_brick"),
+    ("box", "fallen_door_block_brick_b", (0.1, 0.045, 0.3), (1.55, 0.0225, -16.5), "mossy_brick"),
+    ("box", "fallen_door_wood", (3.2, 0.06, 1.0), (0.0, 0.075, -16.5), "weathered_planks"),
+    ("box", "rubble_brick_l", (8.0, 0.8, 0.6), (-6.0, 0.4, -16.5), "mossy_brick"),
+    ("box", "rubble_brick_r", (8.0, 0.8, 0.6), (6.0, 0.4, -16.5), "mossy_brick"),
+    ("prop", "cup", "tea_cup", (0.6, 0.0, -13.5), 0, {"prop_mass": 0.08, "kind": '"clack"'}),
+    ("prop", "pebble_square", "pebble_b", (-0.5, 0.0, -11.5), 0, {"prop_mass": 0.04, "carryable": "true"}),
+    # west: the wired-shut gate to the Lý alley (chapter 2), between the two ruins
+    ("lock", "gate_ly_wood", (0.3, 2.0, 1.2), (-12.0, 1.0, -14.9), "weathered_planks", 2),
     # north: the village gate (cổng làng) to the bamboo lane, 5 cm gap under its doors
-    wall("gate_wall_brick_w", -12, -32, -1.4, -32, 2.6, "mossy_brick", 0.5),
-    wall("gate_wall_brick_e", 3.4, -32, 12, -32, 2.6, "mossy_brick", 0.5),
-    ("glb", "assets/models/village_gate.glb", (1.0, 0.0, -32.0), 0, 1.0),
-    ("checkpoint", "cp_gate", (1.0, 0.1, -30.8), (3.0, 0.2, 0.4), {"id": '"village_gate"', "kind": '"area"'}),
-    ("light", "lamp_square", (2.0, 0.9, -18.0), (1.0, 0.6, 0.25), 0.8, 2.5),
-    ("note", "square", (3.2, 0.001, -18.6), 0.5),
-    ("hint", "HINT_SPRINT", (0.0, 0.06, -8.0), (6.0, 0.2, 1.5)),
-    ("hint", "HINT_CROUCH", (0.0, 0.06, -21.0), (4.0, 0.2, 1.2)),
-    ("hint", "HINT_NOISE", (0.6, 0.06, -18.6), (1.5, 0.2, 1.5)),
-    ("ghost", "SquareGhost", (-9.0, 0.0, -12.0), [(-9.0, 0.0, -12.0), (8.0, 0.0, -13.0), (8.0, 0.0, -27.0), (-9.0, 0.0, -27.0)]),
-    ("thread", "ch1_square", (-10.6, 0.01, -29.5)),
+    wall("gate_wall_brick_w", -12, -24, -1.4, -24, 2.6, "mossy_brick", 0.5),
+    wall("gate_wall_brick_e", 3.4, -24, 12, -24, 2.6, "mossy_brick", 0.5),
+    ("glb", "assets/models/village_gate.glb", (1.0, 0.0, -24.0), 0, 1.0),
+    ("checkpoint", "cp_gate", (1.0, 0.1, -22.8), (3.0, 0.2, 0.4), {"id": '"village_gate"', "kind": '"area"'}),
+    ("light", "lamp_square", (2.0, 0.9, -12.5), (1.0, 0.6, 0.25), 0.8, 2.5),
+    ("note", "square", (3.2, 0.001, -13.1), 0.5),
+    ("hint", "HINT_SPRINT", (0.0, 0.06, -7.5), (6.0, 0.2, 1.5)),
+    ("hint", "HINT_CROUCH", (0.0, 0.06, -15.5), (4.0, 0.2, 1.2)),
+    ("hint", "HINT_NOISE", (0.6, 0.06, -13.1), (1.5, 0.2, 1.5)),
+    ("ghost", "SquareGhost", (-9.0, 0.0, -8.5), [(-9.0, 0.0, -8.5), (8.0, 0.0, -9.0), (8.0, 0.0, -21.0), (-9.0, 0.0, -21.0)]),
+    ("thread", "ch1_square", (-10.6, 0.01, -22.5)),
 ]
 
+# Playtest 2026-10-09: a patrol and a watcher (+1 on Hard); something to hide in or behind every 2 m, both sides.
+LANE_COVER = [   # (model, x, z, yaw, scale, hide zone size or None)
+    ("straw_pile", 0.7, -27.8, 30, 0.8, (0.9, 0.7)),
+    ("basket_upturned", 2.0, -29.8, 0, 1.0, (0.4, 0.4)),
+    ("jar_large", 0.45, -31.6, 0, 0.8, None),
+    ("crate", 2.1, -33.0, 15, 0.9, None),
+    ("sack_pile", 0.6, -34.6, 70, 0.8, (0.6, 0.5)),
+    ("hand_cart", 1.4, -36.8, 90, 0.75, (0.6, 1.0)),
+    ("basket_upturned", 0.5, -39.6, 0, 1.0, (0.4, 0.4)),
+    ("jar_medium", 2.2, -40.4, 0, 1.0, None),
+    ("straw_pile", 2.0, -42.4, 200, 0.7, (0.8, 0.6)),
+    ("crate", 0.5, -44.0, -10, 0.8, None),
+]
 BAMBOO_LANE = [
-    *hedge("hedge_bamboo_lane_w", -0.2, -74, -0.2, -32.6, seed=0),
-    *hedge("hedge_bamboo_lane_e", 2.6, -74, 2.6, -32.6, seed=2),
-    ("glb", "assets/models/straw_pile.glb", (0.7, 0.0, -41.0), 30, 0.8, True),
-    ("glb", "assets/models/hand_cart.glb", (1.2, 0.0, -50.0), 90, 0.75, True),
-    ("hide", "hide_straw", (0.6, 0.06, -41.0), (0.9, 0.12, 0.7), {"needs_crouch": "false"}),
-    ("hide", "hide_cart", (1.2, 0.06, -50.0), (0.6, 0.12, 1.0), {}),
-    ("hide", "hide_grass_lane_a", (0.5, 0.06, -58.0), (0.6, 0.12, 1.4), {}),
-    ("hide", "hide_grass_lane_b", (1.8, 0.06, -65.0), (0.6, 0.12, 1.4), {}),
+    *hedge("hedge_bamboo_lane_w", -0.2, -46, -0.2, -24.6, seed=0),
+    *hedge("hedge_bamboo_lane_e", 2.6, -46, 2.6, -24.6, seed=2),
+    *[("glb", f"assets/models/{m}.glb", (x, 0.0, z), yaw, sc, True) for m, x, z, yaw, sc, _ in LANE_COVER],
+    *[("hide", f"hide_lane_{i}", (x, 0.06, z), (hz[0], 0.12, hz[1]), {"needs_crouch": "false"})
+      for i, (m, x, z, yaw, sc, hz) in enumerate(LANE_COVER) if hz],
+    ("hide", "hide_grass_lane_a", (1.8, 0.06, -26.0), (0.6, 0.12, 1.2), {}),
+    ("hide", "hide_grass_lane_b", (1.9, 0.06, -38.4), (0.5, 0.12, 1.0), {}),
+    ("hide", "hide_grass_lane_c", (0.5, 0.06, -42.0), (0.5, 0.12, 1.0), {}),
     # the ditch beyond the east hedge, and a fence to the rice field (chapter 3)
-    ("water", "ditch", (4.5, -0.12, -55.0), (1.6, 0.2, 30.0), {}),
-    ("lock", "rice_fence_wood", (0.15, 1.2, 30.0), (6.9, 0.6, -55.0), "weathered_planks", 3),
-    ("cat", "LaneScout", 0, GINGER, (1.0, 0.0, -60.0), 180, 0,
-     [((1.0, 0.0, -60.0), False), ((1.0, 0.0, -44.0), False), ((1.2, 0.0, -52.0), False), ((1.0, 0.0, -68.0), False)]),
-    ("prop", "mousetrap_lane", None, (1.6, 0.0, -46.0), 0, {}),
-    ("cat", "LaneScoutHard", 0, BLACK, (1.2, 0.0, -38.0), 0, 2,
-     [((1.2, 0.0, -38.0), False), ((1.0, 0.0, -56.0), False)]),
-    ("trap", "mousetrap_lane_hard", (0.6, 0.0, -66.0), 2),
-    ("light", "incense_pole", (1.9, 1.2, -56.0), (1.0, 0.55, 0.25), 0.9, 3.0),
-    ("hint", "HINT_HIDE", (1.0, 0.06, -35.0), (2.4, 0.2, 1.5)),
-    ("hint", "HINT_TRAP", (1.4, 0.06, -44.5), (2.0, 0.2, 1.0)),
-    ("note", "lane", (0.4, 0.001, -62.0), 0.8),
-    ("thread", "ch1_lane", (2.2, 0.01, -72.5)),
+    ("water", "ditch", (4.5, -0.12, -35.0), (1.6, 0.2, 20.0), {}),
+    ("lock", "rice_fence_wood", (0.15, 1.2, 20.0), (6.9, 0.6, -35.0), "weathered_planks", 3),
+    # the patrol walks the whole lane; the watcher sits in the middle and turns its head (Guard)
+    ("cat", "LaneScout", 0, GINGER, (1.2, 0.0, -44.5), 0, 0,
+     [((1.2, 0.0, -44.5), False), ((1.3, 0.0, -35.5), False), ((1.2, 0.0, -25.8), False), ((1.3, 0.0, -35.5), False)]),
+    ("cat", "LaneWatch", 1, BLACK, (2.05, 0.0, -38.6), 15, 0, []),
+    ("cat", "LaneScoutHard", 0, GREY, (1.2, 0.0, -26.0), 180, 2,
+     [((1.2, 0.0, -26.0), False), ((1.1, 0.0, -43.0), False)]),
+    ("prop", "mousetrap_lane", None, (1.7, 0.0, -32.0), 0, {}),
+    ("prop", "pebble_lane", "pebble_b", (1.0, 0.0, -30.6), 0, {"prop_mass": 0.04, "carryable": "true"}),
+    ("trap", "mousetrap_lane_hard", (0.9, 0.0, -41.2), 2),
+    ("light", "incense_pole", (1.9, 1.2, -35.5), (1.0, 0.55, 0.25), 0.9, 3.0),
+    ("hint", "HINT_HIDE", (1.0, 0.06, -25.6), (2.4, 0.2, 1.2)),
+    ("hint", "HINT_TRAP", (1.4, 0.06, -31.0), (2.0, 0.2, 1.0)),
+    ("note", "lane", (0.4, 0.001, -41.0), 0.8),
+    ("thread", "ch1_lane", (2.2, 0.01, -45.3)),
 ]
 
 STALLS = [(-3, -80), (1, -80), (5, -80), (-3, -88), (1, -88), (9, -84), (13, -84), (13, -90)]
@@ -331,11 +350,11 @@ LY_HOUSE = [
 
 LY_GARDEN = [
     wall("compound_wall_brick_w_garden", -40, -74, -40, -64, 1.6, "mossy_brick"),
-    wall("compound_wall_brick_e_garden", -3, -74, -3, -64, 1.6, "mossy_brick"),
-    # the back fence: one slat broken out at x -7 (0.34 m), wide enough to drag the chicken through
-    wall("garden_fence_bamboo_a", -40, -74, -7.17, -74, 1.2, "bamboo_wall", 0.1),
-    wall("garden_fence_bamboo_b", -6.83, -74, -3, -74, 1.2, "bamboo_wall", 0.1),
-    wall("garden_fence_bamboo_slat", -7.17, -74, -6.83, -74, 0.95, "bamboo_wall", 0.1, 0.3),
+    # a broken brick in the east wall (0.34 m, authored at z -69): the way into the market with the chicken
+    wall("compound_wall_brick_e_garden_a", -3.15, -74, -3.15, -69.17, 1.6, "mossy_brick"),
+    wall("compound_wall_brick_e_garden_b", -3.15, -68.83, -3.15, -64, 1.6, "mossy_brick"),
+    wall("compound_wall_brick_e_garden_over_hole", -3.15, -69.17, -3.15, -68.83, 1.3, "mossy_brick", 0.3, 0.3),
+    wall("garden_fence_bamboo", -40, -74, -3, -74, 1.2, "bamboo_wall", 0.1),
     ("water", "pond", (-28.0, -0.16, -69.5), (3.6, 0.28, 6.6), {}),
     ("glb", "assets/models/pig_sty.glb", (-14.0, 0.0, -69.0), 0, 1.0, True),
     *[("glb", "assets/models/banana_plant.glb", (x, 0.0, z), r, 1.1, True) for x, z, r in
@@ -343,13 +362,94 @@ LY_GARDEN = [
     ("glb", "assets/models/bush.glb", (-20.0, 0.0, -66.5), 30, 1.0, True),
     ("hide", "garden_grass_a", (-24.0, 0.06, -70.0), (2.0, 0.12, 1.0), {}),
     ("hide", "garden_grass_b", (-10.0, 0.06, -72.0), (1.6, 0.12, 0.8), {}),
-    ("chicken_exit", "garden_hole_exit", (-7.0, 0.1, -74.2), (0.6, 0.3, 0.5)),
+    ("chicken_exit", "garden_hole_exit", (-2.8, 0.1, -69.0), (0.5, 0.3, 0.6)),
     ("note", "garden", (-14.0, 0.75, -68.2), 0.0),
     ("thread", "ch2_garden", (-29.0, 0.01, -64.6)),
 ]
 
-AREAS = {"hamlet": HAMLET, "well_square": WELL_SQUARE, "bamboo_lane": BAMBOO_LANE, "market": MARKET, "dinh": DINH,
-         "ly_alley": LY_ALLEY, "ly_yard": LY_YARD, "ly_house": LY_HOUSE, "ly_garden": LY_GARDEN}
+# ====================================================================== the compact layout (playtest 2026-10-09)
+# The market, the đình and the Lý compound are still authored in the first (2026-10-08) coordinates above; remap()
+# moves them into the compact village: the lane is 22 m (was 42), the market/đình moved north and 5 m east, the Lý
+# compound follows the new alley gate and its yard is 12 m deep (was 18). House interiors move rigidly (hl() offsets
+# and the §9.1 altar chain are unchanged).
+def remap(pieces, fx, fz):
+    """Move a table: positions, patrol/ghost routes, and long boxes/zones (both ends moved, so they shrink or grow)."""
+    def mp(p):
+        return (round(fx(p[0]), 4), p[1], round(fz(p[2]), 4))
+
+    def span(c, size, f, long=1.5):
+        if size <= long:
+            return f(c), size
+        a, b = f(c - size / 2), f(c + size / 2)
+        return (a + b) / 2, abs(b - a)
+
+    out = []
+    for p in pieces:
+        k = p[0]
+        if k in ("box", "lock"):
+            size, pos = p[2], p[3]
+            cx, sx = span(pos[0], size[0], fx)
+            cz, sz = span(pos[2], size[2], fz)
+            p = (k, p[1], (round(sx, 4), size[1], round(sz, 4)), (round(cx, 4), pos[1], round(cz, 4))) + p[4:]
+        elif k in ("hide", "water", "checkpoint", "food", "exit", "hint", "chicken_exit"):
+            pos, size = p[2], p[3]
+            cx, sx = span(pos[0], size[0], fx)
+            cz, sz = span(pos[2], size[2], fz)
+            p = (k, p[1], (round(cx, 4), pos[1], round(cz, 4)), (round(sx, 4), size[1], round(sz, 4))) + p[4:]
+        elif k == "glb":
+            p = (k, p[1], mp(p[2])) + p[3:]
+        elif k == "cat":
+            p = p[:4] + (mp(p[4]),) + p[5:7] + ([(mp(pt), dry) for pt, dry in p[7]],)
+        elif k == "ghost":
+            p = (k, p[1], mp(p[2]), [mp(pt) for pt in p[3]]) + p[4:]
+        elif k == "prop":
+            p = p[:3] + (mp(p[3]),) + p[4:]
+        elif k == "npc":
+            p = p[:3] + (mp(p[3]),) + p[4:]
+        elif k in ("light", "safe", "note", "thread", "trap"):
+            p = (k, p[1], mp(p[2])) + p[3:]
+        else:
+            raise ValueError(k)
+        out.append(p)
+    return out
+
+
+def named(pieces, *names):
+    return [p for p in pieces if p[1] not in names]
+
+
+ALLEY_DZ = 6.7                                    # the old alley gate (z -21.6) -> the new one (z -14.9)
+HOUSE_DZ = 12.3                                   # the Lý house front: z -49.6 -> -37.3
+YARD_K = (-46.0 + HOUSE_DZ + 25.3) / -14.0         # yard z -32..-46 squeezed into -25.3..-33.7, the eaves part moves rigidly
+
+
+def yard_z(z):
+    return -25.3 + (z + 32.0) * YARD_K if z >= -46.0 else z + HOUSE_DZ
+
+
+def market_z(z):
+    return -46.0 + (z + 74.0) * (16.0 / 22.0)
+
+
+MARKET_C = remap(named(MARKET, "market_wall_brick_w"), lambda x: x + 5.0, market_z) + [
+    # west wall: a broken brick at z -56.7 opens into the Lý back garden (closed until chapter 2)
+    wall("market_wall_brick_w_a", -2.85, -62, -2.85, -56.87, 1.8, "mossy_brick"),
+    wall("market_wall_brick_w_b", -2.85, -56.53, -2.85, -46, 1.8, "mossy_brick"),
+    wall("market_wall_brick_w_over_hole", -2.85, -56.87, -2.85, -56.53, 1.5, "mossy_brick", 0.3, 0.3),
+    ("lock", "garden_hole_boards_wood", (0.08, 0.3, 0.5), (-2.65, 0.15, -56.7), "weathered_planks", 2),
+]
+DINH_C = remap(named(DINH, "dinh_wall_brick_w", "dinh_wall_brick_e"), lambda x: x + 5.0, lambda z: z + 42.0) + [
+    wall("dinh_wall_brick_w", -5, -84, -5, -62, 2.2, "mossy_brick"),
+    wall("dinh_wall_brick_e", 27, -84, 27, -62, 2.2, "mossy_brick"),
+    wall("dinh_wall_brick_n", -5, -84, 27, -84, 2.2, "mossy_brick"),
+]
+LY_ALLEY_C = remap(LY_ALLEY, lambda x: x, lambda z: z + ALLEY_DZ)
+LY_YARD_C = remap(LY_YARD, lambda x: x, yard_z)
+LY_HOUSE_C = remap(LY_HOUSE, lambda x: x, lambda z: z + HOUSE_DZ)
+LY_GARDEN_C = remap(LY_GARDEN, lambda x: x, lambda z: z + HOUSE_DZ)
+
+AREAS = {"hamlet": HAMLET, "well_square": WELL_SQUARE, "bamboo_lane": BAMBOO_LANE, "market": MARKET_C, "dinh": DINH_C,
+         "ly_alley": LY_ALLEY_C, "ly_yard": LY_YARD_C, "ly_house": LY_HOUSE_C, "ly_garden": LY_GARDEN_C}
 ZONE_SCRIPTS = {"hide": "scripts/world/hide_zone.gd", "water": "scripts/world/water_volume.gd",
                 "checkpoint": "scripts/world/checkpoint.gd", "food": "scripts/world/food.gd", "exit": "scripts/world/level_exit.gd"}
 
@@ -501,8 +601,8 @@ def village_scene():
     rnd = random.Random(12)
     ring = []
     for x in range(-46, 49, 3):
-        ring += [(x, 20.0), (x, -136.0)]
-    for z in range(-136, 21, 3):
+        ring += [(x, 20.0), (x, -92.0)]
+    for z in range(-92, 21, 3):
         ring += [(-46.0, z), (48.0, z)]
     for i, (x, z) in enumerate(ring):
         for row in range(2):
@@ -510,7 +610,7 @@ def village_scene():
             s.pack(path)
             off = 3.0 * row
             px = x + rnd.uniform(-1, 1) + (off if x >= 48 else -off if x <= -46 else 0)
-            pz = z + rnd.uniform(-1, 1) + (off if z >= 20 else -off if z <= -136 else 0)
+            pz = z + rnd.uniform(-1, 1) + (off if z >= 20 else -off if z <= -92 else 0)
             sc = rnd.uniform(0.9, 1.3)
             s.node(f"Grove{i}_{row}", None, "Surroundings", {"position": fmt((px, 0.0, pz)), "rotation": fmt((0, rnd.uniform(0, 6.28), 0)),
                                                              "scale": fmt((sc, sc, sc))}, instance=path)

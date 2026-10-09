@@ -103,7 +103,7 @@ func _scan(id: String, area: Node3D, village: Node3D) -> void:
 	var gaps := []
 	var terrain := village.get_node_or_null("Terrain")
 	for sb in area.get_node("Static").get_children():
-		if not sb is StaticBody3D or "slat" in String(sb.name) or "tunnel" in String(sb.name):
+		if not sb is StaticBody3D or "slat" in String(sb.name) or "tunnel" in String(sb.name) or "over_hole" in String(sb.name):
 			continue                                     # meant to be open underneath (the fence hole, the root tunnel)
 		for cs in sb.get_children():
 			if cs is CollisionShape3D and cs.shape is BoxShape3D:

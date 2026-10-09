@@ -52,17 +52,17 @@
 [ext_resource type="Texture2D" path="res://assets/cc0/materials/mossy_brick_tri.tres" id="t1"]
 
 [sub_resource type="BoxShape3D" id="S39"]
-size = Vector3(0.3, 1.6, 14)
+size = Vector3(0.3, 1.7, 14)
 
 [sub_resource type="BoxMesh" id="M39"]
-size = Vector3(0.3, 1.6, 14)
+size = Vector3(0.3, 1.7, 14)
 material = ExtResource("t1")
 
 [sub_resource type="BoxShape3D" id="S40"]
-size = Vector3(0.3, 1.6, 14)
+size = Vector3(0.3, 1.7, 14)
 
 [sub_resource type="BoxMesh" id="M40"]
-size = Vector3(0.3, 1.6, 14)
+size = Vector3(0.3, 1.7, 14)
 material = ExtResource("t1")
 
 [sub_resource type="BoxShape3D" id="S51"]
@@ -109,197 +109,197 @@ area_id = "ly_house"
 [node name="Lights" type="Node3D" parent="."]
 
 [node name="Model1" parent="Static" instance=ExtResource("1_house_ly")]
-position = Vector3(-24, 0, -49.6)
+position = Vector3(-24, 0, -37.3)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model2" parent="Static" instance=ExtResource("2_door_main")]
-position = Vector3(-24, 0.25, -50.4)
+position = Vector3(-24, 0.25, -38.1)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model3" parent="Static" instance=ExtResource("3_door_right")]
-position = Vector3(-21.6, 0.25, -50.4)
+position = Vector3(-21.6, 0.25, -38.1)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model4" parent="Static" instance=ExtResource("4_door_left")]
-position = Vector3(-26.4, 0.25, -50.4)
+position = Vector3(-26.4, 0.25, -38.1)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model5" parent="Static" instance=ExtResource("5_altar_lacquer")]
-position = Vector3(-24, 0.25, -56.05)
+position = Vector3(-24, 0.25, -43.75)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model6" parent="Static" instance=ExtResource("6_tu_che")]
-position = Vector3(-22.4, 0.25, -56.36)
+position = Vector3(-22.4, 0.25, -44.06)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model7" parent="Static" instance=ExtResource("7_banh_chung_stack")]
-position = Vector3(-23, 1.05, -56.3)
+position = Vector3(-23, 1.05, -44)
 rotation = Vector3(0, 0.2618, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model8" parent="Static" instance=ExtResource("8_sap_gu")]
-position = Vector3(-21.8, 0.25, -55.45)
+position = Vector3(-21.8, 0.25, -43.15)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model9" parent="Static" instance=ExtResource("9_blanket_stack")]
-position = Vector3(-22.45, 0.77, -55.75)
+position = Vector3(-22.45, 0.77, -43.45)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model10" parent="Static" instance=ExtResource("10_rice_sack")]
-position = Vector3(-20.55, 0.25, -55.1)
+position = Vector3(-20.55, 0.25, -42.8)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model11" parent="Static" instance=ExtResource("11_incense_box")]
-position = Vector3(-24, 0.25, -55.55)
+position = Vector3(-24, 0.25, -43.25)
 rotation = Vector3(0, 0.1745, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model12" parent="Static" instance=ExtResource("12_pillar_beam")]
-position = Vector3(-25.6, 0.25, -56.05)
+position = Vector3(-25.6, 0.25, -43.75)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model13" parent="Static" instance=ExtResource("13_portrait_a")]
-position = Vector3(-24.45, 1.84, -56.6375)
+position = Vector3(-24.45, 1.84, -44.3375)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model14" parent="Static" instance=ExtResource("14_portrait_b")]
-position = Vector3(-23.55, 1.84, -56.6375)
+position = Vector3(-23.55, 1.84, -44.3375)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model15" parent="Static" instance=ExtResource("15_sign_phuc")]
-position = Vector3(-24, 2.3, -56.63)
+position = Vector3(-24, 2.3, -44.33)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model16" parent="Static" instance=ExtResource("16_couplet_left")]
-position = Vector3(-25.35, 0.7, -56.6375)
+position = Vector3(-25.35, 0.7, -44.3375)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model17" parent="Static" instance=ExtResource("17_couplet_right")]
-position = Vector3(-22.65, 0.7, -56.6375)
+position = Vector3(-22.65, 0.7, -44.3375)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model18" parent="Static" instance=ExtResource("18_low_table")]
-position = Vector3(-24, 0.25, -53.2)
+position = Vector3(-24, 0.25, -40.9)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model19" parent="Static" instance=ExtResource("19_chair")]
-position = Vector3(-25.25, 0.25, -53.2)
+position = Vector3(-25.25, 0.25, -40.9)
 rotation = Vector3(0, 1.5708, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model20" parent="Static" instance=ExtResource("19_chair")]
-position = Vector3(-22.75, 0.25, -53.2)
+position = Vector3(-22.75, 0.25, -40.9)
 rotation = Vector3(0, -1.5708, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model21" parent="Static" instance=ExtResource("20_plank_bed")]
-position = Vector3(-27.5, 0.25, -55)
+position = Vector3(-27.5, 0.25, -42.7)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model22" parent="Static" instance=ExtResource("21_wardrobe")]
-position = Vector3(-28.72, 0.25, -51.6)
+position = Vector3(-28.72, 0.25, -39.3)
 rotation = Vector3(0, 1.5708, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model23" parent="Static" instance=ExtResource("22_dresser")]
-position = Vector3(-28.72, 0.25, -53)
+position = Vector3(-28.72, 0.25, -40.7)
 rotation = Vector3(0, 1.5708, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model24" parent="Static" instance=ExtResource("23_wooden_chest")]
-position = Vector3(-28.35, 0.25, -56.32)
+position = Vector3(-28.35, 0.25, -44.02)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model25" parent="Static" instance=ExtResource("24_rice_bin")]
-position = Vector3(-19.6, 0.25, -56.2)
+position = Vector3(-19.6, 0.25, -43.9)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model26" parent="Static" instance=ExtResource("10_rice_sack")]
-position = Vector3(-19.6, 0.25, -55.2)
+position = Vector3(-19.6, 0.25, -42.9)
 rotation = Vector3(0, 0.6981, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model27" parent="Static" instance=ExtResource("10_rice_sack")]
-position = Vector3(-19.4, 0.25, -54.5)
+position = Vector3(-19.4, 0.25, -42.2)
 rotation = Vector3(0, 1.7453, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model28" parent="Static" instance=ExtResource("25_bamboo_shelf")]
-position = Vector3(-19.22, 0.25, -52.6)
+position = Vector3(-19.22, 0.25, -40.3)
 rotation = Vector3(0, -1.5708, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model29" parent="Static" instance=ExtResource("26_firewood_stack")]
-position = Vector3(-21.4, 0.25, -56.3)
+position = Vector3(-21.4, 0.25, -44)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model30" parent="Static" instance=ExtResource("27_lantern_hanging")]
-position = Vector3(-27.6, 2.665, -51.6)
+position = Vector3(-27.6, 2.665, -39.3)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model31" parent="Static" instance=ExtResource("27_lantern_hanging")]
-position = Vector3(-20.4, 2.665, -51.6)
+position = Vector3(-20.4, 2.665, -39.3)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model32" parent="Static" instance=ExtResource("28_kitchen_house")]
-position = Vector3(-13.5, 0, -53)
+position = Vector3(-13.5, 0, -40.7)
 rotation = Vector3(0, 1.5708, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model33" parent="Static" instance=ExtResource("29_clay_stove")]
-position = Vector3(-12.6, 0.04, -55.3)
+position = Vector3(-12.6, 0.04, -43)
 rotation = Vector3(0, 3.1416, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model34" parent="Static" instance=ExtResource("26_firewood_stack")]
-position = Vector3(-14.6, 0.04, -55.4)
+position = Vector3(-14.6, 0.04, -43.1)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model35" parent="Static" instance=ExtResource("25_bamboo_shelf")]
-position = Vector3(-11.9, 0.04, -51.8)
+position = Vector3(-11.9, 0.04, -39.5)
 rotation = Vector3(0, 4.7124, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model36" parent="Static" instance=ExtResource("30_floor_mat")]
-position = Vector3(-13.5, 0.045, -52.8)
+position = Vector3(-13.5, 0.045, -40.5)
 rotation = Vector3(0, 1.5708, 0)
 scale = Vector3(0.6, 0.6, 0.6)
 
 [node name="Model37" parent="Static" instance=ExtResource("31_bamboo_fence")]
-position = Vector3(-17.15, 0, -50.4)
+position = Vector3(-17.15, 0, -38.1)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.33, 0.33, 0.33)
 
 [node name="Model38" parent="Static" instance=ExtResource("31_bamboo_fence")]
-position = Vector3(-17.15, 0, -56.6)
+position = Vector3(-17.15, 0, -44.3)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.33, 0.33, 0.33)
 
 [node name="compound_wall_brick_w_house" type="StaticBody3D" parent="Static"]
-position = Vector3(-40, 0.8, -57)
+position = Vector3(-40, 0.75, -44.7)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/compound_wall_brick_w_house"]
 shape = SubResource("S39")
@@ -308,7 +308,7 @@ shape = SubResource("S39")
 mesh = SubResource("M39")
 
 [node name="compound_wall_brick_e_house" type="StaticBody3D" parent="Static"]
-position = Vector3(-3, 0.8, -57)
+position = Vector3(-3, 0.75, -44.7)
 
 [node name="Shape" type="CollisionShape3D" parent="Static/compound_wall_brick_e_house"]
 shape = SubResource("S40")
@@ -318,7 +318,7 @@ mesh = SubResource("M40")
 
 [node name="Chicken" type="RigidBody3D" parent="Props"]
 script = ExtResource("s2")
-position = Vector3(-23.66, 1.371, -56)
+position = Vector3(-23.66, 1.371, -43.7)
 rotation = Vector3(0, 0, 0)
 prop_mass = 1.0
 kind = "soft"
@@ -328,7 +328,7 @@ draggable = true
 
 [node name="Plate" type="RigidBody3D" parent="Props"]
 script = ExtResource("s2")
-position = Vector3(-23.66, 1.35, -56)
+position = Vector3(-23.66, 1.35, -43.7)
 rotation = Vector3(0, 0, 0)
 prop_mass = 0.5
 kind = "clack"
@@ -337,7 +337,7 @@ kind = "clack"
 
 [node name="IncenseBowl" type="RigidBody3D" parent="Props"]
 script = ExtResource("s2")
-position = Vector3(-24, 1.35, -56.2)
+position = Vector3(-24, 1.35, -43.9)
 rotation = Vector3(0, 0, 0)
 prop_mass = 0.9
 kind = "clack"
@@ -346,7 +346,7 @@ kind = "clack"
 
 [node name="Tablet" type="RigidBody3D" parent="Props"]
 script = ExtResource("s2")
-position = Vector3(-24, 1.35, -56.3)
+position = Vector3(-24, 1.35, -44)
 rotation = Vector3(0, 0, 0)
 prop_mass = 0.25
 kind = "wood"
@@ -355,7 +355,7 @@ kind = "wood"
 
 [node name="CandleL" type="RigidBody3D" parent="Props"]
 script = ExtResource("s2")
-position = Vector3(-24.68, 1.35, -56.17)
+position = Vector3(-24.68, 1.35, -43.87)
 rotation = Vector3(0, 0, 0)
 prop_mass = 0.4
 kind = "clack"
@@ -364,7 +364,7 @@ kind = "clack"
 
 [node name="CandleR" type="RigidBody3D" parent="Props"]
 script = ExtResource("s2")
-position = Vector3(-23.32, 1.35, -56.17)
+position = Vector3(-23.32, 1.35, -43.87)
 rotation = Vector3(0, 0, 0)
 prop_mass = 0.4
 kind = "clack"
@@ -373,7 +373,7 @@ kind = "clack"
 
 [node name="FruitTray" type="RigidBody3D" parent="Props"]
 script = ExtResource("s2")
-position = Vector3(-24.38, 1.35, -56)
+position = Vector3(-24.38, 1.35, -43.7)
 rotation = Vector3(0, 0, 0)
 prop_mass = 0.4
 kind = "clack"
@@ -382,7 +382,7 @@ kind = "clack"
 
 [node name="Cushion" type="RigidBody3D" parent="Props"]
 script = ExtResource("s2")
-position = Vector3(-21.4, 0.77, -55.3)
+position = Vector3(-21.4, 0.77, -43)
 rotation = Vector3(0, 0, 0)
 prop_mass = 0.4
 kind = "soft"
@@ -392,7 +392,7 @@ draggable = true
 
 [node name="TeaCup" type="RigidBody3D" parent="Props"]
 script = ExtResource("s2")
-position = Vector3(-23.7, 0.7, -53.1)
+position = Vector3(-23.7, 0.7, -40.8)
 rotation = Vector3(0, 0, 0)
 prop_mass = 0.08
 kind = "clack"
@@ -401,7 +401,7 @@ kind = "clack"
 
 [node name="KitchenPot" type="RigidBody3D" parent="Props"]
 script = ExtResource("s2")
-position = Vector3(-12.6, 0.45, -55.3)
+position = Vector3(-12.6, 0.45, -43)
 rotation = Vector3(0, 0, 0)
 prop_mass = 0.9
 kind = "clack"
@@ -410,7 +410,7 @@ kind = "clack"
 
 [node name="crumbs_kitchen" type="Area3D" parent="Zones"]
 script = ExtResource("s3")
-position = Vector3(-13, 0.06, -53.6)
+position = Vector3(-13, 0.06, -41.3)
 id = "kitchen_1"
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/crumbs_kitchen"]
@@ -429,14 +429,14 @@ position = Vector3(-0.01, 0, 0.01)
 mesh = SubResource("Rice51")
 
 [node name="KitchenSleeper" parent="Cats" instance=ExtResource("41_cat")]
-position = Vector3(-13.4, 0.04, -55)
+position = Vector3(-13.4, 0.04, -42.7)
 rotation = Vector3(0, 0.5236, 0)
 start = 2
 fur = Color(0.45, 0.47, 0.52, 1)
 min_level = 0
 
 [node name="HallSleeper" parent="Cats" instance=ExtResource("41_cat")]
-position = Vector3(-25.4, 0.25, -53.2)
+position = Vector3(-25.4, 0.25, -40.9)
 rotation = Vector3(0, 2.0944, 0)
 start = 2
 fur = Color(1.0, 0.55, 0.22, 1)
@@ -444,30 +444,30 @@ min_level = 1
 
 [node name="Note_kitchen" type="StaticBody3D" parent="Props"]
 script = ExtResource("s4")
-position = Vector3(-14.4, 0.05, -51)
+position = Vector3(-14.4, 0.05, -38.7)
 rotation = Vector3(0, 0.3, 0)
 id = "kitchen"
 
 [node name="Note_bedroom" type="StaticBody3D" parent="Props"]
 script = ExtResource("s4")
-position = Vector3(-27.5, 0.61, -55)
+position = Vector3(-27.5, 0.61, -42.7)
 rotation = Vector3(0, 0.2, 0)
 id = "bedroom"
 
 [node name="Note_altar" type="StaticBody3D" parent="Props"]
 script = ExtResource("s4")
-position = Vector3(-23.55, 1.4, -56.58)
+position = Vector3(-23.55, 1.4, -44.28)
 rotation = Vector3(0, 0, 0)
 id = "altar"
 
 [node name="Thread_ch2_house" type="Area3D" parent="Zones"]
 script = ExtResource("s5")
-position = Vector3(-19.4, 0.25, -56.4)
+position = Vector3(-19.4, 0.25, -44.1)
 id = "ch2_house"
 
 [node name="cp_ly_house" type="Area3D" parent="Zones"]
 script = ExtResource("s6")
-position = Vector3(-24, 0.3, -51.6)
+position = Vector3(-24, 0.3, -39.3)
 id = "ly_house"
 kind = "area"
 
@@ -476,7 +476,7 @@ shape = SubResource("S58")
 
 [node name="cp_ly_kitchen" type="Area3D" parent="Zones"]
 script = ExtResource("s6")
-position = Vector3(-13.5, 0.15, -52)
+position = Vector3(-13.5, 0.15, -39.7)
 id = "ly_kitchen"
 kind = "extra"
 
@@ -485,7 +485,7 @@ shape = SubResource("S59")
 
 [node name="cp_ly_altar" type="Area3D" parent="Zones"]
 script = ExtResource("s6")
-position = Vector3(-24.4, 1.4, -56)
+position = Vector3(-24.4, 1.4, -43.7)
 id = "ly_altar"
 kind = "extra"
 
@@ -494,7 +494,7 @@ shape = SubResource("S60")
 
 [node name="Hint_HINT_LACQUER" type="Area3D" parent="Zones"]
 script = ExtResource("s7")
-position = Vector3(-24, 0.25, -55)
+position = Vector3(-24, 0.25, -42.7)
 key = "HINT_LACQUER"
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/Hint_HINT_LACQUER"]
@@ -502,7 +502,7 @@ shape = SubResource("S61")
 
 [node name="Hint_HINT_SLIDE" type="Area3D" parent="Zones"]
 script = ExtResource("s7")
-position = Vector3(-24, 1.37, -56.05)
+position = Vector3(-24, 1.37, -43.75)
 key = "HINT_SLIDE"
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/Hint_HINT_SLIDE"]
@@ -510,35 +510,35 @@ shape = SubResource("S62")
 
 [node name="Hint_HINT_DRAG" type="Area3D" parent="Zones"]
 script = ExtResource("s7")
-position = Vector3(-23.66, 1.37, -55.8)
+position = Vector3(-23.66, 1.37, -43.5)
 key = "HINT_DRAG"
 
 [node name="Shape" type="CollisionShape3D" parent="Zones/Hint_HINT_DRAG"]
 shape = SubResource("S63")
 
 [node name="candle_l" type="OmniLight3D" parent="Lights"]
-position = Vector3(-24.68, 1.77, -56.17)
+position = Vector3(-24.68, 1.77, -43.87)
 light_color = Color(1.0, 0.6, 0.25, 1)
 light_energy = 1.4
 omni_range = 3.8
 shadow_enabled = true
 
 [node name="candle_r" type="OmniLight3D" parent="Lights"]
-position = Vector3(-23.32, 1.77, -56.17)
+position = Vector3(-23.32, 1.77, -43.87)
 light_color = Color(1.0, 0.6, 0.25, 1)
 light_energy = 1.4
 omni_range = 3.8
 shadow_enabled = true
 
 [node name="hall_lantern" type="OmniLight3D" parent="Lights"]
-position = Vector3(-24, 2.2, -51.6)
+position = Vector3(-24, 2.2, -39.3)
 light_color = Color(1.0, 0.42, 0.16, 1)
 light_energy = 0.9
 omni_range = 3.6
 shadow_enabled = true
 
 [node name="stove_glow" type="OmniLight3D" parent="Lights"]
-position = Vector3(-12.6, 0.25, -54.9)
+position = Vector3(-12.6, 0.25, -42.6)
 light_color = Color(1.0, 0.35, 0.08, 1)
 light_energy = 0.8
 omni_range = 2.0

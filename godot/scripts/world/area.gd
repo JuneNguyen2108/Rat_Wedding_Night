@@ -25,10 +25,11 @@ func _enter_tree() -> void:
 		if g == null:
 			continue
 		for n in g.get_children():
+			if group == "Cats" and (n.name.ends_with("Path") or n.name.ends_with("Route")):
+				for m in n.get_children():           # patrol points; the container itself stays at the origin (lifting
+					_snap(m, terrain)                # it raised every point: cats never "arrived" and stood still)
+				continue
 			_snap(n, terrain)
-			if group == "Cats" and n.name.ends_with("Path"):
-				for m in n.get_children():
-					_snap(m, terrain)
 
 func _snap(n: Node, terrain: Node) -> void:
 	if not n is Node3D:

@@ -10,13 +10,15 @@ var diff
 var night
 
 ## The route: [x, z, crouch]. Around the banyan's roots, through the root tunnel, under the fallen door and the
-## village gate, up the bamboo lane (around the trap), between the market stalls, to the incense at the đình.
+## village gate, up the bamboo lane (between its cover, around the trap), between the market stalls, to the incense
+## at the đình. Compact layout (2026-10-09).
 const ROUTE := [
 	[-4.6, 6.6, false], [-5.6, 2.0, false], [-4.6, -3.6, false], [0.0, -5.2, false], [0.0, -7.2, false],
-	[0.0, -12.0, false], [0.0, -20.6, false], [0.0, -23.4, true], [1.0, -30.6, false], [1.0, -33.6, true],
-	[0.9, -40.0, false], [0.4, -44.0, false], [0.4, -48.0, false], [1.0, -55.0, false], [1.0, -73.0, false],
-	[3.0, -77.0, false], [3.0, -84.0, false], [6.0, -86.0, false], [6.0, -95.0, false], [6.0, -97.5, false],
-	[6.0, -106.4, false],
+	[-0.8, -11.0, false], [0.0, -15.1, false], [0.0, -17.9, true], [1.0, -22.6, false], [1.0, -25.6, true],
+	[1.3, -29.0, false], [1.1, -31.0, false], [1.2, -33.8, false], [0.45, -35.6, false], [0.45, -38.0, false],
+	[1.3, -39.0, false], [1.2, -41.0, false], [1.0, -42.6, false], [1.4, -44.0, false], [1.4, -46.5, false],
+	[8.0, -48.2, false], [8.0, -53.3, false], [11.0, -54.7, false], [11.0, -61.3, false], [11.0, -63.1, false],
+	[11.0, -64.4, false],
 ]
 
 func check(name: String, ok: bool, detail: String = "") -> void:
@@ -49,10 +51,10 @@ func _initialize() -> void:
 	night = root.get_node("Night")
 
 	print("[what each difficulty puts in the village]")
-	var expect := {0: 1, 1: 2, 2: 3, 3: 4}
+	var expect := {0: 2, 1: 3, 2: 4, 3: 5}                       # 2 lane cats always (playtest 2026-10-09)
 	for level in [0, 1, 2, 3]:
 		var v := await load_village(level)
-		v.ensure_at(Vector3(1.0, 0.0, -60.0))                     # the lane: lane + square + market loaded
+		v.ensure_at(Vector3(1.0, 0.0, -35.0))                     # the lane: lane + square + market loaded
 		await frames(20)
 		var cats := get_nodes_in_group("cats").size()
 		var ghosts := get_nodes_in_group("ghosts").size()

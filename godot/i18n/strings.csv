@@ -208,7 +208,7 @@ OBJ2_ALLEY,Go west from the well square into the Lý alley.,"Từ sân giếng �
 OBJ2_YARD,"Get into the yard through the drain, then into the house: the kitchen or the veranda.","Chui qua lỗ cống vào sân, rồi vào nhà: qua bếp hoặc hiên."
 OBJ2_HOUSE,Get up onto the altar. Lacquer is too slippery: find rough things to climb.,Lên bàn thờ. Sơn mài quá trơn: tìm thứ gì nhám mà leo.
 OBJ2_PUSH,"The chicken is too heavy to carry. Push it off: something soft below, or a thunder clap, hides the thud.","Gà quá nặng, không tha được. Đẩy nó xuống: có gì mềm bên dưới, hoặc chờ sấm, thì không ai nghe tiếng rơi."
-OBJ2_ESCAPE,Drag the chicken out. The storeroom drain leads to the back garden and the fence hole.,Kéo con gà ra ngoài. Lỗ cống nhà kho dẫn ra vườn sau và lỗ hàng rào.
+OBJ2_ESCAPE,Drag the chicken out. The storeroom drain leads to the back garden; a broken brick in its east wall opens into the market.,Kéo con gà ra ngoài. Lỗ cống nhà kho dẫn ra vườn sau; chỗ vỡ gạch ở tường phía đông thông ra chợ.
 HUD_STORM,A storm breaks over the village.,Giông nổi lên trên làng.
 HINT_DRAIN,"Drains and holes at the foot of walls: rats fit, cats don't.","Lỗ cống, lỗ chân tường: chuột chui lọt, mèo thì không."
 HINT_RAIN,"Cats hate rain. They wait under the eaves, where it stays dry.","Mèo ghét mưa. Chúng nấp dưới mái hiên, chỗ khô ráo."

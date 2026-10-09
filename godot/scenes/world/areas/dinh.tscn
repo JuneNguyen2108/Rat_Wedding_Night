@@ -9,18 +9,25 @@
 [ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s4"]
 [ext_resource type="Texture2D" path="res://assets/cc0/materials/mossy_brick_tri.tres" id="t1"]
 
-[sub_resource type="BoxShape3D" id="S5"]
-size = Vector3(0.3, 2.2, 32)
+[sub_resource type="BoxShape3D" id="S10"]
+size = Vector3(0.3, 2.3, 22)
 
-[sub_resource type="BoxMesh" id="M5"]
-size = Vector3(0.3, 2.2, 32)
+[sub_resource type="BoxMesh" id="M10"]
+size = Vector3(0.3, 2.3, 22)
 material = ExtResource("t1")
 
-[sub_resource type="BoxShape3D" id="S6"]
-size = Vector3(0.3, 2.2, 32)
+[sub_resource type="BoxShape3D" id="S11"]
+size = Vector3(0.3, 2.3, 22)
 
-[sub_resource type="BoxMesh" id="M6"]
-size = Vector3(0.3, 2.2, 32)
+[sub_resource type="BoxMesh" id="M11"]
+size = Vector3(0.3, 2.3, 22)
+material = ExtResource("t1")
+
+[sub_resource type="BoxShape3D" id="S12"]
+size = Vector3(32, 2.3, 0.3)
+
+[sub_resource type="BoxMesh" id="M12"]
+size = Vector3(32, 2.3, 0.3)
 material = ExtResource("t1")
 
 [node name="dinh" type="Node3D"]
@@ -42,64 +49,46 @@ area_id = "dinh"
 [node name="Lights" type="Node3D" parent="."]
 
 [node name="Model1" parent="Static" instance=ExtResource("1_dinh")]
-position = Vector3(6, 0, -119)
+position = Vector3(11, 0, -77)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model2" parent="Static" instance=ExtResource("2_incense_burner")]
-position = Vector3(6, 0, -108)
+position = Vector3(11, 0, -66)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model3" parent="Static" instance=ExtResource("3_stone_dragon")]
-position = Vector3(1, 0, -111)
+position = Vector3(6, 0, -69)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
 [node name="Model4" parent="Static" instance=ExtResource("3_stone_dragon")]
-position = Vector3(11, 0, -111)
+position = Vector3(16, 0, -69)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(1, 1, 1)
 
-[node name="dinh_wall_brick_w" type="StaticBody3D" parent="Static"]
-position = Vector3(-10, 1.1, -112)
-
-[node name="Shape" type="CollisionShape3D" parent="Static/dinh_wall_brick_w"]
-shape = SubResource("S5")
-
-[node name="Mesh" type="MeshInstance3D" parent="Static/dinh_wall_brick_w"]
-mesh = SubResource("M5")
-
-[node name="dinh_wall_brick_e" type="StaticBody3D" parent="Static"]
-position = Vector3(22, 1.1, -112)
-
-[node name="Shape" type="CollisionShape3D" parent="Static/dinh_wall_brick_e"]
-shape = SubResource("S6")
-
-[node name="Mesh" type="MeshInstance3D" parent="Static/dinh_wall_brick_e"]
-mesh = SubResource("M6")
-
 [node name="incense" type="Node3D" parent="Zones"]
 script = ExtResource("s2")
-position = Vector3(6, 0.9, -108)
+position = Vector3(11, 0.9, -66)
 radius = 3.2
 
 [node name="incense_glow" type="OmniLight3D" parent="Lights"]
-position = Vector3(6, 1.7, -108)
+position = Vector3(11, 1.7, -66)
 light_color = Color(1.0, 0.5, 0.2, 1)
 light_energy = 1.6
 omni_range = 5.0
 shadow_enabled = true
 
 [node name="dinh_lamp_a" type="OmniLight3D" parent="Lights"]
-position = Vector3(2, 2.4, -115)
+position = Vector3(7, 2.4, -73)
 light_color = Color(1.0, 0.55, 0.22, 1)
 light_energy = 1.4
 omni_range = 5.0
 shadow_enabled = true
 
 [node name="dinh_lamp_b" type="OmniLight3D" parent="Lights"]
-position = Vector3(10, 2.4, -115)
+position = Vector3(15, 2.4, -73)
 light_color = Color(1.0, 0.55, 0.22, 1)
 light_energy = 1.4
 omni_range = 5.0
@@ -107,11 +96,38 @@ shadow_enabled = true
 
 [node name="ThayCung" type="Node3D" parent="NPCs"]
 script = ExtResource("s3")
-position = Vector3(6, 0, -109.3)
+position = Vector3(11, 0, -67.3)
 rotation = Vector3(0, 3.1416, 0)
 npc = "thay_cung"
 lines = PackedStringArray("SAY_THAY_1", "SAY_THAY_2", "SAY_THAY_3")
 size = 1.15
+
+[node name="dinh_wall_brick_w" type="StaticBody3D" parent="Static"]
+position = Vector3(-5, 1.05, -73)
+
+[node name="Shape" type="CollisionShape3D" parent="Static/dinh_wall_brick_w"]
+shape = SubResource("S10")
+
+[node name="Mesh" type="MeshInstance3D" parent="Static/dinh_wall_brick_w"]
+mesh = SubResource("M10")
+
+[node name="dinh_wall_brick_e" type="StaticBody3D" parent="Static"]
+position = Vector3(27, 1.05, -73)
+
+[node name="Shape" type="CollisionShape3D" parent="Static/dinh_wall_brick_e"]
+shape = SubResource("S11")
+
+[node name="Mesh" type="MeshInstance3D" parent="Static/dinh_wall_brick_e"]
+mesh = SubResource("M11")
+
+[node name="dinh_wall_brick_n" type="StaticBody3D" parent="Static"]
+position = Vector3(11, 1.05, -84)
+
+[node name="Shape" type="CollisionShape3D" parent="Static/dinh_wall_brick_n"]
+shape = SubResource("S12")
+
+[node name="Mesh" type="MeshInstance3D" parent="Static/dinh_wall_brick_n"]
+mesh = SubResource("M12")
 
 [node name="Nav" type="NavigationRegion3D" parent="."]
 script = ExtResource("s4")

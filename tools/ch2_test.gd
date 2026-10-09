@@ -28,7 +28,7 @@ func goto(p: Vector3, wait := 2.0) -> void:
 
 ## House-local (x across, y into the house, h above the floor) -> village, as in tools/make_village.py
 func hl(x: float, y: float, h := 0.0) -> Vector3:
-	return Vector3(-24.0 + x, 0.25 + h, -49.6 - y)
+	return Vector3(-24.0 + x, 0.25 + h, -37.3 - y)
 
 ## Height of the first static (non-prop) thing below `from`, and what it is made of.
 func probe(from: Vector3) -> Array:
@@ -90,9 +90,9 @@ func _initialize() -> void:
 	check("the alley gate lock is gone", sq.get_node_or_null("Static/gate_ly") == null or not sq.get_node("Static/gate_ly").is_inside_tree())
 
 	print("[into the compound]")
-	await goto(Vector3(-18.0, 0.05, -25.0))
+	await goto(Vector3(-18.0, 0.05, -18.0))
 	check("in the alley", main.level.current == "ly_alley", main.level.current)
-	await goto(Vector3(-20.0, 0.05, -38.0))
+	await goto(Vector3(-20.0, 0.05, -30.0))
 	check("in the yard: objective = into the house", story.stage == "yard", story.stage)
 	check("the house is streamed in next to the yard", main.level.loaded.has("ly_house"))
 	var yard = main.level.loaded["ly_yard"]
@@ -138,8 +138,8 @@ func _initialize() -> void:
 	check("the chicken fits the storeroom drain (0.32 x 0.24)", minf(box.size.x, box.size.z) < 0.30 and box.size.y < 0.22, str(box.size))
 	var drain := side(hl(3.5, 6.8, 0.1), Vector3.FORWARD)
 	check("the storeroom drain is open at the floor", drain == "", drain)
-	var gap := side(Vector3(-7.0, 0.1, -73.6), Vector3.FORWARD)
-	check("the garden fence has a broken slat, open at the bottom", gap == "", gap)
+	var gap := side(Vector3(-3.7, 0.1, -56.7), Vector3.RIGHT)
+	check("the garden wall has a broken brick into the market, open at the bottom", gap == "", gap + " " + last_hit)
 	await goto(hl(-0.3, 6.3, 1.12), 1.0)
 	check("standing on the altar: objective = push it off", story.stage == "altar", story.stage)
 	chicken.global_position = hl(2.6, 5.7, 0.62)
@@ -150,9 +150,9 @@ func _initialize() -> void:
 	check("the storm is saved", save.data.get("ch2_storm", false))
 
 	print("[escape]")
-	await goto(Vector3(-10.0, 0.05, -70.0))
+	await goto(Vector3(-10.0, 0.05, -57.0))
 	check("in the back garden", main.level.current == "ly_garden", main.level.current)
-	chicken.global_position = Vector3(-7.0, 0.15, -74.2)
+	chicken.global_position = Vector3(-2.8, 0.15, -56.7)
 	chicken.sleeping = false
 	await secs(1.0)
 	check("the chicken through the fence hole ends the night: outro", top() == "cutscene", top())

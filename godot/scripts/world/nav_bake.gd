@@ -27,6 +27,10 @@ func _ready() -> void:
 	var src := NavigationMeshSourceGeometryData3D.new()
 	NavigationServer3D.parse_source_geometry_data(nm, src, get_parent())
 	_add_terrain(src)
+	# cats walk at ground level only: without this the tops of hedges, walls and roofs got navmesh too and a patrol
+	# snapped up there (playtest 2026-10-09: "no cat in the bamboo lane": it was walking on top of the hedge)
+	var b := src.get_bounds()
+	nm.filter_baking_aabb = AABB(Vector3(b.position.x, -1.0, b.position.z), Vector3(b.size.x, 1.8, b.size.z))
 	NavigationServer3D.bake_from_source_geometry_data(nm, src)
 	navigation_mesh = nm
 	print("navmesh: %d polygons" % nm.get_polygon_count())

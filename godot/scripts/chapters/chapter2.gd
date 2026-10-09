@@ -12,8 +12,8 @@ const STEPS := {
 }
 const ORDER := ["alley", "yard", "house", "altar", "escape"]
 const AREA_STAGE := {"ly_alley": "alley", "ly_yard": "yard", "ly_house": "house"}
-## the altar top in village coordinates (house_ly at (-24, -49.6), altar 6.45 m in, top 1.10 m above the 0.25 m floor)
-const ALTAR := Vector3(-24.0, 1.35, -56.05)
+## the altar top in village coordinates (house_ly at (-24, -37.3), altar 6.45 m in, top 1.10 m above the 0.25 m floor)
+const ALTAR := Vector3(-24.0, 1.35, -43.75)
 const ALTAR_HALF := Vector2(0.8, 0.4)
 
 var stage := ""

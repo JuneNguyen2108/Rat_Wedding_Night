@@ -88,33 +88,33 @@ func _pack_textures() -> Terrain3DAssets:
 
 ## Height (metres) and texture painting for a ground point, from the village layout (tools/make_village.py).
 func _height(x: float, z: float) -> float:
-	if _in(x, z, -30, -73, -26, -66):                                    # the Lý garden pond: a hollow 0.3 m deep
-		var e := minf(minf(x + 30, -26 - x), minf(z + 73, -66 - z))
+	if _in(x, z, -30, -60.7, -26, -53.7):                                # the Lý garden pond: a hollow 0.3 m deep
+		var e := minf(minf(x + 30, -26 - x), minf(z + 60.7, -53.7 - z))
 		return -0.3 * smoothstep(0.0, 0.8, e)
-	if _in(x, z, -12, -32, 12, -6) or _in(x, z, -10, -128, 22, -96) or _in(x, z, -40, -64, -3, -32) or _in(x, z, -24, -32, -12, -14):
+	if _in(x, z, -12, -24, 12, -6) or _in(x, z, -5, -84, 27, -62) or _in(x, z, -40, -51.7, -3, -25.3) or _in(x, z, -24, -25.3, -12, -6):
 		return 0.0                                                       # flat: square, đình, the Lý compound and alley
 	var h := noise.get_noise_2d(x, z) * 0.025 + noise2.get_noise_2d(x, z) * 0.008
-	if _in(x, z, -0.5, -74, 2.6, -32):
+	if _in(x, z, -0.5, -46, 2.6, -24):
 		h *= 0.4                                                         # the lane's beaten path
 	var r := Vector2(x, z - 2.0).length()                                # mound round the banyan
 	h += 0.15 * (1.0 - smoothstep(1.5, 6.0, r))
-	if _in(x, z, 3.6, -70.5, 5.4, -39.5):                                 # the ditch along the lane
+	if _in(x, z, 3.6, -45.5, 5.4, -24.5):                                 # the ditch along the lane
 		var across := 1.0 - absf(x - 4.5) / 0.9
-		var along := smoothstep(-70.5, -69.5, z) * (1.0 - smoothstep(-40.5, -39.5, z))
+		var along := smoothstep(-45.5, -44.5, z) * (1.0 - smoothstep(-25.5, -24.5, z))
 		h -= 0.22 * smoothstep(0.0, 0.6, across) * along
 	return h
 
 func _texture(x: float, z: float) -> Array:                              # [base, overlay, blend 0..1]
 	var n := paint.get_noise_2d(x, z) * 0.5 + 0.5
-	if _in(x, z, -12, -32, 12, -6) or _in(x, z, -10, -128, 22, -96):
+	if _in(x, z, -12, -24, 12, -6) or _in(x, z, -5, -84, 27, -62):
 		return [BRICK, MUD, clampf((n - 0.72) * 4.0, 0.0, 0.6)]          # brick paving with mud in the cracks
-	if _in(x, z, -3, -74, 7, -32):
+	if _in(x, z, -3, -46, 7, -24):
 		return [LEAVES, GRASS, clampf((n - 0.55) * 3.0, 0.0, 1.0)]
-	if _in(x, z, -40, -64, -3, -32) or _in(x, z, -24, -32, -12, -14):
+	if _in(x, z, -40, -51.7, -3, -25.3) or _in(x, z, -24, -25.3, -12, -6):
 		return [MUD, LEAVES, clampf((n - 0.6) * 3.0, 0.0, 0.8)]        # the Lý yard and alley: beaten mud
-	if _in(x, z, -40, -74, -3, -64):
+	if _in(x, z, -40, -61.7, -3, -51.7):
 		return [GRASS, MUD, clampf((n - 0.55) * 3.0, 0.0, 1.0)]        # the back garden
-	if _in(x, z, -12, -6, 12, 12) or _in(x, z, -8, -96, 18, -74):
+	if _in(x, z, -12, -6, 12, 12) or _in(x, z, -3, -62, 23, -46):
 		return [MUD, GRASS, clampf((n - 0.6) * 3.0, 0.0, 1.0)]
 	return [GRASS, MUD, clampf((n - 0.5) * 2.5, 0.0, 1.0)]
 

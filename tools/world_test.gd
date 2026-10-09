@@ -44,24 +44,24 @@ func _initialize() -> void:
 	print("[1] streaming")
 	check("start: the hamlet and its neighbour are loaded", loaded() == ["hamlet", "well_square"], str(loaded()))
 	check("the hamlet is discovered", "hamlet" in save.data.discovered)
-	await goto(Vector3(1.0, 0.05, -50.0), 2.0)
+	await goto(Vector3(1.0, 0.05, -35.0), 2.0)
 	check("in the bamboo lane: lane + square + market loaded, hamlet unloaded",
 		loaded() == ["bamboo_lane", "market", "well_square"], str(loaded()))
 	check("the locked rice field (chapter 3) is not loaded", not "rice_field" in loaded())
-	await goto(Vector3(6.0, 0.05, -104.0), 2.0)
+	await goto(Vector3(11.0, 0.05, -70.0), 2.0)
 	check("at the đình: đình + market", loaded() == ["dinh", "market"], str(loaded()))
 	check("discovered so far: hamlet, lane, đình", save.data.discovered.size() >= 3, str(save.data.discovered))
 
 	print("[2] area state")
-	await goto(Vector3(0.0, 0.05, -16.0), 2.0)
+	await goto(Vector3(0.0, 0.05, -12.0), 2.0)
 	var cup = village.loaded["well_square"].get_node("Props/cup")
-	cup.global_position = Vector3(3.0, 0.3, -12.0)
+	cup.global_position = Vector3(3.0, 0.3, -9.0)
 	cup.sleeping = false
 	await secs(1.0)
 	var moved: Vector3 = cup.global_position
-	await goto(Vector3(6.0, 0.05, -104.0), 2.0)
+	await goto(Vector3(11.0, 0.05, -70.0), 2.0)
 	check("leaving unloads the square", not "well_square" in loaded())
-	await goto(Vector3(0.0, 0.05, -16.0), 2.0)
+	await goto(Vector3(0.0, 0.05, -12.0), 2.0)
 	var cup2 = village.loaded["well_square"].get_node("Props/cup")
 	check("coming back: the cup is where you left it", cup2.global_position.distance_to(moved) < 0.05,
 		"%s vs %s" % [str(cup2.global_position), str(moved)])
@@ -73,7 +73,7 @@ func _initialize() -> void:
 	await secs(1.0)
 	p.test_walk = Vector2.ZERO
 	var ate: bool = p.health > 70.0
-	await goto(Vector3(6.0, 0.05, -104.0), 2.0)
+	await goto(Vector3(11.0, 0.05, -70.0), 2.0)
 	await goto(Vector3(-3.0, 0.05, 6.0), 2.0)
 	check("rice crumbs eaten stay eaten", ate and village.loaded["hamlet"].get_node_or_null("Zones/crumbs_hamlet") == null,
 		"ate %s" % ate)
@@ -92,23 +92,23 @@ func _initialize() -> void:
 	await secs(2.5)
 	check("the mouse runs through the root tunnel into the square", p.global_position.z < -6.4 and village.current == "well_square",
 		"z %.2f, in %s" % [p.global_position.z, village.current])
-	await goto(Vector3(1.0, 0.05, -31.2), 0.5)
+	await goto(Vector3(1.0, 0.05, -23.2), 0.5)
 	p.test_walk = Vector2(0, 1)
 	await secs(1.5)
-	check("standing, the village gate stops you", p.global_position.z > -31.95, "z %.2f" % p.global_position.z)
+	check("standing, the village gate stops you", p.global_position.z > -23.95, "z %.2f" % p.global_position.z)
 	p.test_held = {"crouch": true}
 	await secs(2.0)
-	check("crouched, you crawl under it into the lane", p.global_position.z < -32.3, "z %.2f" % p.global_position.z)
+	check("crouched, you crawl under it into the lane", p.global_position.z < -24.3, "z %.2f" % p.global_position.z)
 	save.data.chapter = 2
 	village.unload("well_square")
-	await goto(Vector3(0.0, 0.05, -16.0), 2.0)
+	await goto(Vector3(0.0, 0.05, -12.0), 2.0)
 	check("chapter 2: the Lý alley gate is open", village.loaded["well_square"].get_node_or_null("Static/gate_ly_wood") == null)
 
 	print("[4] safety")
 	save.data.chapter = 1
 	village.unload("market")
 	village.unload("dinh")
-	p.global_position = Vector3(6.0, 0.05, -104.0)      # an area that is not loaded yet
+	p.global_position = Vector3(11.0, 0.05, -70.0)      # an area that is not loaded yet
 	await secs(2.0)
 	check("teleporting into an unloaded area: held, not fallen", not p.dead and p.global_position.y > -0.1, "y %.2f" % p.global_position.y)
 	print("")
