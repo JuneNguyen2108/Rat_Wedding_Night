@@ -90,7 +90,7 @@ def cc0_mat(tid):
     name = f"cc0_{tid}"
     if name in bpy.data.materials:
         return bpy.data.materials[name]
-    diff = next(f for f in os.listdir(f"{CC0_TEX}/{tid}") if "_diff" in f)
+    diff = next(f for f in os.listdir(f"{CC0_TEX}/{tid}") if "_diff" in f or "_col_01" in f)   # fabrics: colour variants
     img = bpy.data.images.load(f"{CC0_TEX}/{tid}/{diff}", check_existing=True)
     small = img.copy()
     small.scale(8, 8)

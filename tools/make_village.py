@@ -63,13 +63,19 @@ def ruins(side, z_list, widths):
     return out
 
 
+RAT_HOMES = [   # model, x, z, yaw (door = model front, +z at yaw 0)
+    ("rat_home_elder", -1.6, 7.6, 180), ("rat_home_pot", -3.7, 5.2, 131), ("rat_home_tin", 2.6, 4.4, -133),
+    ("rat_home_gourd", -3.4, 0.9, 72), ("rat_home_tin", 3.9, -0.6, -56), ("rat_home_pot", 1.9, -1.8, -27),
+    ("rat_home_gourd", -2.4, -1.6, 34)]
 HAMLET = [
     # the banyan (village_art.py): trunk, buttress roots and aerial roots are climbable bark; rat houses between roots
     ("glb", "assets/models/banyan.glb", (0.0, 0.0, 2.0), 0, 1.0),
-    *[("glb", f"assets/models/{m}.glb", (x, 0.0, z), yaw, 1.0, True) for m, x, z, yaw in [
-        ("rat_house", -2.2, 4.6, 30), ("rat_house", 2.6, 4.0, -40), ("rat_house", -3.1, 0.8, 80),
-        ("rat_house", 3.3, 0.4, -90), ("rat_house_big", -1.4, 5.6, 10), ("rat_house_big", 1.9, -1.6, 180),
-        ("rat_house", -2.6, -1.2, 130), ("rat_house", 0.6, 6.4, -10)]],
+    # junk-built homes (blender/scripts/rat_homes.py, playtest 2026-10-09), doors facing the banyan, clear of the
+    # start, the route round the roots and the NPCs
+    *[("glb", f"assets/models/{m}.glb", (x, 0.0, z), yaw, 1.25, True) for m, x, z, yaw in RAT_HOMES],
+    # a small warm light at each door (no shadow: cheap) so the homes read at night
+    *[("light", f"door_light_{i}", (x + 0.32 * math.sin(math.radians(yaw)), 0.22, z + 0.32 * math.cos(math.radians(yaw))),
+       (1.0, 0.55, 0.25), 0.35, 1.1, False) for i, (m, x, z, yaw) in enumerate(RAT_HOMES)],
     ("glb", "assets/models/lantern_string.glb", (-2.3, 0.62, 4.7), -20, 1.0),
     ("glb", "assets/models/lantern_string.glb", (2.5, 0.6, 4.1), 130, 1.0),
     ("glb", "assets/models/lantern_string.glb", (-3.0, 0.7, 0.9), 95, 1.0),
@@ -538,9 +544,10 @@ def area_scene(area_id, pieces):
             s.pack(f"assets/models/{glb}.glb")
             s.node("Model", None, f"Props/{name}", {}, instance=f"assets/models/{glb}.glb")
         elif kind == "light":
-            _, name, pos, c, e, r = p
+            _, name, pos, c, e, r = p[:6]
+            shadow = "true" if len(p) < 7 or p[6] else "false"
             s.node(name, "OmniLight3D", "Lights", {"position": fmt(pos), "light_color": f"Color({c[0]}, {c[1]}, {c[2]}, 1)",
-                                                   "light_energy": e, "omni_range": r, "shadow_enabled": "true"})
+                                                   "light_energy": e, "omni_range": r, "shadow_enabled": shadow})
         elif kind == "safe":
             _, name, pos, radius = p
             s.node(name, "Node3D", "Zones", {"position": fmt(pos), "radius": radius,

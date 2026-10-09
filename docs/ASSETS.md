@@ -18,6 +18,12 @@ All assets are **CC0** (public domain). Fetched by `tools/fetch_assets.py` into 
 | texture | bark_willow | 1k | tree bark (banyan) | [Poly Haven](https://polyhaven.com/a/bark_willow) | Dario Barresi, Dimitrios Savva |
 | texture | mossy_rock | 1k | mossy stone | [Poly Haven](https://polyhaven.com/a/mossy_rock) | Rob Tuytel |
 | texture | mossy_brick | 2k | mossy brick walls, fences | [Poly Haven](https://polyhaven.com/a/mossy_brick) | Amal Kumar |
+| texture | rusty_painted_metal | 1k | rat homes: old tea tins | [Poly Haven](https://polyhaven.com/a/rusty_painted_metal) | Amal Kumar |
+| texture | thatch_roof_angled | 1k | rat homes: straw thatch | [Poly Haven](https://polyhaven.com/a/thatch_roof_angled) | Rob Tuytel, Dimitrios Savva |
+| texture | dry_decay_leaves | 1k | rat homes: dried leaf roofs | [Poly Haven](https://polyhaven.com/a/dry_decay_leaves) | Amal Kumar |
+| texture | clay_plaster | 1k | rat homes: broken clay pots | [Poly Haven](https://polyhaven.com/a/clay_plaster) | Amal Kumar |
+| texture | fabric_pattern_05 | 1k | rat homes: cloth awnings and curtains | [Poly Haven](https://polyhaven.com/a/fabric_pattern_05) | Rob Tuytel |
+| texture | wood_peeling_paint_weathered | 1k | rat homes: little painted doors | [Poly Haven](https://polyhaven.com/a/wood_peeling_paint_weathered) | Rob Tuytel, Dimitrios Savva |
 | hdri | rogland_moonlit_night | 2k | moonlit night sky (main) | [Poly Haven](https://polyhaven.com/a/rogland_moonlit_night) | Greg Zaal |
 | hdri | qwantani_night_puresky | 2k | clear starry night, no ground | [Poly Haven](https://polyhaven.com/a/qwantani_night_puresky) | Greg Zaal, Jarod Guest |
 | model | mousetrap | 1k | spring mousetrap obstacle (OBS-1) | [Poly Haven](https://polyhaven.com/a/mousetrap) | GreenPixel |

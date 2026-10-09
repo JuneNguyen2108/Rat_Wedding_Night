@@ -69,7 +69,8 @@ static func _plan(model: Node, hand: Array, skip_soft: bool) -> Dictionary:
 			if mat == null:
 				mat = mesh.surface_get_material(i)
 			var mname := mat.resource_name if mat else "surface%d" % i
-			if skip_soft and SOFT_WORDS.any(func(w): return w in mname.to_lower() or w in String(mi.name).to_lower()):
+			# real textured materials (cc0_*: thatch, dried-leaf roofs) are always solid; only plant materials are soft
+			if skip_soft and not mname.begins_with("cc0_") and SOFT_WORDS.any(func(w): return w in mname.to_lower() or w in String(mi.name).to_lower()):
 				continue
 			var arrays := mesh.surface_get_arrays(i)
 			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]

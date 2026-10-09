@@ -1,0 +1,15 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cc0/textures/dry_decay_leaves/dry_decay_leaves_diff_1k.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/cc0/textures/dry_decay_leaves/dry_decay_leaves_nor_gl_1k.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/cc0/textures/dry_decay_leaves/dry_decay_leaves_arm_1k.jpg" id="3"]
+
+[resource]
+resource_name = "dry_decay_leaves"
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+orm_texture = ExtResource("3")
+texture_filter = 5
+uv1_scale = Vector3(2.0000, 2.0000, 1)
+metadata/tile_metres = 0.5

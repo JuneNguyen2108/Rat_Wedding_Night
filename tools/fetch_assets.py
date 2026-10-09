@@ -36,6 +36,13 @@ TEXTURES = {
     "bark_willow": ("1k", 1.0, "tree bark (banyan)"),
     "mossy_rock": ("1k", 1.5, "mossy stone"),
     "mossy_brick": ("2k", 1.5, "mossy brick walls, fences"),
+    # junk-built rat homes (playtest 2026-10-09): rat-sized things, so the textures repeat every few centimetres
+    "rusty_painted_metal": ("1k", 0.35, "rat homes: old tea tins"),
+    "thatch_roof_angled": ("1k", 0.6, "rat homes: straw thatch"),
+    "dry_decay_leaves": ("1k", 0.5, "rat homes: dried leaf roofs"),
+    "clay_plaster": ("1k", 0.5, "rat homes: broken clay pots"),
+    "fabric_pattern_05": ("1k", 0.25, "rat homes: cloth awnings and curtains"),
+    "wood_peeling_paint_weathered": ("1k", 0.4, "rat homes: little painted doors"),
 }
 # ground textures used by the Terrain3D terrain also need their height (displacement) map for height blending
 TERRAIN_HEIGHT = ["red_dirt_mud_01", "brown_mud_leaves_01", "leafy_grass", "brick_floor_003"]
@@ -98,7 +105,8 @@ def material_tres(tid, files, tile):
 
 def fetch_texture(tid, res, tile, force):
     f = get_json(f"{API}/files/{tid}")
-    pick = {"diff": f["Diffuse"][res]["jpg"]["url"], "nor": f["nor_gl"][res]["jpg"]["url"],
+    colour = f.get("Diffuse") or f["col_01"]                      # fabrics come in colour variants instead
+    pick = {"diff": colour[res]["jpg"]["url"], "nor": f["nor_gl"][res]["jpg"]["url"],
             "arm": f["arm"][res]["jpg"]["url"]}
     names = {}
     for k, url in pick.items():
@@ -153,12 +161,19 @@ def main():
         print("model", mid)
         fetch_model(mid, res, force)
         rows.append(("model", mid, res, note))
-    with open(os.path.join(ROOT, "docs", "ASSETS.md"), "w", encoding="utf-8", newline="\n") as fh:
+    md = os.path.join(ROOT, "docs", "ASSETS.md")
+    keep = ""                                                       # the Sounds section belongs to fetch_sounds.py
+    if os.path.exists(md):
+        old = open(md, encoding="utf-8").read()
+        if "\n## Sounds" in old:
+            keep = "\n## Sounds" + old.split("\n## Sounds", 1)[1]
+    with open(md, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("# Third-party assets\n\nAll assets are **CC0** (public domain). Fetched by `tools/fetch_assets.py` into "
                  "`godot/assets/cc0/`. Credit is not required; listed here anyway.\n\n"
                  "| Kind | Asset | Res | Use | Source | Author(s) |\n|---|---|---|---|---|---|\n")
         for kind, aid, res, note in rows:
             fh.write(f"| {kind} | {aid} | {res} | {note} | [Poly Haven](https://polyhaven.com/a/{aid}) | {authors(aid)} |\n")
+        fh.write(keep)
     print("done:", len(rows), "assets")
 
 

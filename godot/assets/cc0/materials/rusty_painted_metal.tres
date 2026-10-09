@@ -1,0 +1,15 @@
+[gd_resource type="ORMMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cc0/textures/rusty_painted_metal/rusty_painted_metal_diff_1k.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/cc0/textures/rusty_painted_metal/rusty_painted_metal_nor_gl_1k.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/cc0/textures/rusty_painted_metal/rusty_painted_metal_arm_1k.jpg" id="3"]
+
+[resource]
+resource_name = "rusty_painted_metal"
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+orm_texture = ExtResource("3")
+texture_filter = 5
+uv1_scale = Vector3(2.8571, 2.8571, 1)
+metadata/tile_metres = 0.35

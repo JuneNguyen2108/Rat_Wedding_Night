@@ -28,7 +28,7 @@ const KINDS := {
 }
 ## words in node names -> kind. MATERIAL words win over OBJECT words ("climb_wall_wood" is wood, "wall" alone is plaster).
 const MATERIAL_WORDS := {
-	"wood": "wood", "plank": "wood", "bamboo": "wood", "bark": "bark", "cloth": "cloth", "sack": "cloth", "straw": "straw",
+	"wood": "wood", "plank": "wood", "bamboo": "wood", "bark": "bark", "cloth": "cloth", "fabric": "cloth", "sack": "cloth", "straw": "straw",
 	"hay": "straw", "thatch": "straw", "rope": "rope", "brick": "brick", "stone": "stone", "rock": "stone",
 	"tile": "tile", "plaster": "plaster", "glazed": "glazed", "glaze": "glazed", "lacquer": "glazed", "metal": "metal", "iron": "metal",
 	"glass": "glass", "mud": "mud", "dirt": "dirt", "grass": "grass", "mat": "mat", "water": "water",
