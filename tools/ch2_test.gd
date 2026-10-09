@@ -4,6 +4,7 @@
 extends SceneTree
 
 var main: Node
+var last_hit := ""
 var passed := 0
 var failed := 0
 
@@ -51,6 +52,7 @@ func side(from: Vector3, dir: Vector3) -> String:
 	var q := PhysicsRayQueryParameters3D.create(from, from + dir * 0.6)
 	q.exclude = [main.player.get_rid()]
 	var hit := space.intersect_ray(q)
+	last_hit = "" if hit.is_empty() else "%s at %s" % [String(hit.collider.get_path()).get_slice("/Areas/", 1), hit.position]
 	return "" if hit.is_empty() else Surfaces.of(hit.collider)
 
 func _initialize() -> void:
@@ -119,8 +121,8 @@ func _initialize() -> void:
 		"%.2f -> %.2f" % [heights["bánh chưng"], heights["altar"]])
 	var lacquer := side(hl(0.0, 5.6, 0.6), Vector3.FORWARD)
 	check("the altar front is cloth (route B) or lacquer", lacquer in ["cloth", "glazed"], lacquer)
-	var cab := side(hl(1.6, 6.2, 0.4), Vector3.FORWARD)
-	check("the tủ chè side is lacquer: not climbable", cab == "glazed", cab)
+	var cab := side(hl(1.6, 6.49, 0.4), Vector3.FORWARD)          # from the gap between the sập and the cabinet
+	check("the tủ chè side is lacquer: not climbable", cab == "glazed", cab + " " + last_hit)
 	var sack := side(hl(3.45, 5.1, 0.25), Vector3.FORWARD)
 	check("the rice sack is climbable sacking", Surfaces.climbable(sack), sack)
 	var pillar := side(hl(-1.6, 6.0, 1.0), Vector3.FORWARD)

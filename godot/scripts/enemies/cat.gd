@@ -23,7 +23,7 @@ enum Start { PATROL, GUARD, SLEEP }
 @export_group("Speeds (m/s)")
 @export var walk_speed := 0.45
 @export var stalk_speed := 0.25
-@export var run_speed := 2.6
+@export var run_speed := 3.3       ## 1.5x the mouse sprint: it can't outrun a cat in the open, only to cover
 @export_group("")
 
 const EYE_HEIGHT := 0.3

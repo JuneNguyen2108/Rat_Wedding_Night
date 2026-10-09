@@ -11,6 +11,12 @@ const GROUND_RELATIVE := 0.3                 ## pieces authored below this heigh
 ## terrain: the layout tables give their height ABOVE the ground. Pieces placed higher (on a stall, a table) keep
 ## their absolute height. Static structures are never moved.
 func _enter_tree() -> void:
+	var st := get_node_or_null("Static")
+	if st:
+		ExactColliders.build(st)                     # before NavBake: the cat navmesh sees the exact shapes too
+	var decor := get_node_or_null("Decor")
+	if decor:
+		ExactColliders.build(decor, true)
 	var terrain := get_tree().get_first_node_in_group("terrain")
 	if terrain == null:
 		return

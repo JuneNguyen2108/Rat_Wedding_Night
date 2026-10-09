@@ -29,13 +29,13 @@ const CARRY_MAX_MASS := 0.05
 const STEP_HEIGHT := 0.015             ## lips lower than this are stepped over without jumping
 
 @export_group("Speeds (m/s)")
-@export var walk_speed := 0.55
-@export var sprint_speed := 1.4
-@export var crouch_speed := 0.25
-@export var carry_speed := 0.35
-@export var drag_speed := 0.15
-@export var swim_speed := 0.3
-@export var climb_speed := 0.25
+@export var walk_speed := 0.8
+@export var sprint_speed := 2.2
+@export var crouch_speed := 0.35
+@export var carry_speed := 0.5
+@export var drag_speed := 0.2
+@export var swim_speed := 0.4
+@export var climb_speed := 0.3
 @export var jump_velocity := 1.55      ## ~12 cm hop
 @export var gravity := 9.8
 @export_group("Stamina")
@@ -122,7 +122,7 @@ func _ready() -> void:
 	add_child(_shape)
 	_set_height(HEIGHT_STAND)
 	cam = Camera3D.new()
-	cam.near = 0.004
+	cam.near = 0.001                       # reverse-Z depth: tiny is fine; keeps the camera out of walls it touches
 	cam.position.y = EYE_STAND
 	cam.current = true
 	add_child(cam)

@@ -13,6 +13,7 @@ case "${1:-physics}" in
   ch1) "$GODOT" --headless --path godot --script res://../tools/ch1_test.gd -- --profile=test 2>&1 | grep -v "^Godot Engine" ;;
   ch2) "$GODOT" --headless --path godot --script res://../tools/ch2_test.gd -- --profile=test 2>&1 | grep -v "^Godot Engine" ;;
   sound) "$GODOT" --headless --path godot --script res://../tools/sound_test.gd -- --profile=test 2>&1 | grep -v "^Godot Engine" ;;
+  walls) "$GODOT" --headless --path godot --script res://../tools/wall_probe.gd -- --profile=test "${@:2}" 2>&1 | grep -E "^\[|SEE-THROUGH|GAP|RESULT|did not load|SCRIPT ERROR" ;;
   route) "$GODOT" --headless --path godot --script res://../tools/route_test.gd -- --profile=test 2>&1 | grep -v "^Godot Engine" ;;
   addons) "$GODOT" --headless --path godot --script res://../tools/check_addons.gd -- --profile=test 2>&1 | grep -E "PASS|FAIL|RESULT" ;;
 esac

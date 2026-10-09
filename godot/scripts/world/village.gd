@@ -133,7 +133,6 @@ func _bench_tick(delta: float) -> void:
 		print("BENCH village preset=%s  avg %.1f ms (%.0f fps)  1%% worst %.1f ms" % [Quality.NAMES[Quality.preset], avg * 1000.0, 1.0 / avg, t[int(t.size() * 0.99)] * 1000.0])
 		get_tree().quit()
 
-## Load the areas around `pos` right now (respawning at a checkpoint far away).
 ## Far bamboo groves are the heaviest geometry: drawn only nearby, and without shadows on Low / Medium (Quality presets).
 func _on_quality(_p: int) -> void:
 	var shadows := Quality.value("grove_shadows") as bool
@@ -143,6 +142,7 @@ func _on_quality(_p: int) -> void:
 		(mi as MeshInstance3D).visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
+## Load the areas around `pos` right now (respawning at a checkpoint far away).
 func ensure_at(pos: Vector3) -> void:
 	var id := WorldMap.area_at(pos)
 	for n in needed_for(id):

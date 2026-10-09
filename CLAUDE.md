@@ -36,6 +36,7 @@ Owner: Albert (RMIT, Hanoi). He likes short answers, small tables, steps one at 
 | 2026-10-07 | Difficulty **Easy / Medium / Hard / Hell** scales cats, ghosts, traps, checkpoints, HUD. **`docs/GAME_REQUIREMENTS.md` is the single source of truth** for the rebuild; milestones M1–M6 in §14 |
 | 2026-10-08 | Village ghosts (Hồn làng) are **canon** (kept). Fonts: **OFL is OK** (Be Vietnam Pro, Cormorant Garamond; licence files shipped) |
 | 2026-10-08 | Ch2 altar climb redesigned: no planted plank/broom; real Tết furniture chain (rice sack → sập → blankets → tủ chè → bánh chưng → altar), cloth and beam alternatives; lacquer is slippery. Requirements §9.1, built in M5 |
+| 2026-10-09 | Playtest fixes (Albert): village too big -> shrink layout ~40 % AND faster mouse (walk 0.8, sprint 2.2 m/s); bamboo lane gets 2 cats + more cover; no seeing through walls; Ch1 rat houses rebuilt **junk-built** (pots, tins, gourds, banana-leaf/straw roofs); cat replaced by a realistic rigged **CC-BY Sketchfab cat** (exception to CC0, credited) |
 
 ## Status
 Prototype done: old Chapter 2 house/yard with physics, broom ramp, 3 cats (`docs/CHAPTER2_LEVEL.md`) — kept as reference.

@@ -51,7 +51,12 @@ def build_house(holes=False):
         m.box((hw, 0.2, 2.6 - hh), (hx, 7.15, FLOOR + hh), plaster, 0.004)
     else:
         m.box((10.4, 0.2, 2.6), (0, 7.15, FLOOR), plaster, 0.004)
-    m.box((10.4, 0.06, 0.12), (0, 7.05, FLOOR), wd, 0.003)                          # skirting board
+    if holes:                                                                       # skirting board, open at the drain
+        hx, hw, hh = BACK_HOLE
+        m.box((hx - hw / 2 + 5.2, 0.06, 0.12), ((-5.2 + hx - hw / 2) / 2, 7.05, FLOOR), wd, 0.003)
+        m.box((5.2 - hx - hw / 2, 0.06, 0.12), ((hx + hw / 2 + 5.2) / 2, 7.05, FLOOR), wd, 0.003)
+    else:
+        m.box((10.4, 0.06, 0.12), (0, 7.05, FLOOR), wd, 0.003)                      # skirting board
     # ---- gable side walls
     pts = [(0.0, FLOOR), (7.1, FLOOR), (7.1, roof_under(7.1)), (RY, roof_under(RY)), (0.0, roof_under(0.0))]
     low = FLOOR + 0.12                     # with holes, the right gable starts higher and its foot is two blocks

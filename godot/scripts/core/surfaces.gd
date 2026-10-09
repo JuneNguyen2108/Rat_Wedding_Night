@@ -52,15 +52,24 @@ static func of(collider: Object) -> String:
 	while n and depth < 6:
 		if n.has_meta("surface"):
 			return n.get_meta("surface")
-		var tokens := _re.search_all(String(n.name).to_snake_case()).map(func(m): return m.get_string())
-		for words in [MATERIAL_WORDS, OBJECT_WORDS]:                 # "floor_tiles" -> floor, tiles -> tile
-			for token in tokens:
-				for w in words:
-					if token.begins_with(w):
-						return words[w]
+		var k := of_name(String(n.name))
+		if k != "":
+			return k
 		n = n.get_parent()
 		depth += 1
 	return "stone"
+
+## The kind named by a word in `name` ("floor_tiles" -> floor, tiles -> tile), or "" if none.
+static func of_name(name: String) -> String:
+	if _re == null:
+		_re = RegEx.create_from_string("[a-z]+")
+	var tokens := _re.search_all(name.to_snake_case()).map(func(m): return m.get_string())
+	for words in [MATERIAL_WORDS, OBJECT_WORDS]:                     # material words win
+		for token in tokens:
+			for w in words:
+				if token.begins_with(w):
+					return words[w]
+	return ""
 
 static func climbable(kind: String) -> bool:
 	return KINDS.get(kind, KINDS.stone)[0]

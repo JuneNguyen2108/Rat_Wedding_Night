@@ -56,14 +56,14 @@ func _initialize() -> void:
 	p.test_walk = Vector2(0, 1)
 	await secs(0.3)
 	var v := await speed_over(0.5)
-	check("walk ~0.55 m/s", absf(v - 0.55) < 0.08, "%.2f m/s" % v)
+	check("walk ~0.8 m/s", absf(v - 0.8) < 0.1, "%.2f m/s" % v)
 	await place(Vector3(0.0, 0.02, 0.4))
 	p.test_walk = Vector2(0, 1)
 	p.test_held = {"sprint": true}
 	await secs(0.25)
 	var st0: float = p.stamina
 	v = await speed_over(0.5)
-	check("sprint ~1.4 m/s", absf(v - 1.4) < 0.2, "%.2f m/s" % v)
+	check("sprint ~2.2 m/s (still speeding up)", v > 1.75 and v < 2.4, "%.2f m/s" % v)
 	check("sprinting costs ~20 stamina/s", st0 - p.stamina > 6.0, "spent %.1f in 0.5 s" % (st0 - p.stamina))
 
 	print("[2] footstep noise by surface")
@@ -132,10 +132,10 @@ func _initialize() -> void:
 	await place(Vector3(1.1, 1.51, -5.2), -90)      # on the tower, facing +x
 	noises.clear()
 	p.test_walk = Vector2(0, 1)
-	await secs(1.5)
+	await secs(0.45)
 	p.test_walk = Vector2.ZERO
-	await frames(10)
-	check("a 1.5 m fall hurts (~70)", p.health < 45.0 and p.health > 15.0, "health %.0f" % p.health)
+	await secs(1.0)
+	check("a 1.5 m fall hurts (~70)", p.health < 45.0 and p.health > 15.0, "health %.0f at %s" % [p.health, p.global_position])
 	check("landing is loud", noises.size() > 0 and noises.max() >= 4.0, "loudest %.1f m" % (noises.max() if noises.size() else 0.0))
 
 	print("[7] stamina")
@@ -146,7 +146,7 @@ func _initialize() -> void:
 	await secs(0.6)
 	check("sprinting to 0 stamina = exhausted", p.exhausted, "stamina %.1f" % p.stamina)
 	v = await speed_over(0.4)
-	check("exhausted: no sprint", v < 0.7, "%.2f m/s" % v)
+	check("exhausted: no sprint", v < 1.0, "%.2f m/s" % v)
 	p.test_walk = Vector2.ZERO
 	p.test_held = {}
 	await secs(3.0)
@@ -176,7 +176,7 @@ func _initialize() -> void:
 	p.test_walk = Vector2(0, -1)
 	await secs(0.3)
 	v = await speed_over(0.4)
-	check("carrying: slower (0.35 m/s)", absf(v - 0.35) < 0.07, "%.2f m/s" % v)
+	check("carrying: slower (0.5 m/s)", absf(v - 0.5) < 0.07, "%.2f m/s" % v)
 	p.test_walk = Vector2.ZERO
 	p.test_pressed = {"interact": true}
 	await frames(3)
