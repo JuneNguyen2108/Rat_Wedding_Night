@@ -78,4 +78,12 @@ Prototype done: old Chapter 2 house/yard with physics, broom ramp, 3 cats (`docs
   Quality `grove_range` / `grove_shadows`. Windows export: templates in `%APPDATA%/Godot/export_templates/4.7.2.stable`,
   `godot/export_presets.cfg`, `tools/build_windows.sh` -> `build/RatWeddingNight.zip` (gitignored). Tests: `check.sh sound`.
   All 10 suites: core 12, player 36, physics 21, ui 26, enemy 38, world 16, ch1 19, ch2 37, route 9, sound 13.
-- Next (when Albert asks): Chapters 3–6 in the village (rice field, back alley, ...), playtest feedback on M5/M6.
+- **Playtest fixes (2026-10-09):** compact village (~92 m; `remap()` in make_village.py moves the market/đình/Lý
+  tables authored in the old layout), mouse walk 0.8 / sprint 2.2 m/s, bamboo lane rebuilt (patrol + watcher, cover
+  every ~2 m), `ExactColliders` (trimesh from visible meshes, surface from the nearest hand collider) + camera near
+  1 mm + `check.sh walls` (0 see-through), cat navmesh ground-level only, patrol containers not lifted onto the
+  terrain (cats were stuck), cat acceleration/turning, junk-built rat homes (`blender/scripts/rat_homes.py`).
+  All suites green (core 12, player 36, physics 21, ui 26, enemy 38, world 16, ch1 19, ch2 37, route 9, sound 13).
+- Waiting on Albert: tick **Sketchfab** in the Blender MCP sidebar (N panel) so the realistic CC-BY cat can be
+  imported, re-rigged to the cat's 10 actions (sleep/sit/idle/walk/trot/run/alert/pounce/swipe/hiss) and credited.
+- Next (when Albert asks): Chapters 3–6 in the village (rice field, back alley, ...).

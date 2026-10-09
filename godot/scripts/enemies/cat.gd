@@ -182,11 +182,16 @@ func _go(to: Vector3, speed: float, delta: float) -> bool:
 		return false
 	dir = dir.normalized()
 	var v := speed * speed_mult()
-	velocity.x = dir.x * v
-	velocity.z = dir.z * v
+	# speed up / slow down like an animal instead of switching speed in one frame (playtest 2026-10-09: "moves badly");
+	# a charge accelerates hard, a patrol eases in
+	var accel := 9.0 if speed >= run_speed else 2.5
+	var want := Vector2(dir.x, dir.z) * v
+	var now := Vector2(velocity.x, velocity.z).move_toward(want, accel * delta)
+	velocity.x = now.x
+	velocity.z = now.y
 	if is_on_floor() and rise > 0.08:                # hop up a step / onto the veranda
 		velocity.y = sqrt(2.0 * 9.8 * (rise + 0.06))
-	_face(dir, delta)
+	_face(dir, delta, 9.0 if speed >= run_speed else 4.0)          # patrols turn slowly, a chase snaps round
 	if anim and ANIM_SPEED.has(anim.current_animation):
 		anim.speed_scale = clampf(Vector2(velocity.x, velocity.z).length() / ANIM_SPEED[anim.current_animation], 0.5, 2.0)
 	return false
