@@ -51,6 +51,9 @@ var _attack_cd := 0.0
 var _search_timer := 0.0
 var _hit_done := false
 var _guard_yaw := 0.0
+var _heading := Vector3.ZERO                         ## smoothed direction of travel (the body faces this, not path corners)
+var _stuck := 0.0                                    ## seconds trying to move without getting anywhere
+var _look_yaw := 0.0                                 ## while waiting at a patrol point: where it looks
 var _own_rids: Array[RID] = []
 var _states := {}
 
@@ -181,17 +184,30 @@ func _go(to: Vector3, speed: float, delta: float) -> bool:
 	if dir.length() < 0.001:
 		return false
 	dir = dir.normalized()
+	# look ahead along the path: steer for the corner after next when it is close, so it rounds corners in one curve
+	var path := nav.get_current_navigation_path()
+	var idx := nav.get_current_navigation_path_index()
+	if idx + 1 < path.size() and global_position.distance_to(next) < 0.3:
+		var after := path[idx + 1] - global_position
+		after.y = 0.0
+		if after.length() > 0.01:
+			dir = (dir + after.normalized() * 0.6).normalized()
+	_heading = _heading.lerp(dir, 1.0 - exp(-(10.0 if speed >= run_speed else 5.0) * delta)) if _heading != Vector3.ZERO else dir
 	var v := speed * speed_mult()
 	# speed up / slow down like an animal instead of switching speed in one frame (playtest 2026-10-09: "moves badly");
 	# a charge accelerates hard, a patrol eases in
 	var accel := 9.0 if speed >= run_speed else 2.5
-	var want := Vector2(dir.x, dir.z) * v
+	var turn := absf(angle_difference(rotation.y, atan2(_heading.x, _heading.z)))
+	v *= clampf(1.0 - turn / PI, 0.35, 1.0)          # slow down to turn, like an animal (no sliding sideways)
+	var want := Vector2(_heading.x, _heading.z) * v
 	var now := Vector2(velocity.x, velocity.z).move_toward(want, accel * delta)
 	velocity.x = now.x
 	velocity.z = now.y
 	if is_on_floor() and rise > 0.08:                # hop up a step / onto the veranda
 		velocity.y = sqrt(2.0 * 9.8 * (rise + 0.06))
-	_face(dir, delta, 9.0 if speed >= run_speed else 4.0)          # patrols turn slowly, a chase snaps round
+	_face(_heading, delta, 9.0 if speed >= run_speed else 4.0)     # patrols turn slowly, a chase snaps round
+	var moving := Vector2(get_real_velocity().x, get_real_velocity().z).length()
+	_stuck = _stuck + delta if moving < 0.04 * speed_mult() else maxf(0.0, _stuck - delta * 2.0)
 	if anim and ANIM_SPEED.has(anim.current_animation):
 		anim.speed_scale = clampf(Vector2(velocity.x, velocity.z).length() / ANIM_SPEED[anim.current_animation], 0.5, 2.0)
 	return false
@@ -315,6 +331,14 @@ func _update_guard(delta: float) -> void:
 func _enter_patrol() -> void:
 	_play("walk")
 	_wait = 0.0
+	_stuck = 0.0
+	var pts := _patrol_points()                       # back on the round: carry on from the nearest point
+	var best := INF
+	for i in pts.size():
+		var d := global_position.distance_to(pts[i])
+		if d < best:
+			best = d
+			_point_i = i
 
 func _update_patrol(delta: float) -> void:
 	var pts := _patrol_points()
@@ -322,16 +346,19 @@ func _update_patrol(delta: float) -> void:
 		_play("idle")
 		_stop(delta)
 		return
-	if _wait > 0.0:
+	if _wait > 0.0:                                   # at a point: stop, look one way, then the other
 		_wait -= delta
 		_stop(delta)
 		_play("idle")
+		rotation.y = lerp_angle(rotation.y, _look_yaw + sin(_wait * 1.3) * 0.7, 1.0 - exp(-1.8 * delta))
 		return
 	_play("walk")
 	_point_i = _point_i % pts.size()
-	if _go(pts[_point_i], walk_speed, delta):
+	if _go(pts[_point_i], walk_speed, delta) or _stuck > 1.5:
 		_point_i = (_point_i + 1) % pts.size()
-		_wait = randf_range(1.5, 3.5)
+		_wait = randf_range(1.5, 3.5) if _stuck <= 1.5 else 0.3
+		_look_yaw = rotation.y
+		_stuck = 0.0
 
 ## In rain the cat keeps to its sheltered points (if it has any).
 func _patrol_points() -> Array[Vector3]:
@@ -359,11 +386,12 @@ func _update_suspicious(delta: float) -> void:
 func _enter_investigate() -> void:
 	_play("stalk", 0.3)
 	_timer = 0.0
+	_stuck = 0.0
 
 func _update_investigate(delta: float) -> void:
 	_timer += delta
 	_play("stalk")
-	if _go(target_pos, stalk_speed * 1.6, delta) or _timer > 12.0:
+	if _go(target_pos, stalk_speed * 1.6, delta) or _timer > 12.0 or _stuck > 2.0:
 		hsm.dispatch(&"arrived")
 
 func _enter_chase() -> void:
@@ -379,7 +407,8 @@ func _update_chase(delta: float) -> void:
 		hsm.dispatch(&"lost")
 		return
 	if can_see_mouse():
-		target_pos = mouse.global_position
+		if target_pos.distance_to(mouse.global_position) > 0.15:   # re-path only when it moved (no re-plan every frame)
+			target_pos = mouse.global_position
 		_lost_timer = 0.0
 	else:
 		_lost_timer += delta
