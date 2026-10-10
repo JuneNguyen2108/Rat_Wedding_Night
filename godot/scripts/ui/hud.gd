@@ -22,6 +22,12 @@ var _hint: Label
 var _sub: Label                      ## subtitles: who is speaking and what they say
 var _tip: Label                      ## tutorial hints
 var _say_queue: Array = []
+# the cat's eye (top centre, as in the web version): opens as the most attentive cat gets surer, red in a chase
+var _detect := 0.0                   ## 0..1, smoothed
+var _chase := false
+var _alert_angle := 0.0              ## where that cat is, relative to the view (0 = ahead, PI = behind)
+var _alert_seen := false             ## a cat is on to you and the arrow can point at it
+var _demo := -1.0                    ## screenshots: -- --eye=0.6 | --eye=chase
 var _say_left := 0.0
 
 func _ready() -> void:
@@ -46,6 +52,9 @@ func _ready() -> void:
 	_tip.modulate.a = 0.0
 	_layout()
 	SaveGame.saved.connect(func(_s): toast(tr("HUD_SAVED")))
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--eye="):
+			_demo = 2.0 if a.ends_with("chase") else float(a.get_slice("=", 1))
 
 func _label(size: int, align: HorizontalAlignment) -> Label:
 	var l := Label.new()
@@ -159,7 +168,43 @@ func _process(delta: float) -> void:
 		r[1] += delta
 	_rings = _rings.filter(func(r): return r[1] < 0.7)
 	_flash = maxf(0.0, _flash - delta * 2.0)
+	_update_attention(delta)
 	queue_redraw()
+
+## Which cat is most on to the mouse, how sure it is, and where it is.
+func _update_attention(delta: float) -> void:
+	var best := 0.0
+	var chase := false
+	var who: Node3D = null
+	for c in get_tree().get_nodes_in_group("cats"):
+		if not is_instance_valid(c) or c.get("state_name") == null:
+			continue
+		var st: String = c.state_name
+		var a: float = c.awareness
+		if st in ["Chase", "Attack"]:
+			a = 1.0
+			chase = true
+		elif st in ["Investigate", "Search", "Suspicious"]:
+			a = maxf(a, 0.35)                            # it heard something, or lost you: it is looking
+		if a > best:
+			best = a
+			who = c
+	if _demo >= 0.0:
+		best = minf(_demo, 1.0)
+		chase = _demo > 1.0
+	_chase = chase
+	_detect = move_toward(_detect, best, delta * (3.0 if best > _detect else 1.2))
+	if _detect > 0.3 and _demo < 0.0 and not SaveGame.data.is_empty():     # first time: explain the eye
+		var seen: Array = SaveGame.data.get("hints", [])
+		if not "HINT_EYE" in seen:
+			seen.append("HINT_EYE")
+			SaveGame.data["hints"] = seen
+			show_hint("HINT_EYE")
+	_alert_seen = who != null and player != null and is_instance_valid(player) and player.get("cam") != null
+	if _alert_seen:
+		var cam: Camera3D = player.cam
+		var local := cam.global_basis.inverse() * (who.global_position - cam.global_position)
+		_alert_angle = atan2(local.x, -local.z)
 
 func _draw() -> void:
 	var vp := get_viewport_rect().size
@@ -178,6 +223,7 @@ func _draw() -> void:
 	for r in _rings:
 		var t: float = r[1] / 0.7
 		draw_arc(Vector2(vp.x / 2.0, vp.y - 70), r[0] * (0.4 + t * 0.6), 0, TAU, 48, Color(UITheme.PAPER, 0.5 * (1.0 - t)), 2.0)
+	_draw_cat_eye(vp)
 	if Difficulty.value("hud_minimal") and _bars_alpha <= 0.0:
 		return
 	# bars
@@ -210,3 +256,50 @@ func _draw() -> void:
 		draw_circle(e, 4.0 * _eye_open, col)
 	else:
 		draw_string(get_theme_default_font(), e + Vector2(28, 6), tr("HUD_HIDDEN"), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(UITheme.PAPER, 0.7))
+
+## The cat's eye: hidden while no cat is on to you; the lids open with the most attentive cat's certainty (amber,
+## a slit pupil); in a chase it turns red and glows. On Easy/Medium a small arrow round it shows where that cat is.
+## Hell (minimal HUD) shows it only in a chase.
+func _draw_cat_eye(vp: Vector2) -> void:
+	var open := 1.0 if _chase else clampf(_detect, 0.0, 1.0)
+	if open < 0.03 or (Difficulty.value("hud_minimal") and not _chase):
+		return
+	var c := Vector2(vp.x / 2.0, 52.0)
+	var w := 44.0
+	var hh := 20.0
+	var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.012) if _chase else 0.0
+	var iris := Color(0.86, 0.66, 0.16) if not _chase else Color(0.95, 0.16, 0.1)
+	var rim := Color(UITheme.PAPER, 0.75) if not _chase else Color(1.0, 0.25, 0.2, 0.9)
+	if _chase:                                           # glow
+		for i in 4:
+			draw_circle(c, 30.0 + i * 7.0 + pulse * 4.0, Color(0.8, 0.05, 0.05, 0.07))
+	# almond outline (upper and lower curves) and the opening (the lids close from both sides)
+	var outline := PackedVector2Array()
+	var opening := PackedVector2Array()
+	for i in 25:
+		var x := -w + i * 2.0 * w / 24.0
+		var y := hh * (1.0 - pow(x / w, 2))
+		outline.append(c + Vector2(x, -y))
+		opening.append(c + Vector2(x, -y * open))
+	for i in range(24, -1, -1):
+		var x := -w + i * 2.0 * w / 24.0
+		var y := hh * (1.0 - pow(x / w, 2))
+		outline.append(c + Vector2(x, y))
+		opening.append(c + Vector2(x, y * open))
+	draw_colored_polygon(outline, Color(0.04, 0.035, 0.03, 0.82))      # the closed lid
+	if open > 0.08:
+		draw_colored_polygon(opening, iris.darkened(0.25))
+		draw_circle(c, hh * 0.95 * minf(1.0, open * 1.4), iris)
+		var slit := lerpf(2.5, 6.0, 1.0 - open) if not _chase else 2.0 + pulse * 1.5
+		draw_colored_polygon(PackedVector2Array([c + Vector2(0, -hh * open), c + Vector2(slit, 0), c + Vector2(0, hh * open),
+			c + Vector2(-slit, 0)]), Color(0.02, 0.01, 0.01))
+	outline.append(outline[0])
+	draw_polyline(outline, rim, 2.0, true)
+	# where that cat is
+	if _alert_seen and Difficulty.value("hud_alert_arrows"):
+		var dir := Vector2(sin(_alert_angle), -cos(_alert_angle))
+		var tip := c + dir * 62.0
+		var side := Vector2(-dir.y, dir.x)
+		draw_colored_polygon(PackedVector2Array([tip, tip - dir * 12.0 + side * 7.0, tip - dir * 12.0 - side * 7.0]), rim)
+	var mark := "!" if _chase else ("?" if open < 0.75 else "!?")
+	draw_string(get_theme_default_font(), c + Vector2(w + 12, 9), mark, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, rim)
