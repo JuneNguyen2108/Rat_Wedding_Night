@@ -16,7 +16,8 @@
 [ext_resource type="Script" path="res://scripts/world/tutorial_hint.gd" id="s6"]
 [ext_resource type="Script" path="res://scripts/enemies/ghost.gd" id="s7"]
 [ext_resource type="Script" path="res://scripts/world/red_thread.gd" id="s8"]
-[ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s9"]
+[ext_resource type="Script" path="res://scripts/world/chalk_arrow.gd" id="s9"]
+[ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s10"]
 [ext_resource type="Texture2D" path="res://assets/cc0/materials/mossy_brick_tri.tres" id="t1"]
 [ext_resource type="Texture2D" path="res://assets/cc0/materials/weathered_planks_tri.tres" id="t2"]
 
@@ -306,5 +307,54 @@ script = ExtResource("s8")
 position = Vector3(-10.6, 0.01, -22.5)
 id = "ch1_square"
 
-[node name="Nav" type="NavigationRegion3D" parent="."]
+[node name="Arrow26" type="Node3D" parent="Decor"]
 script = ExtResource("s9")
+position = Vector3(-0.4, 0.004, -8.6)
+rotation = Vector3(0, 3.1416, 0)
+first_chapter = 1
+last_chapter = 1
+
+[node name="Arrow27" type="Node3D" parent="Decor"]
+script = ExtResource("s9")
+position = Vector3(0, 0.004, -13.8)
+rotation = Vector3(0, 3.1416, 0)
+first_chapter = 1
+last_chapter = 1
+
+[node name="Arrow28" type="Node3D" parent="Decor"]
+script = ExtResource("s9")
+position = Vector3(0.7, 0.004, -20.2)
+rotation = Vector3(0, 3.0892, 0)
+first_chapter = 1
+last_chapter = 1
+
+[node name="Arrow29" type="Node3D" parent="Decor"]
+script = ExtResource("s9")
+position = Vector3(1, 0.004, -22)
+rotation = Vector3(0, 3.1416, 0)
+first_chapter = 1
+last_chapter = 1
+
+[node name="Arrow30" type="Node3D" parent="Decor"]
+script = ExtResource("s9")
+position = Vector3(-7.8, 0.004, -14.9)
+rotation = Vector3(0, -1.5708, 0)
+first_chapter = 2
+last_chapter = 2
+
+[node name="Arrow31" type="Node3D" parent="Decor"]
+script = ExtResource("s9")
+position = Vector3(-10.4, 0.004, -14.9)
+rotation = Vector3(0, -1.5708, 0)
+first_chapter = 2
+last_chapter = 2
+
+[node name="Arrow32" type="Node3D" parent="Decor"]
+script = ExtResource("s9")
+position = Vector3(-4, 0.004, -10)
+rotation = Vector3(0, -2.1817, 0)
+first_chapter = 2
+last_chapter = 2
+
+[node name="Nav" type="NavigationRegion3D" parent="."]
+script = ExtResource("s10")

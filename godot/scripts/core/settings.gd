@@ -24,6 +24,7 @@ const DEFAULTS := {
 	"audio/ambience": 0.8,
 	"audio/voice": 1.0,
 	"access/subtitles": true,
+	"access/guide": true,                      ## show the way: HUD arrow + marker to the next place (playtest 2026-10-10)
 	"access/subtitle_size": 1.0,
 	"access/reduce_flashes": false,
 	"access/colorblind_alerts": false,

@@ -219,54 +219,54 @@ position = Vector3(-12, 1.45, 3.25)
 shape = SubResource("S20")
 
 [node name="Model21" parent="Decor" instance=ExtResource("8_bamboo_clump_1")]
-position = Vector3(-12.1194, 0, -4.5477)
-rotation = Vector3(0, 1.5659, 0)
-scale = Vector3(0.7854, 0.7854, 0.7854)
+position = Vector3(-12.0837, 0, -4.7369)
+rotation = Vector3(0, 4.2861, 0)
+scale = Vector3(0.7659, 0.7659, 0.7659)
 
 [node name="Model22" parent="Decor" instance=ExtResource("9_bamboo_clump_2")]
-position = Vector3(-12.1028, 0, -3.0388)
-rotation = Vector3(0, 1.6137, 0)
-scale = Vector3(0.8372, 0.8372, 0.8372)
+position = Vector3(-11.8346, 0, -2.6756)
+rotation = Vector3(0, 5.3097, 0)
+scale = Vector3(0.9541, 0.9541, 0.9541)
 
 [node name="Model23" parent="Decor" instance=ExtResource("10_bamboo_clump_3")]
-position = Vector3(-12.1829, 0, -1.3129)
-rotation = Vector3(0, 0.1766, 0)
-scale = Vector3(0.9161, 0.9161, 0.9161)
+position = Vector3(-11.891, 0, -0.9399)
+rotation = Vector3(0, 3.5608, 0)
+scale = Vector3(0.7666, 0.7666, 0.7666)
 
 [node name="Model24" parent="Decor" instance=ExtResource("8_bamboo_clump_1")]
-position = Vector3(-12.1882, 0, 0.7462)
-rotation = Vector3(0, 4.1837, 0)
-scale = Vector3(0.8701, 0.8701, 0.8701)
+position = Vector3(-12.0198, 0, 0.6242)
+rotation = Vector3(0, 1.2135, 0)
+scale = Vector3(0.9003, 0.9003, 0.9003)
 
 [node name="Model25" parent="Decor" instance=ExtResource("9_bamboo_clump_2")]
-position = Vector3(-12.0398, 0, 2.2305)
-rotation = Vector3(0, 2.4384, 0)
-scale = Vector3(0.872, 0.872, 0.872)
+position = Vector3(-12.1994, 0, 2.4461)
+rotation = Vector3(0, 6.165, 0)
+scale = Vector3(0.8017, 0.8017, 0.8017)
 
 [node name="Model26" parent="Decor" instance=ExtResource("10_bamboo_clump_3")]
-position = Vector3(-11.899, 0, 4.0465)
-rotation = Vector3(0, 4.0127, 0)
-scale = Vector3(0.9805, 0.9805, 0.9805)
+position = Vector3(-12.0785, 0, 4.0792)
+rotation = Vector3(0, 0.5081, 0)
+scale = Vector3(0.8143, 0.8143, 0.8143)
 
 [node name="Model27" parent="Decor" instance=ExtResource("8_bamboo_clump_1")]
-position = Vector3(-12.0719, 0, 6.0041)
-rotation = Vector3(0, 4.5845, 0)
-scale = Vector3(0.9291, 0.9291, 0.9291)
+position = Vector3(-12.1471, 0, 5.8152)
+rotation = Vector3(0, 3.1659, 0)
+scale = Vector3(0.8568, 0.8568, 0.8568)
 
 [node name="Model28" parent="Decor" instance=ExtResource("9_bamboo_clump_2")]
-position = Vector3(-11.881, 0, 7.4383)
-rotation = Vector3(0, 3.1582, 0)
-scale = Vector3(0.9161, 0.9161, 0.9161)
+position = Vector3(-12.116, 0, 7.4497)
+rotation = Vector3(0, 2.1284, 0)
+scale = Vector3(0.9411, 0.9411, 0.9411)
 
 [node name="Model29" parent="Decor" instance=ExtResource("10_bamboo_clump_3")]
-position = Vector3(-11.9956, 0, 9.5057)
-rotation = Vector3(0, 4.8042, 0)
-scale = Vector3(0.9856, 0.9856, 0.9856)
+position = Vector3(-11.9401, 0, 9.4773)
+rotation = Vector3(0, 2.614, 0)
+scale = Vector3(0.9274, 0.9274, 0.9274)
 
 [node name="Model30" parent="Decor" instance=ExtResource("8_bamboo_clump_1")]
-position = Vector3(-12.0542, 0, 11.1373)
-rotation = Vector3(0, 0.8698, 0)
-scale = Vector3(0.7769, 0.7769, 0.7769)
+position = Vector3(-12.1978, 0, 11.0659)
+rotation = Vector3(0, 2.8619, 0)
+scale = Vector3(0.8698, 0.8698, 0.8698)
 
 [node name="hedge_bamboo_e" type="StaticBody3D" parent="Static"]
 position = Vector3(12, 1.45, 3.25)
@@ -275,54 +275,54 @@ position = Vector3(12, 1.45, 3.25)
 shape = SubResource("S31")
 
 [node name="Model32" parent="Decor" instance=ExtResource("9_bamboo_clump_2")]
-position = Vector3(12.1536, 0, -4.653)
-rotation = Vector3(0, 3.2408, 0)
-scale = Vector3(0.9836, 0.9836, 0.9836)
+position = Vector3(12.0605, 0, -4.5809)
+rotation = Vector3(0, 4.189, 0)
+scale = Vector3(0.9223, 0.9223, 0.9223)
 
 [node name="Model33" parent="Decor" instance=ExtResource("10_bamboo_clump_3")]
-position = Vector3(11.9109, 0, -3.0195)
-rotation = Vector3(0, 3.8355, 0)
-scale = Vector3(0.9455, 0.9455, 0.9455)
+position = Vector3(12.1058, 0, -2.7216)
+rotation = Vector3(0, 5.8285, 0)
+scale = Vector3(0.8752, 0.8752, 0.8752)
 
 [node name="Model34" parent="Decor" instance=ExtResource("8_bamboo_clump_1")]
-position = Vector3(11.9124, 0, -1.2972)
-rotation = Vector3(0, 4.2392, 0)
-scale = Vector3(0.7636, 0.7636, 0.7636)
+position = Vector3(11.8917, 0, -1.0314)
+rotation = Vector3(0, 3.741, 0)
+scale = Vector3(0.7701, 0.7701, 0.7701)
 
 [node name="Model35" parent="Decor" instance=ExtResource("9_bamboo_clump_2")]
-position = Vector3(12.1658, 0, 0.575)
-rotation = Vector3(0, 5.6478, 0)
-scale = Vector3(0.8806, 0.8806, 0.8806)
+position = Vector3(12.0996, 0, 0.7132)
+rotation = Vector3(0, 1.6771, 0)
+scale = Vector3(0.8553, 0.8553, 0.8553)
 
 [node name="Model36" parent="Decor" instance=ExtResource("10_bamboo_clump_3")]
-position = Vector3(12.0064, 0, 2.1983)
-rotation = Vector3(0, 1.0939, 0)
-scale = Vector3(0.8765, 0.8765, 0.8765)
+position = Vector3(12.1723, 0, 2.1838)
+rotation = Vector3(0, 2.745, 0)
+scale = Vector3(0.9948, 0.9948, 0.9948)
 
 [node name="Model37" parent="Decor" instance=ExtResource("8_bamboo_clump_1")]
-position = Vector3(11.937, 0, 4.1728)
-rotation = Vector3(0, 3.5241, 0)
-scale = Vector3(0.8915, 0.8915, 0.8915)
+position = Vector3(11.9322, 0, 4.2421)
+rotation = Vector3(0, 0.3417, 0)
+scale = Vector3(0.7916, 0.7916, 0.7916)
 
 [node name="Model38" parent="Decor" instance=ExtResource("9_bamboo_clump_2")]
-position = Vector3(12.0811, 0, 5.9721)
-rotation = Vector3(0, 3.4024, 0)
-scale = Vector3(0.784, 0.784, 0.784)
+position = Vector3(12.1921, 0, 5.6985)
+rotation = Vector3(0, 1.2586, 0)
+scale = Vector3(0.7865, 0.7865, 0.7865)
 
 [node name="Model39" parent="Decor" instance=ExtResource("10_bamboo_clump_3")]
-position = Vector3(12.1253, 0, 7.5254)
-rotation = Vector3(0, 5.3371, 0)
-scale = Vector3(0.9389, 0.9389, 0.9389)
+position = Vector3(12.1451, 0, 7.5133)
+rotation = Vector3(0, 1.0986, 0)
+scale = Vector3(0.8423, 0.8423, 0.8423)
 
 [node name="Model40" parent="Decor" instance=ExtResource("8_bamboo_clump_1")]
-position = Vector3(11.8067, 0, 9.2434)
-rotation = Vector3(0, 3.1913, 0)
-scale = Vector3(0.9018, 0.9018, 0.9018)
+position = Vector3(12.0686, 0, 9.2875)
+rotation = Vector3(0, 0.4346, 0)
+scale = Vector3(0.7542, 0.7542, 0.7542)
 
 [node name="Model41" parent="Decor" instance=ExtResource("9_bamboo_clump_2")]
-position = Vector3(11.8815, 0, 10.9709)
-rotation = Vector3(0, 5.9527, 0)
-scale = Vector3(0.7631, 0.7631, 0.7631)
+position = Vector3(11.93, 0, 11.1926)
+rotation = Vector3(0, 2.1542, 0)
+scale = Vector3(0.8941, 0.8941, 0.8941)
 
 [node name="hedge_bamboo_s" type="StaticBody3D" parent="Static"]
 position = Vector3(0, 1.45, 12)
@@ -331,74 +331,74 @@ position = Vector3(0, 1.45, 12)
 shape = SubResource("S42")
 
 [node name="Model43" parent="Decor" instance=ExtResource("10_bamboo_clump_3")]
-position = Vector3(-11.1166, 0, 12.183)
-rotation = Vector3(0, 0.1969, 0)
-scale = Vector3(0.7731, 0.7731, 0.7731)
+position = Vector3(-11.2312, 0, 11.9835)
+rotation = Vector3(0, 2.0063, 0)
+scale = Vector3(0.9671, 0.9671, 0.9671)
 
 [node name="Model44" parent="Decor" instance=ExtResource("8_bamboo_clump_1")]
-position = Vector3(-9.3024, 0, 12.0031)
-rotation = Vector3(0, 2.5509, 0)
-scale = Vector3(0.8685, 0.8685, 0.8685)
+position = Vector3(-9.3123, 0, 11.8669)
+rotation = Vector3(0, 2.3144, 0)
+scale = Vector3(0.9563, 0.9563, 0.9563)
 
 [node name="Model45" parent="Decor" instance=ExtResource("9_bamboo_clump_2")]
-position = Vector3(-7.6336, 0, 12.1862)
-rotation = Vector3(0, 4.0312, 0)
-scale = Vector3(0.8146, 0.8146, 0.8146)
+position = Vector3(-7.7412, 0, 11.9293)
+rotation = Vector3(0, 0.77, 0)
+scale = Vector3(0.9293, 0.9293, 0.9293)
 
 [node name="Model46" parent="Decor" instance=ExtResource("10_bamboo_clump_3")]
-position = Vector3(-6.0737, 0, 11.9367)
-rotation = Vector3(0, 3.9603, 0)
-scale = Vector3(0.9631, 0.9631, 0.9631)
+position = Vector3(-5.8513, 0, 12.1471)
+rotation = Vector3(0, 1.0533, 0)
+scale = Vector3(0.9191, 0.9191, 0.9191)
 
 [node name="Model47" parent="Decor" instance=ExtResource("8_bamboo_clump_1")]
-position = Vector3(-4.2695, 0, 11.9733)
-rotation = Vector3(0, 2.1593, 0)
-scale = Vector3(0.925, 0.925, 0.925)
+position = Vector3(-4.1376, 0, 11.9431)
+rotation = Vector3(0, 5.7743, 0)
+scale = Vector3(0.8004, 0.8004, 0.8004)
 
 [node name="Model48" parent="Decor" instance=ExtResource("9_bamboo_clump_2")]
-position = Vector3(-2.6804, 0, 11.8157)
-rotation = Vector3(0, 5.2668, 0)
-scale = Vector3(0.7625, 0.7625, 0.7625)
+position = Vector3(-2.6156, 0, 11.9611)
+rotation = Vector3(0, 1.356, 0)
+scale = Vector3(0.9642, 0.9642, 0.9642)
 
 [node name="Model49" parent="Decor" instance=ExtResource("10_bamboo_clump_3")]
-position = Vector3(-0.7514, 0, 12.006)
-rotation = Vector3(0, 2.9805, 0)
-scale = Vector3(0.8125, 0.8125, 0.8125)
+position = Vector3(-0.7981, 0, 12.0364)
+rotation = Vector3(0, 5.5449, 0)
+scale = Vector3(0.8709, 0.8709, 0.8709)
 
 [node name="Model50" parent="Decor" instance=ExtResource("8_bamboo_clump_1")]
-position = Vector3(0.674, 0, 12.0591)
-rotation = Vector3(0, 5.1739, 0)
-scale = Vector3(0.7503, 0.7503, 0.7503)
+position = Vector3(0.9178, 0, 12.0992)
+rotation = Vector3(0, 6.125, 0)
+scale = Vector3(0.7961, 0.7961, 0.7961)
 
 [node name="Model51" parent="Decor" instance=ExtResource("9_bamboo_clump_2")]
-position = Vector3(2.5876, 0, 11.8193)
-rotation = Vector3(0, 0.0836, 0)
-scale = Vector3(0.8538, 0.8538, 0.8538)
+position = Vector3(2.4165, 0, 11.8698)
+rotation = Vector3(0, 4.993, 0)
+scale = Vector3(0.8252, 0.8252, 0.8252)
 
 [node name="Model52" parent="Decor" instance=ExtResource("10_bamboo_clump_3")]
-position = Vector3(4.2436, 0, 12.0824)
-rotation = Vector3(0, 0.5281, 0)
-scale = Vector3(0.8609, 0.8609, 0.8609)
+position = Vector3(4.3497, 0, 12.1156)
+rotation = Vector3(0, 1.501, 0)
+scale = Vector3(0.8979, 0.8979, 0.8979)
 
 [node name="Model53" parent="Decor" instance=ExtResource("8_bamboo_clump_1")]
-position = Vector3(5.9806, 0, 12.0917)
-rotation = Vector3(0, 0.3471, 0)
-scale = Vector3(0.8884, 0.8884, 0.8884)
+position = Vector3(6.0639, 0, 11.9768)
+rotation = Vector3(0, 4.5786, 0)
+scale = Vector3(0.9464, 0.9464, 0.9464)
 
 [node name="Model54" parent="Decor" instance=ExtResource("9_bamboo_clump_2")]
-position = Vector3(7.6169, 0, 12.0326)
-rotation = Vector3(0, 3.148, 0)
-scale = Vector3(0.894, 0.894, 0.894)
+position = Vector3(7.6169, 0, 12.0739)
+rotation = Vector3(0, 6.1357, 0)
+scale = Vector3(0.8011, 0.8011, 0.8011)
 
 [node name="Model55" parent="Decor" instance=ExtResource("10_bamboo_clump_3")]
-position = Vector3(9.5621, 0, 12.0282)
-rotation = Vector3(0, 2.4822, 0)
-scale = Vector3(0.7666, 0.7666, 0.7666)
+position = Vector3(9.5404, 0, 12.0904)
+rotation = Vector3(0, 6.0218, 0)
+scale = Vector3(0.8025, 0.8025, 0.8025)
 
 [node name="Model56" parent="Decor" instance=ExtResource("8_bamboo_clump_1")]
-position = Vector3(11.0623, 0, 12.0727)
-rotation = Vector3(0, 1.2818, 0)
-scale = Vector3(0.958, 0.958, 0.958)
+position = Vector3(11.3405, 0, 12.0271)
+rotation = Vector3(0, 4.4033, 0)
+scale = Vector3(0.9872, 0.9872, 0.9872)
 
 [node name="wall_brick_n_a" type="StaticBody3D" parent="Static"]
 position = Vector3(-6.03, 0.75, -6)

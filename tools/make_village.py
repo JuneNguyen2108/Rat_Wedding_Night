@@ -131,6 +131,11 @@ WELL_SQUARE = [
     ("hint", "HINT_NOISE", (0.6, 0.06, -13.1), (1.5, 0.2, 1.5)),
     ("ghost", "SquareGhost", (-9.0, 0.0, -8.5), [(-9.0, 0.0, -8.5), (8.0, 0.0, -9.0), (8.0, 0.0, -21.0), (-9.0, 0.0, -21.0)]),
     ("thread", "ch1_square", (-10.6, 0.01, -22.5)),
+    # chalk arrows the elder's rats drew (playtest 2026-10-10): chapter 1 to the village gate, chapter 2 to the Lý gate
+    ("arrow", (-0.4, 0.004, -8.6), 180, 1, 1), ("arrow", (0.0, 0.004, -13.8), 180, 1, 1),
+    ("arrow", (0.7, 0.004, -20.2), 177, 1, 1), ("arrow", (1.0, 0.004, -22.0), 180, 1, 1),
+    ("arrow", (-7.8, 0.004, -14.9), -90, 2, 2), ("arrow", (-10.4, 0.004, -14.9), -90, 2, 2),
+    ("arrow", (-4.0, 0.004, -10.0), -125, 2, 2),
 ]
 
 # Playtest 2026-10-09: a patrol and a watcher (+1 on Hard); something to hide in or behind every 2 m, both sides.
@@ -236,6 +241,7 @@ LY_ALLEY = [
     ("thread", "ch2_alley", (-23.4, 0.01, -15.0)),
     ("checkpoint", "cp_ly_alley", (-18.0, 0.1, -29.5), (3.0, 0.2, 1.0), {"id": '"ly_alley"', "kind": '"area"'}),
     ("hint", "HINT_DRAIN", (-18.0, 0.06, -30.6), (2.0, 0.2, 1.4)),
+    ("arrow", (-15.8, 0.004, -25.2), -166, 2, 2), ("arrow", (-17.8, 0.004, -29.7), 180, 2, 2),   # (old layout)
 ]
 
 LY_YARD = [
@@ -412,6 +418,8 @@ def remap(pieces, fx, fz):
             p = p[:3] + (mp(p[3]),) + p[4:]
         elif k == "npc":
             p = p[:3] + (mp(p[3]),) + p[4:]
+        elif k == "arrow":
+            p = (k, mp(p[1])) + p[2:]
         elif k in ("light", "safe", "note", "thread", "trap"):
             p = (k, p[1], mp(p[2])) + p[3:]
         else:
@@ -587,6 +595,11 @@ def area_scene(area_id, pieces):
             s.sub("BoxShape3D", f"S{n}", {"size": fmt(size)})
             s.node(name, "Area3D", "Zones", {"position": fmt(pos), "script": f'ExtResource("{s.script("scripts/world/chicken_exit.gd")}")'})
             s.node("Shape", "CollisionShape3D", f"Zones/{name}", {"shape": f'SubResource("S{n}")'})
+        elif kind == "arrow":
+            _, pos, yaw, c0, c1 = p
+            s.node(f"Arrow{n}", "Node3D", "Decor", {"position": fmt(pos), "rotation": fmt((0, math.radians(yaw), 0)),
+                                                    "first_chapter": c0, "last_chapter": c1,
+                                                    "script": f'ExtResource("{s.script("scripts/world/chalk_arrow.gd")}")'})
         elif kind == "note":
             _, nid, pos, yaw = p
             s.node(f"Note_{nid}", "StaticBody3D", "Props", {"position": fmt(pos), "rotation": fmt((0, yaw, 0)), "id": f'"{nid}"',

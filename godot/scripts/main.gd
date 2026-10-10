@@ -252,6 +252,10 @@ func hint(key: String) -> void:
 func objective(text: String) -> void:
 	hud.set_objective(text)
 
+## The way to the current objective: [[x, z], ...] or Vector3s (HUD arrow; the "Show the way" setting).
+func guide(points: Array) -> void:
+	hud.set_guide(points)
+
 func toast(text: String) -> void:
 	hud.toast(text)
 

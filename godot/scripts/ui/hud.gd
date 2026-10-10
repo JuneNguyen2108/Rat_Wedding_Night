@@ -27,6 +27,8 @@ var _detect := 0.0                   ## 0..1, smoothed
 var _chase := false
 var _alert_angle := 0.0              ## where that cat is, relative to the view (0 = ahead, PI = behind)
 var _alert_seen := false             ## a cat is on to you and the arrow can point at it
+var _guide: Array[Vector3] = []     ## the way to the current objective (set by the chapter script)
+var _guide_i := 0
 var _demo := -1.0                    ## screenshots: -- --eye=0.6 | --eye=chase
 var _say_left := 0.0
 
@@ -224,6 +226,7 @@ func _draw() -> void:
 		var t: float = r[1] / 0.7
 		draw_arc(Vector2(vp.x / 2.0, vp.y - 70), r[0] * (0.4 + t * 0.6), 0, TAU, 48, Color(UITheme.PAPER, 0.5 * (1.0 - t)), 2.0)
 	_draw_cat_eye(vp)
+	_draw_guide(vp)
 	if Difficulty.value("hud_minimal") and _bars_alpha <= 0.0:
 		return
 	# bars
@@ -303,3 +306,51 @@ func _draw_cat_eye(vp: Vector2) -> void:
 		draw_colored_polygon(PackedVector2Array([tip, tip - dir * 12.0 + side * 7.0, tip - dir * 12.0 - side * 7.0]), rim)
 	var mark := "!" if _chase else ("?" if open < 0.75 else "!?")
 	draw_string(get_theme_default_font(), c + Vector2(w + 12, 9), mark, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, rim)
+
+## The way to go (playtest 2026-10-10: players stood in the square not knowing about the village gate). `points` is
+## a route of places; the arrow points at the next one not yet reached and moves on as the mouse gets there.
+func set_guide(points: Array) -> void:
+	_guide.clear()
+	for p in points:
+		_guide.append(p if p is Vector3 else Vector3(p[0], 0.0, p[1]))
+	_guide_i = 0
+
+func _next_guide() -> Variant:
+	if _guide.is_empty() or player == null or not is_instance_valid(player):
+		return null
+	var at: Vector3 = player.global_position
+	# reached a point (or one further on, after a shortcut): move on
+	for i in range(_guide.size() - 1, _guide_i - 1, -1):
+		if Vector2(_guide[i].x - at.x, _guide[i].z - at.z).length() < 1.3:
+			_guide_i = mini(i + 1, _guide.size() - 1) if i < _guide.size() - 1 else i
+			break
+	return _guide[_guide_i]
+
+func _draw_guide(vp: Vector2) -> void:
+	if not Settings.get_value("access/guide") or player == null or player.get("cam") == null:
+		return
+	var g: Variant = _next_guide()
+	if g == null:
+		return
+	var cam: Camera3D = player.cam
+	var to: Vector3 = (g as Vector3) - cam.global_position
+	var dist := Vector2(to.x, to.z).length()
+	if dist < 0.6 and _guide_i == _guide.size() - 1:
+		return                                           # arrived
+	var col := Color(UITheme.GOLD, 0.85)
+	var local := cam.global_basis.inverse() * to
+	# a marker on the place itself while it is in front
+	if local.z < 0.0:
+		var sp := cam.unproject_position((g as Vector3) + Vector3(0, 0.08, 0))
+		if Rect2(Vector2.ZERO, vp).grow(-30).has_point(sp):
+			var r := 7.0
+			draw_colored_polygon(PackedVector2Array([sp + Vector2(0, -r), sp + Vector2(r, 0), sp + Vector2(0, r), sp + Vector2(-r, 0)]), Color(col, 0.55))
+			draw_string(get_theme_default_font(), sp + Vector2(12, 6), "%d m" % roundi(dist), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, col)
+	# the arrow (bottom centre): which way to turn
+	var ang := atan2(local.x, -local.z)
+	var c := Vector2(vp.x / 2.0, vp.y - 108.0)
+	var dir := Vector2(sin(ang), -cos(ang))
+	var side := Vector2(-dir.y, dir.x)
+	var tip := c + dir * 16.0
+	draw_colored_polygon(PackedVector2Array([tip, c - dir * 10.0 + side * 11.0, c - dir * 4.0, c - dir * 10.0 - side * 11.0]), col)
+	draw_string(get_theme_default_font(), c + Vector2(-40, 34), "%d m" % roundi(dist), HORIZONTAL_ALIGNMENT_CENTER, 80, 14, Color(col, 0.7))

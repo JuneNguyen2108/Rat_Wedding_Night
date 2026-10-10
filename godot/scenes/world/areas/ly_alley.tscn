@@ -12,7 +12,8 @@
 [ext_resource type="Script" path="res://scripts/world/red_thread.gd" id="s4"]
 [ext_resource type="Script" path="res://scripts/world/checkpoint.gd" id="s5"]
 [ext_resource type="Script" path="res://scripts/world/tutorial_hint.gd" id="s6"]
-[ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s7"]
+[ext_resource type="Script" path="res://scripts/world/chalk_arrow.gd" id="s7"]
+[ext_resource type="Script" path="res://scripts/world/nav_bake.gd" id="s8"]
 [ext_resource type="Texture2D" path="res://assets/cc0/materials/mossy_brick_tri.tres" id="t1"]
 
 [sub_resource type="BoxShape3D" id="S1"]
@@ -275,5 +276,19 @@ key = "HINT_DRAIN"
 [node name="Shape" type="CollisionShape3D" parent="Zones/Hint_HINT_DRAIN"]
 shape = SubResource("S15")
 
-[node name="Nav" type="NavigationRegion3D" parent="."]
+[node name="Arrow16" type="Node3D" parent="Decor"]
 script = ExtResource("s7")
+position = Vector3(-15.8, 0.004, -18.5)
+rotation = Vector3(0, -2.8972, 0)
+first_chapter = 2
+last_chapter = 2
+
+[node name="Arrow17" type="Node3D" parent="Decor"]
+script = ExtResource("s7")
+position = Vector3(-17.8, 0.004, -23)
+rotation = Vector3(0, 3.1416, 0)
+first_chapter = 2
+last_chapter = 2
+
+[node name="Nav" type="NavigationRegion3D" parent="."]
+script = ExtResource("s8")

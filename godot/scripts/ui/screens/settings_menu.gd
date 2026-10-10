@@ -71,6 +71,7 @@ func _audio(v: VBoxContainer) -> void:
 
 func _access(v: VBoxContainer) -> void:
 	toggle_setting(v, tr("SET_SUBTITLES"), "access/subtitles")
+	toggle_setting(v, tr("SET_GUIDE"), "access/guide")
 	slider_setting(v, tr("SET_SUB_SIZE"), "access/subtitle_size", 0.75, 1.75, 0.05)
 	toggle_setting(v, tr("SET_REDUCE_FLASH"), "access/reduce_flashes")
 	toggle_setting(v, tr("SET_COLORBLIND"), "access/colorblind_alerts")

@@ -12,6 +12,12 @@ const STEPS := {               # stage -> objective key
 }
 const AREA_STAGE := {"well_square": "square", "bamboo_lane": "lane", "market": "market", "dinh": "dinh"}
 const ORDER := ["elder", "tunnel", "square", "lane", "market", "dinh"]
+## the way (HUD guide): round the banyan's roots, through the root tunnel, under the fallen door, under the village
+## gate, up the bamboo lane, between the stalls to the incense (the robot mouse in tools/route_test.gd walks it)
+const ROUTE := [[-4.6, 6.6], [-5.6, 2.0], [-4.6, -3.6], [0.0, -5.2], [0.0, -7.2], [-0.8, -11.0], [0.0, -15.1],
+	[0.0, -17.9], [1.0, -22.6], [1.0, -25.6], [1.3, -29.0], [1.2, -33.8], [0.45, -35.6], [0.45, -38.0], [1.3, -39.0],
+	[1.0, -42.6], [1.4, -46.5], [8.0, -48.2], [8.0, -53.3], [11.0, -54.7], [11.0, -61.3], [11.0, -65.6]]
+const ELDER := [[-1.0, 5.6]]
 
 var stage := ""
 
@@ -31,8 +37,13 @@ func _ready() -> void:
 func set_stage(s: String) -> void:
 	if ORDER.find(s) <= ORDER.find(stage):
 		return
+	var first := stage == "" or stage == "elder"
 	stage = s
 	get_tree().call_group("game", "objective", tr(STEPS[s]))
+	if s == "elder":
+		get_tree().call_group("game", "guide", ELDER)
+	elif first:
+		get_tree().call_group("game", "guide", ROUTE)
 
 func _on_area(id: String) -> void:
 	if AREA_STAGE.has(id):

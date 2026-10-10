@@ -12,6 +12,16 @@ const STEPS := {
 }
 const ORDER := ["alley", "yard", "house", "altar", "escape"]
 const AREA_STAGE := {"ly_alley": "alley", "ly_yard": "yard", "ly_house": "house"}
+## the way (HUD guide) for each stage: the Lý gate on the square's west side, the drain at the end of the alley, the
+## veranda and the main door, the rice sack (the first step up to the altar); out through the storeroom drain and
+## the broken brick in the garden wall
+const GUIDE := {
+	"alley": [[-11.4, -14.9], [-14.5, -15.5], [-17.6, -21.0], [-18.0, -24.8], [-18.0, -26.4]],
+	"yard": [[-18.0, -26.4], [-21.0, -31.0], [-24.0, -36.6], [-24.0, -38.4], [-24.0, -40.5]],
+	"house": [[-21.5, -41.5], [-20.55, -42.5]],
+	"altar": [],
+	"escape": [[-20.5, -43.9], [-20.5, -44.9], [-14.0, -52.5], [-6.0, -56.7], [-3.4, -56.7]],
+}
 ## the altar top in village coordinates (house_ly at (-24, -37.3), altar 6.45 m in, top 1.10 m above the 0.25 m floor)
 const ALTAR := Vector3(-24.0, 1.35, -43.75)
 const ALTAR_HALF := Vector2(0.8, 0.4)
@@ -42,6 +52,7 @@ func set_stage(s: String) -> void:
 		return
 	stage = s
 	get_tree().call_group("game", "objective", tr(STEPS[s]))
+	get_tree().call_group("game", "guide", GUIDE[s])
 
 func _on_area(id: String) -> void:
 	if AREA_STAGE.has(id):
