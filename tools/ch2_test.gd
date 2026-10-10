@@ -94,6 +94,10 @@ func _initialize() -> void:
 	check("in the alley", main.level.current == "ly_alley", main.level.current)
 	await goto(Vector3(-20.0, 0.05, -30.0))
 	check("in the yard: objective = into the house", story.stage == "yard", story.stage)
+	for i in 10:                                       # threaded streaming: give it up to 5 s more
+		if main.level.loaded.has("ly_house"):
+			break
+		await secs(0.5)
 	check("the house is streamed in next to the yard", main.level.loaded.has("ly_house"))
 	var yard = main.level.loaded["ly_yard"]
 	var guards := 0
