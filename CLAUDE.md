@@ -84,6 +84,12 @@ Prototype done: old Chapter 2 house/yard with physics, broom ramp, 3 cats (`docs
   1 mm + `check.sh walls` (0 see-through), cat navmesh ground-level only, patrol containers not lifted onto the
   terrain (cats were stuck), cat acceleration/turning, junk-built rat homes (`blender/scripts/rat_homes.py`).
   All suites green (core 12, player 36, physics 21, ui 26, enemy 38, world 16, ch1 19, ch2 37, route 9, sound 13).
+- **Playtest fixes 2 (2026-10-10):** cats steer on a smoothed heading, slow to turn, look around at points, resume
+  the nearest point, recover when stuck; HUD cat's eye from the web version (`hud.gd _draw_cat_eye`, `--eye=` for
+  screenshots); "Show the way" HUD arrow + marker (`set_guide`, chapter ROUTE/GUIDE tables, setting `access/guide`)
+  and chalk arrows (`chalk_arrow.gd`, make_village "arrow" piece); new ghost (hazards.py: mourning robe, hair over the
+  face, separate `ghost_head` that turns to stare; shaders/ghost.gdshader per material; skips, twitches, whispers,
+  cold HUD edges). `Model.blade` fixed (strips covered only a quarter of their length).
 - Waiting on Albert: tick **Sketchfab** in the Blender MCP sidebar (N panel) so the realistic CC-BY cat can be
   imported, re-rigged to the cat's 10 actions (sleep/sit/idle/walk/trot/run/alert/pounce/swipe/hiss) and credited.
 - Next (when Albert asks): Chapters 3–6 in the village (rice field, back alley, ...).

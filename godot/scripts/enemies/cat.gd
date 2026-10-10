@@ -339,6 +339,8 @@ func _enter_patrol() -> void:
 		if d < best:
 			best = d
 			_point_i = i
+	if best < 0.3 and not pts.is_empty():             # already standing there: head for the next one
+		_point_i = (_point_i + 1) % pts.size()
 
 func _update_patrol(delta: float) -> void:
 	var pts := _patrol_points()

@@ -240,7 +240,7 @@ class Model:
         bpy.data.meshes.remove(tmp_me)
         return self._finish_part(before, m, 0)
 
-    def blade(self, base, height, width, heading, lean, m, segs=3):
+    def blade(self, base, height, width, heading, lean, m, segs=3, taper=0.92):
         """One grass blade: a tapered strip that bends towards `heading` (radians) by `lean` metres at the tip."""
         before = set(self.bm.faces)
         dx, dy = math.cos(heading), math.sin(heading)
@@ -250,8 +250,8 @@ class Model:
             t = i / segs
             cx = base[0] + dx * lean * t * t
             cy = base[1] + dy * lean * t * t
-            cz = base[2] + height * (1 - 0.25 * t * t)
-            w = width * (1 - 0.92 * t) / 2
+            cz = base[2] + height * t * (1 - 0.25 * t)            # from the base to the tip (droops a little)
+            w = width * (1 - taper * t) / 2
             rows.append((self.bm.verts.new((cx - px * w, cy - py * w, cz)), self.bm.verts.new((cx + px * w, cy + py * w, cz))))
         for (l0, r0), (l1, r1) in zip(rows, rows[1:]):
             self.bm.faces.new((l0, r0, r1, l1))

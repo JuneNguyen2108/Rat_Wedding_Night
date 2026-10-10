@@ -27,6 +27,7 @@ var _detect := 0.0                   ## 0..1, smoothed
 var _chase := false
 var _alert_angle := 0.0              ## where that cat is, relative to the view (0 = ahead, PI = behind)
 var _alert_seen := false             ## a cat is on to you and the arrow can point at it
+var _cold := 0.0                     ## 0..1: a ghost is close (cold edges, static)
 var _guide: Array[Vector3] = []     ## the way to the current objective (set by the chapter script)
 var _guide_i := 0
 var _demo := -1.0                    ## screenshots: -- --eye=0.6 | --eye=chase
@@ -171,6 +172,11 @@ func _process(delta: float) -> void:
 	_rings = _rings.filter(func(r): return r[1] < 0.7)
 	_flash = maxf(0.0, _flash - delta * 2.0)
 	_update_attention(delta)
+	var near := INF
+	if player and is_instance_valid(player):
+		for g in get_tree().get_nodes_in_group("ghosts"):
+			near = minf(near, (g as Node3D).global_position.distance_to(player.global_position))
+	_cold = move_toward(_cold, clampf(1.0 - (near - 0.6) / 3.0, 0.0, 1.0), delta * 1.5)
 	queue_redraw()
 
 ## Which cat is most on to the mouse, how sure it is, and where it is.
@@ -219,6 +225,18 @@ func _draw() -> void:
 			draw_rect(Rect2(vp.x - w, 0, w, vp.y), c)
 			draw_rect(Rect2(0, 0, vp.x, w * 0.6), c)
 			draw_rect(Rect2(0, vp.y - w * 0.6, vp.x, w * 0.6), c)
+	# a ghost near: the edges go cold and the picture breaks up a little
+	if _cold > 0.01 and not Settings.get_value("access/reduce_flashes"):
+		for i in 5:
+			var w := 50.0 + i * 40.0
+			var c := Color(0.55, 0.7, 0.85, _cold * 0.05)
+			draw_rect(Rect2(0, 0, w, vp.y), c)
+			draw_rect(Rect2(vp.x - w, 0, w, vp.y), c)
+			draw_rect(Rect2(0, 0, vp.x, w * 0.5), c)
+			draw_rect(Rect2(0, vp.y - w * 0.5, vp.x, w * 0.5), c)
+		for i in int(14 * _cold):
+			var y := randf() * vp.y
+			draw_rect(Rect2(0, y, vp.x, randf_range(1.0, 3.0)), Color(0.8, 0.9, 1.0, randf() * 0.12 * _cold))
 	# crosshair dot
 	draw_circle(vp / 2.0, 1.6, Color(UITheme.PAPER, 0.5))
 	# noise rings around the bottom centre

@@ -35,6 +35,7 @@ func place_mouse(pos: Vector3, crouch := false) -> void:
 
 ## Put a cat somewhere, facing a point, in a state, calm.
 func place_cat(cat, pos: Vector3, face: Vector3, state := "Guard") -> void:
+	cat.process_mode = Node.PROCESS_MODE_INHERIT
 	cat.global_position = pos
 	cat.velocity = Vector3.ZERO
 	var d: Vector3 = face - pos
@@ -192,10 +193,11 @@ func hazards(cat) -> void:
 	bus.made.connect(func(_pos, r, _src): noises.append(r))
 
 	print("[9] village ghost")
+	cat.process_mode = Node.PROCESS_MODE_DISABLED       # the last section's cat would hunt the mouse meanwhile
 	var ghost = yard.get_node("Hazards/Ghost")
 	var g0: Vector3 = ghost.global_position
 	place_mouse(Vector3(3.3, 0.02, 3.8))
-	await secs(2.0)
+	await secs(4.5)                                      # it may stop to stare at the mouse first (1.5-3 s)
 	check("the ghost walks its route", ghost.global_position.distance_to(g0) > 0.3, "moved %.2f m" % ghost.global_position.distance_to(g0))
 	place_mouse(Vector3(0.0, 0.04, -0.4))
 	place_cat(cat, Vector3(-1.0, 0.0, 2.2), Vector3(-1.0, 0.0, 4.0))       # facing away, 3 m off
@@ -210,6 +212,7 @@ func hazards(cat) -> void:
 	check("the wail brings the cat", cat.state_name == "Investigate", cat.state_name)
 	diff.set_level(diff.HELL)
 	place_cat(cat, Vector3(-3.0, 0.0, 3.8), Vector3(-3.0, 0.0, 4.5))
+	cat.process_mode = Node.PROCESS_MODE_DISABLED     # a Hell cat drawn by the wail would kill the mouse (respawn later)
 	ghost._cooldown = 0.0
 	ghost._follow = 0.0
 	ghost.global_position = Vector3(-2.0, 0.0, -0.4)
@@ -225,8 +228,9 @@ func hazards(cat) -> void:
 	print("[10] ma trơi")
 	var wisp = yard.get_node("Hazards/Wisp")
 	wisp.process_mode = Node.PROCESS_MODE_DISABLED
-	place_mouse(Vector3(wisp.global_position.x, 0.02, wisp.global_position.z))
-	await secs(0.6)
+	wisp.global_position = Vector3(-1.0, wisp.global_position.y, 3.4)   # its home: open ground (it wanders)
+	place_mouse(Vector3(-1.0, 0.02, 3.4))
+	await secs(1.2)
 	check("standing in a wisp's glow makes you very visible", p.visibility > 1.2, "visibility %.2f" % p.visibility)
 
 	print("[11] traps")
