@@ -4,5 +4,12 @@ dist/
 .vscode/
 .playwright-mcp/
 
-# Trailer project: kept on this PC only (render pipeline, sources, renders)
-/trailer/
+# Trailer: sources are in git; dependencies, cached frames and large renders are not
+/trailer/frames/
+/trailer/frames_preview/
+/trailer/4k/
+/trailer/out/
+
+__pycache__/
+
+.fake

@@ -22,6 +22,7 @@ Handoff from a previous Claude (Cowork) session, so a new session can continue w
 | ---------- | ---------------------------------------------------------------------------------------------------------- |
 | 2026-10-04 | Engine: **web**, desktop only (Chrome/Edge, keyboard + mouse). three.js 0.169 + Vite, plain JS + JSDoc |
 | 2026-10-05 | **Repo = the game only** (at the root). The trailer lives in `trailer/` on Albert's PC only (gitignored, not on GitHub). The game uses its own copies of `lib.js`, `world.js`, `creature.js` in `src/trailer/` (alias `@trailer`) and of the 9 sounds it needs in `public/sfx/`. Deploy: GitHub Actions → GitHub Pages on every push to `main` |
+| 2026-11-26 | Albert asked to put the trailer on GitHub too (replaces the "PC only" part above): `trailer/` sources, audio, sfx and the 1080p MP4 are tracked; `frames*/`, `4k/`, `out/` and `node_modules/` stay local. The `godot-3d` branch is pushed as well |
 | 2026-10-04 | Placeholder gameplay level = trailer village (`buildWorld()`) at mouse scale                               |
 | 2026-10-04 | Language picker on first boot (vi/en); Quit = "Hẹn gặp lại" farewell screen (web can't close the tab)    |
 | 2026-10-04 | Save: localStorage keys `lcc.settings.v1`, `lcc.save.v1`, `lcc.meta.v1`; one autosave slot + Continue      |
@@ -117,7 +118,7 @@ Still open: ending type, which twists are canon, final tribute items, studio nam
 
 ## 2. Trailer: how it works
 
-**Location: `trailer/` (local only, not in git).** All paths below are relative to `trailer/`; run its commands from inside that folder.
+**Location: `trailer/` (in git, except cached frames and large renders).** All paths below are relative to `trailer/`; run its commands from inside that folder.
 
 The trailer is a procedural three.js scene (r169), rendered frame by frame in Chrome by Playwright, then encoded by ffmpeg with a pre-mixed audio track.
 
