@@ -24,16 +24,16 @@ if (!has('--encode-only')) {
   const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2', '.woff': 'font/woff' };
   const srv = http.createServer((q, r) => {
     const f = path.resolve(ROOT, '.' + decodeURIComponent(q.url.split('?')[0]));
-    if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
+    if (!f.startsWith(ROOT + path.sep) ||!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
     r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
   });
-  await new Promise(r => srv.listen(0, r)); // any free port, so several renders can run at once
+  await new Promise(r => srv.listen(0, '127.0.0.1', r)); // this PC only; any free port, so several renders can run at once
   const PORT = srv.address().port;
 
   const opts = process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' };
   const br = await chromium.launch({ ...opts, args: ['--ignore-gpu-blocklist', '--enable-gpu-rasterization'] });
   const p = await br.newPage(); p.on('pageerror', e => console.log('[page error]', e.message));
-  await p.goto(`http://localhost:${PORT}/web/index.html?w=${W}`); await p.waitForFunction('window.READY', null, { timeout: 300000 });
+  await p.goto(`http://127.0.0.1:${PORT}/web/index.html?w=${W}`); await p.waitForFunction('window.READY', null, { timeout: 300000 });
   console.log(`Rendering frames ${A}–${B - 1} at ${W}px …`);
   let t0 = Date.now(), n = 0;
   for (let i = A; i < B; i++) {
