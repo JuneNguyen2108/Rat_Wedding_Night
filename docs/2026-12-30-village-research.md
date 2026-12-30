@@ -1,7 +1,11 @@
 # Làng Bồ Hóng: research on the northern village
 
 For Chapter 1 and later. Written 2026-12-30. Place: Kinh village, midlands (trung du), September 2006, old things still in use.
-Land, plants, weather and the road in are in the terrain document, not here.
+Land, plants, weather and the road in are in `2026-12-30-terrain-research.md`, not here.
+
+**Reviewed 2026-12-30.** All links were opened by a script: about 67 answered, one is gone (replaced), four at vjol.info.vn refused because of too many requests and were not checked again.
+The quotes from Phan Kế Bính were looked up again in the Wikisource text: night weddings, coals at the door, lime pot, empty mortar, soul call from the roof, coffin planks for the buffalo shed, shrew, owl, hen and spider signs. All are there.
+Other facts were not all read again line by line. Sections 8 and 9 were missing and were added.
 
 **How to read the facts**
 
@@ -60,7 +64,9 @@ Contents: 0 One page · 1 Village · 2 Houses · 3 Rooms and objects · 4 Ritual
 | Food cabinet (chạn) in the main room | Normally in the **kitchen** ([Công Thương](https://tapchicongthuong.vn/hoi-uc-bep-41312.htm)). The story needs it in the house: say the kitchen roof leaks, or put it at the back door |
 | Mirror turned | Not found for Vietnam. Drop |
 | Clearing the throat at the kapok tree | Fear of that tree is well known ([Pháp Luật](https://baophapluat.vn/huyen-tich-ve-ma-cay-gao-post437602.html), [Đầu tư](https://baodautu.vn/nho-mua-hoa-gao-d59027.html)). The cough itself: not found, so it is Dũng's family habit |
-| No names after dark | Found as a ghost-month rule: a ghost remembers the name and follows ([Văn Hóa](https://baovanhoa.vn/thong-tin-huu-ich/dem-khuya-thang-co-hon-vi-sao-nen-kieng-goi-ten-nhau-162748.html)). It is the ghost month here. Good |
+| No names after dark | Found as a ghost-month rule: out at night, do not call each other's names, ghosts remember them ([Pháp Luật](https://baophapluat.vn/can-biet-ve-18-dieu-kieng-ki-de-vuot-qua-thang-co-hon-post181606.html)). It is the ghost month here. Good |
+| **Do not look back** | **Found, same list, rule 14:** do not turn your head even if you feel somebody following you *or calling your name*. The main rule of the chapter is a real one |
+| Slippers on the step, toes pointing in | **Found, same list, rule 15:** shoes must not point at the bed, or a ghost sees that a living person lies there. Mẹ's slippers in K4 point at the door he sleeps behind |
 | Double beat = wedding, triple = funeral | **Not found [?]**. Bát âm plays at both ([Minh Khuê](https://luatminhkhue.vn/tong-hop-bai-hat-cho-dam-cuoi-hay-va-lang-man.aspx)). Keep it as the grandfather's rule |
 | Commune phone, child runner | Good. 85.5 % of communes had a post and culture point; only 21 % of rural homes had a phone (GSO). The child runner **[E]** |
 | One bar of signal at the junction | Good. In 2006 VinaPhone and MobiFone claimed every district ([VnEconomy](https://vneconomy.vn/10-su-kien-noi-bat-nam-2006-cua-vnpt.htm)), Viettel by December ([VnEconomy](https://vneconomy.vn/viettel-dung-dau-ve-so-tram-phat-song.htm)). None in a closed valley is believable |
@@ -612,3 +618,55 @@ Priority: **1** = needed for Chapter 1, **2** = Chapter 1 if time or Chapter 2, 
 | Khảm's chest, Hán book, seal, wood block, mulberry whip | 80 x 45 x 40 | dark wood | loft | 2 |
 | Small clay bone box, minh tinh banner, paper giants | 60 x 30 x 30; 250 long; 200 high | clay, red cloth, paper | Chapters 5, 6 | 3 |
 
+## 8. Pictures
+
+In `docs/reference/village/`. For looking only, never as textures. Page, author and licence of each: `sources.csv` in the same folder.
+
+| File | Look at it for | Licence |
+|---|---|---|
+| `01_print_museum.jpg` | The rat wedding print: order of gifts, 迎婚 sign, clothes of the rats | CC0 |
+| `02_print_older.jpg` | Older version of the print | Public domain |
+| `03_farm_yard.jpg` | Farm yard, tools, jars | CC BY 2.0 |
+| `04_veranda_open_doors.jpg` | Veranda with all doors open | CC BY 2.0 |
+| `05_front_with_screens.jpg` | Front with slat screens (giại) | CC BY 2.0 |
+| `06_altar_rich.jpg` | Rich altar (Chánh Hợi, bà Lẫm) | CC BY 2.0 |
+| `07_palm_roof_house.jpg` | Palm-leaf roof | CC BY-SA 4.0 |
+| `08_room_1980s.jpg` | Room of the 1980s: radio, thermos, cabinet | CC BY-SA 3.0 |
+| `09_pressed_earth_mong.jpg` | Pressed-earth walls. H'Mông house: technique only | Public domain |
+| `10_gate_mong_phu.jpg` | Village gate | CC BY 2.0 |
+| `11_lane_brick_laterite.jpg` | Lane of brick and laterite | CC0 |
+| `12_dinh_front.jpg` | Đình front | CC BY-SA 4.0 |
+| `13_thatch_by_pond_1915.jpg` | Thatched houses at a pond, 1915 | CC0 |
+| `14_banyan_road_1915.jpg` | Tree at the road, 1915 | CC0 |
+| `15_bridge_before_village_1915.jpg` | Bridge in front of a village, 1915 | CC0 |
+| `16_kapok_1915.jpg` | Kapok trees. In flower: not for September | CC0 |
+| `17_yard_family_1915.jpg` | Family in a yard, 1915 | CC0 |
+| `18_altar_1915.jpg` | Altar, 1915 | CC0 |
+| `19_room_altar_1915.jpg` | Room and altar, 1915 | CC0 |
+| `20_medium_reading_1915.jpg` | Village medium reading, 1915 | CC0 |
+| `21_guardian_temple_1915.jpg` | Inside the guardian temple, 1915 | CC0 |
+| `22_funeral_musicians_1915.jpg` | Funeral musicians, 1915 | CC0 |
+| `23_grave_diggers_1915.jpg` | Diggers opening graves, 1915 | CC0 |
+| `24_wedding_backdrop_2007.jpg` | Wedding backdrop, 2007 | Public domain |
+| `25_gift_carriers.jpg` | Gift carriers, 2007 | Public domain |
+| `26_groom_house_arrival.jpg` | Arrival at the groom's house, 2007 | Public domain |
+| `27_gift_boxes.jpg` | Red gift boxes, 2007 | Public domain |
+| `28_water_pipe.jpg` | Water pipe | CC0 |
+| `29_betel_set.jpg` | Betel set | CC0 |
+| `30_fish_trap_bicycle.jpg` | Bicycle with fish traps, 1982 to 1997 | CC0 |
+
+The pictures of 1915 show old custom, not 2006. Use them for forms (gate, altar, how things stand), never for clothes.
+
+## 9. Not verified
+
+| Thing | State | What we do |
+|---|---|---|
+| Double beat = wedding, triple = funeral | No source in two searches | The grandfather's rule, said as his |
+| Mirror covered or turned after a death | No Vietnamese source in two searches | Dropped |
+| Clearing the throat at a kapok tree | No source | Dũng's family habit |
+| Rice husk in the wall earth | Only straw found | Use straw |
+| Child runner for the commune phone | Common memory, no source | Keep |
+| Power poles without wires | No source | Keep, believable |
+| Which side the man's photo stands | Differs by family | Free |
+| Nearly all sizes in section 7 | Estimates | Test in the first grey room |
+| Everything about people in 2006 that is marked [E] | My knowledge | **Best check: one older person from Hòa Bình, Phú Thọ or Sơn Tây reads sections 3 to 5** |
