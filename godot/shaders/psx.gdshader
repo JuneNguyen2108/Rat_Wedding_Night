@@ -1,6 +1,7 @@
 shader_type spatial;
 // Surface look: hard pixels, painted corner shade in vertex colours, vertices that tremble more as night comes.
 render_mode cull_disabled, diffuse_lambert, specular_disabled;
+#include "web.gdshaderinc"
 #include "body.gdshaderinc"
 uniform float alive = 0.0;        // walls and ground that breathe and flow when his head is gone
 uniform sampler2D tex : source_color, filter_nearest_mipmap_anisotropic, repeat_enable;

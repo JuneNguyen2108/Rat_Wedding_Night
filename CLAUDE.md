@@ -29,6 +29,7 @@ Run them in Git Bash. On another computer set `GODOT` (the console program) and,
 | Opening film as mp4 | `tools/film_video.sh` (`video/intro_vi.mp4`, `intro_en.mp4`) |
 | Stills of film shots | `tools/film_look.sh out.jpg "10+12 40+41" [cols]` |
 | How evenly the picture moves, flicker near walls | `tools/smooth.sh` (20 s) |
+| Browser demo, into `web/` (then `tools/web.sh play`: http://127.0.0.1:8060) | `tools/web.sh` |
 | Flashes in a video (limit 3 a second) | `python tools/flashes.py video.mp4` |
 | A slow, curious player plays, to find places to get stuck | `tools/walkbots.sh wake pack` (no picture), `tools/walkthrough.sh` (records video) |
 
@@ -57,6 +58,7 @@ Rules learned from faults:
 - `player.gd`: kerbs and platforms up to 32 cm are stepped on; when several things overlap, `pick()` takes the one looked at most directly. Nothing can be pressed from farther than `NEAR` (1.15 m over the ground); an entry may carry its own `"near"`.
 - No "hold E": hand work goes through `Story.work()` and `handwork.gd` (turn, drag, pull, rub, aim). The blackboard is judged (`stroke_pad.gd` strict), two rejections at most.
 - Everything must also work without a mouse (Settings, Arrow keys: `Player.stick`; `main._arrows`; UI texts have a twin `<name>_k`). `tests/arrow_test.gd` presses real keys. Never put an `if` behind another `if` on one line before an `elif`: it swallows the `elif`.
+- The browser version is only a quick demo for Albert and friends (his choice, 2026-12-30); the real game is Godot and the exe. Never lower the exe for it: web-only code sits behind `Place.web`, `OS.has_feature("web")` (`web_demo.gd`) or `CURRENT_RENDERER` (`web.gdshaderinc`). `.github/workflows/web-demo.yml` puts it on GitHub Pages from `game-reboot`.
 - The table fan is a Vinawind / Điện cơ Thống Nhất with a cage (his photo), not the "con cóc".
 
 ## Sub agents (Albert's plan has few tokens: spend as little as possible)

@@ -88,6 +88,7 @@ func _lights() -> void:
 	env.glow_intensity = 0.5
 	env.glow_bloom = 0.04
 	env.glow_hdr_threshold = 1.1
+	if web: env.tonemap_exposure = 1.25
 	var w := WorldEnvironment.new()
 	w.environment = env
 	add_child(w)

@@ -316,7 +316,7 @@ func show_page(p: String) -> void:
 			_button(Lang.ui("scenes"), _go.bind("scenes"))
 			_button(Lang.ui("settings"), _go.bind("settings"))
 			_button(Lang.ui("credits"), _go.bind("credits"))
-			_button(Lang.ui("quit"), get_tree().quit)
+			if not OS.has_feature("web"): _button(Lang.ui("quit"), get_tree().quit)
 		"scenes":
 			for s in SCENES: _button(Lang.ui("s_" + s), _start.bind(s))
 			_button(Lang.ui("back"), back)
@@ -341,7 +341,7 @@ func show_page(p: String) -> void:
 			_button(Lang.ui("leave"), func():
 				get_tree().paused = false
 				get_tree().reload_current_scene())
-			_button(Lang.ui("quit"), get_tree().quit)
+			if not OS.has_feature("web"): _button(Lang.ui("quit"), get_tree().quit)
 	list.anchor_top = 0.86 if p == "credits" else (0.17 if p in ["settings", "scenes"] else 0.27)
 	if list.get_child_count() > 0: list.get_child(0).grab_focus()
 	list.set_meta("ready", true)

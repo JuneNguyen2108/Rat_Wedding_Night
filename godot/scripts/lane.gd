@@ -75,6 +75,7 @@ func _ready() -> void:
 	drizzle = particles(Color(0.7, 0.75, 0.85, 0.22), 300, 0.55, Vector3.ZERO, Vector3(3.5, 0.2, 5), 0.02)
 	(drizzle.mesh as QuadMesh).size = Vector2(0.007, 0.15)
 	((drizzle.mesh as QuadMesh).material as StandardMaterial3D).billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
+	if Place.web: ((drizzle.mesh as QuadMesh).material as StandardMaterial3D).albedo_color.a = 0.5
 	drizzle.gravity = Vector3(0.4, -9, 0)
 	drizzle.initial_velocity_min = 3
 	drizzle.initial_velocity_max = 4

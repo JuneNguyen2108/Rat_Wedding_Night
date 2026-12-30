@@ -6,6 +6,7 @@ static var _mats := {}
 var things: Array = []           ## entries that can be looked at or used: {name, text, id, verb, center ...}
 var people := {}                 ## who -> Person
 var env := Environment.new()
+static var web := RenderingServer.get_current_rendering_method() == "gl_compatibility"   ## the demo in the browser: another renderer, see shaders/web.gdshaderinc
 var sun := DirectionalLight3D.new()
 var who: Node3D                  ## the player
 var model: Node3D
@@ -61,6 +62,7 @@ func air(sky: Color, ambient: Color, energy: float, fog: Color, begin: float, en
 	env.glow_bloom = 0.04
 	env.glow_hdr_threshold = 1.1
 	var w := WorldEnvironment.new()
+	if web: env.tonemap_exposure = 1.25 if name in ["classroom", "lane"] else 1.05
 	w.environment = env
 	add_child(w)
 

@@ -1,6 +1,7 @@
 shader_type spatial;
 // Ripe rice, and something low that goes through it.
 render_mode cull_disabled, diffuse_lambert, specular_disabled;
+#include "web.gdshaderinc"
 uniform vec3 beast = vec3(0.0);
 varying float tall;
 varying float low;

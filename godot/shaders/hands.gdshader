@@ -1,6 +1,7 @@
 shader_type spatial;
 // Dũng's own two hands before his eyes. mad 0: plain. Then more hands grow out of the same wrist, pictures swim up in the palm, the skin runs through colours.
 render_mode cull_disabled, shadows_disabled, diffuse_lambert, specular_disabled;
+#include "web.gdshaderinc"
 global uniform float trip;
 uniform sampler2D tex : source_color, filter_nearest, repeat_disable;
 uniform sampler2D fingers : source_color, filter_nearest, repeat_disable;

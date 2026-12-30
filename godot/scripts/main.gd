@@ -75,6 +75,10 @@ func _ready() -> void:
 	menu.main = self
 	frame.add_child(menu)
 	Lang.changed.connect(_texts)
+	if OS.has_feature("web"):
+		var demo := WebDemo.new()
+		demo.main = self
+		add_child(demo)
 	var shots := ""
 	var scene := ""
 	for a in OS.get_cmdline_user_args():
