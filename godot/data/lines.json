@@ -1,0 +1,1594 @@
+{
+"P1_01": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Dũng ơi, về ăn cơm!",
+"en": "Dũng! Come home and eat!"
+},
+"P1_02": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Dũng ơi, đừng về!",
+"en": "Dũng, don't come home!"
+},
+"P1_03": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Dũng ơi, về với mẹ!",
+"en": "Dũng, come home to me!"
+},
+"P1_04": {
+"who": {
+"vi": "Dân làng",
+"en": "Villager"
+},
+"vi": "Chạy đi! Chạy!",
+"en": "Run! Run!"
+},
+"P1_05": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Vào ăn cơm đi con.",
+"en": "Come in and eat, child."
+},
+"P1_06": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mình về rồi à?",
+"en": "Am I home already?"
+},
+"P1_07": {
+"who": {
+"vi": "Dân làng",
+"en": "Villager"
+},
+"vi": "Đừng đi lối ấy! Quay lại!",
+"en": "Not that way! Go back!"
+},
+"P1_08": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mẹ ơi.",
+"en": "Mum."
+},
+"P1_09": {
+"who": {
+"vi": "Hàng xóm",
+"en": "Neighbour"
+},
+"vi": "Dũng về đấy à cháu?",
+"en": "Is that you, Dũng? You came home?"
+},
+"P2_01": {
+"who": {
+"vi": "Hải",
+"en": "Hải"
+},
+"vi": "Dậy chưa ông tướng? Giọng như người chết trôi thế.",
+"en": "You up, your highness? You sound like a drowned man."
+},
+"P2_02": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Vừa dậy. Lại mơ.",
+"en": "Just now. I had the dream again."
+},
+"P2_03": {
+"who": {
+"vi": "Hải",
+"en": "Hải"
+},
+"vi": "Lại cái làng đấy à?",
+"en": "That village again?"
+},
+"P2_04": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Ừ. Vẫn con đường ấy.",
+"en": "Yeah. The same road."
+},
+"P2_05": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Không muốn nói chuyện ấy.",
+"en": "I don't want to talk about it."
+},
+"P2_06": {
+"who": {
+"vi": "Hải",
+"en": "Hải"
+},
+"vi": "Vẫn mẹ mày gọi?",
+"en": "Still your mum calling you?"
+},
+"P2_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Vẫn gọi. Nhưng lần này gọi hai câu. Một câu bảo về. Một câu bảo đừng về.",
+"en": "Still her. But this time she said two things. One was come home. One was don't."
+},
+"P2_08": {
+"who": {
+"vi": "Hải",
+"en": "Hải"
+},
+"vi": "... Mày gọi về nhà chưa?",
+"en": "... Have you called home?"
+},
+"P2_09": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Làng tao làm gì có sóng. Gọi nhà văn hóa xã thì không ai nhấc máy.",
+"en": "There's no signal in my village. I rang the commune hall and nobody picked up."
+},
+"P2_10": {
+"who": {
+"vi": "Hải",
+"en": "Hải"
+},
+"vi": "Tao học y chứ không học thầy cúng. Ngủ sớm, bớt cà phê. Thứ Bảy qua tao khám cho, tính giá sinh viên.",
+"en": "I study medicine, not exorcism. Sleep early, less coffee. Come by Saturday and I'll check you over. Student price."
+},
+"P2_11": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mày mới năm tư.",
+"en": "You're only a fourth-year."
+},
+"P2_12": {
+"who": {
+"vi": "Hải",
+"en": "Hải"
+},
+"vi": "Thì mới tính giá sinh viên!",
+"en": "That's why it's the student price!"
+},
+"P2_15": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Lại mơ. Đêm thứ chín rồi.",
+"en": "... The dream again. Nine nights now."
+},
+"P2_16": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mẹ đứng trong bếp. Mà... không phải mẹ.",
+"en": "Mum was in the kitchen. But... it wasn't Mum."
+},
+"P2_17": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cái mặt nạ ấy... mình thấy ở đâu rồi?",
+"en": "That mask... where have I seen it before?"
+},
+"P3_01": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Đêm qua mày hét to lắm. Hét \"mẹ ơi\".",
+"en": "You were screaming last night. You screamed \"Mum\"."
+},
+"P3_02": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Tao xin lỗi.",
+"en": "Sorry."
+},
+"P3_03": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Xin lỗi gì. Thằng Tuấn còn chẳng dậy. Cháy nhà nó cũng không dậy.",
+"en": "Don't be. Tuấn didn't even wake up. He'd sleep through a house fire."
+},
+"P3_04": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Sách của tao mà mày kê nồi à?",
+"en": "Is that my textbook under your pot?"
+},
+"P3_05": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Sách dày, kê vừa. Kiến thức nâng đỡ con người mà.",
+"en": "Thick book, perfect height. Knowledge supports mankind."
+},
+"P3_06": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Dậy rồi à? Xuống đây, mì sắp chín.",
+"en": "You're up? Come down, noodles are nearly done."
+},
+"P3_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Lại đun bằng sục. Bảo vệ bắt được là cả phòng lau cầu thang.",
+"en": "The immersion coil again. If the guard finds it we'll all be mopping stairs."
+},
+"P3_08": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Bác ấy cũng đun bằng sục.",
+"en": "He uses one too."
+},
+"P3_09": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Ê, khoan! Đừng cắm chung với sục của tao...",
+"en": "Hey, wait! Not on the same strip as my coil..."
+},
+"P3_10": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Xong. Cầu dao ở cạnh cửa ấy. Mì của tao mới ấm.",
+"en": "Great. The breaker's by the door. My noodles were only warm."
+},
+"P3_11": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Có điện rồi. Rút sục của mày ra, tao cắm sạc.",
+"en": "Power's back. Your coil comes out, my charger goes in."
+},
+"P3_12": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cánh cọ vào lồng. Nắn lại là chạy.",
+"en": "The blade is rubbing the cage. Straighten it and it'll run."
+},
+"P3_13": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Khéo tay thế. Học văn hóa làm gì cho phí.",
+"en": "Look at those hands. Wasted on cultural studies."
+},
+"P3_14": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bố tao dạy. Hồi ông ấy còn ở nhà.",
+"en": "My dad taught me. Back when he was still at home."
+},
+"P3_15": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Lại mất nước. Chờ tí.",
+"en": "No water again. Give it a moment."
+},
+"P3_16": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mặt ai thế này. Chín đêm rồi còn gì.",
+"en": "Whose face is that. Well, it has been nine nights."
+},
+"P3_17": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Vở của mình ở dưới lưng thằng Tuấn.",
+"en": "My notebook is under Tuấn's back."
+},
+"P3_18": {
+"who": {
+"vi": "Tuấn",
+"en": "Tuấn"
+},
+"vi": "... Đừng... trả em cái kẹo...",
+"en": "... No... give me back my sweet..."
+},
+"P3_19": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Kéo mạnh vào. Nó không dậy đâu.",
+"en": "Pull harder. He won't wake up."
+},
+"P3_20": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Thẻ sinh viên của tao sao lại nằm trong hộp mì?",
+"en": "Why is my student card in the noodle box?"
+},
+"P3_21": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Tao mượn cắt miếng giò. Thẻ cứng, sắc phết.",
+"en": "I borrowed it to slice the ham. Good stiff card. Quite sharp."
+},
+"P3_22": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Viên bi của thằng Tí. Nó bắt mình giữ hộ, bao giờ về thì trả.",
+"en": "Tí's marble. My little brother made me keep it until I come home."
+},
+"P3_23": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Còn hơi ẩm. Mặc vào là khô.",
+"en": "Still damp. It'll dry on me."
+},
+"P3_24": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Hôm nay học bù, nửa lớp còn ở quê. Điểm danh hộ tao với!",
+"en": "Make-up class today, half of them are still at home. Answer the roll for me!"
+},
+"P3_25": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mày học khoa khác mà.",
+"en": "You're not even in my department."
+},
+"P3_26": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Thì mới phải nhờ.",
+"en": "That's why I need the favour."
+},
+"P3_27": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Còn việc chưa xong.",
+"en": "I'm not finished here."
+},
+"P4_01": {
+"who": {
+"vi": "Bà Thơm",
+"en": "Mrs Thơm"
+},
+"vi": "Mặt mũi thế kia, tối qua lại thức à? Uống chén trà nóng, bà không tính tiền.",
+"en": "Look at that face. Up all night again? Have some hot tea, no charge."
+},
+"P4_02": {
+"who": {
+"vi": "Hạnh",
+"en": "Hạnh"
+},
+"vi": "Cậu nộp đề cương chưa? Đề tài về làng mình ấy.",
+"en": "Did you hand in your proposal? The one about your village?"
+},
+"P4_03": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Tớ đổi đề tài rồi.",
+"en": "I changed my topic."
+},
+"P4_04": {
+"who": {
+"vi": "Hạnh",
+"en": "Hạnh"
+},
+"vi": "Ơ, sao thế? Làng cậu có lệ gì hay lắm mà.",
+"en": "Oh, why? Your village had that fascinating old custom."
+},
+"P4_05": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Lệ ấy bỏ rồi.",
+"en": "They gave that custom up."
+},
+"P4_06": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Tớ không nhớ nữa.",
+"en": "I don't remember it any more."
+},
+"P4_07": {
+"who": {
+"vi": "Bà Thơm",
+"en": "Mrs Thơm"
+},
+"vi": "Bà ngồi đây ba mươi năm. Nhìn là biết đứa nào mất ngủ vì yêu, đứa nào mất ngủ vì sợ.",
+"en": "Thirty years I've sat here. I can tell who loses sleep over love, and who loses it over fear."
+},
+"P4_08": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cháu thức học thôi ạ.",
+"en": "I was only studying."
+},
+"P4_09": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Vì sợ thì sao hả bà?",
+"en": "And if it's fear?"
+},
+"P4_10": {
+"who": {
+"vi": "Bà Thơm",
+"en": "Mrs Thơm"
+},
+"vi": "Ừ, học. Học thì uống thêm chén nữa.",
+"en": "Studying. Then you'd better have another glass."
+},
+"P4_11": {
+"who": {
+"vi": "Bà Thơm",
+"en": "Mrs Thơm"
+},
+"vi": "Thì nhớ lời bà: nửa đêm có ai gọi tên thì đừng thưa.",
+"en": "Then remember this: if something calls your name at midnight, don't answer."
+},
+"P4_12": {
+"who": {
+"vi": "Hạnh",
+"en": "Hạnh"
+},
+"vi": "Dũng! Ngồi đây. Tớ mua kẹo lạc, còn hai thanh.",
+"en": "Dũng! Sit here. I bought peanut brittle, two pieces left."
+},
+"P4_13": {
+"who": {
+"vi": "Hạnh",
+"en": "Hạnh"
+},
+"vi": "Ừ... thôi. Vào lớp đi, cô Vân sắp điểm danh rồi.",
+"en": "Right... never mind. Let's go in, Ms Vân is about to call the roll."
+},
+"P4_14": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Trống trường thôi mà.",
+"en": "It's only the school drum."
+},
+"P5_01": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Hôm nay ta nói về đám cưới. Người Kinh có trầu cau, có rước dâu, và thắp hương trước bàn thờ gia tiên.",
+"en": "Today, weddings. The Kinh offer betel, lead the bride home in procession, and burn incense at the ancestors' altar."
+},
+"P5_02": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Người Dao tin rằng trên đường đi, ma có thể bám theo cô dâu. Vì thế thầy phải trừ tà trước khi cô dâu bước vào nhà.",
+"en": "The Dao believe spirits may cling to the bride on the road. So a ritual master drives them off before she steps inside."
+},
+"P5_03": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Với người H'Mông, nếu nhà gái đóng cửa, ông mối phải hát bài \"Xin mở cửa\". Và khi ra về, không ai được quay đầu nhìn lại.",
+"en": "Among the H'Mông, if the bride's door is shut, the matchmaker must sing \"Please open the door\". And on leaving, nobody may look back."
+},
+"P5_04": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Ở Trung Quốc có tục minh hôn: đám cưới mà cô dâu, chú rể, hoặc cả hai, đã chết.",
+"en": "In China there is ghost marriage: a wedding where the bride, the groom, or both are dead."
+},
+"P5_05": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Dũng, em lên bảng chép giúp cô hai chữ này. Nghênh hôn: đón dâu về.",
+"en": "Dũng, come and copy these two characters for me. Nghênh hôn: to welcome the bride."
+},
+"P5_06": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Các em nhìn góc tranh. Con mèo ngồi đấy. Theo các em, nó được mời, hay nó tự đến?",
+"en": "Look at the corner of the print. The cat is sitting there. Was it invited, or did it come by itself?"
+},
+"P5_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Được mời ạ.",
+"en": "It was invited."
+},
+"P5_08": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Tự đến ạ.",
+"en": "It came by itself."
+},
+"P5_09": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Nó đến đòi nợ ạ.",
+"en": "It came to collect a debt."
+},
+"P5_10": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Cô dạy hai mươi năm, chưa ai trả lời giống ai. Nhưng để ý nhé: lũ chuột sợ, mà vẫn cưới.",
+"en": "Twenty years of teaching, and no two answers alike. But notice: the mice are afraid, and they hold the wedding anyway."
+},
+"P5_11": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Đám cưới nào cũng là một lời gọi. Gọi tên hai người trước tổ tiên. Vấn đề là ai nghe thấy.",
+"en": "Every wedding is a call. Two names, called out before the ancestors. The question is who hears it."
+},
+"P5_12": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Ngồi xuống cả đi. Nghỉ lễ xong còn ngần này người thôi à?",
+"en": "Sit down, everyone. Is this all the holiday left us?"
+},
+"P5_13": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Tốt lắm. Nét hơi run. Em lạnh à?",
+"en": "Very good. The strokes shake a little. Are you cold?"
+},
+"P5_14": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Dạ không ạ.",
+"en": "No, miss."
+},
+"P5_15": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Hết giờ. Dũng, đề tài mới của em, cô vẫn chờ.",
+"en": "Time's up. Dũng, I'm still waiting for your new topic."
+},
+"P6_01": {
+"who": {
+"vi": "Bảo vệ",
+"en": "Guard"
+},
+"vi": "Thư à? Hôm nay làm gì có bưu tá nào đến.",
+"en": "A letter? No postman came today."
+},
+"P6_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Dũng ơi về nhà.",
+"en": "Dũng, come home."
+},
+"P6_03": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Về trước rằm. Về trước khi quá muộn.",
+"en": "Come before the full moon. Come before it's too late."
+},
+"P6_04": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đừng vào làng sau khi trời tối.",
+"en": "Do not enter the village after dark."
+},
+"P6_05": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Nếu nghe tiếng kèn trống thì cứ đi, đừng quay đầu lại.",
+"en": "If you hear horns and drums, keep walking. Don't look back."
+},
+"P6_06": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Mẹ.",
+"en": "Mum."
+},
+"P6_07": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Mang theo cái gì của ông nội.",
+"en": "Bring something of your grandfather's."
+},
+"P6_08": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mẹ chẳng bao giờ nhắc đến ông.",
+"en": "Mum never talks about Grandfather."
+},
+"P6_09": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Không ai nhấc máy. Lại không ai nhấc máy.",
+"en": "No answer. No answer again."
+},
+"P6_10": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bác ơi, hôm nay ai đưa thư cho cháu thế ạ?",
+"en": "Excuse me, who brought me a letter today?"
+},
+"P6_11": {
+"who": {
+"vi": "Bảo vệ",
+"en": "Guard"
+},
+"vi": "Bác ngồi đây từ sáng, không ai lên cầu thang. À, có con mèo.",
+"en": "I've been here since morning and nobody went up. Well, a cat did."
+},
+"P6_12": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Long với Tuấn ra quán nét. Có thư của mình?",
+"en": "Long and Tuấn went to the internet café. There's a letter for me?"
+},
+"P6_13": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Không có tem. Cái dấu đỏ này... như vân tay.",
+"en": "No stamp. This red mark... it looks like a thumbprint."
+},
+"P6_14": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bốn vết xước. Ba vết liền nhau, một vết tách ra.",
+"en": "Four scratches. Three together, one apart."
+},
+"P6_15": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Rằm là thứ Năm. Còn ba ngày.",
+"en": "The full moon is on Thursday. Three days."
+},
+"P6_16": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mai mình về. Về một hôm thôi.",
+"en": "I'll go tomorrow. Just for a day."
+},
+"P6_17": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Gọi nhà văn hóa xã xem sao.",
+"en": "Let me try the commune hall."
+},
+"PN_01": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mai mình về. Một hôm thôi rồi đi.",
+"en": "Tomorrow I go home. Just one day, then I leave."
+},
+"PN_02": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Không... không nhúc nhích được.",
+"en": "I can't... I can't move."
+},
+"PN_03": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Long? ... Long ơi?",
+"en": "Long? ... Long?"
+},
+"PN_04": {
+"who": {
+"vi": "Hải",
+"en": "Hải"
+},
+"vi": "Dũng, dậy đi. Mày đang đi đâu...",
+"en": "Dũng, wake up. Where are you going..."
+},
+"PN_05": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "... đấy con?",
+"en": "... my child?"
+},
+"PN_06": {
+"who": {
+"vi": "Bác bảo vệ",
+"en": "Guard"
+},
+"vi": "Ký vào đi cháu. Nhà gái đợi.",
+"en": "Sign, child. The bride's family is waiting."
+},
+"PN_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Tay mình... không phải mình viết.",
+"en": "My hand... I'm not the one writing."
+},
+"PN_08": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tao về trước nhé.",
+"en": "I'll go home first."
+},
+"PN_09": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Mày đứng đây nửa tiếng rồi đấy. Gọi không thưa.",
+"en": "You've been standing here half an hour. I called. You didn't answer."
+},
+"PN_10": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Mực đỏ ở đâu ra thế này?",
+"en": "... Where did this red ink come from?"
+},
+"P7_01": {
+"who": {
+"vi": "Người bán vé",
+"en": "Ticket seller"
+},
+"vi": "Mường Khoang? Tuyến ấy còn mỗi chuyến này. Tuần sau bỏ.",
+"en": "Mường Khoang? This is the last bus on that line. It stops next week."
+},
+"P7_02": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Sao lại bỏ hả chị?",
+"en": "Why is it stopping?"
+},
+"P7_03": {
+"who": {
+"vi": "Người bán vé",
+"en": "Ticket seller"
+},
+"vi": "Không có khách về. Mà lạ, cũng chẳng có khách ra.",
+"en": "Nobody goes there. Funny thing is, nobody comes out either."
+},
+"P7_04": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Về quê à? Về bao lâu?",
+"en": "Going home? How long for?"
+},
+"P7_05": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Vài hôm. Mẹ tao gọi.",
+"en": "A few days. My mum called."
+},
+"P7_06": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Làng mày làm gì có sóng mà gọi.",
+"en": "Called? Your village has no signal."
+},
+"P7_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Mẹ tao viết thư.",
+"en": "... She wrote."
+},
+"P7_08": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Cầm gói mì đi đường. Trả bát cho tao rồi thì tao cho mì.",
+"en": "Take some noodles for the road. You gave back my bowl, I give you noodles."
+},
+"P7_09": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bút lông của ông nội. Mẹ gói vải đỏ, dặn đừng bao giờ mở.",
+"en": "Grandfather's brush. Mum wrapped it in red cloth and told me never to open it."
+},
+"P7_10": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Còn đúng một chỗ trống. Mang gì nữa?",
+"en": "Room for exactly one more thing. What else?"
+},
+"P7_11": {
+"who": {
+"vi": "Người bán vé",
+"en": "Ticket seller"
+},
+"vi": "Sáu mươi lăm nghìn. Còn đúng một ghế.",
+"en": "Sixty-five thousand. One seat left."
+},
+"P7_12": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mình có hai mươi nghìn. Còn cái đồng hồ.",
+"en": "I've got twenty thousand. And a watch."
+},
+"P7_13": {
+"who": {
+"vi": "Ông đồng hồ",
+"en": "Watch dealer"
+},
+"vi": "Máy còn tốt. Năm mươi nghìn.",
+"en": "Works fine. Fifty thousand."
+},
+"P7_14": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Sáu mươi được không bác?",
+"en": "Could you do sixty?"
+},
+"P7_15": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Vâng, bác cứ lấy đi ạ.",
+"en": "All right, take it."
+},
+"P7_16": {
+"who": {
+"vi": "Ông đồng hồ",
+"en": "Watch dealer"
+},
+"vi": "Trông cháu vội. Thôi, sáu mươi.",
+"en": "You look like you're in a hurry. Sixty, then."
+},
+"P7_17": {
+"who": {
+"vi": "Ông đồng hồ",
+"en": "Watch dealer"
+},
+"vi": "Này, nó chạy chậm bốn phút. Cháu có biết không?",
+"en": "By the way, it runs four minutes slow. Did you know?"
+},
+"P7_18": {
+"who": {
+"vi": "Cô bánh mì",
+"en": "Bread seller"
+},
+"vi": "Bánh mì nóng đây! Đi xa đã ăn gì chưa cháu?",
+"en": "Hot bread! Have you eaten, love? It's a long road."
+},
+"P7_19": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cho cháu một cái bánh mì.",
+"en": "One loaf, please."
+},
+"P7_20": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cho cháu chai nước ạ.",
+"en": "A bottle of water, please."
+},
+"P7_21": {
+"who": {
+"vi": "Cô bánh mì",
+"en": "Bread seller"
+},
+"vi": "Về Mường Khoang à? Ừ... thế thì cô không lấy tiền.",
+"en": "Going to Mường Khoang? Ah... then I won't take your money."
+},
+"P7_22": {
+"who": {
+"vi": "Tài xế",
+"en": "Driver"
+},
+"vi": "Mường Khoang hả? Lên đi. Còn mỗi cháu.",
+"en": "Mường Khoang? Get in. You're the last."
+},
+"P7_23": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Không phải xe này.",
+"en": "Not this bus."
+},
+"P7_24": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cái bút này... đúng cái trong mơ.",
+"en": "This brush... it is the one from the dream."
+},
+"P8_01": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "PHÁT HIỆN MỘT LÀNG KHÔNG CÒN NGƯỜI Ở HUYỆN MƯỜNG KH—",
+"en": "VILLAGE FOUND WITH NO ONE LEFT IN MƯỜNG KH— DISTRICT"
+},
+"P8_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Người đi rừng cho biết nhà cửa còn nguyên, cơm còn trên mâm, nhưng không gặp một ai.",
+"en": "Forest workers say the houses were untouched and rice was still on the trays, but they met no one."
+},
+"P8_03": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Ban đêm nghe có tiếng kèn trống như đám cưới.",
+"en": "At night they heard horns and drums, as if for a wedding."
+},
+"P8_04": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đoàn kiểm tra chưa vào được do đường sạt. Tên làng là B—",
+"en": "Inspectors have not reached it because of a landslide. The village is called B—"
+},
+"P8_05": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Không phải. Trên ấy thiếu gì làng.",
+"en": "... No. There are plenty of villages up there."
+},
+"P8_06": {
+"who": {
+"vi": "Bà mang gà",
+"en": "Woman with chickens"
+},
+"vi": "Về thăm nhà hả cháu?",
+"en": "Going home, dear?"
+},
+"P8_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Vâng, cháu về Mường Khoang.",
+"en": "Yes, to Mường Khoang."
+},
+"P8_08": {
+"who": {
+"vi": "Bà mang gà",
+"en": "Woman with chickens"
+},
+"vi": "Cô xuống trước đấy. Ai cũng xuống trước đấy cả.",
+"en": "I get off before that. Everyone gets off before that."
+},
+"P8_09": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Ai đang hát thế?",
+"en": "Who's humming?"
+},
+"P8_10": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Trong gương... ghế kia có người.",
+"en": "In the mirror... someone's in that seat."
+},
+"P8_11": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Không có ai. Chỉ có tờ báo.",
+"en": "Nobody. Just a newspaper."
+},
+"SFX_01": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Kèn trống đám cưới, xa xa]",
+"en": "[A wedding band, far off]"
+},
+"SFX_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Tiếng la hét]",
+"en": "[Screaming]"
+},
+"SFX_03": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Cửa đóng sầm]",
+"en": "[A door slams]"
+},
+"SFX_04": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Điện thoại reo]",
+"en": "[Phone ringing]"
+},
+"SFX_05": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Mùi hương trầm cháy dở]",
+"en": "[A smell of half-burnt incense]"
+},
+"SFX_06": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Một tiếng trống, rất xa]",
+"en": "[One drumbeat, far away]"
+},
+"SFX_07": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Đàn gà im bặt]",
+"en": "[The chickens fall silent]"
+},
+"SFX_08": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Ai đó ngân nga điệu nhạc cưới]",
+"en": "[Someone hums the wedding tune]"
+},
+"SFX_09": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Còi xe thành tiếng kèn cưới]",
+"en": "[The bus horn becomes a wedding horn]"
+},
+"SFX_12": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Trống trường]",
+"en": "[The school drum]"
+},
+"SFX_13": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Tút... tút... Không ai nhấc máy]",
+"en": "[Ringing... ringing... Nobody answers]"
+},
+"SFX_14": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Đèn tắt]",
+"en": "[The light goes off]"
+},
+"SFX_16": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Đường ống ọc ạch]",
+"en": "[The pipes cough]"
+},
+"SFX_17": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Cái bát lăn trên nền nhà]",
+"en": "[A bowl rolls across the floor]"
+},
+"SFX_18": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Mọi thứ im bặt]",
+"en": "[Everything stops]"
+},
+"SFX_19": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Tiếng gừ rất trầm]",
+"en": "[A very low purr]"
+},
+"SFX_20": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Tiếng thở sau cánh cửa, giống hệt nhau]",
+"en": "[Breathing behind every door, all the same]"
+},
+"SFX_21": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Kèn trống nổi lên, ngay bên cạnh]",
+"en": "[The band strikes up, right beside you]"
+},
+"TASK_01": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Nghe điện thoại",
+"en": "Answer the phone"
+},
+"TASK_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Cắm sạc điện thoại",
+"en": "Charge the phone"
+},
+"TASK_03": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Sửa cái quạt",
+"en": "Fix the fan"
+},
+"TASK_04": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Rửa mặt",
+"en": "Wash your face"
+},
+"TASK_05": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tìm vở, sách và thẻ sinh viên",
+"en": "Find your notebook, textbook and student card"
+},
+"TASK_06": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Mặc đồng phục",
+"en": "Put on your uniform"
+},
+"TASK_07": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đến lớp",
+"en": "Go to class"
+},
+"TASK_08": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đọc thư",
+"en": "Read the letter"
+},
+"TASK_09": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đi ngủ",
+"en": "Go to sleep"
+},
+"TASK_10": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Quét dọn chỗ của mình",
+"en": "Tidy your corner"
+},
+"TASK_11": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Trả bát cho Long",
+"en": "Return Long's bowl"
+},
+"TASK_12": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Xếp đồ vào túi",
+"en": "Pack your bag"
+},
+"TASK_13": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tìm đồ của ông nội",
+"en": "Find something of Grandfather's"
+},
+"TASK_14": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Mua vé đi Mường Khoang",
+"en": "Buy a ticket to Mường Khoang"
+},
+"TASK_15": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tìm xe",
+"en": "Find your bus"
+},
+"TASK_16": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Nói chuyện với Hạnh và bà Thơm",
+"en": "Talk to Hạnh and Mrs Thơm"
+},
+"TASK_17": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Vào lớp",
+"en": "Go into the classroom"
+},
+"TASK_18": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Về chỗ ngồi",
+"en": "Take your seat"
+},
+"TASK_19": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Chép hai chữ lên bảng",
+"en": "Copy the two characters"
+},
+"TASK_20": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đọc tờ giấy trên bàn",
+"en": "Read the note on the desk"
+},
+"TASK_21": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Hỏi bác bảo vệ ở tầng một",
+"en": "Ask the guard on the ground floor"
+},
+"TASK_22": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Gọi về nhà văn hóa xã",
+"en": "Call the commune hall"
+},
+"TASK_23": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Gấp chăn",
+"en": "Fold the blanket"
+},
+"TASK_24": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Quét gầm giường",
+"en": "Sweep under the bunk"
+},
+"TASK_25": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Xem bảng giờ xe",
+"en": "Check the departure board"
+},
+"TASK_26": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Bán đồng hồ",
+"en": "Sell the watch"
+},
+"TASK_27": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Mua gì đó đi đường",
+"en": "Buy something for the road"
+},
+"TASK_28": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Ra bến xe",
+"en": "Go to the bus station"
+},
+"TASK_29": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đến trường",
+"en": "Go to school"
+},
+"TASK_30": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Xem ghế có tờ báo",
+"en": "Look at the seat with the newspaper"
+},
+"CREDIT_01": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Muck Studio giới thiệu",
+"en": "Muck Studio presents"
+},
+"CREDIT_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Một trò chơi của Nguyen Ngoc Dung",
+"en": "A game by Nguyen Ngoc Dung"
+},
+"CREDIT_03": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Ý tưởng, thiết kế và mỹ thuật: Nguyen Ngoc Dung",
+"en": "Concept, design and art: Nguyen Ngoc Dung"
+},
+"CREDIT_05": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Sản xuất: Muck Studio",
+"en": "Produced by Muck Studio"
+},
+"CREDIT_06": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đạo diễn: Nguyen Ngoc Dung - RMIT",
+"en": "Directed by Nguyen Ngoc Dung - RMIT"
+},
+"CREDIT_07": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "ĐÁM CƯỚI LÀNG CHUỘT",
+"en": "RAT VILLAGE WEDDING"
+},
+"CREDIT_08": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Muck Studio",
+"en": "Muck Studio"
+},
+"CREDIT_09": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "CHƯƠNG MỘT",
+"en": "CHAPTER ONE"
+},
+"CREDIT_10": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Còn tiếp",
+"en": "To be continued"
+}
+}

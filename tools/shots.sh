@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Pictures of a place.   [4th: trip 0-1]   tools/shots.sh lane go+gate 1.0    (places and views are in scripts/main.gd)
+cd "$(dirname "$0")/.."; mkdir -p shots/tmp; timeout 90 "${GODOT:-C:/Users/LucyS/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe}" --path godot --resolution 960x720 --audio-driver Dummy -- --profile=shots "--shots=$(cygpath -m "$PWD")/shots/tmp,$1,${2:-all},${3:-0}${4:+,$4}" 2>&1 | grep -iE "error|at:" | grep -vE "RID|Leaked|cleanup|resource.cpp|shader_rd|rendering_device|never freed|still in use|utilities.cpp|free_rids|Pages|paged_all" | sort | uniq -c | head -20

@@ -1,0 +1,48 @@
+"""Mum's kitchen at the end of the lane.   blender -b -P art/kitchen.py
+Front wall at y 0 looking along -y, the room behind it (y 0 .. 3.4, x -1.72 .. 1.72). The pot, the bowl and the door leaves stay separate."""
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kit; from kit import *; reset()
+from parts import *
+kit.SIZE.update({"clay": .9, "ember": .4}); KEEPERS = []; W = 1.72; D = 3.4
+def k_(n): KEEPERS.append(n); return O(n)
+kit.ZONE = "kitchen"
+# front: a mud wall across the lane, one door, a deep roof edge
+f = O("front"); f.box((-1.62, .10, 0), (2.14, .2, 2.5), "village_wall"); f.box((1.62, .10, 0), (2.14, .2, 2.5), "village_wall"); f.box((0, .10, 2.02), (1.1, .2, .5), "village_wall"); f.put()
+fr = O("door_frame"); [fr.box((s*.56, .08, 0), (.10, .26, 2.06), "door_old") for s in (-1, 1)]; fr.box((0, .08, 2.0), (1.22, .26, .10), "door_old"); fr.box((0, .08, 0), (1.1, .24, .07), "door_old"); fr.put()
+r = O("eaves"); r.sheet(lambda u, v: (-2.9+5.8*u, -.95+1.25*v, 2.22+.62*v+.03*math.sin(u*31)), 24, 4, "thatch"); r.sheet(lambda u, v: (-2.9+5.8*u, -.95+.01*v, 2.23-.10*v-.04*abs(math.sin(u*47))), 40, 1, "straw"); r.put()
+[O(nm("rafter")).tube([(x, -.9, 2.16), (x, .3, 2.72)], .03, "wood_dark", 5).put() for x in (-2.2, -1.1, 0, 1.1, 2.2)]
+for s, tag in ((-1, "a"), (1, "b")): d = k_(f"kt_leaf_{tag}"); d.box((-s*.26, 0, 0), (.52, .045, 1.92), "door_old"); [d.box((-s*.26, .03, z), (.48, .03, .08), "door_old") for z in (.25, 1.0, 1.7)]; d.put(at(s*.51, .16, .07, rz=s*98))
+# the room
+fl = O("kfloor"); fl.sheet(lambda u, v: ((u-.5)*2*W, .0+D*v, .012*math.sin(u*9)*math.sin(v*11)), 12, 12, "clay"); fl.put(); solid("kfloor", None, (0, D/2, -.1), (3.6, D, .2))
+w = O("kwalls"); [w.face([(s*W, 0, 0), (s*W, D, 0), (s*W, D, 2.5), (s*W, 0, 2.5)], "village_wall") for s in (-1, 1)]; w.face([(-W, D, 0), (W, D, 0), (W, D, 2.5), (-W, D, 2.5)], "village_wall"); w.put()
+O("soot_wall").sheet(lambda u, v: (-.75+1.5*u, D-.015, .5+1.9*v), 4, 4, "soot").put()
+[O(nm("slope")).sheet(lambda u, v, s=s: (s*W*(1-v), D*u, 2.42+.62*v+.03*math.sin(u*17+s)), 8, 3, "thatch").put() for s in (-1, 1)]
+[O(nm("beam")).tube([(-W, y, 2.36), (W, y, 2.36)], .045, "wood_dark", 6).put() for y in (.5, 1.7, 2.9)]; O("ridge").tube([(0, 0, 2.98), (0, D, 2.98)], .05, "wood_dark", 6).put()
+for s in (-1, 1): solid("kside", None, (s*(W+.08), D/2, 1.2), (.16, D, 2.4)); solid("kfront", None, (s*1.62, .1, 1.2), (2.14, .24, 2.4))
+solid("kback", None, (0, D+.05, 1.2), (3.6, .2, 2.4)); solid("klintel", None, (0, .1, 2.3), (1.1, .24, .5))
+# the clay stove: three stones, fire, the pot
+st = O("stove_bank"); st.box((0, 3.05, 0), (1.7, .66, .50), "clay"); st.box((0, 2.73, .50), (1.7, .05, .03), "clay"); st.put(); solid("stove", None, (0, 3.05, .4), (1.7, .66, .8))
+[O(nm("hearth_stone")).lathe([(.07, 0), (.075, .08), (.05, .16)], "laterite", 6).put(at(-.18+.17*math.cos(a), 3.02+.15*math.sin(a), .50)) for a in (.4, 2.5, 4.6)]; [O(nm("hearth_stone")).lathe([(.07, 0), (.075, .08), (.05, .16)], "laterite", 6).put(at(.42+.15*math.cos(a), 3.04+.13*math.sin(a), .50)) for a in (.4, 2.5, 4.6)]
+O("embers").sheet(lambda u, v: (-.32+.28*u, 2.9+.24*v, .515+.03*math.sin(u*9)*math.sin(v*8)), 5, 5, "ember").put(shade=False)
+for a in range(5): b = -.18+.05*(a-2); O(nm("firewood")).tube([(b, 2.62+.03*a, .56), (b*.5-.09, 3.0, .53)], .018, "wood_dark" if a % 2 else "coal", 5).put()
+fire = k_("kt_fire"); [fire.face([(-.085*math.cos(q), -.085*math.sin(q), 0), (.085*math.cos(q), .085*math.sin(q), 0), (.085*math.cos(q), .085*math.sin(q), .19), (-.085*math.cos(q), -.085*math.sin(q), .19)], "flame", (0, 0, 1, 1)) for q in (0, 1.05, 2.1)]; fire.put(at(-.18, 3.0, .51), shade=False)
+pot = k_("kt_pot"); pot.lathe([(.10, 0), (.165, .05), (.175, .13), (.15, .20), (.16, .215), (.145, .215), (.135, .16), (0, .155)], ["soot", "soot", "soot", "tin", "tin", "tin", "rice"], 14, caps=False); [pot.tube([(s*.16, -.04, .17), (s*.20, 0, .18), (s*.16, .04, .17)], .010, "soot", 5) for s in (-1, 1)]; pot.put(at(-.18, 3.02, .66))
+O("kettle").lathe([(.08, 0), (.105, .04), (.10, .12), (.05, .17), (.015, .19), (0, .20)], "soot", 12).tube([(.09, 0, .08), (.15, 0, .13), (.17, 0, .16)], .014, "soot", 6).tube([(-.07, 0, .15), (0, 0, .27), (.07, 0, .15)], .008, "soot", 5).put(at(.42, 3.04, .66))
+# what hangs, stands and lies about
+for i, x in enumerate((-1.45, -1.25, -1.05)): O(nm("garlic")).tube([(0, 0, 0), (0, 0, -.45)], .006, "straw", 4).put(at(x, 1.7, 2.32)); [O(nm("bulb_garlic")).lathe([(0, 0), (.026, .02), (.022, .04), (.004, .06)], "c_cream", 7).put(at(x+.025*math.cos(k*2.4), 1.7+.025*math.sin(k*2.4), 1.86+.05*k)) for k in range(8)]
+for i, x in enumerate((.95, 1.12, 1.29, 1.46)): o = O(nm("corn")); [o.lathe([(.008, -.17), (.024, -.12), (.024, -.03), (.008, 0)], "c_yellow", 6, (q*.022, 0, 0)) for q in (-1, 1)]; o.face([(-.04, 0, 0), (.04, 0, 0), (0, 0, .16)], "straw"); o.put(at(x, 1.7, 2.18))
+[O(nm("smoked")).box((0, 0, -.30), (.09, .035, .28), "c_brown", top=.7).tube([(0, 0, -.02), (0, 0, .10)], .004, "straw", 3).put(at(-.55+.16*k, 2.9, 2.28, rz=j(20))) for k in range(3)]
+sh = O("kshelf"); [sh.box((W-.17, 1.55, z), (.32, 1.2, .03), "wood_dark") for z in (.55, 1.0, 1.42)]; [sh.box((W-.17+a, 1.55+b, 0), (.035, .035, 1.6), "wood_dark") for a in (-.14, .14) for b in (-.58, .58)]; sh.put(); solid("kshelf", None, (W-.17, 1.55, .8), (.34, 1.22, 1.6))
+[bowl(at(W-.18+j(.03), 1.12+.19*k, 1.03+.028*q, rz=j(40))) for k in range(5) for q in range(1+(k*7) % 4)]; [O(nm("spice_jar")).lathe([(.05, 0), (.06, .06), (.05, .13), (.035, .15), (.04, .17)], ["terracotta"]*3+["c_red"], 8).put(at(W-.17, 1.08+.17*k, 1.45)) for k in range(6)]; [basin(at(W-.17, 1.2+.5*k, .58), ("tin", "c_blue")[k], .15, .10) for k in (0, 1)]; [O(nm("bottle_sauce")).lathe([(.03, 0), (.03, .16), (.012, .21), (.012, .25)], "c_brown" if k else "c_green", 8).put(at(W-.2, 1.85+.1*k, 1.03)) for k in (0, 1)]
+for k in range(34): O(nm("log")).tube([(-W+.03, 2.05+.105*(k % 6)+j(.01), .07+.10*(k//6)), (-W+.50+j(.05), 2.05+.105*(k % 6)+j(.02), .07+.10*(k//6))], .046, "bark" if k % 3 else "wood_dark", 6).put()
+solid("logs", None, (-W+.27, 2.35, .35), (.55, .75, .7)); O("water_jar").lathe([(.17, 0), (.27, .28), (.26, .50), (.19, .66), (.21, .70), (.18, .70), (.17, .6), (0, .56)], ["terracotta"]*6+["black_water"], 12, caps=False).put(at(-1.38, .62)); O("gourd").lathe([(0, 0), (.05, .02), (.06, .08), (.02, .14), (.035, .19), (.01, .23)], "c_orange", 8).put(at(-1.30, .58, .70, rx=80)); solid("water_jar", None, (-1.38, .62, .35), (.5, .5, .7))
+[O(nm("kbasket")).lathe([(.16, 0), (.24, .18), (.25, .18), (.22, .16), (.14, .02), (0, .02)], "mat_sedge", 12, caps=False).put(at(1.42, y, 0)) for y in (2.45,)]; [O(nm("chayote")).lathe([(0, 0), (.04, .03), (.035, .08), (0, .11)], "c_green", 7).put(at(1.42+.09*math.cos(k*2.1), 2.45+.09*math.sin(k*2.1), .10+.02*(k % 3), rx=j(40), ry=j(40))) for k in range(7)]
+# supper is laid on the floor: one mat, one tray, two bowls
+O("mat").sheet(lambda u, v: (-.62+1.24*u, .95+1.0*v, .022+.004*math.sin(u*14)), 8, 4, "mat_sedge").put(); O("supper_tray").lathe([(.30, .03), (.34, .06), (.32, .06), (.29, .038), (0, .038)], "tin", 18, caps=False).put(at(0, 1.45))
+[bowl(at(x, y, .068), inside=m) for x, y, m in ((-.12, 1.33, "rice"), (.13, 1.34, "rice"))]; [O(nm("dish")).lathe([(.045, 0), (.085, .025), (.080, .025), (.045, .012), (0, .016)], ["c_blue", "c_white", "c_white", "c_white"], 12, caps=False).put(at(x, y, .068)) for x, y in ((-.16, 1.52), (.15, 1.54), (.0, 1.62))]; [O(nm("morning_glory")).tube([(-.05, .01*k-.03, 0), (0, .01*k-.03, .02), (.05, .008*k-.02, .004)], .007, "c_green", 4).put(at(-.16, 1.52, .09)) for k in range(7)]; [O(nm("fish")).lathe([(0, -.08), (.022, -.04), (.026, .02), (.008, .07), (.022, .09)], "c_brown", 6).put(at(.15+.03*k, 1.54, .105, rx=90, rz=20)) for k in (0, 1)]; [O(nm("egg")).box((-.02*k, .0, 0), (.05, .05, .02), "c_yellow").put(at(.02+.03*k, 1.62, .088, rz=20*k)) for k in (0, 1)]
+for x in (-.02, .23): O(nm("chopsticks")).tube([(0, -.10, 0), (0, .12, 0)], .0035, "c_brown", 4).tube([(.012, -.10, 0), (.014, .12, 0)], .0035, "c_brown", 4).put(at(x, 1.33, .075, rz=j(8)))
+stool(at(.55, 2.35, 0), "wood_dark"); O("oil_lamp").lathe([(.05, 0), (.06, .02), (.035, .05), (.045, .08), (.012, .10)], ["c_green"]*4, 10).lathe([(.02, .11), (.036, .15), (.022, .21), (.02, .26)], "glass", 10, caps=False).put(at(.62, 2.86, .50)); fl_ = k_("kt_lampflame"); [fl_.face([(-.010*math.cos(q), -.010*math.sin(q), 0), (.010*math.cos(q), .010*math.sin(q), 0), (.010*math.cos(q), .010*math.sin(q), .038), (-.010*math.cos(q), -.010*math.sin(q), .038)], "flame", (0, 0, 1, 1)) for q in (0, 1.57)]; fl_.put(at(.62, 2.86, .615), shade=False)
+O("altar_calendar").box((0, 0, 0), (.26, .01, .36), "c_red", {"front": ("p_calendar", (0, 0, 1, 1))}).put(at(-W+.02, 1.35, 1.35, rz=90)); O("knife").box((0, 0, 0), (.20, .004, .05), "steel").box((.14, 0, .012), (.09, .016, .022), "wood").put(at(-.62, 2.92, .505, rx=90)); O("board").lathe([(.13, 0), (.13, .035)], "wood", 14).put(at(-.66, 2.95, .50))
+[O(nm("ladle")).tube([(0, 0, 0), (0, 0, -.28)], .006, "wood", 4).lathe([(0, -.34), (.032, -.31), (.034, -.28)], "tin", 8, caps=False).put(at(.35+.12*k, D-.04, 1.55)) for k in range(4)]; O("rail").tube([(.25, D-.03, 1.56), (.85, D-.03, 1.56)], .012, "wood_dark", 5).put(); O("fan_leaf").sheet(lambda u, v: ((u-.5)*.30*(v+.25), .01*math.sin(u*30), .28*v), 10, 2, "mat_sedge").put(at(-1.0, D-.05, 1.35, rx=10))
+b = k_("kt_bowl"); b.lathe([(.034, 0), (.037, .01), (.075, .06), (.070, .06), (.045, .02), (0, .018)], ["c_blue"]+["c_white"]*4, 14, caps=False); b.put(at(0, -6, 0), shade=False)
+finish("kitchen", keep=KEEPERS)

@@ -1,0 +1,133 @@
+[
+ {
+  "nodes": [
+   "sign_wc"
+  ],
+  "name": {
+   "vi": "biển nhà vệ sinh",
+   "en": "toilet sign"
+  },
+  "text": {
+   "vi": "WC. Năm trăm đồng một lượt, giấy tính riêng.",
+   "en": "WC. Five hundred a visit, paper extra."
+  }
+ },
+ {
+  "nodes": [
+   "coach_1"
+  ],
+  "name": {
+   "vi": "xe Sơn La",
+   "en": "bus to Sơn La"
+  },
+  "text": {
+   "vi": "Hà Nội - Sơn La. Khách ngồi kín đến tận nắp máy.",
+   "en": "Hanoi to Sơn La. Passengers all the way up to the engine cover."
+  }
+ },
+ {
+  "nodes": [
+   "coach_2"
+  ],
+  "name": {
+   "vi": "xe Hòa Bình",
+   "en": "bus to Hòa Bình"
+  },
+  "text": {
+   "vi": "Hà Nội - Hòa Bình. Lơ xe đang ngủ trên bao gạo.",
+   "en": "Hanoi to Hòa Bình. The conductor is asleep on a sack of rice."
+  }
+ },
+ {
+  "nodes": [
+   "sack",
+   "sack_2"
+  ],
+  "name": {
+   "vi": "bao tải",
+   "en": "sacks"
+  },
+  "text": {
+   "vi": "Ngô giống. Có cái bị gặm thủng một góc.",
+   "en": "Seed corn. Something has gnawed a hole in one corner."
+  }
+ },
+ {
+  "nodes": [
+   "cage_ducks"
+  ],
+  "name": {
+   "vi": "lồng vịt",
+   "en": "duck cage"
+  },
+  "text": {
+   "vi": "Lồng không. Còn vài cái lông.",
+   "en": "Empty. A few feathers left."
+  }
+ },
+ {
+  "nodes": [
+   "sign_watch"
+  ],
+  "name": {
+   "vi": "biển mua đồng hồ",
+   "en": "watch sign"
+  },
+  "text": {
+   "vi": "Mua bán đồng hồ. Bên dưới viết thêm: \"cả đồng hồ chết\".",
+   "en": "Watches bought and sold. Someone added: \"dead ones too\"."
+  }
+ },
+ {
+  "nodes": [
+   "bench"
+  ],
+  "name": {
+   "vi": "ghế chờ",
+   "en": "bench"
+  },
+  "text": {
+   "vi": "Có người để quên một chiếc dép trẻ con.",
+   "en": "Somebody left a child's sandal behind."
+  }
+ },
+ {
+  "nodes": [
+   "s_paper"
+  ],
+  "name": {
+   "vi": "báo dán tường",
+   "en": "newspaper on the wall"
+  },
+  "text": {
+   "vi": "Báo tuần trước. Mục tìm người lạc chiếm nửa trang.",
+   "en": "Last week's paper. Missing people fill half the page."
+  }
+ },
+ {
+  "nodes": [
+   "bay_sign"
+  ],
+  "name": {
+   "vi": "biển cửa 4",
+   "en": "gate 4 sign"
+  },
+  "text": {
+   "vi": "Cửa 4. Tuyến Mường Khoang.",
+   "en": "Gate 4. The Mường Khoang line."
+  }
+ },
+ {
+  "nodes": [
+   "sign_smoke"
+  ],
+  "name": {
+   "vi": "biển cấm hút thuốc",
+   "en": "no smoking sign"
+  },
+  "text": {
+   "vi": "Cấm hút thuốc. Ngay dưới là một đống tàn.",
+   "en": "No smoking. There's a heap of ash right below it."
+  }
+ }
+]

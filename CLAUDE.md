@@ -1,0 +1,59 @@
+# Đám cưới Làng Chuột: the rebuild (Godot 4.7.2 + Blender 5.2)
+Vietnamese retro horror, first person. Story and scenes: `docs/2026-12-29-prologue-design.md`; all lines: `docs/prologue_script.csv`.
+The old game (`../Rat_Wedding_Night_3D`, `../Rat_Wedding_Night`) is reference only; never change it from here.
+Albert likes short answers, small tables, one step at a time, and is asked before big rebuilds.
+
+## Rules
+- 3D is drawn at 480 x 360 and enlarged without smoothing; text is full resolution. Textures 256 px at most (5 m walls: 512), no normal maps.
+- Small places, very many different objects. No bare wall wider than 1 m.
+- `Mood.night` (0 day to 1 night) drives light, fog, screen, sound. One scene per place, never a night copy.
+- Every text is Vietnamese and English. Captions only until Albert's voice files arrive.
+- Art is made by scripts in `art/` (one per place, `people.py`, `items.py`, `film.py`; `textures*.py`; `kit.py` and `parts.py` are the tools). Never edit a `.glb` by hand.
+- Sounds are real CC0 recordings, cut and layered by `tools/build_sound.py` (cast list `tools/sound_cast.txt`, names in `godot/data/sounds.json`, credits `docs/SOUND_CREDITS.md`). No synthesised effects: Albert rejected them on 2026-12-30. The music is ours (`tools/score.py`).
+- Voice recordings go to `voice/vi/<id>.mp3`, `voice/en/<id>.mp3`; captions follow their length by themselves.
+- Blender runs in the background (`blender -b`), not in Albert's open window.
+
+## Commands
+| | |
+|---|---|
+| Play | `PLAY.bat` |
+| Rebuild one or more models | `tools/art.sh people bus` |
+| Rebuild the dorm (and all textures) | `tools/build_art.sh` (`model` skips the textures) |
+| All checks (about 6 minutes) | `tools/check.sh` (last line must be ALL GREEN) |
+| The bot plays a scene, with pictures | `tools/play.sh pics from=wake to=wake lang=vi pick=0` |
+| Pictures of a place | `tools/shots.sh station all 0.1` (saved in `shots/tmp`) |
+| Loudness of the real mix | `tools/mix.sh wake station` (aim -22 to -25 LUFS) |
+| Opening film as mp4 | `tools/film_video.sh` (`video/intro_vi.mp4`, `intro_en.mp4`) |
+| Stills of film shots | `tools/film_look.sh out.jpg "10+12 40+41" [cols]` |
+| Flashes in a video (limit 3 a second) | `python tools/flashes.py video.mp4` |
+| A slow, curious player plays, to find places to get stuck | `tools/walkbots.sh wake pack` (no picture), `tools/walkthrough.sh` (records video) |
+
+## How the game is put together
+| | |
+|---|---|
+| `main.gd` | picture, input, menu, pause; `open(place)`, `play(scene)` |
+| `story.gd` | the whole prologue, one function per scene: dream, wake, school, class, letter, night, pack, station, bus, film, end |
+| `place.gd` | base of every place (lane, dorm, school, classroom, station, bus, film) |
+| `person.gd`, `items.gd`, `phone.gd`, `mirror.gd`, `stroke_pad.gd`, `hud.gd`, `menu.gd` | people, held things, phone with snake, true mirrors, chalk writing, captions and tasks, menus |
+| `snd.gd` | all sound; `LEVEL` = loudness per scene |
+Extra start options: `--scene=bus`, `--bench`, `--profile=name` (own save file), `--idle` (tests: no menu, no pause when the window loses focus).
+
+Rules learned from faults:
+- No scene may wait on the player without a hint: 18 s without progress shows one. Forced waiting is 15 s at most.
+- Every scene starts with `clean()`, so no blur, tilt, sound or colour is left over from the scene before.
+- The nightmares use `Mood.trip` (0 to 1: the picture swims) as well as `Mood.night`.
+- The film is drawn at 960 x 720 (`main.fine(true)`); everything else stays 480 x 360.
+- `player.gd`: kerbs and platforms up to 32 cm are stepped on; when several things overlap, `pick()` takes the one looked at most directly.
+
+## Block B4 (researched from photos of real Hanoi dormitories and khu tập thể, September 2006)
+| Place | What |
+|---|---|
+| 2nd floor | corridor 24 m x 2.1 m; 204 (5 x 8 m, hero's room), 203 (enter, TV and cards), 202 (sealed, look in: wedding sign, red light at night), 205 (padlocked, look in), wash room with tank, trough, 4 squat toilets, 1 bath stall |
+| Stairs | walk down to the ground floor and yard, up to the 3rd floor; 4th floor gate locked |
+| Ground, yard | guard's hatch, notice board, bicycles, trees, benches, power pole; rooms on the ground and 3rd floors are shut |
+Origin = middle of 204, second floor z 0, storey 3.4 m. All objects of one place are joined to one mesh `zone_<place>`; only things named in
+`godot/data/dorm_look.json` stay separate. `Dorm.PLACES` gives each place its own light layer. Doors: entries with `"act": "door"`.
+Speed: `--bench` (all places over 450 fps on an RTX 3070; weak laptop not measured).
+
+## Status
+2026-12-30: full prologue built, from the nightmare to the opening film and the Chapter One card. See `docs/audit.md`. Next: brainstorm Chapter 1 with Albert.

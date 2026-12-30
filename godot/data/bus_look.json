@@ -1,0 +1,54 @@
+[
+ {
+  "nodes": [
+   "sticker"
+  ],
+  "name": {
+   "vi": "nhãn dán",
+   "en": "sticker"
+  },
+  "text": {
+   "vi": "\"Không thò đầu ra ngoài. Thượng lộ bình an.\"",
+   "en": "\"Do not lean out. Have a safe journey.\""
+  }
+ },
+ {
+  "nodes": [
+   "steering"
+  ],
+  "name": {
+   "vi": "vô lăng",
+   "en": "steering wheel"
+  },
+  "text": {
+   "vi": "Bác tài quấn vô lăng bằng ruột xe đạp cũ.",
+   "en": "The driver wrapped the wheel in old bicycle tube."
+  }
+ },
+ {
+  "nodes": [
+   "sack"
+  ],
+  "name": {
+   "vi": "bao gạo",
+   "en": "rice sack"
+  },
+  "text": {
+   "vi": "Gạo để giữa lối đi. Ai lên xe cũng phải bước qua.",
+   "en": "Rice in the aisle. Everyone has to step over it."
+  }
+ },
+ {
+  "nodes": [
+   "fringe"
+  ],
+  "name": {
+   "vi": "rèm tua đỏ",
+   "en": "red fringe"
+  },
+  "text": {
+   "vi": "Tua đỏ, bùa vàng. Trông như kiệu cưới.",
+   "en": "Red fringe, yellow charms. It looks like a bridal litter."
+  }
+ }
+]

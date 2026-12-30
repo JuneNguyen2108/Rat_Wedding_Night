@@ -1,0 +1,1078 @@
+[
+ {
+  "nodes": [],
+  "name": {
+   "vi": "giường tầng trên",
+   "en": "top bunk"
+  },
+  "text": {
+   "vi": "Giường của mình. Nằm trên cao thì ấm, trần nhà thì gần quá.",
+   "en": "My bunk. It's warm up here. The ceiling is a little too close."
+  },
+  "box": [
+   -1.62,
+   0,
+   -2.48,
+   0.2,
+   1.8,
+   0.45
+  ],
+  "act": "climb"
+ },
+ {
+  "nodes": [
+   "phone"
+  ],
+  "name": {
+   "vi": "điện thoại",
+   "en": "phone"
+  },
+  "text": {
+   "vi": "6:10. Còn hai vạch pin.",
+   "en": "6:10. Two bars of battery left."
+  },
+  "sound": "phone_key"
+ },
+ {
+  "nodes": [
+   "photo_family"
+  ],
+  "name": {
+   "vi": "ảnh gia đình",
+   "en": "family photo"
+  },
+  "text": {
+   "vi": "Mẹ, mình và thằng Tí. Mép ảnh bên trái bị gập lại.",
+   "en": "Mum, me and little Tí. The left edge has been folded over."
+  },
+  "sound": "unfold"
+ },
+ {
+  "nodes": [
+   "letter"
+  ],
+  "name": {
+   "vi": "lá thư",
+   "en": "letter"
+  },
+  "text": {
+   "vi": "Có thư. Bác bảo vệ bảo hôm nay chẳng ai đưa thư cả.",
+   "en": "A letter. The guard says nobody delivered any post today."
+  },
+  "sound": "unfold"
+ },
+ {
+  "nodes": [
+   "dung_clock",
+   "dung_clock_face"
+  ],
+  "name": {
+   "vi": "đồng hồ báo thức",
+   "en": "alarm clock"
+  },
+  "text": {
+   "vi": "Chết từ học kỳ trước. Mỗi ngày nó vẫn đúng hai lần.",
+   "en": "It died last term. It is still right twice a day."
+  }
+ },
+ {
+  "nodes": [
+   "dung_blanket"
+  ],
+  "name": {
+   "vi": "chăn của mình",
+   "en": "my blanket"
+  },
+  "text": {
+   "vi": "Ướt mồ hôi. Lại giấc mơ ấy.",
+   "en": "Soaked with sweat. That dream again."
+  },
+  "sound": "cloth"
+ },
+ {
+  "nodes": [
+   "tuan_blanket",
+   "tuan_hair",
+   "tuan_foot"
+  ],
+  "name": {
+   "vi": "Tuấn",
+   "en": "Tuấn"
+  },
+  "text": {
+   "vi": "Vẫn thở. Cháy nhà nó cũng không dậy.",
+   "en": "Still breathing. He would sleep through a house fire."
+  },
+  "sound": "cloth"
+ },
+ {
+  "nodes": [
+   "box_books",
+   "box_books_2"
+  ],
+  "name": {
+   "vi": "sách để lại",
+   "en": "books left behind"
+  },
+  "text": {
+   "vi": "Sách của anh khóa trước. Anh ấy về quê nghỉ hè rồi không quay lại lấy.",
+   "en": "They belong to a student who went home for the summer and never came back for them."
+  },
+  "sound": "page"
+ },
+ {
+  "nodes": [
+   "conical_hat"
+  ],
+  "name": {
+   "vi": "nón lá",
+   "en": "conical hat"
+  },
+  "text": {
+   "vi": "Nón mẹ gửi theo năm nhất. Chưa đội lần nào, ngại.",
+   "en": "Mum sent it in my first year. I was too shy to wear it."
+  }
+ },
+ {
+  "nodes": [
+   "guitar"
+  ],
+  "name": {
+   "vi": "đàn ghi-ta",
+   "en": "guitar"
+  },
+  "text": {
+   "vi": "Của Long. Năm dây, một bài.",
+   "en": "Long's. Five strings, one song."
+  },
+  "sound": "put_down"
+ },
+ {
+  "nodes": [
+   "chessboard"
+  ],
+  "name": {
+   "vi": "bàn cờ",
+   "en": "chessboard"
+  },
+  "text": {
+   "vi": "Ván dở từ tuần trước. Thiếu một con tướng, thay bằng cúc áo.",
+   "en": "Last week's game. One general is missing; a shirt button stands in for him."
+  },
+  "sound": "put_down"
+ },
+ {
+  "nodes": [
+   "mosquito_net_2"
+  ],
+  "name": {
+   "vi": "màn",
+   "en": "mosquito net"
+  },
+  "text": {
+   "vi": "Màn của Long có bảy lỗ thủng. Muỗi biết cả bảy.",
+   "en": "Long's net has seven holes. The mosquitoes know all seven."
+  },
+  "sound": "cloth"
+ },
+ {
+  "nodes": [
+   "tin_trunk"
+  ],
+  "name": {
+   "vi": "hòm tôn",
+   "en": "tin trunk"
+  },
+  "text": {
+   "vi": "Hòm của mình. Ông nội đựng thóc giống trong này, giờ mình đựng quần áo.",
+   "en": "My trunk. Grandfather kept seed rice in it. I keep clothes."
+  },
+  "sound": "trunk_open"
+ },
+ {
+  "nodes": [
+   "marble"
+  ],
+  "name": {
+   "vi": "viên bi",
+   "en": "marble"
+  },
+  "text": {
+   "vi": "Bi của thằng Tí. Nó dúi vào tay mình hôm ở bến xe.",
+   "en": "Tí's marble. He pushed it into my hand at the bus station."
+  }
+ },
+ {
+  "nodes": [
+   "travel_bag"
+  ],
+  "name": {
+   "vi": "túi du lịch",
+   "en": "travel bag"
+  },
+  "text": {
+   "vi": "Chưa về nhà nên chưa dùng đến.",
+   "en": "I haven't been home, so I haven't needed it."
+  },
+  "sound": "zip_bag"
+ },
+ {
+  "nodes": [
+   "noodle_box"
+  ],
+  "name": {
+   "vi": "thùng mì",
+   "en": "noodle box"
+  },
+  "text": {
+   "vi": "Kho lương thực chiến lược của Long. Có quyển sách bị kê ở dưới.",
+   "en": "Long's strategic food reserve. There is a book propping it up."
+  },
+  "sound": "pick_up"
+ },
+ {
+  "nodes": [
+   "suitcase"
+  ],
+  "name": {
+   "vi": "va li",
+   "en": "suitcase"
+  },
+  "text": {
+   "vi": "Khóa hỏng, buộc bằng dây dép.",
+   "en": "The lock is broken. It is held shut with a sandal strap."
+  }
+ },
+ {
+  "nodes": [
+   "radio"
+  ],
+  "name": {
+   "vi": "đài cát-xét",
+   "en": "radio-cassette"
+  },
+  "text": {
+   "vi": "Chỉ bắt được một kênh, mà kênh ấy toàn dự báo thời tiết.",
+   "en": "It gets one station, and that station only does the weather."
+  },
+  "sound": "phone_key"
+ },
+ {
+  "nodes": [
+   "fan_base",
+   "fan_cage",
+   "fan_blades"
+  ],
+  "name": {
+   "vi": "quạt con cóc",
+   "en": "table fan"
+  },
+  "text": {
+   "vi": "Kêu to hơn là mát. Một con ốc lỏng, chắc sửa được.",
+   "en": "More noise than wind. One loose screw. I can probably fix it."
+  },
+  "sound": "fan_blade"
+ },
+ {
+  "nodes": [
+   "screwdriver"
+  ],
+  "name": {
+   "vi": "tua vít",
+   "en": "screwdriver"
+  },
+  "text": {
+   "vi": "Bố dạy: ốc nào cũng vặn được, miễn đừng vội.",
+   "en": "Father used to say any screw will turn if you don't rush it."
+  },
+  "sound": "screw_turn"
+ },
+ {
+  "nodes": [
+   "teapot",
+   "tea_cup",
+   "tea_cup_2",
+   "tea_cup_3",
+   "tea_cup_4"
+  ],
+  "name": {
+   "vi": "ấm chén",
+   "en": "tea set"
+  },
+  "text": {
+   "vi": "Bốn cái chén, phòng ba người. Chẳng ai nhớ cái thứ tư của ai.",
+   "en": "Four cups for three people. Nobody remembers whose the fourth is."
+  },
+  "sound": "tea_glass"
+ },
+ {
+  "nodes": [
+   "thermos"
+  ],
+  "name": {
+   "vi": "phích nước",
+   "en": "thermos"
+  },
+  "text": {
+   "vi": "Nước từ hôm qua. Vẫn ấm.",
+   "en": "Yesterday's water. Still warm."
+  },
+  "sound": "put_down"
+ },
+ {
+  "nodes": [
+   "notebook_open"
+  ],
+  "name": {
+   "vi": "sổ trực phòng",
+   "en": "chore list"
+  },
+  "text": {
+   "vi": "Thứ Hai: Long. Thứ Tư: Tuấn (ngủ). Thứ Bảy: Dũng, ba dấu hỏi.",
+   "en": "Monday: Long. Wednesday: Tuấn (asleep). Saturday: Dũng, three question marks."
+  },
+  "sound": "page"
+ },
+ {
+  "nodes": [
+   "seed_dish"
+  ],
+  "name": {
+   "vi": "đĩa hạt dưa",
+   "en": "melon seeds"
+  },
+  "text": {
+   "vi": "Toàn vỏ.",
+   "en": "Only shells."
+  }
+ },
+ {
+  "nodes": [
+   "sill_plant",
+   "plant_leaves"
+  ],
+  "name": {
+   "vi": "chậu cây",
+   "en": "potted plant"
+  },
+  "text": {
+   "vi": "Sống được nhờ mọi người quên tưới.",
+   "en": "It survives because everyone forgets to water it."
+  }
+ },
+ {
+  "nodes": [
+   "wall_clock",
+   "wall_clock_face"
+  ],
+  "name": {
+   "vi": "đồng hồ treo tường",
+   "en": "wall clock"
+  },
+  "text": {
+   "vi": "Nhanh mười phút, để đi học muộn đúng giờ.",
+   "en": "Ten minutes fast, so we can be late on time."
+  }
+ },
+ {
+  "nodes": [
+   "sticker_debt"
+  ],
+  "name": {
+   "vi": "bảng nợ",
+   "en": "debt list"
+  },
+  "text": {
+   "vi": "Tuấn nợ 35.000. Nó ký tên trong lúc ngủ.",
+   "en": "Tuấn owes 35,000. He signed it in his sleep."
+  },
+  "sound": "page"
+ },
+ {
+  "nodes": [
+   "globe"
+  ],
+  "name": {
+   "vi": "quả địa cầu",
+   "en": "globe"
+  },
+  "text": {
+   "vi": "Giải nhì thi học sinh giỏi. Chỗ làng mình chỉ là một nét mực.",
+   "en": "Second prize at school. My village is a speck of ink."
+  }
+ },
+ {
+  "nodes": [
+   "noodle_pot",
+   "immersion_coil"
+  ],
+  "name": {
+   "vi": "nồi mì",
+   "en": "noodle pot"
+  },
+  "text": {
+   "vi": "Sục tự chế: hai lưỡi dao lam với một sợi dây điện. Nội quy số một, số hai, cùng một lúc.",
+   "en": "A home-made heater: two razor blades on a bare wire. That is rule one and rule two at once."
+  },
+  "sound": "tea_glass"
+ },
+ {
+  "nodes": [
+   "noodle_pack",
+   "noodle_pack_2",
+   "noodle_pack_3",
+   "noodle_pack_4",
+   "noodle_pack_5",
+   "noodle_pack_6"
+  ],
+  "name": {
+   "vi": "mì gói",
+   "en": "instant noodles"
+  },
+  "text": {
+   "vi": "Vị cua. Chưa con cua nào bị hại.",
+   "en": "Crab flavour. No crabs were harmed."
+  }
+ },
+ {
+  "nodes": [
+   "rice_sack"
+  ],
+  "name": {
+   "vi": "bao gạo",
+   "en": "rice sack"
+  },
+  "text": {
+   "vi": "Gạo mẹ Long gửi. Có một vết gặm ở góc.",
+   "en": "Rice from Long's mother. One corner has been gnawed."
+  },
+  "sound": "cloth"
+ },
+ {
+  "nodes": [
+   "mouse_hole",
+   "rice_grain"
+  ],
+  "name": {
+   "vi": "hang chuột",
+   "en": "mouse hole"
+  },
+  "text": {
+   "vi": "Một hạt gạo đặt ngay ngắn trước cửa hang. Như để mời ai.",
+   "en": "One grain of rice, placed neatly at the door. As if it were for a guest."
+  }
+ },
+ {
+  "nodes": [
+   "poster_singer"
+  ],
+  "name": {
+   "vi": "tranh ca sĩ",
+   "en": "singer poster"
+  },
+  "text": {
+   "vi": "Long bảo chị ấy nhìn nó. Chị ấy nhìn cả phòng.",
+   "en": "Long says she is looking at him. She is looking at everyone."
+  },
+  "sound": "page"
+ },
+ {
+  "nodes": [
+   "map"
+  ],
+  "name": {
+   "vi": "bản đồ lễ hội",
+   "en": "festival map"
+  },
+  "text": {
+   "vi": "Mỗi chấm đỏ là một lễ hội. Chỗ làng mình có dấu hỏi, chính tay mình khoanh.",
+   "en": "Every red dot is a festival. Around my village there is a question mark. I drew it."
+  },
+  "sound": "page"
+ },
+ {
+  "nodes": [
+   "rules"
+  ],
+  "name": {
+   "vi": "nội quy",
+   "en": "dormitory rules"
+  },
+  "text": {
+   "vi": "Tám điều. Phòng này vi phạm chín.",
+   "en": "Eight rules. This room has broken nine."
+  },
+  "sound": "page"
+ },
+ {
+  "nodes": [
+   "calendar"
+  ],
+  "name": {
+   "vi": "lịch tường",
+   "en": "wall calendar"
+  },
+  "text": {
+   "vi": "Tháng Bảy nhuận. Rằm rơi vào thứ Năm. Ai đó đã khoanh bút xanh.",
+   "en": "A second seventh month this year. The full moon is on Thursday. Someone has circled it in blue."
+  },
+  "sound": "page"
+ },
+ {
+  "nodes": [
+   "light_switch"
+  ],
+  "name": {
+   "vi": "công tắc đèn",
+   "en": "light switch"
+  },
+  "text": {
+   "vi": "Đèn này muốn sáng lúc nào thì sáng.",
+   "en": "This light comes on when it feels like it."
+  },
+  "act": "light"
+ },
+ {
+  "nodes": [
+   "fuse_box"
+  ],
+  "name": {
+   "vi": "cầu dao",
+   "en": "fuse box"
+  },
+  "text": {
+   "vi": "Mỗi lần Long nấu mì, cả tầng đứng đây chửi.",
+   "en": "Whenever Long cooks, the whole floor gathers here to swear."
+  },
+  "sound": "plug_in"
+ },
+ {
+  "nodes": [
+   "extension_2",
+   "plug_4",
+   "plug_5"
+  ],
+  "name": {
+   "vi": "ổ cắm",
+   "en": "extension lead"
+  },
+  "text": {
+   "vi": "Bốn ổ, chín thứ cần cắm.",
+   "en": "Four sockets, nine things to plug in."
+  },
+  "sound": "plug_in"
+ },
+ {
+  "nodes": [
+   "mirror"
+  ],
+  "name": {
+   "vi": "gương",
+   "en": "mirror"
+  },
+  "text": {
+   "vi": "Mặt mũi như chưa ngủ. Vì chưa ngủ thật.",
+   "en": "I look like I haven't slept. That is because I haven't."
+  }
+ },
+ {
+  "nodes": [
+   "bucket",
+   "bucket_2",
+   "basin_4"
+  ],
+  "name": {
+   "vi": "xô chậu",
+   "en": "buckets"
+  },
+  "text": {
+   "vi": "Xô nào cũng ghi tên. Chẳng ai dùng đúng xô mình.",
+   "en": "Every bucket has a name on it. Nobody uses the right one."
+  },
+  "sound": "put_down"
+ },
+ {
+  "nodes": [
+   "broom"
+  ],
+  "name": {
+   "vi": "chổi",
+   "en": "broom"
+  },
+  "text": {
+   "vi": "Mới tinh. Đáng ngờ.",
+   "en": "As good as new. Suspicious."
+  },
+  "sound": "sweep"
+ },
+ {
+  "nodes": [
+   "bin"
+  ],
+  "name": {
+   "vi": "thùng rác",
+   "en": "bin"
+  },
+  "text": {
+   "vi": "Bản nháp đề cương thứ sáu. Cả sáu bản đều về làng mình.",
+   "en": "The sixth draft of my thesis outline. All six were about my village."
+  },
+  "sound": "page"
+ },
+ {
+  "nodes": [
+   "essay"
+  ],
+  "name": {
+   "vi": "đề cương",
+   "en": "thesis outline"
+  },
+  "text": {
+   "vi": "Hạn nộp 15 tháng 9. Tên đề tài đã gạch đi.",
+   "en": "Due on 15 September. The title has been crossed out."
+  },
+  "sound": "page"
+ },
+ {
+  "nodes": [
+   "calligraphy_brush",
+   "ink"
+  ],
+  "name": {
+   "vi": "bút lông",
+   "en": "ink brush"
+  },
+  "text": {
+   "vi": "Để tập chữ Hán Nôm. Ông nội cũng có một cây như thế.",
+   "en": "For practising the old script. Grandfather had one like it."
+  }
+ },
+ {
+  "nodes": [
+   "bust"
+  ],
+  "name": {
+   "vi": "tượng thạch cao",
+   "en": "plaster bust"
+  },
+  "text": {
+   "vi": "Đội mũ cho ông ấy mỗi mùa thi, lấy may.",
+   "en": "We put a hat on him before exams, for luck."
+  }
+ },
+ {
+  "nodes": [
+   "uniform_polo"
+  ],
+  "name": {
+   "vi": "áo đồng phục",
+   "en": "uniform shirt"
+  },
+  "text": {
+   "vi": "Khô rồi. Trống đồng trên ngực hơi lệch, mẹ khâu lại.",
+   "en": "Dry at last. The bronze-drum badge is a little crooked. Mum sewed it back on."
+  },
+  "sound": "cloth"
+ },
+ {
+  "nodes": [
+   "football"
+  ],
+  "name": {
+   "vi": "quả bóng",
+   "en": "football"
+  },
+  "text": {
+   "vi": "Nội quy số sáu.",
+   "en": "Rule six."
+  },
+  "sound": "bag"
+ },
+ {
+  "nodes": [
+   "umbrella",
+   "raincoat"
+  ],
+  "name": {
+   "vi": "áo mưa, ô",
+   "en": "raincoat and umbrella"
+  },
+  "text": {
+   "vi": "Hà Nội tháng Chín. Lúc nào cũng nên cầm theo.",
+   "en": "Hanoi in September. Always take both."
+  },
+  "sound": "cloth"
+ },
+ {
+  "nodes": [
+   "door_204"
+  ],
+  "name": {
+   "vi": "cửa phòng",
+   "en": "door"
+  },
+  "text": {
+   "vi": "…",
+   "en": "…"
+  },
+  "act": "door",
+  "swing": -96
+ },
+ {
+  "nodes": [
+   "door_203"
+  ],
+  "name": {
+   "vi": "cửa phòng 203",
+   "en": "door of 203"
+  },
+  "text": {
+   "vi": "…",
+   "en": "…"
+  },
+  "act": "door",
+  "swing": 97
+ },
+ {
+  "nodes": [
+   "wash_door"
+  ],
+  "name": {
+   "vi": "cửa khu vệ sinh",
+   "en": "washroom door"
+  },
+  "text": {
+   "vi": "…",
+   "en": "…"
+  },
+  "act": "door",
+  "swing": 86
+ },
+ {
+  "nodes": [
+   "wc_door_1"
+  ],
+  "name": {
+   "vi": "cửa buồng",
+   "en": "cubicle door"
+  },
+  "text": {
+   "vi": "…",
+   "en": "…"
+  },
+  "act": "door",
+  "swing": -80
+ },
+ {
+  "nodes": [
+   "wc_door_2"
+  ],
+  "name": {
+   "vi": "cửa buồng",
+   "en": "cubicle door"
+  },
+  "text": {
+   "vi": "…",
+   "en": "…"
+  },
+  "act": "door",
+  "swing": 62
+ },
+ {
+  "nodes": [
+   "wc_door_3"
+  ],
+  "name": {
+   "vi": "buồng số ba",
+   "en": "third cubicle"
+  },
+  "text": {
+   "vi": "Có người. Không thấy ai trả lời.",
+   "en": "Occupied. Nobody answers."
+  },
+  "sound": "put_down"
+ },
+ {
+  "nodes": [
+   "wc_door_4"
+  ],
+  "name": {
+   "vi": "cửa buồng",
+   "en": "cubicle door"
+  },
+  "text": {
+   "vi": "…",
+   "en": "…"
+  },
+  "act": "door",
+  "swing": 100
+ },
+ {
+  "nodes": [
+   "wc_door_5"
+  ],
+  "name": {
+   "vi": "cửa buồng",
+   "en": "cubicle door"
+  },
+  "text": {
+   "vi": "…",
+   "en": "…"
+  },
+  "act": "door",
+  "swing": 35
+ },
+ {
+  "nodes": [
+   "door_205",
+   "padlock_205"
+  ],
+  "name": {
+   "vi": "phòng 205",
+   "en": "room 205"
+  },
+  "text": {
+   "vi": "Khóa từ hồi tháng Sáu. Bạn nào cũng bảo phòng khác có người ở đấy.",
+   "en": "Locked since June. Everyone says someone from another room lives there."
+  },
+  "sound": "plug_in"
+ },
+ {
+  "nodes": [
+   "door_202",
+   "seal_202"
+  ],
+  "name": {
+   "vi": "phòng 202",
+   "en": "room 202"
+  },
+  "text": {
+   "vi": "Niêm phong. Chữ trên giấy phai hết rồi, chỉ còn cái dấu đỏ.",
+   "en": "Sealed. The writing has faded; only the red stamp is left."
+  },
+  "sound": "page"
+ },
+ {
+  "nodes": [
+   "wedding_paper"
+  ],
+  "name": {
+   "vi": "chữ Hỷ",
+   "en": "the wedding sign"
+  },
+  "text": {
+   "vi": "Chữ Hỷ. Ai lại làm đám cưới trong ký túc xá?",
+   "en": "Double happiness. Who holds a wedding in a dormitory?"
+  }
+ },
+ {
+  "nodes": [
+   "notice_board"
+  ],
+  "name": {
+   "vi": "bảng tin",
+   "en": "notice board"
+  },
+  "text": {
+   "vi": "Lịch cắt nước, tiền điện, bóng đá. Mất nước dán to hơn cả thi học kỳ.",
+   "en": "Water cuts, electricity bills, football. The water notice is bigger than the exam one."
+  },
+  "sound": "page"
+ },
+ {
+  "nodes": [
+   "notice_board_0"
+  ],
+  "name": {
+   "vi": "bảng tin tầng một",
+   "en": "ground floor notices"
+  },
+  "text": {
+   "vi": "B4 gặp B5, chiều thứ Bảy. Tuấn giữ gôn, tức là ngủ ở gôn.",
+   "en": "B4 against B5 on Saturday. Tuấn is in goal, which means he sleeps there."
+  },
+  "sound": "page"
+ },
+ {
+  "nodes": [
+   "coal_stove",
+   "kettle"
+  ],
+  "name": {
+   "vi": "bếp than tổ ong",
+   "en": "coal stove"
+  },
+  "text": {
+   "vi": "Nội quy cấm đun trong phòng. Đây là hành lang.",
+   "en": "The rules say no cooking in the rooms. This is the corridor."
+  },
+  "sound": "put_down"
+ },
+ {
+  "nodes": [
+   "wash_trough"
+  ],
+  "name": {
+   "vi": "máng rửa",
+   "en": "wash trough"
+  },
+  "text": {
+   "vi": "Bảy vòi, hai vòi có nước, một vòi có nước nóng nếu tin vào phép màu.",
+   "en": "Seven taps. Two have water. One has hot water, if you believe in miracles."
+  },
+  "sound": "tap_open"
+ },
+ {
+  "nodes": [
+   "wash_mirror"
+  ],
+  "name": {
+   "vi": "gương vỡ",
+   "en": "cracked mirror"
+  },
+  "text": {
+   "vi": "Ba mảnh gương, ba cái mặt. Cái nào cũng thiếu ngủ.",
+   "en": "Three pieces of mirror, three faces. None of them has slept."
+  }
+ },
+ {
+  "nodes": [
+   "tank_water",
+   "water_tank"
+  ],
+  "name": {
+   "vi": "bể nước",
+   "en": "water tank"
+  },
+  "text": {
+   "vi": "Nước đen và phẳng lì. Nhìn lâu thấy như có người nhìn lại.",
+   "en": "The water is black and flat. Look long enough and it seems to look back."
+  },
+  "sound": "splash"
+ },
+ {
+  "nodes": [
+   "squat_pan"
+  ],
+  "name": {
+   "vi": "hố xí",
+   "en": "squat toilet"
+  },
+  "text": {
+   "vi": "Dội một gáo trước, một gáo sau. Truyền thống của nhà B4.",
+   "en": "One ladle before, one ladle after. A tradition of block B4."
+  },
+  "sound": "splash"
+ },
+ {
+  "nodes": [
+   "television"
+  ],
+  "name": {
+   "vi": "ti vi",
+   "en": "television"
+  },
+  "text": {
+   "vi": "Cả tầng xem chung. Hôm có bóng đá, phòng này chứa bốn mươi người.",
+   "en": "The whole floor shares it. On match days forty people fit in here."
+  },
+  "sound": "tube_flicker"
+ },
+ {
+  "nodes": [
+   "card_deck"
+  ],
+  "name": {
+   "vi": "bộ bài",
+   "en": "deck of cards"
+  },
+  "text": {
+   "vi": "Thiếu con hai cơ. Ván nào cũng cãi nhau vì nó.",
+   "en": "The two of hearts is missing. Every game ends in a fight about it."
+  },
+  "sound": "page"
+ },
+ {
+  "nodes": [
+   "weight_bar"
+  ],
+  "name": {
+   "vi": "tạ xi măng",
+   "en": "concrete weights"
+  },
+  "text": {
+   "vi": "Tạ đúc bằng vỏ hộp sữa. Phòng 203 tập thể hình bằng niềm tin.",
+   "en": "Cast in old milk tins. Room 203 builds muscle out of faith."
+  },
+  "sound": "put_down"
+ },
+ {
+  "nodes": [
+   "computer"
+  ],
+  "name": {
+   "vi": "máy tính",
+   "en": "computer"
+  },
+  "text": {
+   "vi": "Máy chung, góp tiền từng tháng. Mật khẩu là tên bạn gái cũ của ai đó.",
+   "en": "Shared, paid for month by month. The password is somebody's ex-girlfriend."
+  },
+  "sound": "phone_key"
+ },
+ {
+  "nodes": [
+   "logbook"
+  ],
+  "name": {
+   "vi": "sổ ra vào",
+   "en": "logbook"
+  },
+  "text": {
+   "vi": "Tên mình, 22 giờ 40. Dòng dưới ghi: khách thăm phòng 204, không ký tên.",
+   "en": "My name, 10:40 pm. The line below says: visitor for room 204, no signature."
+  },
+  "sound": "page"
+ },
+ {
+  "nodes": [
+   "guard_phone"
+  ],
+  "name": {
+   "vi": "điện thoại bàn",
+   "en": "guard's telephone"
+  },
+  "text": {
+   "vi": "Có người gọi thì bác đọc tên lên loa. Cả nhà B4 nghe.",
+   "en": "When somebody rings, the guard reads the name over the loudspeaker. All of B4 hears it."
+  },
+  "sound": "phone_key"
+ },
+ {
+  "nodes": [
+   "stair_gate"
+  ],
+  "name": {
+   "vi": "cửa sắt lên tầng bốn",
+   "en": "gate to the fourth floor"
+  },
+  "text": {
+   "vi": "Tầng bốn khóa. Đêm vẫn nghe tiếng ghế kéo.",
+   "en": "The fourth floor is locked. At night you can still hear chairs being dragged."
+  },
+  "sound": "trunk_close"
+ },
+ {
+  "nodes": [
+   "stone_bench"
+  ],
+  "name": {
+   "vi": "ghế đá",
+   "en": "stone bench"
+  },
+  "text": {
+   "vi": "Khóa 38 tặng. Khóa 47 ngồi.",
+   "en": "Given by an old class. Sat on by all the others."
+  }
+ }
+]

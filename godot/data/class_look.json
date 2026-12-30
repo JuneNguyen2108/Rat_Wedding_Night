@@ -1,0 +1,119 @@
+[
+ {
+  "nodes": [
+   "chalk_board"
+  ],
+  "name": {
+   "vi": "bảng đen",
+   "en": "blackboard"
+  },
+  "text": {
+   "vi": "Bài tuần trước chưa xóa: Sinh, Trưởng thành, Cưới, Tang.",
+   "en": "Last week's lesson is still there: Birth, Coming of age, Wedding, Funeral."
+  }
+ },
+ {
+  "nodes": [
+   "projector"
+  ],
+  "name": {
+   "vi": "máy chiếu",
+   "en": "overhead projector"
+  },
+  "text": {
+   "vi": "Máy chiếu hắt của khoa. Quạt kêu to hơn cô giảng.",
+   "en": "The department's overhead projector. Its fan is louder than the lecture."
+  }
+ },
+ {
+  "nodes": [
+   "globe"
+  ],
+  "name": {
+   "vi": "quả địa cầu",
+   "en": "globe"
+  },
+  "text": {
+   "vi": "Có ai chấm một dấu bút đỏ ở miền núi phía Bắc.",
+   "en": "Someone put a red dot in the northern mountains."
+  }
+ },
+ {
+  "nodes": [
+   "vase"
+  ],
+  "name": {
+   "vi": "lọ hoa",
+   "en": "vase"
+  },
+  "text": {
+   "vi": "Hoa giấy. Cô Vân bảo hoa thật hay làm cô buồn.",
+   "en": "Paper flowers. Ms Vân says real ones make her sad."
+  }
+ },
+ {
+  "nodes": [
+   "cupboard"
+  ],
+  "name": {
+   "vi": "tủ đồ dùng",
+   "en": "cupboard"
+  },
+  "text": {
+   "vi": "Bản đồ cuộn, giáo án cũ, một cái nón cô dâu.",
+   "en": "Rolled maps, old lesson plans, a bride's hat."
+  }
+ },
+ {
+  "nodes": [
+   "wall_print"
+  ],
+  "name": {
+   "vi": "tranh Đông Hồ",
+   "en": "folk print"
+  },
+  "text": {
+   "vi": "Đám cưới chuột. Bản này treo từ hồi mình năm nhất. Góc tranh có con mèo.",
+   "en": "The mice's wedding. It has hung here since my first year. There's a cat in the corner."
+  }
+ },
+ {
+  "nodes": [
+   "wall_p_map"
+  ],
+  "name": {
+   "vi": "bản đồ lễ hội",
+   "en": "festival map"
+  },
+  "text": {
+   "vi": "Chỗ huyện Mường Khoang để trắng, không có ký hiệu gì.",
+   "en": "Mường Khoang district is left blank. No symbol at all."
+  }
+ },
+ {
+  "nodes": [
+   "banner"
+  ],
+  "name": {
+   "vi": "khẩu hiệu",
+   "en": "slogan"
+  },
+  "text": {
+   "vi": "Thi đua dạy tốt, học tốt.",
+   "en": "Teach well, study well."
+  }
+ },
+ {
+  "nodes": [
+   "teacher_table"
+  ],
+  "name": {
+   "vi": "bàn giáo viên",
+   "en": "teacher's desk"
+  },
+  "text": {
+   "vi": "Sổ điểm danh để mở. Bốn mươi tên, mười hai người đến.",
+   "en": "The roll book is open. Forty names, twelve people."
+  }
+ }
+]

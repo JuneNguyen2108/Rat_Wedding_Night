@@ -1,0 +1,6 @@
+.godot/
+__pycache__/
+*.blend1
+shots/tmp/
+sound_src/
+video/

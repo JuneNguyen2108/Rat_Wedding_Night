@@ -1,0 +1,200 @@
+﻿id,speaker,vi,en,voice_file
+P1_01,Mẹ / Mother,"Dũng ơi, về ăn cơm!",Dũng! Come home and eat!,P1_01.mp3
+P1_02,Mẹ / Mother,"Dũng ơi, đừng về!","Dũng, don't come home!",P1_02.mp3
+P1_03,Mẹ / Mother,"Dũng ơi, về với mẹ!","Dũng, come home to me!",P1_03.mp3
+P1_04,Dân làng / Villager,Chạy đi! Chạy!,Run! Run!,P1_04.mp3
+P1_05,Mẹ / Mother,Vào ăn cơm đi con.,"Come in and eat, child.",P1_05.mp3
+P1_06,Dũng,Mình về rồi à?,Am I home already?,P1_06.mp3
+P1_07,Dân làng / Villager,Đừng đi lối ấy! Quay lại!,Not that way! Go back!,P1_07.mp3
+P1_08,Dũng,Mẹ ơi.,Mum.,P1_08.mp3
+P1_09,Hàng xóm / Neighbour,Dũng về đấy à cháu?,"Is that you, Dũng? You came home?",P1_09.mp3
+P2_01,Hải,Dậy chưa ông tướng? Giọng như người chết trôi thế.,"You up, your highness? You sound like a drowned man.",P2_01.mp3
+P2_02,Dũng,Vừa dậy. Lại mơ.,Just now. I had the dream again.,P2_02.mp3
+P2_03,Hải,Lại cái làng đấy à?,That village again?,P2_03.mp3
+P2_04,Dũng (chọn A / choice A),Ừ. Vẫn con đường ấy.,Yeah. The same road.,P2_04.mp3
+P2_05,Dũng (chọn B / choice B),Không muốn nói chuyện ấy.,I don't want to talk about it.,P2_05.mp3
+P2_06,Hải,Vẫn mẹ mày gọi?,Still your mum calling you?,P2_06.mp3
+P2_07,Dũng,Vẫn gọi. Nhưng lần này gọi hai câu. Một câu bảo về. Một câu bảo đừng về.,Still her. But this time she said two things. One was come home. One was don't.,P2_07.mp3
+P2_08,Hải,... Mày gọi về nhà chưa?,... Have you called home?,P2_08.mp3
+P2_09,Dũng,Làng tao làm gì có sóng. Gọi nhà văn hóa xã thì không ai nhấc máy.,There's no signal in my village. I rang the commune hall and nobody picked up.,P2_09.mp3
+P2_10,Hải,"Tao học y chứ không học thầy cúng. Ngủ sớm, bớt cà phê. Thứ Bảy qua tao khám cho, tính giá sinh viên.","I study medicine, not exorcism. Sleep early, less coffee. Come by Saturday and I'll check you over. Student price.",P2_10.mp3
+P2_11,Dũng,Mày mới năm tư.,You're only a fourth-year.,P2_11.mp3
+P2_12,Hải,Thì mới tính giá sinh viên!,That's why it's the student price!,P2_12.mp3
+P2_15,Dũng,... Lại mơ. Đêm thứ chín rồi.,... The dream again. Nine nights now.,P2_15.mp3
+P2_16,Dũng,Mẹ đứng trong bếp. Mà... không phải mẹ.,Mum was in the kitchen. But... it wasn't Mum.,P2_16.mp3
+P2_17,Dũng,Cái mặt nạ ấy... mình thấy ở đâu rồi?,That mask... where have I seen it before?,P2_17.mp3
+P3_01,Long,"Đêm qua mày hét to lắm. Hét ""mẹ ơi"".","You were screaming last night. You screamed ""Mum"".",P3_01.mp3
+P3_02,Dũng,Tao xin lỗi.,Sorry.,P3_02.mp3
+P3_03,Long,Xin lỗi gì. Thằng Tuấn còn chẳng dậy. Cháy nhà nó cũng không dậy.,Don't be. Tuấn didn't even wake up. He'd sleep through a house fire.,P3_03.mp3
+P3_04,Dũng,Sách của tao mà mày kê nồi à?,Is that my textbook under your pot?,P3_04.mp3
+P3_05,Long,"Sách dày, kê vừa. Kiến thức nâng đỡ con người mà.","Thick book, perfect height. Knowledge supports mankind.",P3_05.mp3
+P3_06,Long,"Dậy rồi à? Xuống đây, mì sắp chín.","You're up? Come down, noodles are nearly done.",P3_06.mp3
+P3_07,Dũng,Lại đun bằng sục. Bảo vệ bắt được là cả phòng lau cầu thang.,The immersion coil again. If the guard finds it we'll all be mopping stairs.,P3_07.mp3
+P3_08,Long,Bác ấy cũng đun bằng sục.,He uses one too.,P3_08.mp3
+P3_09,Long,"Ê, khoan! Đừng cắm chung với sục của tao...","Hey, wait! Not on the same strip as my coil...",P3_09.mp3
+P3_10,Long,Xong. Cầu dao ở cạnh cửa ấy. Mì của tao mới ấm.,Great. The breaker's by the door. My noodles were only warm.,P3_10.mp3
+P3_11,Dũng,"Có điện rồi. Rút sục của mày ra, tao cắm sạc.","Power's back. Your coil comes out, my charger goes in.",P3_11.mp3
+P3_12,Dũng,Cánh cọ vào lồng. Nắn lại là chạy.,The blade is rubbing the cage. Straighten it and it'll run.,P3_12.mp3
+P3_13,Long,Khéo tay thế. Học văn hóa làm gì cho phí.,Look at those hands. Wasted on cultural studies.,P3_13.mp3
+P3_14,Dũng,Bố tao dạy. Hồi ông ấy còn ở nhà.,My dad taught me. Back when he was still at home.,P3_14.mp3
+P3_15,Dũng,Lại mất nước. Chờ tí.,No water again. Give it a moment.,P3_15.mp3
+P3_16,Dũng,Mặt ai thế này. Chín đêm rồi còn gì.,"Whose face is that. Well, it has been nine nights.",P3_16.mp3
+P3_17,Dũng,Vở của mình ở dưới lưng thằng Tuấn.,My notebook is under Tuấn's back.,P3_17.mp3
+P3_18,Tuấn,... Đừng... trả em cái kẹo...,... No... give me back my sweet...,P3_18.mp3
+P3_19,Long,Kéo mạnh vào. Nó không dậy đâu.,Pull harder. He won't wake up.,P3_19.mp3
+P3_20,Dũng,Thẻ sinh viên của tao sao lại nằm trong hộp mì?,Why is my student card in the noodle box?,P3_20.mp3
+P3_21,Long,"Tao mượn cắt miếng giò. Thẻ cứng, sắc phết.",I borrowed it to slice the ham. Good stiff card. Quite sharp.,P3_21.mp3
+P3_22,Dũng,"Viên bi của thằng Tí. Nó bắt mình giữ hộ, bao giờ về thì trả.",Tí's marble. My little brother made me keep it until I come home.,P3_22.mp3
+P3_23,Dũng,Còn hơi ẩm. Mặc vào là khô.,Still damp. It'll dry on me.,P3_23.mp3
+P3_24,Long,"Hôm nay học bù, nửa lớp còn ở quê. Điểm danh hộ tao với!","Make-up class today, half of them are still at home. Answer the roll for me!",P3_24.mp3
+P3_25,Dũng,Mày học khoa khác mà.,You're not even in my department.,P3_25.mp3
+P3_26,Long,Thì mới phải nhờ.,That's why I need the favour.,P3_26.mp3
+P3_27,Dũng,Còn việc chưa xong.,I'm not finished here.,P3_27.mp3
+P4_01,Bà Thơm / Mrs Thơm,"Mặt mũi thế kia, tối qua lại thức à? Uống chén trà nóng, bà không tính tiền.","Look at that face. Up all night again? Have some hot tea, no charge.",P4_01.mp3
+P4_02,Hạnh,Cậu nộp đề cương chưa? Đề tài về làng mình ấy.,Did you hand in your proposal? The one about your village?,P4_02.mp3
+P4_03,Dũng,Tớ đổi đề tài rồi.,I changed my topic.,P4_03.mp3
+P4_04,Hạnh,"Ơ, sao thế? Làng cậu có lệ gì hay lắm mà.","Oh, why? Your village had that fascinating old custom.",P4_04.mp3
+P4_05,Dũng (chọn A / choice A),Lệ ấy bỏ rồi.,They gave that custom up.,P4_05.mp3
+P4_06,Dũng (chọn B / choice B),Tớ không nhớ nữa.,I don't remember it any more.,P4_06.mp3
+P4_07,Bà Thơm / Mrs Thơm,"Bà ngồi đây ba mươi năm. Nhìn là biết đứa nào mất ngủ vì yêu, đứa nào mất ngủ vì sợ.","Thirty years I've sat here. I can tell who loses sleep over love, and who loses it over fear.",P4_07.mp3
+P4_08,Dũng (chọn A / choice A),Cháu thức học thôi ạ.,I was only studying.,P4_08.mp3
+P4_09,Dũng (chọn B / choice B),Vì sợ thì sao hả bà?,And if it's fear?,P4_09.mp3
+P4_10,Bà Thơm / Mrs Thơm,"Ừ, học. Học thì uống thêm chén nữa.",Studying. Then you'd better have another glass.,P4_10.mp3
+P4_11,Bà Thơm / Mrs Thơm,Thì nhớ lời bà: nửa đêm có ai gọi tên thì đừng thưa.,"Then remember this: if something calls your name at midnight, don't answer.",P4_11.mp3
+P4_12,Hạnh,"Dũng! Ngồi đây. Tớ mua kẹo lạc, còn hai thanh.","Dũng! Sit here. I bought peanut brittle, two pieces left.",P4_12.mp3
+P4_13,Hạnh,"Ừ... thôi. Vào lớp đi, cô Vân sắp điểm danh rồi.","Right... never mind. Let's go in, Ms Vân is about to call the roll.",P4_13.mp3
+P4_14,Dũng,Trống trường thôi mà.,It's only the school drum.,P4_14.mp3
+P5_01,Cô Vân / Ms Vân,"Hôm nay ta nói về đám cưới. Người Kinh có trầu cau, có rước dâu, và thắp hương trước bàn thờ gia tiên.","Today, weddings. The Kinh offer betel, lead the bride home in procession, and burn incense at the ancestors' altar.",P5_01.mp3
+P5_02,Cô Vân / Ms Vân,"Người Dao tin rằng trên đường đi, ma có thể bám theo cô dâu. Vì thế thầy phải trừ tà trước khi cô dâu bước vào nhà.",The Dao believe spirits may cling to the bride on the road. So a ritual master drives them off before she steps inside.,P5_02.mp3
+P5_03,Cô Vân / Ms Vân,"Với người H'Mông, nếu nhà gái đóng cửa, ông mối phải hát bài ""Xin mở cửa"". Và khi ra về, không ai được quay đầu nhìn lại.","Among the H'Mông, if the bride's door is shut, the matchmaker must sing ""Please open the door"". And on leaving, nobody may look back.",P5_03.mp3
+P5_04,Cô Vân / Ms Vân,"Ở Trung Quốc có tục minh hôn: đám cưới mà cô dâu, chú rể, hoặc cả hai, đã chết.","In China there is ghost marriage: a wedding where the bride, the groom, or both are dead.",P5_04.mp3
+P5_05,Cô Vân / Ms Vân,"Dũng, em lên bảng chép giúp cô hai chữ này. Nghênh hôn: đón dâu về.","Dũng, come and copy these two characters for me. Nghênh hôn: to welcome the bride.",P5_05.mp3
+P5_06,Cô Vân / Ms Vân,"Các em nhìn góc tranh. Con mèo ngồi đấy. Theo các em, nó được mời, hay nó tự đến?","Look at the corner of the print. The cat is sitting there. Was it invited, or did it come by itself?",P5_06.mp3
+P5_07,Dũng (chọn A / choice A),Được mời ạ.,It was invited.,P5_07.mp3
+P5_08,Dũng (chọn B / choice B),Tự đến ạ.,It came by itself.,P5_08.mp3
+P5_09,Dũng (chọn C / choice C),Nó đến đòi nợ ạ.,It came to collect a debt.,P5_09.mp3
+P5_10,Cô Vân / Ms Vân,"Cô dạy hai mươi năm, chưa ai trả lời giống ai. Nhưng để ý nhé: lũ chuột sợ, mà vẫn cưới.","Twenty years of teaching, and no two answers alike. But notice: the mice are afraid, and they hold the wedding anyway.",P5_10.mp3
+P5_11,Cô Vân / Ms Vân,Đám cưới nào cũng là một lời gọi. Gọi tên hai người trước tổ tiên. Vấn đề là ai nghe thấy.,"Every wedding is a call. Two names, called out before the ancestors. The question is who hears it.",P5_11.mp3
+P5_12,Cô Vân / Ms Vân,Ngồi xuống cả đi. Nghỉ lễ xong còn ngần này người thôi à?,"Sit down, everyone. Is this all the holiday left us?",P5_12.mp3
+P5_13,Cô Vân / Ms Vân,Tốt lắm. Nét hơi run. Em lạnh à?,Very good. The strokes shake a little. Are you cold?,P5_13.mp3
+P5_14,Dũng,Dạ không ạ.,"No, miss.",P5_14.mp3
+P5_15,Cô Vân / Ms Vân,"Hết giờ. Dũng, đề tài mới của em, cô vẫn chờ.","Time's up. Dũng, I'm still waiting for your new topic.",P5_15.mp3
+P6_01,Bảo vệ / Guard,Thư à? Hôm nay làm gì có bưu tá nào đến.,A letter? No postman came today.,P6_01.mp3
+P6_02,Thư / Letter,Dũng ơi về nhà.,"Dũng, come home.",
+P6_03,Thư / Letter,Về trước rằm. Về trước khi quá muộn.,Come before the full moon. Come before it's too late.,
+P6_04,Thư / Letter,Đừng vào làng sau khi trời tối.,Do not enter the village after dark.,
+P6_05,Thư / Letter,"Nếu nghe tiếng kèn trống thì cứ đi, đừng quay đầu lại.","If you hear horns and drums, keep walking. Don't look back.",
+P6_06,Thư / Letter,Mẹ.,Mum.,
+P6_07,"Thư, mực nhạt / Letter, paler ink",Mang theo cái gì của ông nội.,Bring something of your grandfather's.,
+P6_08,Dũng,Mẹ chẳng bao giờ nhắc đến ông.,Mum never talks about Grandfather.,P6_08.mp3
+P6_09,Dũng,Không ai nhấc máy. Lại không ai nhấc máy.,No answer. No answer again.,P6_09.mp3
+P6_10,Dũng,"Bác ơi, hôm nay ai đưa thư cho cháu thế ạ?","Excuse me, who brought me a letter today?",P6_10.mp3
+P6_11,Bảo vệ / Guard,"Bác ngồi đây từ sáng, không ai lên cầu thang. À, có con mèo.","I've been here since morning and nobody went up. Well, a cat did.",P6_11.mp3
+P6_12,Dũng,Long với Tuấn ra quán nét. Có thư của mình?,Long and Tuấn went to the internet café. There's a letter for me?,P6_12.mp3
+P6_13,Dũng,Không có tem. Cái dấu đỏ này... như vân tay.,No stamp. This red mark... it looks like a thumbprint.,P6_13.mp3
+P6_14,Dũng,"Bốn vết xước. Ba vết liền nhau, một vết tách ra.","Four scratches. Three together, one apart.",P6_14.mp3
+P6_15,Dũng,Rằm là thứ Năm. Còn ba ngày.,The full moon is on Thursday. Three days.,P6_15.mp3
+P6_16,Dũng,Mai mình về. Về một hôm thôi.,I'll go tomorrow. Just for a day.,P6_16.mp3
+P6_17,Dũng,Gọi nhà văn hóa xã xem sao.,Let me try the commune hall.,P6_17.mp3
+PN_01,Dũng,Mai mình về. Một hôm thôi rồi đi.,"Tomorrow I go home. Just one day, then I leave.",PN_01.mp3
+PN_02,Dũng,Không... không nhúc nhích được.,I can't... I can't move.,PN_02.mp3
+PN_03,Dũng,Long? ... Long ơi?,Long? ... Long?,PN_03.mp3
+PN_04,Hải,"Dũng, dậy đi. Mày đang đi đâu...","Dũng, wake up. Where are you going...",PN_04.mp3
+PN_05,Mẹ / Mother,... đấy con?,... my child?,PN_05.mp3
+PN_06,Bác bảo vệ / Guard,Ký vào đi cháu. Nhà gái đợi.,"Sign, child. The bride's family is waiting.",PN_06.mp3
+PN_07,Dũng,Tay mình... không phải mình viết.,My hand... I'm not the one writing.,PN_07.mp3
+PN_08,? / ?,Tao về trước nhé.,I'll go home first.,PN_08.mp3
+PN_09,Long,Mày đứng đây nửa tiếng rồi đấy. Gọi không thưa.,You've been standing here half an hour. I called. You didn't answer.,PN_09.mp3
+PN_10,Dũng,... Mực đỏ ở đâu ra thế này?,... Where did this red ink come from?,PN_10.mp3
+P7_01,Người bán vé / Ticket seller,Mường Khoang? Tuyến ấy còn mỗi chuyến này. Tuần sau bỏ.,Mường Khoang? This is the last bus on that line. It stops next week.,P7_01.mp3
+P7_02,Dũng,Sao lại bỏ hả chị?,Why is it stopping?,P7_02.mp3
+P7_03,Người bán vé / Ticket seller,"Không có khách về. Mà lạ, cũng chẳng có khách ra.","Nobody goes there. Funny thing is, nobody comes out either.",P7_03.mp3
+P7_04,Long,Về quê à? Về bao lâu?,Going home? How long for?,P7_04.mp3
+P7_05,Dũng,Vài hôm. Mẹ tao gọi.,A few days. My mum called.,P7_05.mp3
+P7_06,Long,Làng mày làm gì có sóng mà gọi.,Called? Your village has no signal.,P7_06.mp3
+P7_07,Dũng,... Mẹ tao viết thư.,... She wrote.,P7_07.mp3
+P7_08,Long,Cầm gói mì đi đường. Trả bát cho tao rồi thì tao cho mì.,"Take some noodles for the road. You gave back my bowl, I give you noodles.",P7_08.mp3
+P7_09,Dũng,"Bút lông của ông nội. Mẹ gói vải đỏ, dặn đừng bao giờ mở.",Grandfather's brush. Mum wrapped it in red cloth and told me never to open it.,P7_09.mp3
+P7_10,Dũng,Còn đúng một chỗ trống. Mang gì nữa?,Room for exactly one more thing. What else?,P7_10.mp3
+P7_11,Người bán vé / Ticket seller,Sáu mươi lăm nghìn. Còn đúng một ghế.,Sixty-five thousand. One seat left.,P7_11.mp3
+P7_12,Dũng,Mình có hai mươi nghìn. Còn cái đồng hồ.,I've got twenty thousand. And a watch.,P7_12.mp3
+P7_13,Ông đồng hồ / Watch dealer,Máy còn tốt. Năm mươi nghìn.,Works fine. Fifty thousand.,P7_13.mp3
+P7_14,Dũng (chọn A / choice A),Sáu mươi được không bác?,Could you do sixty?,P7_14.mp3
+P7_15,Dũng (chọn B / choice B),"Vâng, bác cứ lấy đi ạ.","All right, take it.",P7_15.mp3
+P7_16,Ông đồng hồ / Watch dealer,"Trông cháu vội. Thôi, sáu mươi.","You look like you're in a hurry. Sixty, then.",P7_16.mp3
+P7_17,Ông đồng hồ / Watch dealer,"Này, nó chạy chậm bốn phút. Cháu có biết không?","By the way, it runs four minutes slow. Did you know?",P7_17.mp3
+P7_18,Cô bánh mì / Bread seller,Bánh mì nóng đây! Đi xa đã ăn gì chưa cháu?,"Hot bread! Have you eaten, love? It's a long road.",P7_18.mp3
+P7_19,Dũng (chọn A / choice A),Cho cháu một cái bánh mì.,"One loaf, please.",P7_19.mp3
+P7_20,Dũng (chọn B / choice B),Cho cháu chai nước ạ.,"A bottle of water, please.",P7_20.mp3
+P7_21,Cô bánh mì / Bread seller,Về Mường Khoang à? Ừ... thế thì cô không lấy tiền.,Going to Mường Khoang? Ah... then I won't take your money.,P7_21.mp3
+P7_22,Tài xế / Driver,Mường Khoang hả? Lên đi. Còn mỗi cháu.,Mường Khoang? Get in. You're the last.,P7_22.mp3
+P7_23,Dũng,Không phải xe này.,Not this bus.,P7_23.mp3
+P7_24,Dũng,Cái bút này... đúng cái trong mơ.,This brush... it is the one from the dream.,P7_24.mp3
+P8_01,Báo / Newspaper,PHÁT HIỆN MỘT LÀNG KHÔNG CÒN NGƯỜI Ở HUYỆN MƯỜNG KH—,VILLAGE FOUND WITH NO ONE LEFT IN MƯỜNG KH— DISTRICT,
+P8_02,Báo / Newspaper,"Người đi rừng cho biết nhà cửa còn nguyên, cơm còn trên mâm, nhưng không gặp một ai.","Forest workers say the houses were untouched and rice was still on the trays, but they met no one.",
+P8_03,Báo / Newspaper,Ban đêm nghe có tiếng kèn trống như đám cưới.,"At night they heard horns and drums, as if for a wedding.",
+P8_04,Báo / Newspaper,Đoàn kiểm tra chưa vào được do đường sạt. Tên làng là B—,Inspectors have not reached it because of a landslide. The village is called B—,
+P8_05,Dũng,... Không phải. Trên ấy thiếu gì làng.,... No. There are plenty of villages up there.,P8_05.mp3
+P8_06,Bà mang gà / Woman with chickens,Về thăm nhà hả cháu?,"Going home, dear?",P8_06.mp3
+P8_07,Dũng,"Vâng, cháu về Mường Khoang.","Yes, to Mường Khoang.",P8_07.mp3
+P8_08,Bà mang gà / Woman with chickens,Cô xuống trước đấy. Ai cũng xuống trước đấy cả.,I get off before that. Everyone gets off before that.,P8_08.mp3
+P8_09,Dũng,Ai đang hát thế?,Who's humming?,P8_09.mp3
+P8_10,Dũng,Trong gương... ghế kia có người.,In the mirror... someone's in that seat.,P8_10.mp3
+P8_11,Dũng,Không có ai. Chỉ có tờ báo.,Nobody. Just a newspaper.,P8_11.mp3
+SFX_01,[âm thanh / sound],"[Kèn trống đám cưới, xa xa]","[A wedding band, far off]",
+SFX_02,[âm thanh / sound],[Tiếng la hét],[Screaming],
+SFX_03,[âm thanh / sound],[Cửa đóng sầm],[A door slams],
+SFX_04,[âm thanh / sound],[Điện thoại reo],[Phone ringing],
+SFX_05,[âm thanh / sound],[Mùi hương trầm cháy dở],[A smell of half-burnt incense],
+SFX_06,[âm thanh / sound],"[Một tiếng trống, rất xa]","[One drumbeat, far away]",
+SFX_07,[âm thanh / sound],[Đàn gà im bặt],[The chickens fall silent],
+SFX_08,[âm thanh / sound],[Ai đó ngân nga điệu nhạc cưới],[Someone hums the wedding tune],
+SFX_09,[âm thanh / sound],[Còi xe thành tiếng kèn cưới],[The bus horn becomes a wedding horn],
+SFX_12,[âm thanh / sound],[Trống trường],[The school drum],
+SFX_13,[âm thanh / sound],[Tút... tút... Không ai nhấc máy],[Ringing... ringing... Nobody answers],
+SFX_14,[âm thanh / sound],[Đèn tắt],[The light goes off],
+SFX_16,[âm thanh / sound],[Đường ống ọc ạch],[The pipes cough],
+SFX_17,[âm thanh / sound],[Cái bát lăn trên nền nhà],[A bowl rolls across the floor],
+SFX_18,[âm thanh / sound],[Mọi thứ im bặt],[Everything stops],
+SFX_19,[âm thanh / sound],[Tiếng gừ rất trầm],[A very low purr],
+SFX_20,[âm thanh / sound],"[Tiếng thở sau cánh cửa, giống hệt nhau]","[Breathing behind every door, all the same]",
+SFX_21,[âm thanh / sound],"[Kèn trống nổi lên, ngay bên cạnh]","[The band strikes up, right beside you]",
+TASK_01,[việc / task],Nghe điện thoại,Answer the phone,
+TASK_02,[việc / task],Cắm sạc điện thoại,Charge the phone,
+TASK_03,[việc / task],Sửa cái quạt,Fix the fan,
+TASK_04,[việc / task],Rửa mặt,Wash your face,
+TASK_05,[việc / task],"Tìm vở, sách và thẻ sinh viên","Find your notebook, textbook and student card",
+TASK_06,[việc / task],Mặc đồng phục,Put on your uniform,
+TASK_07,[việc / task],Đến lớp,Go to class,
+TASK_08,[việc / task],Đọc thư,Read the letter,
+TASK_09,[việc / task],Đi ngủ,Go to sleep,
+TASK_10,[việc / task],Quét dọn chỗ của mình,Tidy your corner,
+TASK_11,[việc / task],Trả bát cho Long,Return Long's bowl,
+TASK_12,[việc / task],Xếp đồ vào túi,Pack your bag,
+TASK_13,[việc / task],Tìm đồ của ông nội,Find something of Grandfather's,
+TASK_14,[việc / task],Mua vé đi Mường Khoang,Buy a ticket to Mường Khoang,
+TASK_15,[việc / task],Tìm xe,Find your bus,
+TASK_16,[việc / task],Nói chuyện với Hạnh và bà Thơm,Talk to Hạnh and Mrs Thơm,
+TASK_17,[việc / task],Vào lớp,Go into the classroom,
+TASK_18,[việc / task],Về chỗ ngồi,Take your seat,
+TASK_19,[việc / task],Chép hai chữ lên bảng,Copy the two characters,
+TASK_20,[việc / task],Đọc tờ giấy trên bàn,Read the note on the desk,
+TASK_21,[việc / task],Hỏi bác bảo vệ ở tầng một,Ask the guard on the ground floor,
+TASK_22,[việc / task],Gọi về nhà văn hóa xã,Call the commune hall,
+TASK_23,[việc / task],Gấp chăn,Fold the blanket,
+TASK_24,[việc / task],Quét gầm giường,Sweep under the bunk,
+TASK_25,[việc / task],Xem bảng giờ xe,Check the departure board,
+TASK_26,[việc / task],Bán đồng hồ,Sell the watch,
+TASK_27,[việc / task],Mua gì đó đi đường,Buy something for the road,
+TASK_28,[việc / task],Ra bến xe,Go to the bus station,
+TASK_29,[việc / task],Đến trường,Go to school,
+TASK_30,[việc / task],Xem ghế có tờ báo,Look at the seat with the newspaper,
+CREDIT_01,[phim / film],Muck Studio giới thiệu,Muck Studio presents,
+CREDIT_02,[phim / film],Một trò chơi của Nguyen Ngoc Dung,A game by Nguyen Ngoc Dung,
+CREDIT_03,[phim / film],"Ý tưởng, thiết kế và mỹ thuật: Nguyen Ngoc Dung","Concept, design and art: Nguyen Ngoc Dung",
+CREDIT_05,[phim / film],Sản xuất: Muck Studio,Produced by Muck Studio,
+CREDIT_06,[phim / film],Đạo diễn: Nguyen Ngoc Dung - RMIT,Directed by Nguyen Ngoc Dung - RMIT,
+CREDIT_07,[phim / film],ĐÁM CƯỚI LÀNG CHUỘT,RAT VILLAGE WEDDING,
+CREDIT_08,[phim / film],Muck Studio,Muck Studio,
+CREDIT_09,[phim / film],CHƯƠNG MỘT,CHAPTER ONE,
+CREDIT_10,[phim / film],Còn tiếp,To be continued,

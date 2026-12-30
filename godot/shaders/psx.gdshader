@@ -1,0 +1,29 @@
+shader_type spatial;
+// Surface look: hard pixels, painted corner shade in vertex colours, vertices that tremble more as night comes.
+render_mode cull_disabled, diffuse_lambert, specular_disabled;
+#include "body.gdshaderinc"
+uniform float alive = 0.0;        // walls and ground that breathe and flow when his head is gone
+uniform sampler2D tex : source_color, filter_nearest_mipmap, repeat_enable;
+uniform float cut = 0.0;          // see-through textures
+uniform float glow = 0.0;         // lit by itself (outside views)
+uniform vec3 glow_tint : source_color = vec3(1.0);
+uniform vec2 shift = vec2(0.0);   // which of the four painted faces
+uniform float wet = 0.0;          // water lying in the ruts gives back the light of the sky or the lanterns
+uniform vec3 wet_tint : source_color = vec3(0.5, 0.08, 0.05);
+uniform vec2 slide = vec2(0.0);   // scenery that runs past a window
+void vertex() { POSITION = stand(VERTEX, MODEL_MATRIX, VIEW_MATRIX, MODELVIEW_MATRIX, PROJECTION_MATRIX, TIME, alive, 1.0, IN_SHADOW_PASS); }
+void fragment() {
+	vec2 flow = alive * smoothstep(0.35, 0.95, trip) * 0.085 * vec2(sin(UV.y * 5.0 + TIME * 0.9) + 0.5 * sin(UV.y * 11.0 - TIME * 0.6), cos(UV.x * 6.0 + TIME * 0.7));
+	vec4 c = texture(tex, UV + shift + slide + flow);
+	if (cut > 0.5 && c.a < 0.5) discard;
+	vec3 a = c.rgb * COLOR.rgb;
+	ALBEDO = a * (1.0 - glow);
+	EMISSION = c.rgb * glow_tint * glow;
+	if (wet > 0.0) {
+		float water = smoothstep(0.0, 0.05, c.b - c.r + 0.02);
+		float edge = pow(1.0 - clamp(abs(dot(normalize(NORMAL), normalize(VIEW))), 0.0, 1.0), 2.0);
+		float ripple = 0.75 + 0.25 * sin(UV.x * 90.0 + TIME * 2.0) * sin(UV.y * 70.0 - TIME * 1.4);
+		EMISSION += wet_tint * wet * water * (0.15 + edge) * ripple;
+	}
+	ROUGHNESS = 1.0;
+}

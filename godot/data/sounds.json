@@ -1,0 +1,1357 @@
+{
+"bag": {
+"files": [
+"sfx/bag_0",
+"sfx/bag_1",
+"sfx/bag_2"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"bed_creak": {
+"files": [
+"sfx/bed_creak_0",
+"sfx/bed_creak_1",
+"sfx/bed_creak_2"
+],
+"db": -11,
+"loop": false,
+"kind": "sfx"
+},
+"block": {
+"files": [
+"sfx/block_0",
+"sfx/block_1",
+"sfx/block_2",
+"sfx/block_3"
+],
+"db": -3,
+"loop": false,
+"kind": "sfx"
+},
+"boil": {
+"files": [
+"src/boil"
+],
+"db": -16,
+"loop": true,
+"kind": "src"
+},
+"boom": {
+"files": [
+"sfx/boom_0",
+"sfx/boom_1"
+],
+"db": -3,
+"loop": false,
+"kind": "sfx"
+},
+"bowl_break": {
+"files": [
+"sfx/bowl_break_0",
+"sfx/bowl_break_1"
+],
+"db": -5,
+"loop": false,
+"kind": "sfx"
+},
+"bowl_roll": {
+"files": [
+"sfx/bowl_roll"
+],
+"db": -6,
+"loop": false,
+"kind": "sfx"
+},
+"breath_ear": {
+"files": [
+"sfx/breath_ear"
+],
+"db": -6,
+"loop": false,
+"kind": "sfx"
+},
+"breath_low": {
+"files": [
+"src/breath_low"
+],
+"db": -13,
+"loop": true,
+"kind": "src"
+},
+"breath_run": {
+"files": [
+"src/breath_run"
+],
+"db": -13,
+"loop": true,
+"kind": "src"
+},
+"bucket_pour": {
+"files": [
+"sfx/bucket_pour"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"bus_brake": {
+"files": [
+"sfx/bus_brake_0",
+"sfx/bus_brake_1"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"bus_door": {
+"files": [
+"sfx/bus_door"
+],
+"db": -7,
+"loop": false,
+"kind": "sfx"
+},
+"bus_drive": {
+"files": [
+"bed/bus_drive"
+],
+"db": -8,
+"loop": true,
+"kind": "bed"
+},
+"bus_horn": {
+"files": [
+"sfx/bus_horn"
+],
+"db": -5,
+"loop": false,
+"kind": "sfx"
+},
+"bus_idle": {
+"files": [
+"bed/bus_idle"
+],
+"db": -9,
+"loop": true,
+"kind": "bed"
+},
+"bus_knock": {
+"files": [
+"sfx/bus_knock_0",
+"sfx/bus_knock_1",
+"sfx/bus_knock_2",
+"sfx/bus_knock_3"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"bus_start": {
+"files": [
+"sfx/bus_start"
+],
+"db": -6,
+"loop": false,
+"kind": "sfx"
+},
+"bus_station": {
+"files": [
+"bed/bus_station"
+],
+"db": -7,
+"loop": true,
+"kind": "bed"
+},
+"cat_growl": {
+"files": [
+"sfx/cat_growl_0",
+"sfx/cat_growl_1"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"cat_hiss": {
+"files": [
+"sfx/cat_hiss_0",
+"sfx/cat_hiss_1"
+],
+"db": -7,
+"loop": false,
+"kind": "sfx"
+},
+"chair": {
+"files": [
+"sfx/chair_0",
+"sfx/chair_1",
+"sfx/chair_2"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"chalk": {
+"files": [
+"sfx/chalk_0",
+"sfx/chalk_1",
+"sfx/chalk_2",
+"sfx/chalk_3",
+"sfx/chalk_4",
+"sfx/chalk_5"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"chicken_alarm": {
+"files": [
+"sfx/chicken_alarm_0",
+"sfx/chicken_alarm_1"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"chickens": {
+"files": [
+"src/chickens"
+],
+"db": -14,
+"loop": true,
+"kind": "src"
+},
+"chisel": {
+"files": [
+"sfx/chisel_0",
+"sfx/chisel_1",
+"sfx/chisel_2",
+"sfx/chisel_3"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"cicadas": {
+"files": [
+"bed/cicadas"
+],
+"db": -9,
+"loop": true,
+"kind": "bed"
+},
+"classroom": {
+"files": [
+"bed/classroom"
+],
+"db": -9,
+"loop": true,
+"kind": "bed"
+},
+"cloth": {
+"files": [
+"sfx/cloth_0",
+"sfx/cloth_1",
+"sfx/cloth_2",
+"sfx/cloth_3"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"coins": {
+"files": [
+"sfx/coins_0",
+"sfx/coins_1",
+"sfx/coins_2"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"corridor": {
+"files": [
+"bed/corridor"
+],
+"db": -10,
+"loop": true,
+"kind": "bed"
+},
+"cough": {
+"files": [
+"sfx/cough_0",
+"sfx/cough_1"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"crockery": {
+"files": [
+"sfx/crockery_0",
+"sfx/crockery_1",
+"sfx/crockery_2",
+"sfx/crockery_3"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"crowd": {
+"files": [
+"src/crowd"
+],
+"db": -14,
+"loop": true,
+"kind": "src"
+},
+"crowd_panic": {
+"files": [
+"sfx/crowd_panic"
+],
+"db": -6,
+"loop": false,
+"kind": "sfx"
+},
+"dog": {
+"files": [
+"sfx/dog"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"door_close": {
+"files": [
+"sfx/door_close_0",
+"sfx/door_close_1",
+"sfx/door_close_2"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"door_creak": {
+"files": [
+"sfx/door_creak_0",
+"sfx/door_creak_1",
+"sfx/door_creak_2",
+"sfx/door_creak_3"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"door_metal": {
+"files": [
+"sfx/door_metal_0",
+"sfx/door_metal_1"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"door_slam": {
+"files": [
+"sfx/door_slam_0",
+"sfx/door_slam_1",
+"sfx/door_slam_2"
+],
+"db": -3,
+"loop": false,
+"kind": "sfx"
+},
+"dorm_morning": {
+"files": [
+"bed/dorm_morning"
+],
+"db": -9,
+"loop": true,
+"kind": "bed"
+},
+"dorm_night": {
+"files": [
+"bed/dorm_night"
+],
+"db": -10,
+"loop": true,
+"kind": "bed"
+},
+"drawer": {
+"files": [
+"sfx/drawer_0",
+"sfx/drawer_1",
+"sfx/drawer_2",
+"sfx/drawer_3"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"engine_out": {
+"files": [
+"src/engine_out"
+],
+"db": -12,
+"loop": true,
+"kind": "src"
+},
+"envelope": {
+"files": [
+"sfx/envelope"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"fan_blade": {
+"files": [
+"sfx/fan_blade"
+],
+"db": -11,
+"loop": false,
+"kind": "sfx"
+},
+"fan_ceiling": {
+"files": [
+"src/fan_ceiling"
+],
+"db": -14,
+"loop": true,
+"kind": "src"
+},
+"fan_start": {
+"files": [
+"sfx/fan_start"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"fan_table": {
+"files": [
+"src/fan_table"
+],
+"db": -14,
+"loop": true,
+"kind": "src"
+},
+"far_drum": {
+"files": [
+"sfx/far_drum"
+],
+"db": -4,
+"loop": false,
+"kind": "sfx"
+},
+"flies": {
+"files": [
+"src/flies"
+],
+"db": -14,
+"loop": true,
+"kind": "src"
+},
+"gasp": {
+"files": [
+"sfx/gasp_0",
+"sfx/gasp_1"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"heart": {
+"files": [
+"src/heart"
+],
+"db": -7,
+"loop": true,
+"kind": "src"
+},
+"horn_morph": {
+"files": [
+"sfx/horn_morph"
+],
+"db": -4,
+"loop": false,
+"kind": "sfx"
+},
+"hum": {
+"files": [
+"sfx/hum"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"in_breath": {
+"files": [
+"sfx/in_breath"
+],
+"db": -5,
+"loop": false,
+"kind": "sfx"
+},
+"ink": {
+"files": [
+"sfx/ink_0",
+"sfx/ink_1",
+"sfx/ink_2",
+"sfx/ink_3",
+"sfx/ink_4"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"intro_film": {
+"files": [
+"music/intro_film"
+],
+"db": -3,
+"loop": false,
+"kind": "music"
+},
+"kids": {
+"files": [
+"sfx/kids"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"knock": {
+"files": [
+"sfx/knock_0",
+"sfx/knock_1"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"lane_dead": {
+"files": [
+"bed/lane_dead"
+],
+"db": -9,
+"loop": true,
+"kind": "bed"
+},
+"lane_drip": {
+"files": [
+"bed/lane_drip"
+],
+"db": -9,
+"loop": true,
+"kind": "bed"
+},
+"lane_night": {
+"files": [
+"bed/lane_night"
+],
+"db": -9,
+"loop": true,
+"kind": "bed"
+},
+"laugh": {
+"files": [
+"sfx/laugh_0",
+"sfx/laugh_1"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"letter": {
+"files": [
+"music/letter"
+],
+"db": -8,
+"loop": true,
+"kind": "music"
+},
+"match": {
+"files": [
+"sfx/match_0",
+"sfx/match_1"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"menu": {
+"files": [
+"music/menu"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"moto_pass": {
+"files": [
+"sfx/moto_pass_0",
+"sfx/moto_pass_1"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"mountain": {
+"files": [
+"bed/mountain"
+],
+"db": -9,
+"loop": true,
+"kind": "bed"
+},
+"mouse": {
+"files": [
+"sfx/mouse_0",
+"sfx/mouse_1",
+"sfx/mouse_2",
+"sfx/mouse_3"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"near_drum": {
+"files": [
+"sfx/near_drum_0",
+"sfx/near_drum_1"
+],
+"db": -3,
+"loop": false,
+"kind": "sfx"
+},
+"newspaper": {
+"files": [
+"sfx/newspaper_0",
+"sfx/newspaper_1",
+"sfx/newspaper_2"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"nightmare_bed": {
+"files": [
+"music/nightmare_bed"
+],
+"db": -8,
+"loop": true,
+"kind": "music"
+},
+"notebook": {
+"files": [
+"sfx/notebook"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"page": {
+"files": [
+"sfx/page_0",
+"sfx/page_1",
+"sfx/page_2"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"paper_small": {
+"files": [
+"sfx/paper_small_0",
+"sfx/paper_small_1",
+"sfx/paper_small_2",
+"sfx/paper_small_3"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"paper_tear": {
+"files": [
+"sfx/paper_tear_0",
+"sfx/paper_tear_1",
+"sfx/paper_tear_2"
+],
+"db": -5,
+"loop": false,
+"kind": "sfx"
+},
+"pencil": {
+"files": [
+"sfx/pencil_0",
+"sfx/pencil_1"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"phone_alarm": {
+"files": [
+"sfx/phone_alarm"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"phone_cut": {
+"files": [
+"sfx/phone_cut"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"phone_dial": {
+"files": [
+"sfx/phone_dial"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"phone_key": {
+"files": [
+"sfx/phone_key_0",
+"sfx/phone_key_1",
+"sfx/phone_key_2",
+"sfx/phone_key_3"
+],
+"db": -13,
+"loop": false,
+"kind": "sfx"
+},
+"phone_line": {
+"files": [
+"src/phone_line"
+],
+"db": -20,
+"loop": true,
+"kind": "src"
+},
+"phone_low": {
+"files": [
+"sfx/phone_low"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"phone_message": {
+"files": [
+"sfx/phone_message"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"phone_ring": {
+"files": [
+"sfx/phone_ring"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"phone_static": {
+"files": [
+"sfx/phone_static"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"pick_up": {
+"files": [
+"sfx/pick_up_0",
+"sfx/pick_up_1",
+"sfx/pick_up_2"
+],
+"db": -12,
+"loop": false,
+"kind": "sfx"
+},
+"pipes": {
+"files": [
+"sfx/pipes"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"plug_in": {
+"files": [
+"sfx/plug_in_0",
+"sfx/plug_in_1",
+"sfx/plug_in_2"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"power_trip": {
+"files": [
+"sfx/power_trip"
+],
+"db": -3,
+"loop": false,
+"kind": "sfx"
+},
+"projector": {
+"files": [
+"src/projector"
+],
+"db": -16,
+"loop": true,
+"kind": "src"
+},
+"purr": {
+"files": [
+"src/purr"
+],
+"db": -9,
+"loop": true,
+"kind": "src"
+},
+"put_down": {
+"files": [
+"sfx/put_down_0",
+"sfx/put_down_1",
+"sfx/put_down_2",
+"sfx/put_down_3"
+],
+"db": -11,
+"loop": false,
+"kind": "sfx"
+},
+"radio": {
+"files": [
+"src/radio"
+],
+"db": -16,
+"loop": true,
+"kind": "src"
+},
+"rain": {
+"files": [
+"src/rain"
+],
+"db": -12,
+"loop": true,
+"kind": "src"
+},
+"riser": {
+"files": [
+"music/riser"
+],
+"db": -8,
+"loop": true,
+"kind": "music"
+},
+"rooster": {
+"files": [
+"sfx/rooster_0",
+"sfx/rooster_1"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"run_by": {
+"files": [
+"sfx/run_by_0",
+"sfx/run_by_1",
+"sfx/run_by_2"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"sandal_drop": {
+"files": [
+"sfx/sandal_drop"
+],
+"db": -7,
+"loop": false,
+"kind": "sfx"
+},
+"scare": {
+"files": [
+"sfx/scare"
+],
+"db": 2,
+"loop": false,
+"kind": "sfx"
+},
+"schoolyard": {
+"files": [
+"bed/schoolyard"
+],
+"db": -8,
+"loop": true,
+"kind": "bed"
+},
+"scream": {
+"files": [
+"sfx/scream_0",
+"sfx/scream_1",
+"sfx/scream_2",
+"sfx/scream_3",
+"sfx/scream_4",
+"sfx/scream_5"
+],
+"db": -6,
+"loop": false,
+"kind": "sfx"
+},
+"screw_turn": {
+"files": [
+"sfx/screw_turn_0",
+"sfx/screw_turn_1",
+"sfx/screw_turn_2",
+"sfx/screw_turn_3",
+"sfx/screw_turn_4",
+"sfx/screw_turn_5"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"scurry": {
+"files": [
+"sfx/scurry"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"sip": {
+"files": [
+"sfx/sip"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"slide_change": {
+"files": [
+"sfx/slide_change"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"snake_eat": {
+"files": [
+"sfx/snake_eat"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"snake_over": {
+"files": [
+"sfx/snake_over"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"snore": {
+"files": [
+"src/snore"
+],
+"db": -14,
+"loop": true,
+"kind": "src"
+},
+"snort": {
+"files": [
+"sfx/snort_0",
+"sfx/snort_1",
+"sfx/snort_2"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"spark": {
+"files": [
+"sfx/spark_0",
+"sfx/spark_1",
+"sfx/spark_2",
+"sfx/spark_3"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"splash": {
+"files": [
+"sfx/splash_0",
+"sfx/splash_1",
+"sfx/splash_2",
+"sfx/splash_3"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"step_bare": {
+"files": [
+"sfx/step_bare_0",
+"sfx/step_bare_1",
+"sfx/step_bare_2",
+"sfx/step_bare_3",
+"sfx/step_bare_4",
+"sfx/step_bare_5",
+"sfx/step_bare_6",
+"sfx/step_bare_7"
+],
+"db": -13,
+"loop": false,
+"kind": "sfx"
+},
+"step_bus": {
+"files": [
+"sfx/step_bus_0",
+"sfx/step_bus_1",
+"sfx/step_bus_2",
+"sfx/step_bus_3",
+"sfx/step_bus_4",
+"sfx/step_bus_5",
+"sfx/step_bus_6",
+"sfx/step_bus_7"
+],
+"db": -12,
+"loop": false,
+"kind": "sfx"
+},
+"step_dirt": {
+"files": [
+"sfx/step_dirt_0",
+"sfx/step_dirt_1",
+"sfx/step_dirt_2",
+"sfx/step_dirt_3",
+"sfx/step_dirt_4",
+"sfx/step_dirt_5",
+"sfx/step_dirt_6",
+"sfx/step_dirt_7"
+],
+"db": -13,
+"loop": false,
+"kind": "sfx"
+},
+"step_mud": {
+"files": [
+"sfx/step_mud_0",
+"sfx/step_mud_1",
+"sfx/step_mud_2",
+"sfx/step_mud_3",
+"sfx/step_mud_4",
+"sfx/step_mud_5"
+],
+"db": -12,
+"loop": false,
+"kind": "sfx"
+},
+"step_shoe": {
+"files": [
+"sfx/step_shoe_0",
+"sfx/step_shoe_1",
+"sfx/step_shoe_2",
+"sfx/step_shoe_3",
+"sfx/step_shoe_4",
+"sfx/step_shoe_5",
+"sfx/step_shoe_6",
+"sfx/step_shoe_7",
+"sfx/step_shoe_8",
+"sfx/step_shoe_9"
+],
+"db": -13,
+"loop": false,
+"kind": "sfx"
+},
+"step_slipper": {
+"files": [
+"sfx/step_slipper_0",
+"sfx/step_slipper_1",
+"sfx/step_slipper_2",
+"sfx/step_slipper_3",
+"sfx/step_slipper_4",
+"sfx/step_slipper_5",
+"sfx/step_slipper_6",
+"sfx/step_slipper_7",
+"sfx/step_slipper_8",
+"sfx/step_slipper_9"
+],
+"db": -13,
+"loop": false,
+"kind": "sfx"
+},
+"sweep": {
+"files": [
+"sfx/sweep_0",
+"sfx/sweep_1",
+"sfx/sweep_2",
+"sfx/sweep_3",
+"sfx/sweep_4"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"switch": {
+"files": [
+"sfx/switch_0",
+"sfx/switch_1",
+"sfx/switch_2",
+"sfx/switch_3"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"tap_drip": {
+"files": [
+"src/tap_drip"
+],
+"db": -14,
+"loop": true,
+"kind": "src"
+},
+"tap_open": {
+"files": [
+"sfx/tap_open"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"tap_run": {
+"files": [
+"src/tap_run"
+],
+"db": -14,
+"loop": true,
+"kind": "src"
+},
+"tape": {
+"files": [
+"src/tape"
+],
+"db": -12,
+"loop": true,
+"kind": "src"
+},
+"tea_glass": {
+"files": [
+"sfx/tea_glass_0",
+"sfx/tea_glass_1",
+"sfx/tea_glass_2",
+"sfx/tea_glass_3"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"tea_pour": {
+"files": [
+"sfx/tea_pour"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"teeth": {
+"files": [
+"sfx/teeth"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"thud": {
+"files": [
+"sfx/thud_0",
+"sfx/thud_1"
+],
+"db": -3,
+"loop": false,
+"kind": "sfx"
+},
+"thunder": {
+"files": [
+"sfx/thunder_0",
+"sfx/thunder_1"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"ticket": {
+"files": [
+"sfx/ticket"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"trunk_close": {
+"files": [
+"sfx/trunk_close"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"trunk_open": {
+"files": [
+"sfx/trunk_open"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"tube_flicker": {
+"files": [
+"sfx/tube_flicker"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"tube_hum": {
+"files": [
+"src/tube_hum"
+],
+"db": -20,
+"loop": true,
+"kind": "src"
+},
+"tube_off": {
+"files": [
+"sfx/tube_off"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"ui_move": {
+"files": [
+"sfx/ui_move_0",
+"sfx/ui_move_1",
+"sfx/ui_move_2"
+],
+"db": -12,
+"loop": false,
+"kind": "sfx"
+},
+"ui_ok": {
+"files": [
+"sfx/ui_ok"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"unease": {
+"files": [
+"music/unease"
+],
+"db": -8,
+"loop": true,
+"kind": "music"
+},
+"unfold": {
+"files": [
+"sfx/unfold"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"wedding_drum": {
+"files": [
+"src/wedding_drum"
+],
+"db": -8,
+"loop": true,
+"kind": "src"
+},
+"wedding_gong": {
+"files": [
+"src/wedding_gong"
+],
+"db": -12,
+"loop": true,
+"kind": "src"
+},
+"wedding_horn": {
+"files": [
+"src/wedding_horn"
+],
+"db": -10,
+"loop": true,
+"kind": "src"
+},
+"whisper": {
+"files": [
+"sfx/whisper_0",
+"sfx/whisper_1"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"whoosh": {
+"files": [
+"sfx/whoosh_0",
+"sfx/whoosh_1",
+"sfx/whoosh_2"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"wings": {
+"files": [
+"sfx/wings"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"wire_bend": {
+"files": [
+"sfx/wire_bend_0",
+"sfx/wire_bend_1"
+],
+"db": -12,
+"loop": false,
+"kind": "sfx"
+},
+"yawn": {
+"files": [
+"sfx/yawn"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"zip_bag": {
+"files": [
+"sfx/zip_bag_0",
+"sfx/zip_bag_1"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+}
+}
