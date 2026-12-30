@@ -40,10 +40,11 @@ Where the finished prologue and the plot draft differ, the prologue wins (the he
 - The only name in the credits is Nguyen Ngoc Dung. "June" in the plot draft is the same person.
 - Images and people are our own. Other games (Bloodwash, Pho Anh Hai) are inspiration for the mood only; copy nothing.
 
-## Not in this repository
-| What | How to get it |
+## Large and old files
+| What | Where |
 |---|---|
-| Original recordings (`sound_src`, about 340 MB) | `python tools/fetch_sounds.py`. Only needed to change sounds; the finished ones are in `godot/audio` |
-| Videos | `tools/film_video.sh` and `tools/walkthrough.sh` make them again |
-| Test pictures (`shots/tmp`) | The tools make them again |
+| Original recordings | `sound_src/` (needed only to change sounds; the finished ones are in `godot/audio`). The catalogue is packed in `tools/sound_catalogue.zip` |
+| Videos | `video/`. The walkthrough is in five parts because GitHub refuses files over 100 MB |
+| First drafts of the prologue | `docs/archive/early_prologue/`, history only |
+| Test pictures (`shots/tmp`) | Not stored; the tools make them again |
 | The older games | Branches `main` (web) and `godot-3d` (first Godot version). Reference only |

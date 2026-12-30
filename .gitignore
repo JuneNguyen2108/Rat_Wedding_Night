@@ -2,7 +2,8 @@
 __pycache__/
 *.blend1
 shots/tmp/
-sound_src/
-video/
+sound_src/meta/
+video/Dam_Cuoi_Lang_Chuot_walkthrough_full.mp4
+video/walkthrough/
 Godot*.exe
 .claude/settings.local.json
