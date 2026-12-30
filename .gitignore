@@ -4,3 +4,5 @@ __pycache__/
 shots/tmp/
 sound_src/
 video/
+Godot*.exe
+.claude/settings.local.json

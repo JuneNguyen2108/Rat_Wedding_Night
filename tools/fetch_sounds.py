@@ -1,8 +1,9 @@
 """Downloads the real recordings behind the game's sounds: CC0 clips of the FSD50K set (Freesound).  python tools/fetch_sounds.py
-Reads tools/sound_cast.txt (name: id id ...), writes sound_src/<id>.wav and docs/SOUND_CREDITS.md. Uses tools/sound_meta.json; new sounds need the full catalogue in sound_src/meta/."""
-import json, os, re, sys, urllib.request, concurrent.futures as cf
+Reads tools/sound_cast.txt (name: id id ...), writes sound_src/<id>.wav and docs/SOUND_CREDITS.md. Uses tools/sound_meta.json; the full catalogue (to choose new sounds) is unpacked from tools/sound_catalogue.zip into sound_src/meta/."""
+import json, os, re, sys, zipfile, urllib.request, concurrent.futures as cf
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S = R + "/sound_src"; os.makedirs(S, exist_ok=True)
 meta = {}
+if not os.path.exists(f"{S}/meta/dev.json") and os.path.exists(R + "/tools/sound_catalogue.zip"): zipfile.ZipFile(R + "/tools/sound_catalogue.zip").extractall(S + "/meta")
 full = os.path.exists(f"{S}/meta/dev.json")              # the whole FSD50K catalogue, needed only to choose new sounds
 for s in ("dev", "eval"):
     for k, v in (json.load(open(f"{S}/meta/{s}.json", encoding="utf-8")) if full else json.load(open(R + "/tools/sound_meta.json", encoding="utf-8"))[s]).items(): meta[k] = (s, v)

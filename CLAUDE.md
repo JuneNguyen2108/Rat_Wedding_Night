@@ -1,7 +1,8 @@
 # Đám cưới Làng Chuột: the rebuild (Godot 4.7.2 + Blender 5.2)
+New here, or on a new computer: read `docs/HANDOVER.md` first. Style guide: `.claude/skills/viet-retro-horror-style/SKILL.md`. Whole plot: `docs/plot/plot_draft.md`.
 Vietnamese retro horror, first person. Story and scenes: `docs/2026-12-29-prologue-design.md`; all lines: `docs/prologue_script.csv`.
-The old game (`../Rat_Wedding_Night_3D`, `../Rat_Wedding_Night`) is reference only; never change it from here.
-Albert likes short answers, small tables, one step at a time, and is asked before big rebuilds.
+The old games (branches `godot-3d` and `main`; on the laptop `../Rat_Wedding_Night_3D`, `../Rat_Wedding_Night`) are reference only; never change them from here.
+The owner is Nguyen Ngoc Dung (June; called Albert below). Albert likes short answers, small tables, one step at a time, and is asked before big rebuilds.
 
 ## Rules
 - 3D is drawn at 480 x 360 and enlarged without smoothing; text is full resolution. Textures 256 px at most (5 m walls: 512), no normal maps.
@@ -14,6 +15,8 @@ Albert likes short answers, small tables, one step at a time, and is asked befor
 - Blender runs in the background (`blender -b`), not in Albert's open window.
 
 ## Commands
+Run them in Git Bash. On another computer set `GODOT` (the console program) and, if needed, `BLENDER` first; see `README.md`.
+
 | | |
 |---|---|
 | Play | `PLAY.bat` |
@@ -60,4 +63,4 @@ Origin = middle of 204, second floor z 0, storey 3.4 m. All objects of one place
 Speed: `--bench` (all places over 450 fps on an RTX 3070; weak laptop not measured).
 
 ## Status
-2026-12-30: full prologue built, from the nightmare to the opening film and the Chapter One card. See `docs/audit.md`. Next: brainstorm Chapter 1 with Albert.
+2026-12-30: full prologue built, from the nightmare to the opening film and the Chapter One card. See `docs/audit.md`. Next: see `docs/HANDOVER.md`; nothing of Chapter 1 is built before Albert has chosen.
