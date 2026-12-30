@@ -164,6 +164,8 @@ func _air() -> void:
 
 func _entries() -> void:
 	read_things("dorm_look")
+	front("wash_mirror", Vector3.LEFT)
+	wall(box(17.0, -4.2, 6.5, 1.5, 3.4, 0.2))      # beside the wash wing the ground of the yard ends
 	for e in things:
 		if e.nodes == ["letter"]: _letter = e.body
 		if e.get("act", "") == "door": hinge(e)

@@ -36,6 +36,7 @@ def shell(L):
     # stair hall, wing
     wall((X1, YG), (X1, 1.0), z, F, "gallery", "gallery" if L != 1 else None, ua=.2); wall((XT, YF), (XT, 1.0), z, F, "gallery", "wash_wall" if full else None, [(.62, 0, 1.52, 2.15)] , ub=.3)
     wall((XT, 1.0), (X1, 1.0), z, F, "gallery", "facade", [(.9, 2.0, 2.5, 3.2)], ub=.4); ve = O("vent_wall"); ve.face([(8.7, 1.0, z+2.0), (10.3, 1.0, z+2.0), (10.3, 1.0, z+3.2), (8.7, 1.0, z+3.2)], "vent"); ve.put()
+    if L == 0: floor(X1, XT, -3.5, 1.0, z, "tile_plain", "ceiling")            # under the stairs: without it he falls out of the world
     if L < 3:
         st = O("stair"); st2 = O("stair_rail"); ns = 10; r = F/20; t = .28
         up = L < 2 or True

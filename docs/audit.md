@@ -21,7 +21,7 @@
 | 6 Packing | Fill the bag | Grandfather's brush |
 | 7 Station | Sell the watch, buy the ticket | One passenger a week, nobody back |
 | 8 Bus | Look in the mirror, read the newspaper | The guest; everybody stares |
-| 9 Film | 75 s woodblock print, credits in the pictures, title, claws | |
+| 9 Film | 120 s woodblock print, fourteen lines of lục bát, 100 villagers vanish until one is left, only one name in the credits, title, claws | |
 
 ## Not checked
 - Sound by ear. Only loudness, clipping and the frequency picture were measured.
@@ -31,4 +31,4 @@
 ## Open story questions for Albert
 1. The dates of the mother's letters do not fit each other in the plot draft.
 2. Twelve cats are buried, but only four have names.
-3. Does "@June" in the draft need a story credit?
+3. (Answered: June is the author's own nickname, no extra credit.)

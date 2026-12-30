@@ -2,7 +2,7 @@
 from parts import *
 def coach(k, M, name=None, door_open=False, rack=True, near=True):
     o = O(name or nm("coach")); W, L2, F0, R1 = 1.18, 3.6, .55, 2.75; sd, fr = f"bus_side{k}", f"bus_front{k}"; body = ["c_cream", "c_yellow", "c_teal"][k]
-    uv = lambda y, z, s: ((y+L2)/(2*L2)*(1 if s < 0 else -1)*1.0, .0 + (z-F0)/(1.55-F0)*.52)
+    uv = lambda y, z, s: ((y+L2)/(2*L2)*(-1 if s < 0 else 1), .0 + (z-F0)/(1.55-F0)*.52)
     for s in (-1, 1):
         cuts = [-L2, -3.05, -2.2, -1.2, 0, 1.2, 2.4, L2]
         for a, b in zip(cuts, cuts[1:]):

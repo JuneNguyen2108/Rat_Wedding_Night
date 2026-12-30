@@ -19,7 +19,6 @@ var bar := ProgressBar.new()
 var skip := Label.new()
 var band := Panel.new()                  ## soft dark strip behind the words
 var tip := Label.new()
-var logo := TextureRect.new()
 var choosing := false
 var _tip_t := 0.0
 var _pick := 0
@@ -66,17 +65,6 @@ func _ready() -> void:
 	_label(tip, 22, Vector2(0.2, 0.03), Vector2(0.97, 0.12))
 	tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	tip.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	logo.texture = load("res://art/muck_logo.png")
-	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	logo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	logo.mouse_filter = MOUSE_FILTER_IGNORE
-	logo.modulate.a = 0
-	add_child(logo)
-	logo.anchor_left = 0.05
-	logo.anchor_right = 0.27
-	logo.anchor_top = 0.60
-	logo.anchor_bottom = 0.85
 	dot.color = Color(1, 0.95, 0.8, 0.7)
 	dot.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(dot)
@@ -218,7 +206,6 @@ func reset() -> void:
 	for t in [_fade, _card]: if t: t.kill()
 	for l in [who, caption, note, prompt, card, big, small, skip, tip]: l.text = ""
 	bar.visible = false
-	logo.modulate.a = 0
 	choosing = false
 	for c in box.get_children(): c.queue_free()
 	task([])

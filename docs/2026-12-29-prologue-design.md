@@ -285,7 +285,7 @@ Done when a new player finishes without help, every scene meets the detail rule 
 ## 11. Still open
 
 1. Writer: dates of the mother's letters, and why only four of twelve buried cats have names.
-2. The plot draft is signed "@June". If June is another person, the film needs a story credit.
+2. (Answered: June is the author's own nickname, no extra credit.)
 
 ## 12. Sources
 

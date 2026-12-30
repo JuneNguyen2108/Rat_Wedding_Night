@@ -13,7 +13,7 @@ G = {"A": [.80, [[(.04, 1), (.38, 0)], [(.38, 0), (.74, 1)], [(.16, .66), (.60, 
  "M": [.98, [[(.10, 1), (.14, 0)], [(.14, 0), (.49, .78)], [(.49, .78), (.84, 0)], [(.84, 0), (.88, 1)]]], "N": [.82, [[(.10, 1), (.10, 0)], [(.10, 0), (.70, 1)], [(.70, 1), (.70, 0)]]], "O": [.86, [arc(.43, .5, .36, .49, -90, 270, 34)]],
  "P": [.68, [[(.10, 0), (.10, 1)], [(.10, .02)]+arc(.33, .27, .27, .25, -90, 90)+[(.10, .52)]]], "R": [.74, [[(.10, 0), (.10, 1)], [(.10, .02)]+arc(.33, .26, .27, .24, -90, 90)+[(.10, .50)], [(.32, .50), (.70, 1)]]], "S": [.66, [arc(.33, .26, .24, .24, -25, -270, 18)+arc(.33, .74, .26, .25, -90, 150, 18)]],
  "T": [.70, [[(.02, .02), (.66, .02)], [(.34, .02), (.34, 1)]]], "U": [.80, [[(.10, 0), (.10, .66)]+arc(.39, .66, .29, .33, 180, 0, 18)[1:]+[(.68, 0)]]], "V": [.76, [[(.04, 0), (.38, 1)], [(.38, 1), (.72, 0)]]], "W": [1.06, [[(.04, 0), (.28, 1)], [(.28, 1), (.53, .22)], [(.53, .22), (.78, 1)], [(.78, 1), (1.02, 0)]]],
- "X": [.74, [[(.05, 0), (.69, 1)], [(.68, 0), (.05, 1)]]], "Y": [.74, [[(.04, 0), (.37, .50)], [(.70, 0), (.37, .50)], [(.37, .50), (.37, 1)]]], ",": [.26, [[(.14, .92), (.05, 1.14)]]], "-": [.44, [[(.06, .55), (.38, .55)]]], " ": [.34, []], "Q": [.86, [arc(.43, .5, .36, .49, -90, 270, 34), [(.5, .75), (.82, 1.08)]]], "Z": [.70, [[(.06, .02), (.62, .02)], [(.62, .02), (.06, .98)], [(.06, .98), (.66, .98)]]]}
+ "X": [.74, [[(.05, 0), (.69, 1)], [(.68, 0), (.05, 1)]]], "Y": [.74, [[(.04, 0), (.37, .50)], [(.70, 0), (.37, .50)], [(.37, .50), (.37, 1)]]], ",": [.26, [[(.14, .92), (.05, 1.14)]]], "-": [.44, [[(.06, .55), (.38, .55)]]], " ": [.34, []], "Q": [.86, [arc(.43, .5, .36, .49, -90, 270, 34), [(.5, .75), (.82, 1.08)]]], "?": [.60, [arc(.28, .24, .22, .22, -170, 60, 14)+[(.28, .66)], [(.27, .93), (.29, .99)]]], ".": [.24, [[(.11, .93), (.13, .99)]]], ":": [.26, [[(.12, .36), (.14, .42)], [(.12, .93), (.14, .99)]]], "Z": [.70, [[(.06, .02), (.62, .02)], [(.62, .02), (.06, .98)], [(.06, .98), (.66, .98)]]]}
 class Cut:
     """Draws at three times the size: a broad nib for the shape, then a knife for the edge."""
     def __init__(s, seed): s.i = Image.new("L", (W*3, H*3), 0); s.d = ImageDraw.Draw(s.i); s.g = np.random.default_rng(seed)
@@ -75,14 +75,27 @@ def credit(name, seed, box, role, who, side, col=RED, size=54, role_h=22):
     x = {"l": box[0]+34, "r": box[2]-34, "c": (box[0]+box[2])/2}[side]
     m = lines(seed+1, [(role, x, box[1]+38, role_h, 4.4, 5), *[(t, x, box[1]+92+k*(size+24), size, 11, 5) for k, t in enumerate(who)]], side)
     plate(name, [(block(seed, box), col), (m, CREAM)])
+# fourteen lines, seven couplets of luc bat (six syllables, then eight; the rhyme passes from line to line)
+VERSE = [(["CHỈ HỒNG AI BUỘC VÀO TAY"], ["WHO TIED THIS RED THREAD ROUND YOUR WRIST?"], 0), (["MỘT ĐẦU Ở LẠI, ĐẦU NÀY GỌI CON"], ["ONE END STAYED HOME.", "THE OTHER IS CALLING YOU."], 0),
+ (["ĐƯỜNG VỀ MẤY NÚI MẤY NON"], ["SO MANY MOUNTAINS ON THE WAY BACK"], 1), (["NGƯỜI CHỜ ĐÃ KHUẤT, ĐÈN CÒN THẮP LÊN"], ["THE ONES WHO WAITED ARE GONE.", "THE LAMP STILL BURNS."], 0),
+ (["CỖ BÀY SÁU MÓN BÊN THỀM"], ["SIX GIFTS ARE LAID BESIDE THE DOOR:"], 0), (["CÁ, GÀ, HƯƠNG, LỌNG, KÈN ĐÊM, MỘT ĐÔI"], ["CARP, COCK, INCENSE, PARASOL,", "HORNS IN THE NIGHT, A PAIR OF SOULS"], 0),
+ (["TRĂM ĐÔI ĐŨA DỰNG LÊN RỒI"], ["A HUNDRED PAIRS OF CHOPSTICKS STAND"], 1), (["MÀ NGHE BÁT LẠNH, CHẲNG LỜI KHÁCH THƯA"], ["THE BOWLS ARE COLD.", "NOT ONE GUEST ANSWERS."], 0),
+ (["LÚA VÀNG CHẲNG GIÓ MÀ ĐƯA"], ["NO WIND, AND YET THE RICE IS MOVING"], 0), (["BỐN PHƯƠNG TÁM MẮT ĐÊM MƯA NGÓ VỀ"], ["FROM FOUR CORNERS, IN THE RAIN,", "EIGHT EYES LOOK HOME"], 0),
+ (["RƯỚC DÂU TRỐNG GIỤC BỐN BỀ"], ["DRUMS ON EVERY SIDE", "COME TO FETCH THE BRIDE"], 0), (["BÓNG NGƯỜI ĐI TRƯỚC, ĐUÔI LÊ THEO NGƯỜI"], ["HUMAN SHADOWS WALK AHEAD.", "THE TAILS DRAG BEHIND."], 1),
+ (["TRANH KIA AI KHUYẾT, AI CƯỜI"], ["IN THIS PICTURE,", "WHO SMILES? WHO IS MISSING?"], 0), (["CHỖ NÀY BỎ TRỐNG CHỜ NGƯỜI ĐỨNG XEM"], ["THIS PLACE WAS KEPT EMPTY", "FOR THE ONE WHO WATCHES"], 0)]
+def verse(name, seed, L, top):
+    """A strip of pale paper pasted over the print, the line cut in black, a red seal at its end."""
+    h, w = 30, 6.6; c = Cut(0); full = max(c.width(t, h, 4) for t in L); H_ = 54+len(L)*56; y = 34 if top else 686-H_
+    if full > 800: h *= 800/full; full = 800
+    x0 = 480-full/2-46; m = lines(seed+1, [(t, 472, y+42+k*56, h, w, 4) for k, t in enumerate(L)], "c")
+    seal = block(seed+9, (x0+full+58, y+H_-40, x0+full+80, y+H_-18))
+    plate(name, [(block(seed, (x0, y, x0+full+92, y+H_)), (236, 220, 184)), (m, BLACK), (seal, RED)])
 if __name__ == "__main__":
-    for l, D in {"vi": ("GIỚI THIỆU", "MỘT TRÒ CHƠI CỦA", "Ý TƯỞNG, THIẾT KẾ VÀ MỸ THUẬT", "SẢN XUẤT", "ĐẠO DIỄN"), "en": ("PRESENTS", "A GAME BY", "CONCEPT, DESIGN AND ART", "PRODUCED BY", "DIRECTED BY")}.items():
-        logo = Image.open(f"{OUT}/../muck_logo.png").convert("RGBA"); logo.thumbnail((330, 330), Image.LANCZOS); lm = Image.new("L", (W, H)); la = np.asarray(logo, float); la = la[..., 3]/255 if la[..., 3].min() < 250 else 1-la[..., :3].mean(-1)/255; lm.paste(Image.fromarray((la*255).astype("uint8")), (480-logo.width//2, 130)); cl = Cut(5); cl.i = lm.resize((W*3, H*3)); lk = cl.knife(1.1)
-        plate(f"logo_{l}", [(lk, RED), (lines(3, [("MUCK STUDIO", 480, 470, 46, 9.5, 9), (D[0], 480, 556, 20, 4.2, 9)]), RED)])
-        credit(f"by_{l}", 11, (48, 452, 640, 628), D[1], ["NGUYEN NGOC DUNG"], "l", RED, 46)
-        credit(f"concept_{l}", 21, (330, 80, 912, 256), D[2], ["NGUYEN NGOC DUNG"], "r", BLACK, 46)
-        credit(f"made_{l}", 31, (250, 470, 710, 640), D[3], ["MUCK STUDIO"], "c", BLACK, 52)
-        credit(f"direct_{l}", 41, (48, 60, 640, 306), D[4], ["NGUYEN NGOC DUNG", "RMIT"], "l", BLACK, 46)
+    for l, (by, wr) in {"vi": ("MỘT TRÒ CHƠI CỦA", "VIẾT VÀ ĐẠO DIỄN"), "en": ("A GAME BY", "WRITTEN AND DIRECTED BY")}.items():
+        credit(f"by_{l}", 11, (48, 452, 640, 628), by, ["NGUYEN NGOC DUNG"], "l", RED, 46)
+        credit(f"direct_{l}", 41, (170, 470, 790, 640), wr, ["NGUYEN NGOC DUNG"], "c", BLACK, 46)
+    for k, (vi, en, top) in enumerate(VERSE):
+        for l, L in (("vi", vi), ("en", en)): verse(f"verse{k+1:02d}_{l}", 60+k, L, top)
     c = Cut(7); K = c.text("CHUỘT", 480*3-c.width("CHUỘT", 214*3, 17*3)/2, 372*3, 214*3, 48*3, 17*3)
     q = c.width("ĐÁM CƯỚI LÀNG", 92*3, 5*3); c.text("ĐÁM CƯỚI LÀNG", (480*3)-q/2, 196*3, 92*3, 21*3, 5*3)
     x = K[4][0]+.34*214*3; y = 590*3; tail = [(x+k*7.2*3*.92, y+(26*math.sin(k*.17)-k*.55)*3) for k in range(0, 1)]                          # the last stroke runs out as a tail
@@ -94,6 +107,6 @@ if __name__ == "__main__":
     p = np.asarray(Image.open(f"{OUT}/print.png").convert("RGB"), float).copy(); g = np.random.default_rng(3); y0, y1, x0, x1 = 20, 179, 366, 500                       # the same print; the one who takes is not in it
     base = np.median(p[22:50, 130:350].reshape(-1, 3), 0); z = gf(g.normal(0, 1, p.shape[:2]), 9); z /= z.std(); fl = gf(g.normal(0, 1, p.shape[:2]), 2.5); fl = np.clip((fl/fl.std()-1.9)*2, 0, 1)[..., None]
     f_ = base+z[..., None]*5+g.normal(0, 5, p.shape[:2]+(1,)); f_ = f_*(1-fl*.6)+np.array([214, 190, 140])*fl*.6; p[y0:y1, x0:x1] = f_[y0:y1, x0:x1]; Image.fromarray(np.clip(p, 0, 255).astype("uint8")).save(f"{OUT}/print_empty.png")
-    from PIL import Image as I; N = ["logo_vi", "by_vi", "concept_vi", "made_vi", "direct_vi", "title", "by_en", "concept_en", "direct_en"]; s = I.new("RGB", (3*640, 3*480), CREAM)
-    for k, n in enumerate(N): p = I.open(f"{OUT}/plate_{n}.png").resize((640, 480), I.LANCZOS); s.paste(p, (k % 3*640, k//3*480), p)
+    N = [f"verse{k+1:02d}_vi" for k in range(14)]+["by_vi", "direct_vi", "title", "verse02_en", "verse06_en", "verse13_en"]; s = Image.new("RGB", (4*480, 5*360), (120, 60, 50))
+    for k, n in enumerate(N): p = Image.open(f"{OUT}/plate_{n}.png").resize((480, 360), Image.LANCZOS); s.paste(p, (k % 4*480, k//4*360), p)
     s.save("shots/tmp/plates.jpg", quality=90)

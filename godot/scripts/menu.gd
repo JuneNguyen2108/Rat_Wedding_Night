@@ -139,7 +139,7 @@ func show_page(p: String) -> void:
 	var over: bool = main.playing
 	veil.color = Color(0.03, 0.02, 0.015, 0.78 if over else (0.62 if p in ["credits", "settings", "scenes"] else 0.12))
 	roll.visible = p == "credits"
-	foot.text = "Muck Studio   2026" if p in ["home", "lang"] else "Esc: " + Lang.ui("back")
+	foot.text = "Nguyen Ngoc Dung   2026" if p in ["home", "lang"] else "Esc: " + Lang.ui("back")
 	head.text = {"home": Lang.lines.CREDIT_07.vi, "lang": Lang.lines.CREDIT_07.vi, "pause": Lang.ui("paused")}.get(p, Lang.ui(p) if Lang.UI.has(p) else "")
 	sub.text = Lang.lines.CREDIT_07.en if p in ["home", "lang"] else ""
 	match p:
@@ -187,7 +187,7 @@ func show_page(p: String) -> void:
 
 func _credits() -> String:
 	var s := ""
-	for i in [2, 3, 5, 6]: s += "[b]%s[/b]\n" % Lang.line("CREDIT_0%d" % i)
+	for i in [2, 6]: s += "[b]%s[/b]\n" % Lang.line("CREDIT_0%d" % i)
 	s += "\n%s\n\n[b]%s[/b]\n%s" % [Lang.ui("tail"), Lang.ui("about"), FileAccess.get_file_as_string("res://data/credits.txt")]
 	return s
 

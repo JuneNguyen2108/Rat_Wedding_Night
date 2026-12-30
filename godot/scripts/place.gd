@@ -198,6 +198,8 @@ func hot(id: String, box: AABB, label: Dictionary, verb := "use") -> Dictionary:
 func hot_node(id: String, nodes: Array, label: Dictionary, verb := "use", grow := 0.03) -> Dictionary: return hot(id, _box_of(nodes).grow(grow), label, verb)
 func hot_person(id: String, p: Person, label: Dictionary, verb := "talk") -> Dictionary:
 	return hot(id, AABB(p.global_position + Vector3(-0.3, 0.1, -0.3), Vector3(0.6, 1.6, 0.6)), label, verb)
+func front(node: String, dir: Vector3) -> void:      ## a thing that can only be used from this side
+	for e in things: if e.get("id", "") == node or node in e.get("nodes", []): e["front"] = dir.normalized()
 func thing(id: String) -> Dictionary:
 	for e in things: if e.get("id", "") == id: return e
 	return {}

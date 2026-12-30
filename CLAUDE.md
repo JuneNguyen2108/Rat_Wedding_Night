@@ -42,7 +42,11 @@ Rules learned from faults:
 - No scene may wait on the player without a hint: 18 s without progress shows one. Forced waiting is 15 s at most.
 - Every scene starts with `clean()`, so no blur, tilt, sound or colour is left over from the scene before.
 - The nightmares use `Mood.trip` (0 to 1: the picture swims) as well as `Mood.night`.
-- The film is drawn at 960 x 720 (`main.fine(true)`); everything else stays 480 x 360.
+- The film is drawn at 960 x 720 (`main.fine(true)`); everything else stays 480 x 360. It is 120 s: `film.gd` CUTS and `score.py` film() share the same times, change both. Time 999 is the still print on the menu wall.
+- The only name in the credits is Nguyen Ngoc Dung (no studio, no school).
+- After `build_sound.py` always import before recording, or the old sound is recorded. `tools/heard.py` checks that a film has music all the way, also on a telephone's loudspeaker (above 350 Hz).
+- `check.sh` is green only when it prints ALL GREEN. `tests/fall_test.gd` looks for holes in the floor; `player.gd` puts him back when he falls out of the world.
+- Things that must be read from the front (boards, windows, mirrors) get `"front"` in their entry; `player.pick()` then ignores them from behind.
 - `player.gd`: kerbs and platforms up to 32 cm are stepped on; when several things overlap, `pick()` takes the one looked at most directly.
 
 ## Block B4 (researched from photos of real Hanoi dormitories and khu tập thể, September 2006)

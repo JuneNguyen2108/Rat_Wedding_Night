@@ -1519,14 +1519,6 @@
 "vi": "Xem ghế có tờ báo",
 "en": "Look at the seat with the newspaper"
 },
-"CREDIT_01": {
-"who": {
-"vi": "",
-"en": ""
-},
-"vi": "Muck Studio giới thiệu",
-"en": "Muck Studio presents"
-},
 "CREDIT_02": {
 "who": {
 "vi": "",
@@ -1535,29 +1527,13 @@
 "vi": "Một trò chơi của Nguyen Ngoc Dung",
 "en": "A game by Nguyen Ngoc Dung"
 },
-"CREDIT_03": {
-"who": {
-"vi": "",
-"en": ""
-},
-"vi": "Ý tưởng, thiết kế và mỹ thuật: Nguyen Ngoc Dung",
-"en": "Concept, design and art: Nguyen Ngoc Dung"
-},
-"CREDIT_05": {
-"who": {
-"vi": "",
-"en": ""
-},
-"vi": "Sản xuất: Muck Studio",
-"en": "Produced by Muck Studio"
-},
 "CREDIT_06": {
 "who": {
 "vi": "",
 "en": ""
 },
-"vi": "Đạo diễn: Nguyen Ngoc Dung - RMIT",
-"en": "Directed by Nguyen Ngoc Dung - RMIT"
+"vi": "Viết và đạo diễn: Nguyen Ngoc Dung",
+"en": "Written and directed by Nguyen Ngoc Dung"
 },
 "CREDIT_07": {
 "who": {
@@ -1566,14 +1542,6 @@
 },
 "vi": "ĐÁM CƯỚI LÀNG CHUỘT",
 "en": "RAT VILLAGE WEDDING"
-},
-"CREDIT_08": {
-"who": {
-"vi": "",
-"en": ""
-},
-"vi": "Muck Studio",
-"en": "Muck Studio"
 },
 "CREDIT_09": {
 "who": {

@@ -15,12 +15,22 @@ uniform sampler2D plate : source_color, filter_linear, repeat_disable;
 uniform float plate_on = 0.0;
 uniform float tear = 0.0;         // four claws
 uniform float through = 0.0;      // and through the longest cut
+uniform vec3 c_paper = vec3(0.90, 0.82, 0.64);       // the inks of this picture
+uniform vec3 c_red = vec3(0.66, 0.11, 0.07);
+uniform vec3 c_yellow = vec3(0.89, 0.62, 0.16);
+uniform vec3 c_green = vec3(0.20, 0.36, 0.20);
+uniform vec3 c_dark = vec3(0.13, 0.08, 0.07);
+uniform float silk = 0.0;         // the thread keeps its own red in every picture
+uniform int panels = 0;           // 3 side by side, 4 in the corners
+uniform float shown = 9.0;        // how many of them are printed already
+uniform sampler2D verse : source_color, filter_linear, repeat_disable;
+uniform float verse_on = 0.0;
 uniform sampler2D trail : filter_nearest;
 uniform sampler2D view : source_color, filter_nearest;
 float h(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
 vec3 shell(vec2 p) {              // paper with ground shell in it: it glitters when a light goes over it
-	vec3 c = vec3(0.90, 0.82, 0.64) * (0.93 + 0.07 * n2(p * 0.02) + 0.05 * (n2(p * vec2(0.5, 0.06)) - 0.5));
+	vec3 c = c_paper * (0.93 + 0.07 * n2(p * 0.02) + 0.05 * (n2(p * vec2(0.5, 0.06)) - 0.5));
 	return c + step(0.988, h(floor(p * 0.7))) * vec3(0.09, 0.09, 0.10);
 }
 float claws(vec2 p) {             // three long and one short
@@ -45,7 +55,7 @@ vec3 print_of(vec2 uv, vec2 px) {
 	vec3 paper = shell(px), c = paper;
 	float t = y + cut;
 	float y2 = pow(dot(texture(view, uv + s * vec2(2.0, 1.0)).rgb, vec3(0.34, 0.50, 0.16)), 0.62) + cut;      // each colour is a little out of its place
-	vec3 red = vec3(0.66, 0.11, 0.07), yellow = vec3(0.89, 0.62, 0.16), green = vec3(0.20, 0.36, 0.20), dark = vec3(0.13, 0.08, 0.07);
+	vec3 red = c_red, yellow = c_yellow, green = c_green, dark = c_dark;
 	float hot = step(0.06, a.r - max(a.g, a.b)), full = 1.0 - dry;
 	if (ink > 4.5) return paper;
 	if (ink < 1.5) {
@@ -65,6 +75,17 @@ vec3 print_of(vec2 uv, vec2 px) {
 		float e = 0.0;
 		for (int i = 0; i < 4; i++) { vec2 q = vec2(i < 2 ? (i == 0 ? 1.0 : -1.0) : 0.0, i > 1 ? (i == 2 ? 1.0 : -1.0) : 0.0) * 1.5 * s; e += abs(pow(dot(texture(view, uv + q).rgb, vec3(0.34, 0.50, 0.16)), 0.62) - y); }
 		c = mix(c, dark, smoothstep(0.16, 0.26, e + cut) * take);
+	}
+	if (silk > 0.0) c = mix(c, vec3(0.80, 0.07, 0.05), smoothstep(0.30, 0.42, a.r - max(a.g, a.b)) * step(max(a.g, a.b), 0.16) * take * silk);
+	if (panels > 0) {
+		vec2 g = panels == 3 ? vec2(3.0, 1.0) : vec2(2.0, 2.0), i = floor(uv * g), f = fract(uv * g);
+		float k = i.x + i.y * g.x, rough = 0.004 * (n2(px * 0.12) - 0.5);
+		vec2 edge = min(f, 1.0 - f) / g;
+		vec3 tint = panels == 4 ? vec3(1.0) : k < 0.5 ? vec3(1.0, 0.82, 0.44) : k < 1.5 ? vec3(0.98, 0.62, 0.50) : vec3(0.66, 0.84, 0.74);
+		float ground = smoothstep(0.86, 0.98, dot(c, vec3(1.0)) / dot(paper, vec3(1.0)));
+		c = mix(c, paper * tint, ground);
+		float in_ = step(0.011 + rough, edge.x) * step(panels == 3 ? 0.030 + rough : 0.011 + rough, edge.y) * step(k + 0.5, shown);
+		c = mix(paper, c, in_);
 	}
 	return c;
 }
@@ -114,6 +135,7 @@ void fragment() {
 		c *= smoothstep(eye + 0.01, eye - 0.10, abs(UV.y - 0.5));
 	}
 	if (ink > 0.5) {
+		vec3 real = c;                                                      // what is behind the paper
 		vec2 q = UV;
 		vec2 eye = vec2(0.462, 0.50);                                       // the middle of the longest cut
 		float z = 1.0 + 26.0 * through * through * through;
@@ -123,18 +145,23 @@ void fragment() {
 		vec4 l = texture(plate, q);
 		float take = smoothstep(0.0, 0.12, plate_on * 1.2 - 0.7 * n2(p2 * 0.03) - 0.2 * n2(p2 * 0.4));
 		c = mix(c, l.rgb * (0.94 + 0.1 * n2(p2 * 0.3)), l.a * take);
+		vec4 v = texture(verse, q);
+		float roll = smoothstep(-0.02, 0.02, verse_on * 1.10 - q.x - 0.03 * n2(p2 * vec2(0.02, 0.10)));      // rolled on from the left
+		c = mix(c, v.rgb * (0.95 + 0.08 * n2(p2 * 0.3)), v.a * roll);
 		c *= 1.0 - 0.35 * pow(length(UV - 0.5) * 1.3, 3.0);
 		if (sweep > -0.5) {
 			float lamp = exp(-pow((UV.x - sweep) / 0.24, 2.0) - pow((UV.y - 0.46) / 0.5, 2.0));
+			vec2 w = (UV - vec2(0.60, 0.52)) * vec2(size.x / size.y, 1.0);              // pressed into the paper without ink: a paw. Only the lamp shows it
+			float paw = smoothstep(0.004, -0.004, length(w * vec2(0.9, 1.1)) - 0.075);
+			for (int i = 0; i < 4; i++) { float k = float(i) - 1.5; paw = max(paw, smoothstep(0.004, -0.004, length((w - vec2(k * 0.068, -0.125 + 0.020 * k * k)) * vec2(1.25, 0.9)) - 0.033)); }
+			c *= 1.0 - 0.30 * paw;
 			float spark = step(0.985, h(floor(p2 * 0.7) + 3.0)) * step(0.55, fract(h(floor(p2 * 0.7)) * 9.0 + sweep * 5.0));
 			c = c * vec3(1.0, 0.80, 0.55) * lamp + spark * lamp * 0.5;
 		}
 		if (tear > 0.0) {
 			float m = claws(q), lip = claws(q - vec2(0.0045, 0.004));
-			vec3 outside = mix(vec3(0.62, 0.70, 0.74), vec3(0.90, 0.93, 0.94), 0.6 * n2(q * vec2(5.0, 9.0) + TIME * 0.12) + 0.5 * q.y);
 			c = mix(c, vec3(0.96, 0.92, 0.84), clamp(lip - m, 0.0, 1.0));
-			c = mix(c, outside, m);
-			c = mix(c, vec3(0.93, 0.95, 0.96), smoothstep(0.75, 1.0, through));
+			c = mix(c, real, max(m, step(0.999, through)));
 		}
 		c = mix(c, vec3(0.10, 0.062, 0.045) * (0.75 + 0.5 * n2(px * vec2(0.01, 0.5))), wood);
 	}

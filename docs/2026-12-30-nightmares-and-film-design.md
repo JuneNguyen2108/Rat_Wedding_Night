@@ -98,7 +98,7 @@ Next morning he opens the tin trunk and finds the same brush he used in the drea
 Plants: names open doors; the offering must be willing; he loses his name at the end; something with four small feet came to him.
 The number of names in the book is not shown and nobody counts them, so Chapters 4 to 6 keep their secret.
 
-## Opening film: "Bản khắc" (75 s)
+## Opening film: "Bản khắc" (first version, 75 s; replaced the same day by the 120 s film, see `film.gd` CUTS and `film_plates.py` VERSE)
 
 **One idea: the film is a Đông Hồ print being made.** A Đông Hồ print takes one wood block for each colour, and the black lines come
 last. Every drum blow is a block hitting paper. Each blow stamps a flat picture, the camera goes into it, and it becomes a real place.

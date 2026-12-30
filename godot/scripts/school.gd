@@ -9,6 +9,7 @@ func _ready() -> void:
 	air(Color(0.78, 0.82, 0.80), Color(0.80, 0.80, 0.76), 0.62, Color(0.82, 0.80, 0.70), 8.0, 75.0, 0.75)
 	sunlight(Vector3(-34, 38, 0), Color(1.0, 0.86, 0.62), 2.9, 42)
 	read_things("school_look")
+	front("notice_board", find("notice_board").global_basis * Vector3(0, 0, 1))
 	steam(at("tea_glass_hot") + Vector3(0, 0.06, 0), 0.05, 6)
 	var petals := particles(Color(0.80, 0.16, 0.08), 26, 7.0, Vector3(4.6, 4.6, -5.4), Vector3(3.0, 0.4, 3.0), 0.05)
 	petals.gravity = Vector3(0.05, -0.55, 0.1)

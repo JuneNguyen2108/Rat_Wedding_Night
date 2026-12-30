@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://klvxm2hntpay"
-path="res://.godot/imported/plate_made_en.png-7785d78e496e2f143bc454816efca953.ctex"
+uid="uid://b180ikwdxf733"
+path="res://.godot/imported/plate_verse08_vi.png-7416cc05899db639013d0a50606cf9f1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/tex/plate_made_en.png"
-dest_files=["res://.godot/imported/plate_made_en.png-7785d78e496e2f143bc454816efca953.ctex"]
+source_file="res://art/tex/plate_verse08_vi.png"
+dest_files=["res://.godot/imported/plate_verse08_vi.png-7416cc05899db639013d0a50606cf9f1.ctex"]
 
 [params]
 

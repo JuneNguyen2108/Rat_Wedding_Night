@@ -532,16 +532,16 @@ func _face_down() -> void:
 	var here := p.cam.rotation
 	Snd.bend = 9.0
 	Snd.sfx("scare", Vector3.INF, 0)
-	p.shake(1.6)
+	p.shake(0.25)          # the face is pale and near: a hard shake here is 9 flashes a second (tools/flashes.py)
 	glide(hang, "position", Vector3(0.0, -0.035, -0.325), 0.07)
 	var t := 0.0
 	while t < 0.95:
 		var dt: float = await tick
 		t += dt
-		f.position = Vector3(sin(t * 91.0), cos(t * 77.0), 0) * 0.006
-		f.rotation = Vector3(sin(t * 63.0) * 0.05, sin(t * 47.0) * 0.07, sin(t * 71.0) * 0.06)
+		f.position = Vector3(sin(t * 91.0) * 0.0008, 0.0, 0.035 * t)      # it trembles and leans in
+		f.rotation = Vector3(0.0, sin(t * 9.0) * 0.10, sin(t * 7.0) * 0.09)
 		f.scale = Vector3(1.0, 1.0 + 0.16 * t, 1.0)
-		p.cam.rotation.x = here.x + sin(t * 53.0) * 0.02
+		p.cam.rotation.x = here.x + 0.015 * sin(t * 6.0)
 		if t > 0.52: palm.position = palm.position.lerp(Vector3(0.0, 0.02, -0.125), minf(1.0, dt * 13.0))
 	# 8. the fall: the cry is cut off, the lit room goes up and away above him
 	Snd.silence(0.01)
@@ -1724,7 +1724,7 @@ func _station() -> void:
 	var watch: Person = d.people.watch
 	var bread: Person = d.people.bread
 	seller.watch = p
-	d.hot_node("window", ["ticket_window"], n("window"), "talk", 0.05)
+	d.hot_node("window", ["ticket_window"], n("window"), "talk", 0.05)["front"] = Vector3.RIGHT
 	on("window", func():
 		if not have.money:
 			await face(seller)
@@ -1758,7 +1758,7 @@ func _station() -> void:
 		leave()
 		have.money = true
 		hud.done("TASK_26")
-		d.hot_node("window", ["ticket_window"], n("window"), "talk", 0.05))
+		d.hot_node("window", ["ticket_window"], n("window"), "talk", 0.05)["front"] = Vector3.RIGHT)
 	d.hot_person("bread", bread, n("bread"))
 	on("bread", func():
 		off("bread")

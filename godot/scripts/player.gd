@@ -21,6 +21,9 @@ var speed_scale := 1.0
 var _way := 0.0
 var _low := false
 var _shake := 0.0
+var _held := 0.0
+var _last := Vector3.INF               ## where he stood half a second ago, and before that
+var _ground := Vector3.INF
 var _kick := Vector3.ZERO
 var _t := 0.0
 var _sway := Vector2.ZERO
@@ -119,6 +122,7 @@ func put(p: Vector3, yaw := 0.0, tilt := 0.0) -> void:
 	velocity = Vector3.ZERO
 	rotation.y = yaw
 	cam.rotation.x = tilt
+	if p != _ground: _ground = Vector3.INF; _last = Vector3.INF      # another place
 	reset_physics_interpolation()
 
 func sit(p: Vector3, yaw: float, rise := true, turn := PI, tilt := -0.25) -> void:
@@ -189,6 +193,13 @@ func _physics_process(dt: float) -> void:
 	velocity.y = 0.0 if is_on_floor() else velocity.y - 9.8 * dt
 	_step_up(v, dt)
 	move_and_slide()
+	if is_on_floor():
+		_held += dt
+		if _held > 0.5: _ground = _last; _last = global_position; _held = 0.0
+	else: _held = minf(_held, 0.2)
+	if velocity.y < -13.0 and _ground != Vector3.INF:      # fell out of the world: nobody is ever lost for good
+		push_warning("fell at %s" % global_position)
+		put(_ground, rotation.y)
 	var s := Vector2(get_real_velocity().x, get_real_velocity().z).length() * dt
 	var stride := 0.95 if running and s / dt > 2.4 else 0.72
 	if int((_way + s) / stride) != int(_way / stride): stepped.emit(0.35 if _low else (1.6 if stride > 0.9 else 1.0))
@@ -221,6 +232,9 @@ static func pick(space: PhysicsDirectSpaceState3D, from: Vector3, dir: Vector3) 
 		if h.is_empty(): break
 		skip.append(h.rid)
 		var m: Dictionary = h.collider.get_meta("entry")
+		if m.has("front"):                              # flat things (a mirror, a notice board, a counter) work only from their front
+			var to: Vector3 = (from - h.collider.global_position) * Vector3(1, 0, 1)
+			if to.normalized().dot(m.front) < 0.7: continue
 		var s: float = h.collider.get_meta("size")
 		var k: float = (h.collider.global_position - from).normalized().dot(dir)
 		if s < size or (s == size and k > straight):

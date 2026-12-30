@@ -335,7 +335,7 @@ func _shots(arg: String) -> void:
 			get_viewport().get_texture().get_image().save_png("%s/%s_%s_%s%s.png" % [p[0], p[1], k, n, "" if p.size() < 5 else "_t" + p[4]])
 	get_tree().quit()
 
-## --film=folder,3+9+15   the film at these seconds; 99 is the menu wall
+## --film=folder,3+9+15   the film at these seconds; 999 is the menu wall
 func _film_shots(arg: String) -> void:
 	menu.visible = false
 	hud.visible = true
@@ -346,9 +346,9 @@ func _film_shots(arg: String) -> void:
 	f.cam.make_current()
 	Mood.night = 0.0
 	hud.fade(0, 0)
-	for n in ["tent", "thread", "incense", "feast", "shadows", "doors", "rice", "things"]: f._build(n)
+	for n in Film.SETS: f._build(n)
 	for q in arg.get_slice(",", 1).split("+"):
-		if float(q) > 98.0:
+		if float(q) > 900.0:
 			f.t = -1.0
 			clean()
 			f.menu_view()
@@ -357,7 +357,7 @@ func _film_shots(arg: String) -> void:
 		else: f.t = maxf(0.0, float(q) - 0.9)
 		for i in 300:
 			await get_tree().process_frame
-			if f.t >= float(q) or (f.t < 0.0 and i > 60): break
+			if (i > 60) if not is_instance_valid(f) or f.t < 0.0 else f.t >= float(q): break
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png("%s/film_%05.1f.png" % [arg.get_slice(",", 0), float(q)])
 	get_tree().quit()

@@ -2,7 +2,7 @@
 # Records the automatic player, scene by scene:  tools/walkthrough.sh dream wake busend   -> shots/tmp/rec_<seg>.avi + rec_<seg>.txt
 # At most JOBS (3) at a time; a segment over LIMIT (900) real seconds is stopped, by its own process id only.
 cd "$(dirname "$0")/.."; R="$(cygpath -m "$PWD")"; mkdir -p shots/tmp
-G="C:/Users/LucyS/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe"
+G="${GODOT:-C:/Users/LucyS/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe}"
 JOBS="${JOBS:-3}"; LIMIT="${LIMIT:-900}"
 rec() { local s=$1 from=$1 to=$1 log="shots/tmp/rec_$1.txt" t0=$SECONDS
   [ "$s" = busend ] && { from=bus; to=end; }
