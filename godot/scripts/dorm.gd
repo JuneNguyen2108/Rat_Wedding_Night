@@ -27,6 +27,8 @@ var _next := 3.0
 ## render layer per place, so a lamp never shines through a wall into the next room
 const PLACES := {"room204": 1, "room203": 2, "room205": 3, "room202": 4, "gallery1": 5, "wash": 6, "gallery0": 7, "gallery2": 8, "yard": 9}
 
+const FAN_AXIS := Vector3.FORWARD               ## the table fan's blades turn round this, their own axis
+
 func _ready() -> void:
 	name = "dorm"
 	load_model("res://art/dorm.glb")

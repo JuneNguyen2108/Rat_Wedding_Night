@@ -889,6 +889,22 @@
 "loop": false,
 "kind": "sfx"
 },
+"scare_big": {
+"files": [
+"sfx/scare_big"
+],
+"db": 3,
+"loop": false,
+"kind": "sfx"
+},
+"scare_rise": {
+"files": [
+"sfx/scare_rise"
+],
+"db": 0,
+"loop": false,
+"kind": "sfx"
+},
 "schoolyard": {
 "files": [
 "bed/schoolyard"
@@ -1012,9 +1028,10 @@
 "sfx/step_bare_4",
 "sfx/step_bare_5",
 "sfx/step_bare_6",
-"sfx/step_bare_7"
+"sfx/step_bare_7",
+"sfx/step_bare_8"
 ],
-"db": -13,
+"db": -15,
 "loop": false,
 "kind": "sfx"
 },
@@ -1027,9 +1044,12 @@
 "sfx/step_bus_4",
 "sfx/step_bus_5",
 "sfx/step_bus_6",
-"sfx/step_bus_7"
+"sfx/step_bus_7",
+"sfx/step_bus_8",
+"sfx/step_bus_9",
+"sfx/step_bus_10"
 ],
-"db": -12,
+"db": -11,
 "loop": false,
 "kind": "sfx"
 },
@@ -1042,9 +1062,10 @@
 "sfx/step_dirt_4",
 "sfx/step_dirt_5",
 "sfx/step_dirt_6",
-"sfx/step_dirt_7"
+"sfx/step_dirt_7",
+"sfx/step_dirt_8"
 ],
-"db": -13,
+"db": -10,
 "loop": false,
 "kind": "sfx"
 },
@@ -1055,9 +1076,11 @@
 "sfx/step_mud_2",
 "sfx/step_mud_3",
 "sfx/step_mud_4",
-"sfx/step_mud_5"
+"sfx/step_mud_5",
+"sfx/step_mud_6",
+"sfx/step_mud_7"
 ],
-"db": -12,
+"db": -14,
 "loop": false,
 "kind": "sfx"
 },
@@ -1071,10 +1094,9 @@
 "sfx/step_shoe_5",
 "sfx/step_shoe_6",
 "sfx/step_shoe_7",
-"sfx/step_shoe_8",
-"sfx/step_shoe_9"
+"sfx/step_shoe_8"
 ],
-"db": -13,
+"db": -12,
 "loop": false,
 "kind": "sfx"
 },
@@ -1091,7 +1113,7 @@
 "sfx/step_slipper_8",
 "sfx/step_slipper_9"
 ],
-"db": -13,
+"db": -12,
 "loop": false,
 "kind": "sfx"
 },
@@ -1274,6 +1296,14 @@
 "sfx/unfold"
 ],
 "db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"wake_gasp": {
+"files": [
+"sfx/wake_gasp"
+],
+"db": -3,
 "loop": false,
 "kind": "sfx"
 },

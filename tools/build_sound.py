@@ -151,16 +151,25 @@ def breath_run(): return rms(loop(hp(load(202271), 120), 7.6, .5), -24)
 @sound("src", -13, True)
 def breath_low(): return rms(loop(hp(load(434549), 120), 3.4, .4), -26)
 # ---------- steps ----------
-@sound(db=-13)
-def step_slipper(): return hits([260118, 354061], 10, 130, longest=.4, gap=.27)          # the plastic sandals of every dormitory
-@sound(db=-13)
-def step_shoe(): return hits([219673, 425672], 10, 75, longest=.42, gap=.27)
-@sound(db=-13)
-def step_dirt(): return hits([353799, 422854], 8, 70, longest=.42, gap=.28)
+# A step is a soft thing: hits cut exactly at the foot, the slap taken down, dark above 3 kHz, no hiss after it, all takes equally loud to the ear.
+def aw(x):                                                 # what the ear hears of it (A curve, near enough)
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1/SR)+1e-3; g = 12194**2*f**4/((f*f+20.6**2)*np.sqrt((f*f+107.7**2)*(f*f+737.9**2))*(f*f+12194**2))*1.2589; return np.fft.irfft(X*g, len(x))
+def foot(i, t, d=.24, dark=2600, low=70, crest=9.0, r=1.0, att=.007):   # one step of recording i, near second t
+    x = lp(hp(load(i, max(0, t-.08), t+d+.12), low), dark); x = pitch(x, r) if r != 1 else x; e = env(x, 88); q = e[:int(.24*SR/88)]; k = np.argmax(q > q.max()*.25)*88; x = x[max(0, k-int(att*SR)):][:int(d*SR)]
+    n = int(.012*SR); m = np.abs(x); pk = np.array([m[max(0, j-n):j+n].max() for j in range(0, len(x), 44)]); body = np.sqrt((x[:int(.08*SR)]**2).mean()); g = np.minimum(1, db(crest)*body/np.maximum(pk, 1e-7)); g = np.convolve(np.pad(g, 8, "edge"), np.hanning(17)/np.hanning(17).sum(), "valid"); x = x*np.interp(np.arange(len(x)), np.arange(len(g))*44, g)
+    x = fade(x, att, .1)*np.exp(-np.maximum(0, np.arange(len(x))/SR-.07)/.06); return even_step(x)
+def even_step(x, t=-30): y = aw(np.pad(x, 2205)); c = np.convolve(y**2, np.ones(2205)/2205, "same"); return x*db(t)/max(np.sqrt(c.max()), 1e-7)
+def mixd(x, y, g): n = max(len(x), len(y)); return even_step(np.pad(x, (0, n-len(x))) + g*np.pad(y, (0, n-len(y))))
 @sound(db=-12)
-def step_mud(): return [lev(x + .5*np.resize(y, len(x))*np.exp(-np.arange(len(x))/9000), -17) for x, y in zip(hits([30934], 6, 90, longest=.5, gap=.3), hits([353799]*2, 6, 70, longest=.5, gap=.28))]
+def step_slipper(): S = [foot(388518, t, dark=2600, low=95) for t in (.12, .54, .91, 1.39, 1.88, 2.97, 3.5)]; return S + [mixd(foot(388518, t, dark=2200, low=95, r=r), foot(431902, q, dark=2600), .35) for t, q, r in ((.54, 2.26, .93), (1.39, 2.82, 1.07), (2.97, 2.26, .94))]          # soft soles on tile
 @sound(db=-12)
-def step_bus(): return [lev(bell(x, 180, 6), -17) for x in hits([365220, 425672], 8, 60, longest=.42, gap=.27)]
+def step_shoe(): return [mixd(foot(i, t, dark=2400, low=85), foot(388518, q, dark=1100, low=85), .5) for i, t, q in ((422756, .05, .12), (422756, .525, .54), (422762, .05, .91), (422762, .375, 1.39), (431902, 1.15, 1.88), (431902, 1.71, 2.97), (431902, 2.26, 3.5), (431902, 2.82, .54), (431902, 3.36, .91))]
+@sound(db=-10)
+def step_dirt(): return [foot(i, t, d=.28, dark=2600, low=70, crest=8) for i, t in ((353799, .33), (353799, 1.32), (353799, 2.28), (353799, 3.2), (353799, 4.18), (353799, 5.15), (422854, .58), (422854, 1.17), (422854, 1.76))]
+@sound(db=-14)
+def step_mud(): return [mixd(foot(i, t, d=.28, dark=1500, low=60, crest=8), foot(30934, q, d=.26, dark=2200, low=150, crest=7, r=r, att=.012), .5) for i, t, q, r in ((353799, .33, .02, .85), (353799, 1.32, .95, .85), (422854, .58, 2.0, .8), (353799, 3.2, 3.15, .8), (422854, 1.17, 3.88, .85), (353799, 4.18, 4.98, .85), (422854, 1.76, .02, .7), (353799, 5.15, 2.0, .7))]
+@sound(db=-11)
+def step_bus(): return [foot(365220, t, d=.3, dark=2000, low=80) for t in (.9, 1.6, 2.27, 2.93, 3.65, 4.32, 5.0, 5.7, 6.42, 7.13, 7.85)]
 @sound(db=-10)
 def run_by(): a = hp(load(316923), 90); b = hp(load(316924), 90); c = hp(load(420441, 2.4, 6.5), 90); return [lev(fade(x, .15, .5), -18) for x in (a, b, c)]
 # ---------- doors, metal, furniture ----------
@@ -378,10 +387,28 @@ def scare():                                               # a woman, a cat and 
     put(o, lev(a[:int(1.4*SR)], -10), 0, 1, -.2); put(o, lev(pitch(b, .82)[:int(1.4*SR)], -11), .0, 1, .3); put(o, lev(np.tile(c, 3)[:int(1.4*SR)], -12), .01, 1, .1); put(o, lev(pitch(cut(load(110140)), .7)[:int(1.4*SR)], -12), .02, 1, -.4)
     h = lev(load(373667)[int(.05*SR):int(1.45*SR)], -11); put(o, bell(hp(soft(h*4, .5), 380), 2700, 9, 1.5)*.5, 0); put(o, bell(hp(soft(pitch(h, 1.06)*4, .5), 380), 1200, 7, 1.5)*.45, 0, 1, .5); put(o, lev(lp(load(332661), 200), -9), 0)
     return lev(fade(soft(o*1.5, .7), .001, .02), -7)
+@sound(db=0)
+def scare_rise():                                          # everything runs backwards into the blow: gong, cymbal, a woman's cry, the ground; ends as if cut
+    n = int(1.6*SR); o = blank(1.6); t = np.linspace(0, 1, n)
+    def back(x, k): x = x[:n][::-1]; x = np.pad(x, (n-len(x), 0)); return x*np.exp(-k*(1-t))
+    for x, k, l, pan in ((cut(load(369428)), 2, -15, -.3), (cut(load(375530)), 2, -14, .4), (hp(cut(load(375497)), 300), 3, -15, .8), (hp(cut(load(375493)), 300), 3, -15, -.8), (lp(load(222537, .06, 1.7), 4200), 5, -13, .15), (pitch(cut(load(110140)), .55), 6, -14, -.5)): put(o, lev(back(x, k), l), 0, 1, pan)
+    put(o, lev(np.resize(lp(load(431390, .2, 2.4), 160), n)*np.exp(-3*(1-t)), -11), 0); return lev(fade(soft(o*1.3, .8), .15, .003), -9)
+@sound(db=3)
+def scare_big():                                           # the blow itself: the ground, metal, then two women, bowed iron and the horn torn to both sides
+    n = 1.6; o = blank(n); N = o.shape[1]; w = lambda x: np.resize(x, N) if len(x) < N else x[:N]
+    s1 = load(222537, .055); s2 = cut(load(395736)); s3 = cut(load(110140)); bow = load(398746, 1.6, 3.4); h = load(373667)[int(.05*SR):]
+    put(o, lev(w(s1), -10), 0, 1, -.55); put(o, lev(w(pitch(s1, .94)), -11), .006, 1, .75); put(o, lev(w(s2), -11), 0, 1, .35); put(o, lev(w(pitch(s3, .7)), -11), .012, 1, -.8)
+    put(o, lev(bell(soft(w(pitch(bow, 1.25))*8, .5), 2600, 6), -14), 0, 1, -.95); put(o, lev(bell(soft(w(pitch(bow, 1.33))*8, .5), 1900, 6), -14), .004, 1, .95); put(o, lev(w(hp(soft(h*30, .5), 380)), -16), 0, 1, 0)
+    e = np.exp(-np.arange(N)/SR/.9); o = soft(o*1.1*(.35+.65*e), .75)
+    g = lp(w(load(431390, .12, 2.4)), 95)*np.exp(-np.arange(N)/SR/1.1); k = lp(pitch(load(332661, .02), .7), 170); m = cut(load(48980)); put(o, lev(g, -8.5), 0); put(o, lev(k, -6), 0); put(o, lev(m[np.argmax(np.abs(m) > .3*np.abs(m).max()):], -9), 0); put(o, lev(hp(cut(load(375497)), 1500), -15), 0, 1, .5)
+    m = o.mean(0); o = m + (o-m)*1.7; o = soft(o*1.6, .66); return fade(o, .0005, .22)
+@sound(db=-3)
+def wake_gasp():                                           # he comes up out of it: one hard breath in
+    a = load(344415, .10, .56); b = lp(pitch(load(394732, .33, 1.05), .84), 4200); o = blank(.95, False); put(o, lev(fade(a, .01, .06), -15), 0); put(o, lev(fade(b, .05, .35), -24), .05); return lev(room(o, .35, .1), -14)
 @sound(db=-6)
 def bowl_roll(): x = hp(load(405761), 150); return lev(room(fade(x, .02, .2), .5, .25, 5000), -17)
-@sound(db=-13)
-def step_bare(): return [lev(lp(hp(x, 60), 3800), -21) for x in events(hp(load(403600), 40), n=8, longest=.35)]
+@sound(db=-15)
+def step_bare(): return [foot(403600, t, dark=2600, low=95) for t in (.1, 1.05, 1.58, 5.28, 5.6, 5.93, 6.55, 7.18, 7.55)]
 @sound(db=-8)
 def whoosh(): return [lev(fade(load(i), .01, .1), -18) for i in (402238, 395342, 425694)]
 @sound(db=-3)

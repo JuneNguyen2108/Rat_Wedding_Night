@@ -71,6 +71,28 @@ def slides():
     for k in (0, 1):
         p = Image.open(SRC + f"print{k}.png").convert("RGB"); q = p.resize((512, 384), Image.LANCZOS); a = arr(q); j = np.roll(a, (1, 2), (0, 1)); lum = a.mean(-1, keepdims=True); a = np.where(lum < 60, a, j*.5 + a*.5); m = fbm(512, 384, 40, 3); a = tint(a, (m > .66) * (lum[..., 0] > 60), "dcc188", .6); a = aged(a, .35); save(("print", "print_stare")[k], a)
         i, d = page(256, 192, "e9e4cf"); ctext(d, 128, 3, "Tranh Đông Hồ: Đám cưới chuột", font(14), K); i.paste(img(a).resize((224, 164), Image.LANCZOS), (16, 24)); save(("slide4", "slide5")[k], arr(i))
+# ---------- the lesson: what she writes on the board, and the book on his desk ----------
+LESSON = [
+ ("1. Người Kinh", ["trầu cau", "rước dâu", "gia tiên"], "NGƯỜI KINH", "112", ["Lễ cưới mở đầu bằng", "miếng trầu, quả cau.", "Nhà trai rước dâu về,", "cô dâu chú rể thắp", "hương trước bàn thờ", "gia tiên để báo với", "tổ tiên."], "trầu cau + gia tiên!!"),
+ ("2. Người Dao", ["thầy cúng", "trừ tà", "trên đường"], "NGƯỜI DAO", "113", ["Trên đường đưa dâu,", "ma có thể bám theo", "cô dâu. Trước khi cô", "dâu bước vào nhà,", "thầy cúng làm lễ", "trừ tà."], "đi đường đừng ngoái lại?"),
+ ("3. Người H'Mông", ["ông mối", "bài \"Xin mở cửa\"", "không quay đầu"], "NGƯỜI H'MÔNG", "114", ["Nhà gái đóng cửa thì", "ông mối phải hát bài", "\"Xin mở cửa\".", "Khi ra về, không ai", "được quay đầu", "nhìn lại."], "xem Chuyện của Pao!"),
+ ("4. Minh hôn", ["Trung Quốc", "cô dâu, chú rể", "đã chết"], "MINH HÔN", "115", ["Đám cưới mà cô dâu,", "chú rể, hoặc cả hai,", "đã chết.", "Người ta gọi tên hai", "người trước bài vị."], "ai gọi?")]
+def lesson():                      # reads finished pictures, so it can run alone: python art/textures_places.py lesson
+    base = Image.open(f"{OUT}/school_board.png").convert("RGB").crop((290, 0, 512, 139)).resize((256, 160), Image.LANCZOS); c = (214, 216, 204); dim = (178, 184, 172); red = (120, 40, 34)
+    for k in range(5):
+        i = base.copy(); d = ImageDraw.Draw(i); d.text((10, 6), "Thứ Hai, ngày 4 tháng 9 năm 2006", font=pf(11), fill=dim); d.text((10, 24), "Nghi lễ vòng đời", font=pf(15), fill=dim); d.line((10, 53, 128, 54), fill=dim)
+        if k < 4:
+            t, w, *_ = LESSON[k]; d.text((10, 54), t, font=pf(18), fill=(236, 218, 140)); [d.text((22, 88+n*21), "- "+x, font=pf(12), fill=c) for n, x in enumerate(w)]
+        else: d.text((10, 56), "Đám cưới chuột", font=pf(18), fill=(236, 218, 140)); d.text((22, 98), "- con mèo?", font=pf(14), fill=c)
+        save(f"lesson{k}", grain(arr(i), 3))
+    P = "eee7d0"; ink = (44, 40, 38)
+    def side(left): i, d = page(176, 240, P); [d.line(((175-x if left else x), 0, (175-x if left else x), 240), fill=tuple(int(v*(.62+.045*x)) for v in rgb(P))) for x in range(8)]; return i, d
+    i, d = side(True); ctext(d, 84, 60, "NGHI LỄ", font(22), red); ctext(d, 84, 88, "VÒNG ĐỜI", font(22), red); ctext(d, 84, 124, "Giáo trình", font(12), ink); ctext(d, 84, 210, "Hà Nội, 2004", font(10), ink); save("book0l", grain(arr(i), 3))
+    i, d = side(False); ctext(d, 92, 14, "CHƯƠNG BA", font(12), ink); ctext(d, 92, 34, "CƯỚI", font(26), red); [d.text((18, 84+n*22), t, font=font(11), fill=ink) for n, t in enumerate(["Người Kinh ....... 112", "Người Dao ........ 113", "Người H'Mông ... 114", "Minh hôn ........... 115"])]; d.text((22, 200), "Sách của Dũng, K45", font=pf(12), fill=(50, 70, 150)); save("book0r", grain(arr(i), 3))
+    for k, (_, _, head, no, text, pen) in enumerate(LESSON):
+        i, d = side(True); pic = Image.open(f"{OUT}/slide{k}.png").convert("RGB").crop((8, 30, 248, 160)).resize((152, 82), Image.LANCZOS); g = arr(pic).mean(-1, keepdims=True); pic = img(arr(pic)*.45+g*np.array([1.0, .93, .80])*.55)
+        ctext(d, 84, 12, head, font(15), red); i.paste(pic, (8, 48)); d.rectangle((8, 48, 160, 130), outline=ink); ctext(d, 84, 136, f"Hình {k+7}", font(10), ink); lines(d, 14, 162, 140, 9, 7, (150, 142, 124)); d.text((10, 224), no, font=font(10), fill=ink); save(f"book{k+1}l", grain(arr(i), 3))
+        i, d = side(False); [d.text((16, 16+n*22), t, font=font(13), fill=ink) for n, t in enumerate(text)]; d.text((18, 190), pen, font=pf(13), fill=(50, 70, 150)); d.line((18, 222, 120, 221), fill=(50, 70, 150)); save(f"book{k+1}r", grain(arr(i), 3))
 # ---------- paper that matters ----------
 def papers():
     ink = (34, 40, 92); w, h = 256, 352; a = fill(w, h, "e2d6b4"); i = img(a); d = ImageDraw.Draw(i)
@@ -210,7 +232,8 @@ def clothes():
     for k, (c, col, b, p, c2) in enumerate((("8aa0b0", "d8d8d0", 4, None, "ffffff"), ("a04a3c", "7a3028", 4, "check", "d8b890"), ("c8c0a8", None, 5, "vstripe", "8a9a7a"), ("3c4a5a", "2c3848", 5, None, "fff"), ("7a5a3a", None, 5, None, "ffffff"), ("5a6a4a", "4a5a3a", 5, None, "ffffff"))): top(f"m{k}", c, col, "c0906a", b, None, p, c2 if len(c2) == 6 else "ffffff")
     top("wed_red", "8c1c18", "c89a3c", None, 5, "c89a3c"); top("wed_blue", "243250", "1c2840", None, 5, None); top("rags", "5a4a38", None, "8f7a62", 0, None, dirt=.6)
 if __name__ == "__main__":
-    faces(); lane(); school(); slides(); papers(); station(); film(); clothes()
+    if A[:1] == ["lesson"]: lesson(); print(T.DONE); sys.exit()
+    faces(); lane(); school(); slides(); lesson(); papers(); station(); film(); clothes()
     if A:
         L = [n for n in T.DONE if not A[1:] or any(n.startswith(p) for p in A[1:])]; s = Image.new("RGB", (8*260, (len(L)+7)//8*260), (60, 60, 70)); [s.paste(Image.open(f"{OUT}/{n}.png").convert("RGB").resize((256, 256), Image.NEAREST), (k%8*260, k//8*260)) for k, n in enumerate(L)]; s.save(A[0])
     print(len(T.DONE), "textures")

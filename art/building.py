@@ -5,7 +5,7 @@ Room 204 is the origin. x along the corridor, y -4.2..-6.2 corridor, z 0 = secon
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit; from kit import *; reset()
 LOOK = json.load(open(ROOT + "/godot/data/dorm_look.json", encoding="utf-8"))
-kit.KEEP |= {"far_windows"}; kit.KEEP |= {n for e in LOOK for n in e["nodes"]} | {"tube_glow", "tube_light", "tube_203", "wash_light", "ceiling_fan_blades", "letter", "noodle_pot", "backdrop_city", "backdrop_block"}
+kit.KEEP |= {"far_windows"}; kit.KEEP |= {n for e in LOOK for n in e["nodes"]} | {"tube_glow", "tube_light", "tube_203", "wash_light", "ceiling_fan_blades", "letter", "noodle_pot", "backdrop_city", "backdrop_block", "noodle_box", "extension_2", "fan_base", "fan_cage", "fan_blades", "screwdriver", "travel_bag", "calligraphy_brush"}
 from props import *
 import props
 F = 3.4; Z = [-F, 0, F, 2*F]; BAYS = [-10.4, -5.2, 0, 5.2]; X0, X1, XT, XE = -13.1, 7.8, 11.2, 16.4; YG, YF = -4.1, -6.3
@@ -163,8 +163,13 @@ def tree(x, y, h, s=1.0):
     lv.put(shade=False)
 tree(2.6, -10.2, 7.6, 1.1); tree(-7.5, -10.8, 8.4, 1.25); tree(13.6, -12.8, 7.2, 1.0); lsp = O("loudspeaker"); lsp.lathe([(.05, 0), (.06, .12), (.2, .34), (.19, .34), (.05, .14)], "c_grey", 12, caps=False); lsp.put(at(2.55, -9.95, YZ+4.6, rx=70, rz=8)); cable("speaker_wire", [(2.6, -9.9, YZ+4.6), (4.5, -8, YZ+5.2), (7.0, YF-.2, YZ+5.6)])
 for x in (-3.0, 6.2): b = O(nm("stone_bench")); b.box((0, 0, .38), (1.5, .4, .08), "granito"); [b.box((s*.55, 0, 0), (.14, .34, .38), "granito") for s in (1, -1)]; b.put(at(x, -9.4, YZ, rz=j(8)), col=True)
-bicycle(at(4.2, -7.0, YZ, rz=4), "c_black"); bicycle(at(4.4, -7.5, YZ, rz=-3), "rust"); table("tea_table", -4.6, -8.2, .8, .5, .5, "wood"); kit.ORIGIN = at(0, 0, YZ); [stool(at(x, y, 0, rz=j(40)), m) for x, y, m in ((-5.3, -8.0, "c_blue"), (-3.9, -8.3, "c_red"), (-4.5, -8.9, "c_blue"))]; new("tea_glass").lathe([(.03, 0), (.035, .1)], "glass", 8).put(at(-4.5, -8.2, .5)); [pot_plant(x, -6.7, 0, 1.4) for x in (-10, -8.6, -1, .4, 12.4, 13.8)]; laundry(-1.5, 1.8, -8.6, 1.95, 9); [new("line_post").tube([(x, -8.6, 0), (x, -8.6, 2.1)], .03, "rust", 6).put() for x in (-1.5, 1.8)]; [new("fallen_leaf").box((0, 0, 0), (.09, .13, .004), R.choice(["c_brown", "c_orange", "c_yellow", "c_green"])).put(at(R.uniform(-12, 16), R.uniform(-11, -6.6), .003, rz=R.uniform(0, 360)), shade=False) for _ in range(110)]
+tn = bicycle(at(4.2, -7.0, YZ, rz=4), "iron_blue"); tn.name = "bike_thongnhat"; new("bike_plate").box((0, 0, 0), (.34, .012, .085), "c_cream", {"front": ("brand_bike", (0, 0, 1, 1)), "back": ("brand_bike", (0, 0, 1, 1))}).put(at(4.2, -7.0, YZ, rz=4) @ at(.10, 0, .60, ry=-8)); bicycle(at(4.4, -7.5, YZ, rz=-3), "rust"); table("tea_table", -4.6, -8.2, .8, .5, .5, "wood"); kit.ORIGIN = at(0, 0, YZ); [stool(at(x, y, 0, rz=j(40)), m) for x, y, m in ((-5.3, -8.0, "c_blue"), (-3.9, -8.3, "c_red"), (-4.5, -8.9, "c_blue"))]; new("tea_glass").lathe([(.03, 0), (.035, .1)], "glass", 8).put(at(-4.5, -8.2, .5)); [pot_plant(x, -6.7, 0, 1.4) for x in (-10, -8.6, -1, .4, 12.4, 13.8)]; laundry(-1.5, 1.8, -8.6, 1.95, 9); [new("line_post").tube([(x, -8.6, 0), (x, -8.6, 2.1)], .03, "rust", 6).put() for x in (-1.5, 1.8)]; [new("fallen_leaf").box((0, 0, 0), (.09, .13, .004), R.choice(["c_brown", "c_orange", "c_yellow", "c_green"])).put(at(R.uniform(-12, 16), R.uniform(-11, -6.6), .003, rz=R.uniform(0, 360)), shade=False) for _ in range(110)]
 kit.ORIGIN = Matrix(); wall((-17, -19), (-17, YF), YZ, 2.3, "facade", "facade", collide=False); wall((21, YF), (21, -19), YZ, 2.3, "facade", "facade", collide=False)
+# beyond the yard: the ground goes on, walls close both ends of the block, neighbours look over them
+floor(-28, -17, -22, 18, YZ-.02, "yard", None, 4, .1, False); floor(21, 32, -22, 18, YZ-.02, "yard", None, 4, .1, False); floor(-17, 21, YF, 18, YZ-.02, "yard", None, 4, .1, False)
+wall((-17, YF+.5), (X0, YF+.5), YZ, 2.7, "facade", "facade", collide=False); wall((XE, YF+.5), (21, YF+.5), YZ, 2.7, "facade", "facade", collide=False)
+for s, x in ((1, -20.2), (-1, 24.2)):
+    for y, w, h, t in ((-15.6, 6.2, 9.5, "gallery"), (-9.2, 6.2, 6.4, "facade"), (-2.6, 6.4, 9.5, "facade"), (4.0, 6.2, 6.4, "gallery"), (10.6, 6.4, 9.5, "facade")): house(x, y, w, 5, h if s > 0 else 15.9-h, t, 90*s, "roof_tile" if (h < 7) == (s > 0) else "flat", z0=YZ)
 bb = O("backdrop_block"); 
 for i in range(8): x = -20+i*6.2; bb.face([(x+6.2, -19.0, YZ), (x, -19.0, YZ), (x, -19.0, YZ+10.2), (x+6.2, -19.0, YZ+10.2)], "back_block", (0, 0, 1, 1))
 bb.box((4.8, -19.6, YZ+10.2), (50, 1.4, .35), "concrete"); bb.put(shade=False); O("backdrop_city").face([(-34, 17, -8), (38, 17, -8), (38, 17, 12), (-34, 17, 12)], "back_city", (0,0,3,1)).put(shade=False)

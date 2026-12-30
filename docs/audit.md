@@ -23,6 +23,16 @@
 | 8 Bus | Look in the mirror, read the newspaper | The guest; everybody stares |
 | 9 Film | 120 s woodblock print, fourteen lines of lục bát, 100 villagers vanish until one is left, only one name in the credits, title, claws | |
 
+## Changes of 2026-12-30, second round
+| Wish | Done |
+|---|---|
+| Menu | 10 moving backgrounds, 12 s each; footer © Muck Studio - 2027 |
+| Nightmare | five different greeters, nods, hands with hallucinations, new scare, match cut to waking |
+| Dorm | Vinawind fan repaired by turning, Rạng Đông flask, posters of 2006, notes 75 to 47 |
+| School | door ajar, entrance hall, closed yard, start of the class scene is free |
+| Movement | stairs at most 3.2 m/s (was 8.0), quieter footsteps, arrow keys as a second stick |
+| Blackboard | written by hand, bad writing is wiped and written again |
+
 ## Not checked
 - Sound by ear. Only loudness, clipping and the frequency picture were measured.
 - A weak laptop. All places run above 450 fps on this PC (RTX 3070).

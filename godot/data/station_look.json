@@ -1,19 +1,6 @@
 [
  {
   "nodes": [
-   "sign_wc"
-  ],
-  "name": {
-   "vi": "biển nhà vệ sinh",
-   "en": "toilet sign"
-  },
-  "text": {
-   "vi": "WC. Năm trăm đồng một lượt, giấy tính riêng.",
-   "en": "WC. Five hundred a visit, paper extra."
-  }
- },
- {
-  "nodes": [
    "coach_1"
   ],
   "name": {
@@ -50,19 +37,6 @@
   "text": {
    "vi": "Ngô giống. Có cái bị gặm thủng một góc.",
    "en": "Seed corn. Something has gnawed a hole in one corner."
-  }
- },
- {
-  "nodes": [
-   "cage_ducks"
-  ],
-  "name": {
-   "vi": "lồng vịt",
-   "en": "duck cage"
-  },
-  "text": {
-   "vi": "Lồng không. Còn vài cái lông.",
-   "en": "Empty. A few feathers left."
   }
  },
  {
@@ -115,19 +89,6 @@
   "text": {
    "vi": "Cửa 4. Tuyến Mường Khoang.",
    "en": "Gate 4. The Mường Khoang line."
-  }
- },
- {
-  "nodes": [
-   "sign_smoke"
-  ],
-  "name": {
-   "vi": "biển cấm hút thuốc",
-   "en": "no smoking sign"
-  },
-  "text": {
-   "vi": "Cấm hút thuốc. Ngay dưới là một đống tàn.",
-   "en": "No smoking. There's a heap of ash right below it."
   }
  }
 ]

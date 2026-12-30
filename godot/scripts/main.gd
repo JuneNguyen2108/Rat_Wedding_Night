@@ -39,7 +39,7 @@ func _ready() -> void:
 	player.stepped.connect(func(hard: float):
 		if room == null: return
 		if step_lag > 0.0: await get_tree().create_timer(step_lag, false).timeout
-		if room: Snd.sfx("step_" + room.step_kind, Vector3.INF, linear_to_db(hard) * 0.7 - 2.0, 1.06 if hard > 1.2 else 1.0))
+		if room: Snd.step(room.step_kind, hard))
 	body = Person.make("dung")
 	body.layer(1 << 10)
 	for m in body.parts.values(): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -140,6 +140,7 @@ func open(n: String) -> Place:
 	return room
 
 func play(scene: String) -> void:
+	menu.still()
 	playing = true
 	menu.visible = false
 	hud.visible = true
@@ -167,9 +168,24 @@ func _input(e: InputEvent) -> void:
 	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var rel: Vector2 = e.relative
 		if story.held: story.turn_item(rel)
-		elif story.pad: story.pad.move(rel, Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))
+		elif story.job.on: story.job.move(rel, _grip())
+		elif story.pad: story.pad.move(rel, _grip())
 		else: player.look(rel)
 	if e is InputEventMouseButton and e.pressed and story.held and e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]: story.near_item(1 if e.button_index == MOUSE_BUTTON_WHEEL_UP else -1)
+
+## The hand is closed: left button, or E.
+func _grip() -> bool: return Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_action_pressed("use")
+## No mouse at hand: the arrow keys turn things, write and work, and if he likes they are his eyes too.
+func _arrows(dt: float) -> void:
+	var d := Input.get_vector("look_left", "look_right", "look_up", "look_down")
+	if story.held:                                             # on lines of its own: a one-line if inside would swallow every elif below
+		if d != Vector2.ZERO: story.turn_item(d * 380.0 * dt)
+	elif story.job.on:
+		if d != Vector2.ZERO or not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): story.job.keys(d, _grip(), dt)
+	elif story.pad:
+		if d != Vector2.ZERO: story.pad.move(d * 170.0 * dt, _grip(), true)
+		else: story.pad.lift(_grip())
+	elif Save.settings.arrows and not hud.choosing and not phone.mine: player.stick(d, dt)
 
 func _unhandled_input(e: InputEvent) -> void:
 	if not playing: return
@@ -182,7 +198,8 @@ func _unhandled_input(e: InputEvent) -> void:
 	if get_tree().paused: return
 	var click: bool = e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT
 	var ok: bool = e.is_action_pressed("use") or click
-	var d := Vector2i(int(e.is_action_pressed("right")) - int(e.is_action_pressed("left")), int(e.is_action_pressed("back")) - int(e.is_action_pressed("fwd")))
+	var is_ := func(a: String, b: String) -> int: return int(e.is_action_pressed(a) or e.is_action_pressed(b))
+	var d := Vector2i(is_.call("right", "look_right") - is_.call("left", "look_left"), is_.call("back", "look_down") - is_.call("fwd", "look_up"))
 	if hud.choosing:
 		if e is InputEventKey and e.pressed and e.physical_keycode >= KEY_1 and e.physical_keycode <= KEY_3: hud.take(e.physical_keycode - KEY_1)
 		elif d.y != 0: hud.move_pick(d.y)
@@ -193,6 +210,8 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif story.speaking and (e.is_action_pressed("skip") or ok): story.skip()
 	elif story.held:
 		if ok or e.is_action_pressed("skip"): story.close_item()
+		elif e is InputEventKey and e.pressed and e.physical_keycode in [KEY_W, KEY_S]: story.near_item(1 if e.physical_keycode == KEY_W else -1)
+	elif story.job.on or story.pad: return                     # E is his hand now
 	elif ok: use()
 	elif e.is_action_pressed("torch"):
 		player.torch.visible = not player.torch.visible
@@ -256,6 +275,7 @@ func _process(dt: float) -> void:
 		else: body.pose = "walk" if player.velocity.length() > 0.4 else "stand"
 		body.watch_at = player.cam.global_position - player.cam.global_basis.z * 3.0
 	if not playing or get_tree().paused: return
+	_arrows(dt)
 	if _left > 0.0: _left -= dt
 	elif not looked.is_empty():
 		looked = {}
@@ -276,7 +296,7 @@ func _sparks() -> void:
 		for e in room.things:
 			if not e.has("id"): continue
 			var d: float = e.center.distance_to(player.cam.global_position)
-			if d < 6.5 and not player.cam.is_position_behind(e.center): want.append([player.cam.unproject_position(e.center) / Vector2(RES) * c.size, d])
+			if d < 3.4 and not player.cam.is_position_behind(e.center): want.append([player.cam.unproject_position(e.center) / Vector2(RES) * c.size, d])
 	while c.get_child_count() < want.size():
 		var r := ColorRect.new()
 		r.mouse_filter = MOUSE_FILTER_IGNORE
@@ -289,18 +309,23 @@ func _sparks() -> void:
 		r.visible = i < want.size()
 		if not r.visible: continue
 		r.position = want[i][0] - Vector2(3.5, 3.5)
-		r.color = Color(1.0, 0.82, 0.45, clampf((6.5 - want[i][1]) / 3.0, 0.0, 1.0) * (0.55 + 0.3 * sin(Time.get_ticks_msec() * 0.004)))
+		r.color = Color(1.0, 0.82, 0.45, clampf((3.4 - want[i][1]) / 1.2, 0.0, 1.0) * (0.55 + 0.3 * sin(Time.get_ticks_msec() * 0.004)))
 
 # ---------- pictures and speed ----------
 const VIEWS := {"dorm": {                                  # x, eye height, z, turn, tilt
 	"door": [0, 1.6, 3.75, 0, -5], "back": [0, 1.6, -2.6, 180, -4], "bunks": [0.5, 1.6, 0.6, 38, -8], "desk": [0.6, 1.5, 0.9, -110, -14], "kitchen": [-0.35, 1.5, 1.6, 135, -20], "table": [0.9, 1.6, -1.8, 140, -24], "tuan": [0.6, 1.7, -2.2, -110, -6], "mybed": [-0.8, 1.75, -2.4, 60, -10],
 	"corridor": [-0.6, 1.6, 5.35, 90, -2], "corridor2": [-11.6, 1.6, 5.3, -90, -2], "corridor3": [2.0, 1.6, 5.2, -84, -4], "out": [1.6, 1.6, 5.7, 200, -8], "n203": [-5.2, 1.6, 3.7, 0, -10], "n203b": [-4.6, 1.6, -2.9, 165, -8],
 	"peek202": [-8.45, 1.6, 4.75, 12, -8], "peek205": [7.0, 1.6, 4.75, 12, -8], "wash": [11.9, 1.6, 4.9, -48, -10], "wmirror": [14.6, 1.6, 5.2, -92, 0], "wc": [13.4, 1.6, 2.4, 12, -20], "pan": [12.5, 1.6, 0.9, 0, -50], "tank": [13.6, 1.6, 2.6, -120, -16],
-	"stairs": [9.6, 1.6, 5.8, 0, -8], "stairs_down": [10.37, 1.6, 4.0, 0, -36], "landing": [9.5, 3.3, -0.4, 180, -24], "ground": [9.5, -1.8, 5.7, 90, -4], "guard": [7.05, -1.85, 5.3, 8, -8], "yard": [6.0, -2.1, 17.2, 8, 14], "yard2": [-1.0, -2.1, 15.0, -40, 10], "third": [7.0, 5.0, 5.2, 90, -2], "top": [-1.95, 2.15, -2.65, -120, -14]},
+	"stairs": [9.6, 1.6, 5.8, 0, -8], "stairs_down": [10.37, 1.6, 4.0, 0, -36], "landing": [9.5, 3.3, -0.4, 180, -24], "ground": [9.5, -1.8, 5.7, 90, -4], "guard": [7.05, -1.85, 5.3, 8, -8], "yard": [6.0, -2.1, 17.2, 8, 14], "yard2": [-1.0, -2.1, 15.0, -40, 10], "third": [7.0, 5.0, 5.2, 90, -2], "top": [-1.95, 2.15, -2.65, -120, -14],
+	"fan": [-0.25, 1.45, -2.95, 22, -32], "fan2": [-0.28, 0.78, -2.41, 16, -2], "fan3": [0.25, 0.8, -3.0, 87, -4], "fan4": [-0.16, 1.6, -2.1, 14, -38], "flask": [0.1, 1.35, -3.05, -10, -30], "cup": [1.6, 1.55, 0.24, -90, -2], "mu": [1.5, 1.55, 0.88, -90, 0], "pao": [-1.25, 1.55, 1.42, 90, -2], "vn": [-1.35, 1.55, 0.47, 90, -2], "band": [-0.9, 1.55, 3.0, 180, 0], "tin": [0.75, 1.4, -0.75, 80, -38], "hongha": [1.5, 1.5, 0.45, -90, -50], "bike": [4.0, -2.1, 8.2, 0, -30],
+	"yc1": [-13.2, -2.1, 7.0, -150, 4], "yc2": [-13.2, -2.1, 11.2, 60, 4], "yc3": [16.8, -2.1, 11.2, -60, 4], "yc4": [16.8, -2.1, 7.0, 150, 4], "yc5": [-13.2, -2.1, 11.2, 0, 8], "yc6": [16.8, -2.1, 11.2, 0, 8], "yc7": [16.8, -2.1, 7.0, 20, 0], "yc8": [2, -2.1, 11.2, 180, 6], "sh1": [9.5, -1.8, 5.2, 0, 0], "sh2": [8.1, -1.8, -0.6, -120, 10], "sh3": [9.5, 5.0, 5.6, 0, 10], "sh4": [10.9, 1.6, 5.9, 45, 25]},
 	"lane": {"go": [0, 1.6, -2, 0, -4], "wall": [0.6, 1.6, -9, 60, -4], "gate": [0, 1.6, -11, 62, -4], "back": [0, 1.6, -20, 180, -4], "ground": [0, 1.6, -30, 0, -40], "nb": [-0.4, 1.6, -7.6, -30, -10], "kitchen": [0, 1.6, -33.5, 0, -2], "mum": [0.25, 1.6, -41.0, 4, -12], "table": [0, 1.6, -40.6, 0, -34], "doorway": [0, 1.6, -42.0, 180, -4], "march": [0, 1.6, -20, 180, -4]},
-	"school": {"gate": [-0.4, 1.6, 3.6, 0, 0], "stall": [2.6, 1.6, -3.4, -50, -8], "tea": [4.2, 1.2, -4.6, -45, -14], "yard": [-1, 1.6, -9, 20, 2], "back": [0, 1.6, -15, 180, 2], "shed": [4, 1.6, -13, -60, 0], "class": [-2.0, 1.6, -17.0, 0, 6], "board": [-5.0, 1.6, -12.6, 40, -2]},
-	"classroom": {"in": [2.95, 1.6, -7.4, 130, -6], "seat": [1.05, 1.22, -2.15, 8, 2], "rear": [0, 1.7, -0.2, 0, -4], "board": [1.55, 1.75, -7.5, 0, -2], "slide": [-1.0, 1.4, -4.6, 20, 4], "window": [1.6, 1.6, -5.4, 80, -4]},
-	"station": {"in": [1.0, 1.6, 1.8, 0, -1], "hall": [-4.4, 1.6, -3.8, 90, 0], "window": [-7.4, 1.6, -4.2, 90, -2], "watch": [-3.0, 1.6, -0.9, 20, -20], "bread": [3.6, 1.6, 0.4, -28, -14], "coaches": [0.6, 1.6, -6.6, -28, 0], "coach": [2.8, 1.6, -8.6, -34, 2], "wide": [7.5, 2.2, 1.5, 45, -4]},
+	"school": {"gate": [-0.4, 1.6, 3.6, 0, 0], "stall": [2.6, 1.6, -3.4, -50, -8], "tea": [4.2, 1.2, -4.6, -45, -14], "yard": [-1, 1.6, -9, 20, 2], "back": [0, 1.6, -15, 180, 2], "shed": [4, 1.6, -13, -60, 0], "class": [-2.0, 1.6, -17.0, 0, 6], "board": [-5.0, 1.6, -12.6, 40, -2],
+		"c1": [-14.2, 1.6, 3.7, -35, 4], "c2": [14.2, 1.6, 3.7, 35, 4], "c3": [-14.2, 1.6, -19.8, -140, 6], "c4": [14.2, 1.6, -19.8, 140, 6], "gapl": [-9.8, 1.6, -17.0, 50, 4], "gapr": [9.8, 1.6, -17.0, -50, 4], "street": [-0.4, 1.6, 1.5, 180, 2], "street2": [6.0, 1.6, 3.9, 200, 6], "left": [0, 1.6, -8, 90, 6], "right": [0, 1.6, -8, -90, 6], "roof": [-3, 1.6, -9, 0, 32],
+		"arcade": [-10.4, 1.76, -20.0, -90, 0], "arcade2": [10.4, 1.76, -20.0, 90, 0], "ajar": [-2.0, 1.76, -19.4, 0, -4], "bars": [5.0, 1.76, -20.45, 0, -6], "bars2": [-6.0, 1.76, -20.45, 0, -6], "hall": [-2.1, 1.76, -21.5, 0, -2], "hall_l": [-1.3, 1.76, -21.5, 45, -4], "hall_r": [-2.9, 1.76, -21.5, -45, -4], "hall_up": [-2.1, 1.76, -21.6, 0, 40], "hall_out": [-2.1, 1.76, -23.8, 180, 0], "hall_down": [-2.1, 1.76, -21.4, 0, -55]},
+	"classroom": {"in": [2.95, 1.6, -7.4, 130, -6], "seat": [1.05, 1.22, -2.15, 8, 2], "rear": [0, 1.7, -0.2, 0, -4], "board": [1.55, 1.75, -7.5, 0, -2], "chart": [-1.0, 1.4, -4.6, 20, 4], "book": [1.05, 1.22, -2.20, 0, -36], "window": [1.6, 1.6, -5.4, 80, -4],
+		"k1": [-3.2, 1.6, 0.8, -40, 0], "k2": [3.2, 1.6, 0.8, 40, 0], "k3": [-3.2, 1.6, -7.2, -140, -2], "k4": [3.2, 1.6, -7.2, 140, -2], "exit": [2.6, 1.6, -7.3, -100, 0], "win0": [-3.1, 1.6, -0.6, 90, -4], "win0d": [-3.1, 1.6, -0.6, 70, -35], "win1": [-3.1, 1.6, -3.2, 60, 4], "win2": [-3.1, 1.6, -5.8, 120, 4], "win2d": [-3.1, 1.6, -5.8, 90, -40], "win1u": [-3.1, 1.6, -3.2, 90, 35], "rwin": [3.0, 1.6, -5.6, -90, -4], "rwin2": [3.0, 1.6, -2.2, -50, 0], "rwin3": [3.0, 1.6, -5.4, -130, -25], "rwinu": [3.0, 1.6, -2.2, -100, 25], "up": [0, 1.6, -3, 0, 60], "aback": [0, 1.75, -7.6, 180, -6]},
+	"station": {"in": [1.0, 1.6, 1.8, 0, -1], "hall": [-4.4, 1.6, -3.8, 90, 0], "window": [-7.4, 1.6, -4.2, 90, -2], "watch": [-3.0, 1.6, -0.9, 20, -20], "bread": [3.6, 1.6, 0.4, -28, -14], "coaches": [0.6, 1.6, -6.6, -28, 0], "coach": [2.8, 1.6, -8.6, -34, 2], "wide": [7.5, 2.2, 1.5, 45, -4], "s1": [11.0, 1.6, 2.6, 50, 4], "s2": [-12.4, 1.6, 2.6, -40, 4], "s3": [-12.4, 1.6, -12.0, -130, 4], "s4": [11.0, 1.6, -12.0, 130, 4], "s5": [0, 1.6, -11.0, 180, 6], "s6": [0, 1.6, -11.0, 0, 6], "s7": [-10, 1.6, -5, 90, 8], "s8": [9.5, 1.6, -5, -90, 8], "s9": [1, 1.6, 1.8, 180, 0], "s10": [-6, 1.6, -11, 60, 6], "s11": [6, 1.6, -11, -40, 6], "s12": [0, 1.6, -4, 0, 45]},
 	"bus": {"seat": [-0.45, 1.24, -0.50, 0, -4], "hen": [-0.45, 1.24, -0.50, -70, -20], "aisle": [0, 1.6, -1.4, 0, -6], "front": [0, 1.6, -5.4, 0, -6], "side": [-0.45, 1.24, -0.50, 75, 4], "back": [0, 1.6, -5.8, 180, -8], "paper": [0, 1.6, -4.3, 50, -40]}}
 ## --shots=folder,place,view+view,night+night[,script line]
 func _shots(arg: String) -> void:

@@ -94,3 +94,14 @@ def finish(name, look=None, keep=(), limit=60000, merge_=True):
     corner_shade(); print("OBJECTS", name, len(names), "TRIS", tris, "MATS", len(MATS), "%.0fs" % (time.time()-t0)); print("Error missing", miss) if miss else None
     if merge_: merge()
     export(f"{ROOT}/godot/art/{name}.glb"); json.dump({"total": len(names), "tris": tris, "places": kit.COUNT}, open(f"{ROOT}/godot/data/{name}_objects.json", "w"), indent=1)
+def house(x, y, w, d, h, tex, rz, roof="roof_tile", shop=False, z0=0):                    # its front looks to -y before rz
+    M = at(x, y, z0, rz=rz); o = O(nm("house")); o.box((0, 0, 0), (w, d, h), tex); o.box((0, 0, h), (w+.3, d+.3, .22), "concrete"); n = max(1, int(w//2.2)); fl = max(1, int(h//3.1))
+    if roof == "roof_tile": [o.sheet(lambda u, v, e=e: (-w/2-.3+(w+.6)*u, e*(d/2+.4)*(1-v), h+.15+1.5*v), 6, 3, "roof_tile") for e in (-1, 1)]; [o.face([(e*w/2, -d/2, h+.2), (e*w/2, d/2, h+.2), (e*w/2, 0, h+1.6)], tex) for e in (-1, 1)]
+    else: [o.box((e*w/2, 0, h+.2), (.12, d, .7), tex) for e in (-1, 1)]; o.box((0, -d/2, h+.2), (w, .12, .7), tex); o.lathe([(.5, 0), (.5, 1.0), (.1, 1.2)], "steel", 10, (w*.2, 0, h+.6))
+    for f in range(fl):
+        for k in range(n):
+            wx = -w/2+(k+.5)*w/n; z = f*3.1
+            if shop and f == 0: o.box((wx, -d/2-.03, .05), (w/n-.35, .06, 2.4), "wood_green" if k % 2 else "tin"); [o.box((wx, -d/2-.075, .2+q*.28), (w/n-.4, .02, .03), "rust") for q in range(8)]; continue
+            o.box((wx, -d/2-.03, z+1.0), (1.2, .08, 1.35), "wood_green"); [o.box((wx+e*.29, -d/2-.075, z+1.07), (.5, .02, 1.2), "glass" if (k+f) % 3 else "wood_dark") for e in (-1, 1)]; o.box((wx, -d/2-.25, z+2.42), (1.5, .5, .05), "tin_roof")
+            if (k+f) % 2: o.box((wx, -d/2-.3, z+.82), (1.4, .5, .08), "concrete"); [o.box((wx-.65+q*.13, -d/2-.53, z+.9), (.02, .02, .5), "rust") for q in range(11)]
+    o.put(M)

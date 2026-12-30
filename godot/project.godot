@@ -18,7 +18,7 @@ window/stretch/aspect="expand"
 [importer_defaults]
 texture={"mipmaps/generate": true, "compress/mode": 0, "detect_3d/compress_to": 0}
 [physics]
-common/physics_interpolation=true
+common/physics_interpolation=false
 [rendering]
 textures/canvas_textures/default_texture_filter=0
 lights_and_shadows/directional_shadow/size=2048

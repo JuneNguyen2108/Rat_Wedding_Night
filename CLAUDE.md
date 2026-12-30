@@ -22,12 +22,13 @@ Run them in Git Bash. On another computer set `GODOT` (the console program) and,
 | Play | `PLAY.bat` |
 | Rebuild one or more models | `tools/art.sh people bus` |
 | Rebuild the dorm (and all textures) | `tools/build_art.sh` (`model` skips the textures) |
-| All checks (about 6 minutes) | `tools/check.sh` (last line must be ALL GREEN) |
+| All checks, side by side (under 1 minute; `CHECK_JOBS=6` on a weaker computer) | `tools/check.sh` (last line must be ALL GREEN) |
 | The bot plays a scene, with pictures | `tools/play.sh pics from=wake to=wake lang=vi pick=0` |
 | Pictures of a place | `tools/shots.sh station all 0.1` (saved in `shots/tmp`) |
 | Loudness of the real mix | `tools/mix.sh wake station` (aim -22 to -25 LUFS) |
 | Opening film as mp4 | `tools/film_video.sh` (`video/intro_vi.mp4`, `intro_en.mp4`) |
 | Stills of film shots | `tools/film_look.sh out.jpg "10+12 40+41" [cols]` |
+| How evenly the picture moves, flicker near walls | `tools/smooth.sh` (20 s) |
 | Flashes in a video (limit 3 a second) | `python tools/flashes.py video.mp4` |
 | A slow, curious player plays, to find places to get stuck | `tools/walkbots.sh wake pack` (no picture), `tools/walkthrough.sh` (records video) |
 
@@ -44,13 +45,25 @@ Extra start options: `--scene=bus`, `--bench`, `--profile=name` (own save file),
 Rules learned from faults:
 - No scene may wait on the player without a hint: 18 s without progress shows one. Forced waiting is 15 s at most.
 - Every scene starts with `clean()`, so no blur, tilt, sound or colour is left over from the scene before.
+- Engine physics interpolation is off. `player.gd` `neck` carries the eyes between two steps; turning is never smoothed. Move him unseen with `carry()`, elsewhere with `put()`.
+- By day no grain and no trembling corners (they made walls flicker); both come with `Mood.night`.
+- In the nightmare he looks at his hands exactly twice: just before the world gives way, and after the blink that ends it.
 - The nightmares use `Mood.trip` (0 to 1: the picture swims) as well as `Mood.night`.
 - The film is drawn at 960 x 720 (`main.fine(true)`); everything else stays 480 x 360. It is 120 s: `film.gd` CUTS and `score.py` film() share the same times, change both. Time 999 is the still print on the menu wall.
-- The only name in the credits is Nguyen Ngoc Dung (no studio, no school).
+- The only name in the credits is Nguyen Ngoc Dung (no studio, no school). The menu footer is "© Muck Studio - 2027" (his choice, 2026-12-30).
 - After `build_sound.py` always import before recording, or the old sound is recorded. `tools/heard.py` checks that a film has music all the way, also on a telephone's loudspeaker (above 350 Hz).
 - `check.sh` is green only when it prints ALL GREEN. `tests/fall_test.gd` looks for holes in the floor; `player.gd` puts him back when he falls out of the world.
 - Things that must be read from the front (boards, windows, mirrors) get `"front"` in their entry; `player.pick()` then ignores them from behind.
-- `player.gd`: kerbs and platforms up to 32 cm are stepped on; when several things overlap, `pick()` takes the one looked at most directly.
+- `player.gd`: kerbs and platforms up to 32 cm are stepped on; when several things overlap, `pick()` takes the one looked at most directly. Nothing can be pressed from farther than `NEAR` (1.15 m over the ground); an entry may carry its own `"near"`.
+- No "hold E": hand work goes through `Story.work()` and `handwork.gd` (turn, drag, pull, rub, aim). The blackboard is judged (`stroke_pad.gd` strict), two rejections at most.
+- Everything must also work without a mouse (Settings, Arrow keys: `Player.stick`; `main._arrows`; UI texts have a twin `<name>_k`). `tests/arrow_test.gd` presses real keys. Never put an `if` behind another `if` on one line before an `elif`: it swallows the `elif`.
+- The table fan is a Vinawind / Điện cơ Thống Nhất with a cage (his photo), not the "con cóc".
+
+## Sub agents (Albert's plan has few tokens: spend as little as possible)
+- The main Claude does all the building. The two sub agents only check: `qa-tester` (behaviour), `art-director` (pictures).
+- Call one only when Albert asks, or after a big change (new place or scene, collisions, many models). After a small change the main Claude runs `tools/check.sh` itself.
+- One at a time, one round: give it under 10 lines (what changed, which place, which files). No second review of a small fix. No other sub agents.
+- Pictures for `art-director`: the main Claude takes them, joins 4 per sheet (`python tools/sheet.py shots/tmp/sheet.jpg 2 a.png b.png c.png d.png`), passes the path and does not open them itself. 4 sheets at most.
 
 ## Block B4 (researched from photos of real Hanoi dormitories and khu tập thể, September 2006)
 | Place | What |

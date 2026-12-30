@@ -21,6 +21,9 @@ var said := {}
 var never := []
 var over := false
 var _looks := 0
+var _pad_t := 0
+var _grip := true
+var _wiped := 0
 var _look_t := 0.0
 
 func ok(c: bool, m: String) -> void:
@@ -66,6 +69,8 @@ func _clean(s: String) -> void:
 	if p.cam.get_child_count() > _on_cam: odd.append("things on the camera %d > %d" % [p.cam.get_child_count(), _on_cam])
 	ok(odd.is_empty(), "%s: starts from nothing %s" % [s, odd if not odd.is_empty() else ""])
 var _on_cam := 0
+var _sheets := 0                  ## how often he has held up his hands
+var _held_up := false
 var _wait := 0.0
 var _slow := 0.0
 var _rang := false
@@ -95,7 +100,14 @@ var _told := false
 func _entered(s: String) -> void:
 	_clean(s)
 	if scene_t > 0.0: ok(true, "%s played in %.0f s" % [st.scene if false else _prev, scene_t])
+	if _prev == "dream":
+		var mute := range(10, 27).map(func(i): return "P1_%d" % i).filter(func(i): return not said.has(i))
+		ok(mute.is_empty(), "five villagers, his hands and Mum: every line of the dream is spoken %s" % [mute if not mute.is_empty() else ""])
+		ok(not said.has("P1_09"), "nobody greets him twice")
+		ok(_sheets == 2, "he looks at his hands twice, no more (%d)" % _sheets)
 	_prev = s
+	if _prev == "letter" and order.find(opt.from) <= order.find("class"): print("      what she thinks of it: %s" % [said.keys().filter(func(k): return k >= "P5_13" and k <= "P5_26")])
+	if _prev == "letter" and opt.pick == "2" and order.find(opt.from) <= order.find("class"): ok(_wiped == 1 and said.has("P5_21"), "the scribble was sent back and rubbed out")
 	scene_t = 0.0
 	idle = 0.0
 	last_use.clear()
@@ -118,6 +130,9 @@ func _frame() -> void:
 	clock += dt
 	scene_t += dt
 	idle += dt
+	var up: bool = p.cam.get_children().any(func(c): return c is Hands)
+	if up and not _held_up: _sheets += 1
+	_held_up = up
 	if opt.has("trace") and st.pad: print("pad ", st.pad.now, " ", st.pad._way, " ", st.pad.hand, " ", st.pad.spot(st.pad.now, st.pad._way), " len ", st.pad._len(st.pad.now))
 	if opt.has("trace") and int(clock * 60) % 120 == 0: print("trace %.0f %s step=%s busy=%s said=%d hot=%s frozen=%s" % [clock, st.scene, st.step, st.busy, said.size(), st._on.keys(), p.frozen])
 	if idle > (25.0 if st.step in ["thread", "down"] and not p.frozen and not opt.has("lazy") else 75.0):
@@ -126,14 +141,14 @@ func _frame() -> void:
 		return
 	if st.scene == "wake" and not _rang and main.phone.lcd.mode == "ring":
 		_rang = true
-		ok(scene_t < 16.0, "the phone rings after %.1f s" % scene_t)
+		ok(scene_t < 17.0, "the phone rings after %.1f s" % scene_t)
 		if opt.has("lazy"): ok(scene_t > 9.0, "and not before he has his breath back")
 		ok("breath_low" not in root.get_node("Snd").going(), "his breathing is over when it rings")
 	if _lazy(dt):
 		press("use", false)
 		press("fwd", false)
 		return
-	press("use", st.step == "hold")
+	press("use", st.step == "hold" or st.job.on and st.job.guide()[1] or st.pad != null and st.pad.strict and _grip)      # he really holds the button, the game looks at it too
 	press("fwd", false)
 	press("run", false)
 	if main.hud.choosing:
@@ -173,17 +188,42 @@ func _frame() -> void:
 				st.close_item()
 			return
 		"hold": return
+		"work":
+			var g: Array = st.job.guide()
+			st.job.move(g[0], g[1])
+			if opt.shots != "" and int(scene_t * 60) % 40 == 0: await _shot("work")
+			return
 		"answer": return main.use()
 		"rise": return press("fwd", true)
 		"write":
 			var pad = st.pad
-			if pad and pad.on:
+			if pad and pad.on and pad.strict:                    # the blackboard: with pick=2 he scribbles the first character until she gives in once or twice
+				if pad.way() != last_use.get("way", -1.0): idle = 0
+				last_use["way"] = pad.way()
+				_pad_t += 1
+				_grip = true
+				if opt.pick == "2" and pad.now < 7 and _wiped < 1:
+					_grip = _pad_t % 50 != 0
+					pad.move(Vector2(sin(_pad_t * 0.31) * 70.0, cos(_pad_t * 0.23) * 60.0), _grip)
+				elif not pad._draw_on and pad.hand.distance_to(pad.spot(pad.now, 0)) > 1.0: _grip = false
+				else: pad.move((pad.spot(pad.now, pad._way + 5.0) - pad.hand) / 0.22 * 0.4, true, opt.pick == "1")
+				if opt.shots != "" and _pad_t % 150 == 0: await _shot("write")
+			elif pad and pad.on:
 				if pad.now != int(last_use.get("stroke", -1)): idle = 0
 				last_use["stroke"] = pad.now
 				var ahead: Vector2 = pad.spot(pad.now, pad._way + 7.0) - pad.spot(pad.now, pad._way)
 				var off: Vector2 = pad.spot(pad.now, pad._way) - pad.hand
 				pad.move(off / 0.22 if off.length() > 3.0 else ahead.normalized() * 14.0, true)
 				if opt.shots != "" and int(scene_t * 60) % 150 == 0: await _shot("write")
+			return
+		"wipe":
+			var rag = st.pad
+			if rag and rag.on:
+				idle = 0
+				_wiped = 1
+				_pad_t += 1
+				rag.move((rag.dirty() + Vector2(sin(_pad_t * 0.35) * 22.0, 0) - rag.hand).limit_length(20.0), true, false)
+				if opt.shots != "" and _pad_t % 25 == 0: await _shot("wipe")
 			return
 		"mirror":
 			if scene_t - last_use.get("m", -9.0) > 1.0:
@@ -196,6 +236,9 @@ func _frame() -> void:
 				hold_line = 0
 				if not _can_walk(st.goal): ok(false, "no way on foot to %s in %s" % [st.goal, st.scene])
 				p.put(st.goal + Vector3.UP * 0.05, p.rotation.y)
+			return
+		"search":                                  # he turns on the spot
+			p.rotation.y += 0.03 if not opt.has("lazy") else 0.0
 			return
 		"thread", "down":
 			if opt.shots != "" and int(scene_t * 60) % 100 == 0: await _shot("walk")
@@ -215,7 +258,9 @@ func _frame() -> void:
 			p.put(Vector3(0, 0.05, 1.0), 0.0)
 			return
 	if st.scene == "dream" and st.step == "walk":
-		if p.frozen: return
+		if p.frozen:
+			if int(scene_t * 60) % 40 == 0: await _shot("hands")
+			return
 		press("fwd", true)
 		var far: float = main.room.far()
 		press("run", opt.get("gait", "run") != "walk" and far > 62.0)

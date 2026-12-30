@@ -28,19 +28,6 @@
  },
  {
   "nodes": [
-   "flagpole"
-  ],
-  "name": {
-   "vi": "cột cờ",
-   "en": "flagpole"
-  },
-  "text": {
-   "vi": "Sáng thứ Hai nào cũng chào cờ. Hôm nay vắng quá nên thôi.",
-   "en": "There is a flag ceremony every Monday. Not today, too few people."
-  }
- },
- {
-  "nodes": [
    "flag"
   ],
   "name": {
@@ -50,19 +37,6 @@
   "text": {
    "vi": "Trời lặng gió mà cờ vẫn phất nhẹ.",
    "en": "There's no wind, yet it stirs a little."
-  }
- },
- {
-  "nodes": [
-   "bike_shed"
-  ],
-  "name": {
-   "vi": "nhà xe",
-   "en": "bike shed"
-  },
-  "text": {
-   "vi": "Mười bảy cái xe đạp, bốn cái còn yên.",
-   "en": "Seventeen bicycles. Four still have a saddle."
   }
  },
  {
@@ -80,21 +54,6 @@
  },
  {
   "nodes": [
-   "candy_jar",
-   "candy_jar_2",
-   "candy_jar_3"
-  ],
-  "name": {
-   "vi": "lọ kẹo",
-   "en": "sweet jars"
-  },
-  "text": {
-   "vi": "Kẹo vừng, kẹo bạc hà, ô mai. Tiền lẻ thường được trả bằng kẹo.",
-   "en": "Sesame, mint, salted plum. Small change is usually paid in sweets."
-  }
- },
- {
-  "nodes": [
    "teapot_basket"
   ],
   "name": {
@@ -104,32 +63,6 @@
   "text": {
    "vi": "Ấm nằm trong giỏ độn bông. Đến trưa trà vẫn nóng.",
    "en": "The pot sleeps in a padded basket. Still hot at noon."
-  }
- },
- {
-  "nodes": [
-   "umbrella"
-  ],
-  "name": {
-   "vi": "ô xanh",
-   "en": "blue umbrella"
-  },
-  "text": {
-   "vi": "Vá ba chỗ. Bà bảo còn che được mười năm nữa.",
-   "en": "Patched three times. She says it's good for ten more years."
-  }
- },
- {
-  "nodes": [
-   "banner"
-  ],
-  "name": {
-   "vi": "băng rôn",
-   "en": "banner"
-  },
-  "text": {
-   "vi": "\"Thi đua dạy tốt, học tốt.\" Chữ TỐT cuối cùng dán hơi lệch.",
-   "en": "\"Teach well, study well.\" The last WELL is slightly crooked."
   }
  },
  {

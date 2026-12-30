@@ -154,9 +154,10 @@ A short walk through the yard, half empty after the holiday. **Bà Thơm** sells
 > *(choice)* **Dũng:** "Lệ ấy bỏ rồi." / "Tớ không nhớ nữa."
 
 ### 6.5 The class (5 min)
-Subject: Nghi lễ vòng đời (life-cycle rites). **Cô Vân** uses an overhead projector.
+Subject: Nghi lễ vòng đời (life-cycle rites). **Cô Vân** writes a heading on the board; the player turns the pages of the textbook on his desk (E) and reads along. No projector (June's decision, 2026-12-30).
+Whoever keeps looking at Hạnh beside him makes her turn, blush and tease him (`SHY` in `story.gd`, P5_30 to P5_37).
 
-| Slide | Content | Later meaning |
+| Page | Content | Later meaning |
 |---|---|---|
 | 1 | Kinh: betel offering, bride procession, incense at the ancestors' altar | The altar |
 | 2 | Dao: spirits may follow the bride on the road, so a ritual master drives them off before she enters | A wedding can bring something home |
@@ -171,7 +172,7 @@ The player copies two characters on the board stroke by stroke: 迎婚, NGHÊNH 
 > **Cô Vân:** Cô dạy hai mươi năm, chưa ai trả lời giống ai. Nhưng để ý nhé: lũ chuột sợ, mà vẫn cưới.
 > **Cô Vân:** Đám cưới nào cũng là một lời gọi. Gọi tên hai người trước tổ tiên. Vấn đề là ai nghe thấy.
 
-The projector bulb dims. For one second the cat in the print looks at the camera. No sound, no comment from anyone.
+The print is a school chart she pulls down out of its case. The room goes quiet. For one second the cat in the print looks at the camera. No sound, no comment from anyone.
 
 ### 6.6 The letter (4 min)
 Evening. The room is empty; a note says Long and Tuấn are at the internet café. The letter lies on Dũng's pillow.

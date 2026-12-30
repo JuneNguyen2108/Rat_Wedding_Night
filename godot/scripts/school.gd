@@ -1,6 +1,9 @@
 class_name School extends Place
 ## The yard of Hà Thành University of Culture, half empty after the holiday.
+const DOOR := Vector3(-2.1, 0.16, -21.1)
 var _t := 0.0
+var _bar: StaticBody3D
+var _swing: Tween
 func _ready() -> void:
 	name = "school"
 	load_model("res://art/school.glb")
@@ -27,6 +30,19 @@ func _ready() -> void:
 	Snd.room(0.05, 0.7)
 	Mood.night = 0.0
 	wall(box(0, 0, 4.6, 6, 3, 0.2))
+	_bar = wall(box(DOOR.x, 0.1, DOOR.z, 1.1, 2.4, 0.2))
+	lamp(Vector3(-2.1, 2.75, -22.7), Color(1.0, 0.90, 0.70), 1.5, 4.6)
+
+func shut() -> bool: return _bar != null
+## The class door: 15 degrees is ajar, 95 wide open. Only `free` lets him walk through.
+func class_door(deg: float, seconds := 0.9, free := false) -> void:
+	if _swing: _swing.kill()
+	Snd.sfx("door_creak", DOOR + Vector3.UP)
+	if free and _bar:
+		_bar.queue_free()
+		_bar = null
+	_swing = create_tween().set_trans(Tween.TRANS_SINE)
+	_swing.tween_property(find("class_door"), "rotation:y", deg_to_rad(deg), seconds)
 
 func _process(dt: float) -> void:
 	_t += dt

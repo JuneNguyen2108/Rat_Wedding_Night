@@ -8,6 +8,7 @@ var scene := ""
 var busy := false                  ## something is being shown; E does nothing else
 var speaking := false
 var held: Node3D                   ## the thing he turns in his hands
+var job := Handwork.new()          ## the small job his hands are doing, drawn over the picture
 var pad: StrokePad                 ## the blackboard while he writes on it
 var step := ""                     ## what the story waits for, for the tests
 var _on := {}
@@ -28,7 +29,9 @@ func _hud() -> Hud: return main.hud
 func _phone() -> Phone: return main.phone
 func _room() -> Place: return main.room
 
-func _ready() -> void: Lang.changed.connect(func(): if speaking: _show_line())
+func _ready() -> void:
+	main.hud.add_child(job)
+	Lang.changed.connect(func(): if speaking: _show_line())
 func _process(dt: float) -> void:
 	if held:
 		held.rotation = held.rotation.lerp(Vector3(_turn.y, _turn.x, 0), minf(1.0, dt * 12))
@@ -37,8 +40,8 @@ func _process(dt: float) -> void:
 	_nudge(dt)
 
 # ---------- nobody is left standing about ----------
-const LATER := ["marble", "tea", "candy", "calendar", "charger", "reread", "coach1", "coach2"]      ## extras, never hinted at while there is something to do
-const STEPS := {"rise": "down", "home": "help_home", "reach": "help_out", "walk": "help_go", "thread": "help_thread", "down": "help_down", "mirror": "to_mirror", "write": "write", "hold": "hold", "close": "turn"}
+const LATER := ["notice", "marble", "tea", "candy", "calendar", "charger", "reread", "coach1", "coach2"]      ## extras, never hinted at while there is something to do
+const STEPS := {"rise": "down", "home": "help_home", "reach": "help_out", "walk": "help_go", "thread": "help_thread", "down": "help_down", "mirror": "to_mirror", "book": "help_book", "search": "help_search", "write": "write", "work": "work", "hold": "hold", "close": "turn"}
 var calm_for := 0.0                    ## seconds without anything new while the story waits for him
 var _state := ""
 func _nudge(dt: float) -> void:
@@ -50,7 +53,7 @@ func _nudge(dt: float) -> void:
 	calm_for += dt
 	if calm_for < 18.0 or hud.tip.text != "" or hud.prompt.text != "": return
 	var t := ""
-	if STEPS.has(step): t = Lang.ui(STEPS[step])
+	if STEPS.has(step) and step != "work": t = Lang.ui(STEPS[step])
 	else:
 		for pass_ in 2:
 			for id in _on:
@@ -71,6 +74,7 @@ func run(from: String) -> void:
 		step = ""
 		for t in _glides: if t.is_valid(): t.kill()
 		_glides.clear()
+		job.end()
 		main.clean()
 		_on.clear()
 		busy = false
@@ -244,6 +248,32 @@ func hold(seconds: float, sound: String, every := 0.55) -> void:
 	hud.bar.visible = false
 	p.frozen = false
 
+## Work done with the hand (handwork.gd): turn, drag, pull, rub or aim. tip = the UI text that explains it.
+## on_slip is called when it goes wrong; it never fails for good, it only costs time.
+func work(kind: String, opt: Dictionary, sound: String, tip: String, on_slip := Callable()) -> void:
+	p.frozen = true
+	p.still = true
+	hud.need(tip)
+	job.begin(kind, opt)
+	step = "work"
+	var slip := func():
+		Snd.sfx(opt.get("bad", "put_down"), Vector3.INF, -4)
+		p.shake(0.12)
+		if on_slip.is_valid(): on_slip.call()
+	job.slipped.connect(slip)
+	var heard := 0.0
+	while job.done < 1.0:
+		await tick
+		if absf(job.done - heard) > opt.get("every", 0.14):
+			heard = job.done
+			Snd.sfx(sound, Vector3.INF, -3)
+	job.slipped.disconnect(slip)
+	job.end()
+	step = ""
+	hud.met()
+	p.still = false
+	p.frozen = false
+
 func carry(n: String) -> void:
 	drop_hand()
 	_carry = _item(n)
@@ -277,10 +307,12 @@ func phone_free() -> bool: return scene in ["wake", "school", "letter", "station
 var has_phone := false
 
 # ---------- 1. the dream ----------
-## Everything goes by the road behind him: 0 ordinary, 24 one thing is off, 66 drunk, 140 worse, 226 sober.
+## Everything goes by the road behind him: 0 ordinary (it only gets dark), 66 his hands and the world gives way, 140 worse, 226 a blink and he is sober.
 const HOME := 226.0
 func _dream() -> void:
 	has_phone = false
+	_alone = false
+	_mind = -1.0
 	hud.fade(1, 0)
 	var lane: Lane = main.open("lane")
 	Mood.night = 0.0
@@ -293,7 +325,7 @@ func _dream() -> void:
 	lane.strike_up()
 	lane.band_db = -9.0
 	lane.children_play()
-	lane.neighbour(13.0, 1.0)
+	_greet(lane)
 	hud.fade(0, 3.0)
 	await wait(1.0)
 	Snd.sfx("kids", Vector3(0, 1, -14), 2)
@@ -304,36 +336,26 @@ func _dream() -> void:
 	step = "walk"
 	_slip(lane)
 	Snd.sfx("dog", Vector3(-12, 1, -30), -4)
-	await until(func(): return lane.far() > 6.0)
-	say("P1_01")
+	await until(func(): return lane.far() > 14.0)
 	hud.hear("SFX_01", 3.5)
-	# 2. the same neighbour again, and again
-	await until(func(): return lane.far() > 10.0)
-	say("P1_09")
-	await until(func(): return lane.far() > 26.0)
-	lane.neighbour(37.0, -1.0)
+	await until(func(): return lane.far() > 27.0)
 	Snd.sfx("kids", Vector3(0, 1, lane.ahead(40)), 2)
-	await until(func(): return lane.far() > 34.0)
-	say("P1_09")
-	await until(func(): return lane.far() > 50.0)
-	var third := lane.neighbour(61.0, 1.0)
-	third.stare = true
+	await until(func(): return lane.far() > 52.0)
 	Snd.sfx("kids", Vector3(0, 1, lane.ahead(64)), 2)
-	await until(func(): return lane.far() > 58.0)
-	say("P1_09")
 	# 3. drunk
 	await until(func(): return lane.far() > 66.0)
-	hud.help("help_run", 7.0)
 	lane.band_side = "behind"
 	lane.drizzle.emitting = true
+	await _too_many()
+	hud.help("help_run", 7.0)
 	Snd.src("heart", p.cam, Vector3.ZERO, -6)
 	Snd.music("riser", 6.0)
 	_doors(lane)
 	_crowd(lane)
-	await until(func(): return lane.far() > 76.0)
-	say("P1_04")
-	await until(func(): return lane.far() > 112.0)
-	say("P1_07")
+	await lines(["P1_15", "P1_16", "P1_01", "P1_18"])
+	for q in [[96.0, "P1_04"], [106.0, "P1_19"], [117.0, "P1_07"], [128.0, "P1_20"]]:
+		await until(func(): return lane.far() > q[0])
+		await say(q[1])
 	# 4. worse
 	await until(func(): return lane.far() > 140.0)
 	lane.band_side = "round"
@@ -348,31 +370,20 @@ func _dream() -> void:
 	await until(func(): return lane.far() > 210.0)
 	_ear("P1_03", 1.0)
 	await until(func(): return lane.far() > HOME)
-	# 5. sober, in one frame
-	_alone = true
+	# 5. his eyes shut, and when they open he is sober
 	_say += 1
 	speaking = false
 	hud.who.text = ""
 	hud.caption.text = ""
-	Mood.trip = 0.0
-	Mood.night = 0.0
-	main.step_lag = 0.0
-	p.roll = 0.0
-	p.drift = 0.0
-	Snd.clear()
-	Snd.silence(0.02)
-	lane.band.clear()
-	lane.tide = 0.0
-	lane.dusk = 1.0
-	lane.open_all()
-	var mum := lane.come_home()
-	p.can_run = false
-	p.speed_scale = 0.8
-	p.rotation.y = 0.0
-	Snd.room(0.10, 0.4)
-	Snd.beds({"lane_dead": 0.5, "cicadas": 0.10}, 0.6)
+	p.frozen = true
+	p.still = true
+	var got := []
+	await _snap(func(): got.append(_sober(lane)), 0.45)
+	var mum: Person = got[0]
 	var pot := Snd.src("boil", lane, Vector3(-0.18, 0.9, -43.0), 4, 1.6)
 	_stirring(mum)
+	await wait(0.5)
+	await _two_again(mum)
 	await until(func(): return p.global_position.z < -31.0)
 	await say("P1_05", mum)
 	await until(func(): return p.global_position.z < -40.4)
@@ -397,16 +408,41 @@ func _dream() -> void:
 	glide(bowl, "position", Vector3(0.52, 0.03, -0.75), 1.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	glide(bowl, "rotation", Vector3(9.0, 0.0, 0.0), 2.3).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	await _turns(func(): return absf(wrapf(p.rotation.y, -PI, PI)) > 2.3, 3.2, Vector3(0, 1.3, -39.0), 0.7)
-	mum.visible = false                                         # nobody saw her go
 	Snd.sfx("boom", Vector3.INF, -8)
 	await wait(1.9)
-	# 7. nothing at all, for as long as it likes
+	# 7. he turns back to Mum. She has stopped stirring, and her head comes round. Only her head
 	Snd.silence(0.02)
-	await _turns(func(): return absf(wrapf(p.rotation.y, -PI, PI)) < 0.8, 2.2, Vector3(-0.18, 0.95, -43.0), 1.1)
-	guests.queue_free()
+	await _turns(func(): return absf(wrapf(p.rotation.y, -PI, PI)) < 0.8, 2.2, mum.global_position + Vector3.UP * 1.3, 1.1)
+	p.still = true
+	p.look_to(mum.global_position + Vector3.UP * 1.35, 0.6)
+	await wait(0.8)
 	hud.hear("SFX_18", 1.6)
-	await wait(randf_range(1.5, 2.5))
-	await _face_down()
+	lane.fire_low(3.5, 0.30)
+	mum.stare_pace = 0.8
+	mum.stare = true
+	mum.watch = p
+	p.zoom(44, 3.6)
+	Snd.sfx("unease", Vector3.INF, -4)
+	await wait(1.7)
+	var breath := Snd.src("breath_run", p.cam, Vector3.ZERO, 0)
+	var heart := Snd.src("heart", p.cam, Vector3.ZERO, -4)
+	_gasping()
+	await wait(2.7)
+	# 8. he shuts his eyes. When he opens them she is gone, and nobody stands at the door
+	await _snap(func():
+		_gasps = false
+		mum.queue_free()
+		guests.queue_free()
+		if p._lens: p._lens.kill()
+		p.cam.fov = 62.0
+		Snd.beds({"lane_dead": 0.35}, 0.3), 0.5)
+	breath.volume_db -= 7.0
+	await wait(0.6)
+	p.still = false                                             # only his feet do not obey
+	step = "search"
+	say("P1_26")
+	await _hair(lane, [breath, heart])
+	step = ""
 	busy = false
 var _alone := false
 
@@ -423,16 +459,135 @@ func _warning() -> void:
 	hud.small.text = ""
 	hud.small.modulate.a = 1.0
 
+## Five people on the way home. No two are alike, and the last of them does not move.
+const GREETERS := [["nb", 8.0, 1.0, "sweep", "P1_10", "P1_24"], ["pas2", 21.0, -1.0, "wave", "P1_11", "P1_25"], ["hen", 35.0, 1.0, "hold", "P1_12", ""], ["pas6", 47.5, -1.0, "stand", "P1_13", ""], ["pas7", 59.8, 1.0, "stand", "P1_14", ""]]
+func _greet(lane: Lane) -> void:
+	for g in GREETERS:
+		var q: Person = lane.neighbour(g[1], g[2]) if g[0] == "nb" else null
+		if q == null:
+			await until(func(): return not is_instance_valid(lane) or lane.far() > g[1] - 24.0)
+			if not is_instance_valid(lane): return
+			q = lane.greeter(g[0], g[1], g[2], g[3])
+		var last: bool = g[4] == "P1_14"
+		q.stare = last
+		await until(func(): return not is_instance_valid(lane) or lane.far() > g[1] - (4.6 if last else 3.8))
+		if not is_instance_valid(lane) or not is_instance_valid(q): return
+		if q.pose == "sweep": q.pose = "stand"
+		say(g[4], q)
+		if last:
+			Snd.sfx("far_drum", q.global_position + Vector3.UP, -4)
+			return
+		await wait(0.9)
+		p.nod()
+		if is_instance_valid(q) and q.pose == "wave": q.pose = "stand"
+		await until(func(): return not speaking or not is_instance_valid(lane) or lane.far() > g[1] + 6.0)
+		if not is_instance_valid(lane): return
+		if g[5] != "": await say(g[5])
+
+## A blink: the eyes shut, something changes in the dark, and they open again, not quite at the first try.
+func _snap(change: Callable, dark := 0.35) -> void:
+	await _lids(1.0, 0.11)
+	hud.fade(1, 0)
+	change.call()
+	await wait(dark)
+	hud.fade(0, 0)
+	await _lids(0.45, 0.16)
+	await _lids(0.80, 0.12)
+	await _lids(0.0, 0.32)
+## Everything the nightmare did to him is taken back at once.
+func _sober(lane: Lane) -> Person:
+	_alone = true
+	Mood.trip = 0.0
+	Mood.night = 0.0
+	main.step_lag = 0.0
+	p.roll = 0.0
+	p.drift = 0.0
+	p.cam.fov = 62.0
+	Snd.clear()
+	Snd.silence(0.02)
+	lane.band.clear()
+	lane.tide = 0.0
+	lane.dusk = 1.0
+	lane.open_all()
+	var mum := lane.come_home()
+	p.rotation.y = 0.0
+	p.cam.rotation.x = -0.05
+	Snd.room(0.10, 0.4)
+	Snd.beds({"lane_dead": 0.5, "cicadas": 0.10}, 0.6)
+	return mum
+var _gasps := false
+## His chest heaves; the picture with it.
+func _gasping() -> void:
+	_gasps = true
+	var t := 0.0
+	while _gasps and scene == "dream":
+		var dt: float = await tick
+		t += dt
+		p.cam.rotation.x += cos(t * 6.2) * 0.055 * dt * minf(1.0, t)
+		p.roll = sin(t * 3.1) * 0.010 * minf(1.0, t)
+	p.roll = 0.0
+
+## He looks at his hands: two, as they should be. Then there are more and more, and the world gives way with them.
+func _too_many() -> void:
+	var calm: bool = Save.settings.calm
+	p.frozen = true
+	p.still = true
+	_mind = 0.0
+	var h := Hands.make(p.cam)
+	p.look_to(Vector3(p.global_position.x, p.global_position.y + 0.72, p.global_position.z - 1.0), 0.7)
+	glide(h, "up", 1.0, 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await wait(1.5)
+	Snd.sfx("unease", Vector3.INF, -3)
+	_mind = 0.42
+	glide(h, "mad", 0.5 if calm else 1.0, 3.0).set_trans(Tween.TRANS_SINE)
+	await wait(0.7)
+	await say("P1_17")
+	p.look_to(Vector3(0.0, p.global_position.y + 1.5, p.global_position.z - 9.0), 0.9)
+	glide(h, "up", 0.0, 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	await wait(0.9)
+	h.queue_free()
+	_mind = -1.0
+	p.push = Vector2(0, -1)
+	await wait(0.8)
+	p.push = Vector2.ZERO
+	p.frozen = false
+	p.still = false
+var _mind := -1.0                      ## while he stands still: how far his head goes; -1 the road decides
+
+## Sober. Two hands, five fingers each. Then he sees the light, and her.
+func _two_again(mum: Person) -> void:
+	p.frozen = true
+	p.still = true
+	var h := Hands.make(p.cam)
+	p.look_to(Vector3(p.global_position.x, p.global_position.y + 0.72, p.global_position.z - 1.0), 1.0)
+	glide(h, "up", 1.0, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await wait(0.9)
+	await lines(["P1_21", "P1_22"])
+	glide(h, "up", 0.0, 0.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	p.zoom(26, 1.3)
+	await p.look_to(mum.global_position + Vector3.UP * 1.25, 1.1)
+	h.queue_free()
+	await wait(0.3)
+	await say("P1_23")
+	p.zoom(62, 0.8)
+	p.push = Vector2(0, -1)                                     # and he runs
+	await wait(1.4)
+	p.push = Vector2.ZERO
+	p.frozen = false
+	p.still = false
+	hud.help("help_run", 5.0)
+
 ## His head goes with the road. Never faster than a person can follow.
 func _slip(lane: Lane) -> void:
 	var t := 0.0
-	const WAY := [[0, 0.0], [24, 0.0], [44, 0.16], [66, 0.26], [100, 0.50], [140, 0.60], [170, 0.82], [205, 1.0], [400, 1.0]]
+	const WAY := [[0, 0.0], [66, 0.0], [67, 0.24], [100, 0.50], [140, 0.60], [170, 0.82], [205, 1.0], [400, 1.0]]
 	while scene == "dream" and not _alone:
 		var dt: float = await tick
 		if _alone or not is_instance_valid(lane): return
 		t += dt
 		var d := lane.far()
-		for i in WAY.size() - 1: if d >= WAY[i][0] and d < WAY[i + 1][0]: Mood.trip = move_toward(Mood.trip, remap(d, WAY[i][0], WAY[i + 1][0], WAY[i][1], WAY[i + 1][1]), dt * 0.12)
+		if _mind >= 0.0: Mood.trip = move_toward(Mood.trip, _mind, dt * 0.10)
+		else: for i in WAY.size() - 1: if d >= WAY[i][0] and d < WAY[i + 1][0]: Mood.trip = move_toward(Mood.trip, remap(d, WAY[i][0], WAY[i + 1][0], WAY[i][1], WAY[i + 1][1]), dt * 0.12)
 		var k := Mood.trip
 		var drunk := smoothstep(0.2, 0.5, k)
 		var gone := smoothstep(0.5, 0.85, k)
@@ -499,13 +654,36 @@ func _guests(lane: Lane) -> Node3D:
 		q.mask()
 	return g
 
-## The face, upside down, a hand's width away; then the hand; then the floor is gone.
-func _face_down() -> void:
-	p.still = true
-	hud.note.text = ""
+## An empty kitchen. He looks about by himself, and there is nothing; then, where he had just looked, hair hangs in the air.
+## The moment he sees it his eyes go up along it, and the face comes down.
+func _hair(lane: Lane, noises: Array) -> void:
+	var t := 0.0
+	var turned := 0.0
+	var last := p.rotation.y
+	while (turned < 1.5 or t < 2.0) and t < 6.5:
+		var dt: float = await tick
+		t += dt
+		turned += absf(wrapf(p.rotation.y - last, -PI, PI))
+		last = p.rotation.y
+		if t > 3.5 and turned < 0.5 and hud.tip.text == "": hud.help("help_search", 6.0)
+	# behind his back, where there is air for it
+	var eye := p.cam.global_position
+	var yaw := p.rotation.y + PI
+	var space := p.get_world_3d().direct_space_state
+	for k in [0.0, 0.5, -0.5, 0.9, -0.9, 1.3, -1.3]:
+		var dir := Vector3(0, 0, -1).rotated(Vector3.UP, p.rotation.y + PI + k)
+		var free_ := true
+		for q in [0.0, 0.45]: if not space.intersect_ray(PhysicsRayQueryParameters3D.create(eye + Vector3.UP * q, eye + Vector3.UP * q + dir * 1.05, 1, [p.get_rid()])).is_empty(): free_ = false
+		if free_:
+			yaw = p.rotation.y + PI + k
+			break
+	var rig := Node3D.new()
+	lane.add_child(rig)
+	rig.position = eye
+	rig.rotation.y = yaw
 	var hang := Node3D.new()
-	p.cam.add_child(hang)
-	hang.position = Vector3(0.0, 0.62, -0.30)
+	rig.add_child(hang)
+	hang.position = Vector3(0.0, 0.60, -0.72)
 	hang.rotation = Vector3(-0.25, 0, PI)
 	var f := Items.make("scare_item")
 	hang.add_child(f)
@@ -514,58 +692,68 @@ func _face_down() -> void:
 	var l := OmniLight3D.new()
 	l.light_cull_mask = 1 << 13
 	l.light_color = Color(1.0, 0.86, 0.66)
-	l.light_energy = 0.62
-	l.omni_range = 1.4
-	p.cam.add_child(l)
-	l.position = Vector3(0.14, -0.26, 0.06)
-	var palm := MeshInstance3D.new()
-	var q := QuadMesh.new()
-	q.size = Vector2(0.34, 0.34)
-	palm.mesh = q
-	var m := Place.surface("palm").duplicate() as ShaderMaterial
-	m.set_shader_parameter("cut", 1.0)
-	palm.material_override = m
-	palm.layers = 1 << 13
-	p.cam.add_child(palm)
-	palm.position = Vector3(0.3, -0.45, -0.26)
-	palm.rotation.z = 0.5
-	var here := p.cam.rotation
-	Snd.bend = 9.0
-	Snd.sfx("scare", Vector3.INF, 0)
-	p.shake(0.25)          # the face is pale and near: a hard shake here is 9 flashes a second (tools/flashes.py)
-	glide(hang, "position", Vector3(0.0, -0.035, -0.325), 0.07)
-	var t := 0.0
-	while t < 0.95:
+	l.light_energy = 0.55
+	l.omni_range = 1.6
+	rig.add_child(l)
+	l.position = Vector3(0.14, 0.05, -0.10)
+	Snd.sfx("breath_ear", rig.to_global(hang.position), -8)
+	t = 0.0
+	while absf(wrapf(rig.rotation.y - p.rotation.y, -PI, PI)) > 0.40:
 		var dt: float = await tick
 		t += dt
-		f.position = Vector3(sin(t * 91.0) * 0.0008, 0.0, 0.035 * t)      # it trembles and leans in
+		hang.rotation.z = PI + sin(t * 0.9) * 0.05
+		if t > 3.5 and hud.tip.text == "": hud.help("help_search", 6.0)
+		if t > 8.0:                                             # he will not turn: then it comes to him
+			hang.position.y = 1.15
+			rig.rotation.y = p.rotation.y
+			await glide(hang, "position:y", 0.60, 1.6).set_trans(Tween.TRANS_SINE).finished
+			break
+	# he sees it
+	hud.met()
+	_say += 1
+	speaking = false
+	hud.who.text = ""
+	hud.caption.text = ""
+	p.still = true
+	Snd.sfx("in_breath", Vector3.INF, 2)
+	if Snd.has("scare_rise"): Snd.sfx("scare_rise")
+	await wait(0.22)
+	p.look_to(hang.global_position, 0.42)
+	await wait(0.44)
+	hang.reparent(p.cam)
+	l.reparent(p.cam)
+	l.position = Vector3(0.14, -0.26, 0.06)
+	var big := Snd.has("scare_big")
+	if not big: Snd.bend = 9.0
+	Snd.sfx("scare_big" if big else "scare")
+	p.shake(0.25)          # the face is pale and near: a hard shake here is 9 flashes a second (tools/flashes.py)
+	var there := Quaternion.from_euler(Vector3(-0.10, 0, PI))
+	glide(hang, "quaternion", there, 0.13)
+	glide(hang, "position", Vector3(0.0, -0.012, -0.235), 0.13).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var palm: MeshInstance3D
+	t = 0.0
+	while t < 1.05:
+		var dt: float = await tick
+		t += dt
+		f.position = Vector3(sin(t * 91.0) * 0.0008, 0.0, 0.030 * t)      # it trembles and leans in
 		f.rotation = Vector3(0.0, sin(t * 9.0) * 0.10, sin(t * 7.0) * 0.09)
 		f.scale = Vector3(1.0, 1.0 + 0.16 * t, 1.0)
-		p.cam.rotation.x = here.x + 0.015 * sin(t * 6.0)
-		if t > 0.52: palm.position = palm.position.lerp(Vector3(0.0, 0.02, -0.125), minf(1.0, dt * 13.0))
-	# 8. the fall: the cry is cut off, the lit room goes up and away above him
-	Snd.silence(0.01)
-	Snd.bend = 0.0
-	hang.queue_free()
-	palm.queue_free()
-	l.queue_free()
-	p.body.disabled = true
-	p.set_physics_process(false)
-	p.cam.rotation.x = 1.35
-	Snd.sfx("whoosh", Vector3.INF, 4)
-	var v := 1.5
-	t = 0.0
-	while t < 0.46:
-		var dt: float = await tick
-		t += dt
-		v += dt * 16.0
-		p.global_position.y -= v * dt
-		p.cam.rotation.y = sin(t * 3.0) * 0.15
-		hud.shade.color.a = smoothstep(0.2, 0.44, t)
+		if t > 0.62:
+			if palm == null:
+				palm = Hands.palm(p.cam, true)
+				palm.position = Vector3(0.30, -0.42, -0.24)
+				palm.rotation.z = -0.6
+			palm.material_override.set_shader_parameter("dim", 0.30 * (1.0 - smoothstep(0.88, 1.05, t)))
+			hang.position.z = lerpf(hang.position.z, -0.50, minf(1.0, dt * 16.0))      # it makes room for its own hand
+			palm.position = palm.position.lerp(Hands.REST, minf(1.0, dt * 13.0))
+			palm.rotation.z = lerpf(palm.rotation.z, 0.0, minf(1.0, dt * 13.0))
+			l.light_energy = minf(l.light_energy, lerpf(0.55, 0.12, smoothstep(0.55, 0.68, t)) * (1.0 - smoothstep(0.85, 1.05, t)))      # no brighter than the face, or it is a flash
+	# the hand lies over his eyes. When he opens them it is his own
 	hud.fade(1, 0)
-	p.set_physics_process(true)
-	p.body.disabled = false
-	Snd.silence(0.01)
+	for o in [hang, l, rig, palm] + noises: if is_instance_valid(o): o.queue_free()
+	Snd.bend = 0.0
+	Snd.room(0.4, 0.9, 260.0)
+	await wait(0.5)
 
 # ---------- 2. waking, the call, the chores ----------
 const BUNK := Vector3(-1.95, 1.53, -2.65)
@@ -596,26 +784,54 @@ func _wake() -> void:
 	_tuan()
 	d.radio.volume_db = -80
 	p.sit(BUNK, deg_to_rad(-65), false, 2.2, -0.5)
-	# twelve seconds of getting his breath back; every sound here hangs in the room and has an end
-	Snd.sfx("thud", BUNK, 4)
-	Snd.sfx("bed_creak", BUNK, 4)
-	Snd.sfx("in_breath", Vector3.INF, 5)
-	p.shake(0.9)
-	hud.fade(0, 0.12)
-	var breath := Snd.src("breath_low", d, BUNK + Vector3(0, 0.6, 0.1), 3)
-	breath.pitch_scale = 1.35
-	var ebb := glide(breath, "pitch_scale", 1.0, 7.0)
-	ebb.parallel().tween_property(breath, "volume_db", breath.volume_db - 9.0, 7.5)
-	ebb.tween_property(breath, "volume_db", -60.0, 2.0)
-	ebb.tween_callback(breath.queue_free)
+	# he lies on his back, his own hand over his eyes. All is dark and far off; then somebody calls him
+	p.still = true
+	p.cam.position.y = 0.17
+	p.cam.rotation.x = 1.12
+	var palm := Hands.palm(p.cam, false)
+	palm.material_override.set_shader_parameter("glow", 0.10)
+	main.screen.set_shader_parameter("lids", 1.0)
+	Snd.room(0.35, 0.8, 260.0)
 	var clock := [0.0]
 	var count := func(dt: float): clock[0] += dt
 	tick.connect(count)
-	await wait(1.6)
+	var heart := Snd.src("heart", p.cam, Vector3.ZERO, 0)
+	await wait(0.5)
+	say("P2_18", l)
+	await wait(1.1)
+	hud.fade(0, 0.05)
+	Snd.room(0.28, 0.7, 700.0)
+	await _lids(0.60, 0.5)
+	await _lids(0.88, 0.25)
+	Snd.room(0.18, 0.6, 2600.0)
+	await _lids(0.30, 0.45)
+	await wait(0.25)
+	# the hand comes off, the air comes in, the room is a room again
+	Snd.room(d.room_echo, 0.5)
+	if Snd.has("wake_gasp"): Snd.sfx("wake_gasp")
+	else: Snd.sfx("in_breath", Vector3.INF, 5)
+	_lids(0.0, 0.5)
+	glide(palm, "position", Vector3(0.20, -0.42, -0.30), 0.95).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	glide(palm, "rotation", Vector3(-0.9, 0.2, -0.7), 0.95).set_trans(Tween.TRANS_SINE)
+	glide(heart, "volume_db", -60.0, 3.5).tween_callback(heart.queue_free)
+	var breath := Snd.src("breath_low", d, BUNK + Vector3(0, 0.6, 0.1), 3)
+	breath.pitch_scale = 1.35
+	var ebb := glide(breath, "pitch_scale", 1.0, 5.5)
+	ebb.parallel().tween_property(breath, "volume_db", breath.volume_db - 9.0, 6.0)
+	ebb.tween_property(breath, "volume_db", -60.0, 1.6)
+	ebb.tween_callback(breath.queue_free)
+	await wait(0.45)
+	Snd.sfx("bed_creak", BUNK, 4)
+	p.shake(0.35)
+	glide(p.cam, "position:y", 0.62, 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	glide(p.cam, "rotation:x", -0.38, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await wait(1.0)
+	palm.queue_free()
+	p.still = false
 	await say("P2_15")
 	await say("P2_16")
 	await say("P2_17")
-	await until(func(): return clock[0] > 11.5)
+	await until(func(): return clock[0] > 12.5)
 	tick.disconnect(count)
 	# the call
 	if is_instance_valid(breath): breath.queue_free()
@@ -643,7 +859,7 @@ func _wake() -> void:
 	Snd.sfx("phone_static", Vector3.INF, -6)
 	await wait(1.0)
 	hiss.volume_db -= 5
-	await lines(["P2_08", "P2_09", "P2_10", "P2_11", "P2_12"])
+	await lines(["P2_08", "P2_09", "P2_10", "P2_11", "P2_12", "P2_19", "P2_20"])
 	hiss.queue_free()
 	Snd.sfx("phone_cut")
 	phone.lcd.mode = "idle"
@@ -721,31 +937,80 @@ func _chores(d: Dorm, l: Person) -> void:
 	on("plug", func():
 		off("plug")
 		carry("charger_item")
-		await hold(0.9, "plug_in", 1.0)
+		p.look_to(Vector3(0.92, 0.06, -2.28), 0.5)
+		p.zoom(38, 0.6)
+		await work("aim", {}, "plug_in", "w_plug")
+		p.zoom(62, 0.5)
 		drop_hand()
 		phone.lcd.battery = 3
 		Snd.sfx("phone_key")
 		hud.done("TASK_02"))
 	# --- the fan
-	d.hot_node("fan", ["fan_cage"], n("fan"), "use")
+	const fan := "fan_cage"
+	var blades := d.find("fan_blades")
+	var cage := d.find(fan)
+	var straight := blades.transform
+	_bend_blades(blades, straight, 1.0)
+	d.hot_node("fan", [fan], n("fan"), "use")
 	var got := [false]
+	var said_note := [false]
 	on("fan", func():
 		if not got[0]:
-			Snd.sfx("fan_blade", d.at("fan_cage"))
+			p.look_to(d.at(fan), 0.4)
+			Snd.sfx("paper_small", d.at(fan), -4)
+			if not said_note[0]: await say("P3_28")
+			said_note[0] = true
+			Snd.sfx("fan_blade", d.at(fan))
 			await say("P3_12")
 			caption("need_screw")
 			if d.thing("driver").is_empty(): d.hot_node("driver", ["screwdriver"], n("driver"), "take")
 			return
 		off("fan")
 		drop_hand()
-		p.look_to(d.at("fan_cage"), 0.4)
-		await hold(1.8, "screw_turn", 0.6)
-		await hold(1.3, "wire_bend", 0.65)
-		Snd.sfx("fan_blade", d.at("fan_cage"))
+		p.look_to(d.at(fan) + Vector3.DOWN * 0.035, 0.5)
+		p.zoom(36, 0.7)
+		await work("turn", {"way": -1.0, "turns": 2.0}, "screw_turn", "w_open")
+		p.frozen = true
+		# the cage comes off and leans beside it
+		var home := cage.position
+		var turned := cage.rotation
+		var side := p.cam.global_basis.x
+		var out := (p.cam.global_position - cage.global_position).normalized()
+		Snd.sfx("fan_blade", d.at(fan))
+		glide(cage, "position", home + out * 0.14, 0.45).set_trans(Tween.TRANS_SINE)
+		await wait(0.45)
+		glide(cage, "position", home + side * 0.42 + out * 0.06 + Vector3.DOWN * 0.155, 0.5).set_trans(Tween.TRANS_SINE)
+		glide(cage, "rotation", turned + Vector3(0.0, -0.7, 0.25), 0.5)
+		await wait(0.55)
+		Snd.sfx("put_down", d.at(fan))
+		var straighten := func(_dt: float): if job.on and job.kind == "drag": _bend_blades(blades, straight, 1.0 - job.done)
+		tick.connect(straighten)
+		await work("drag", {"paths": [Vector2.RIGHT, Vector2.DOWN]}, "wire_bend", "w_bend")
+		tick.disconnect(straighten)
+		_bend_blades(blades, straight, 0.0)
+		p.frozen = true
+		await wait(0.3)
+		glide(cage, "position", home + out * 0.14, 0.5).set_trans(Tween.TRANS_SINE)
+		glide(cage, "rotation", turned, 0.5)
 		await wait(0.5)
-		Snd.sfx("fan_start", d.at("fan_cage"))
-		Snd.src("fan_table", d, d.at("fan_cage"), -4, 1.0)
+		glide(cage, "position", home, 0.3).set_trans(Tween.TRANS_SINE)
+		await wait(0.3)
+		Snd.sfx("fan_blade", d.at("fan_cage"))
+		await work("turn", {"way": 1.0, "turns": 2.0}, "screw_turn", "w_shut")
+		p.zoom(62, 0.8)
+		d.hot_node("fankey", ["fan_base"], n("fankey"), "press"))
+	on("fankey", func():                                        # one of the piano keys at its foot
+		off("fankey")
+		p.frozen = true
+		p.look_to(d.at(fan) + Vector3.DOWN * 0.12, 0.4)
+		p.zoom(46, 0.6)
+		Snd.sfx("switch", d.at("fan_base"), 3)
+		await wait(0.35)
+		await _cough(d, blades, d.at(fan))
+		Snd.src("fan_table", d, d.at(fan), -4, 1.0)
 		_spin(d)
+		p.zoom(62, 0.8)
+		p.frozen = false
 		hud.done("TASK_03")
 		await say("P3_13", l)
 		await say("P3_14"))
@@ -759,13 +1024,26 @@ func _chores(d: Dorm, l: Person) -> void:
 	d.hot_node("tuan", ["tuan_blanket"], n("tuan"), "take", 0.05)
 	on("tuan", func():
 		off("tuan")
-		await say("P3_17")
-		await hold(1.4, "cloth", 0.7)
-		Snd.sfx("snort", Vector3(2.05, 1.7, -3.2))
-		await lines(["P3_18", "P3_19"], by)
-		await hold(1.2, "cloth", 0.6)
+		await lines(["P3_17", "P3_19"], by)
+		var slips := [0]
+		var under: AABB = d.find("tuan_blanket").global_transform * d.find("tuan_blanket").get_aabb()
+		var edge := Vector3(under.position.x + 0.12, under.position.y + 0.035, d.at("tuan_blanket").z)
+		var vo := prop("notebook_item", edge, 0.2)                  # it comes out from under him as he pulls
+		var slide := func(_dt: float): if job.on: vo.position.x = edge.x - 0.20 * job.done
+		tick.connect(slide)
+		p.look_to(edge + Vector3(-0.05, 0.05, 0.0), 0.4)
+		p.zoom(44, 0.6)
+		await work("pull", {"paths": [Vector2.DOWN], "bad": "snort"}, "cloth", "w_pull", func():
+			slips[0] += 1
+			if slips[0] <= 2: say(["P3_29", "P3_30"][slips[0] - 1], d.people.tuan))
+		tick.disconnect(slide)
+		vo.queue_free()
+		p.zoom(62, 0.5)
+		Snd.sfx("snort", Vector3(2.05, 1.7, -3.2), -4)
+		await say("P3_18", d.people.tuan)
 		await inspect("notebook_item", [], -1, "page")
-		_found("notebook"))
+		_found("notebook")
+		await lines(["P3_31", "P3_32", "P3_33"], by))
 	var book := prop("textbook_item", Vector3(-2.29, 0.80, 2.54), 0.12)
 	book.position.y = 0.81 - book.get_aabb().size.y
 	d.hot_node("book", ["noodle_pot"], n("book"), "take", 0.05)
@@ -802,12 +1080,14 @@ func _chores(d: Dorm, l: Person) -> void:
 		var jet := d.particles(Color(0.80, 0.88, 0.92, 0.75), 46, 0.32, Vector3(15.55, 1.02, 5.86), Vector3(0.012, 0.01, 0.012), 0.022)
 		jet.gravity = Vector3(0, -9, 0)
 		await wait(0.9)
-		for i in 3:
-			await hold(0.5, "splash", 9.0)
-			p.frozen = true
+		_each(3, func(_i: int):
+			Snd.sfx("splash")
 			d.burst(p.cam.global_position - p.cam.global_basis.z * 0.35 + Vector3.DOWN * 0.15, Color(0.85, 0.92, 0.95, 0.8), 30, 1.3, 0.016, 0.5)
-			main.wet(1.0)
-			await wait(0.45)
+			p.shake(0.12)
+			main.wet(1.0))
+		await work("drag", {"paths": [Vector2.UP, Vector2.UP, Vector2.UP], "every": 9.0}, "splash", "w_wash")
+		p.frozen = true
+		await wait(0.7)
 		run.queue_free()
 		jet.queue_free()
 		Snd.sfx("tap_open", Vector3(15.5, 0.9, 5.8), -3)
@@ -839,6 +1119,32 @@ func _chores(d: Dorm, l: Person) -> void:
 		await inspect("marble_item", ["P3_22"])
 		Snd.sfx("mouse", Vector3(-2.3, 0.05, 1.2), -8))
 	# leaving too early
+	await _too_soon()
+## Something at the end of every stroke, fold or handful of the work he is about to do.
+func _each(parts: int, f: Callable) -> void:
+	await until(func(): return job.on)
+	for i in parts:
+		await until(func(): return not job.on or job.done >= (i + 1.0) / parts - 0.002)
+		f.call(i)
+## The blades stand askew by v (1: as he finds them).
+func _bend_blades(b: MeshInstance3D, straight: Transform3D, v: float) -> void:
+	b.transform = straight * Transform3D(Basis(Dorm.FAN_AXIS.cross(Vector3.UP).normalized(), 0.20 * v), Vector3.ZERO)
+## It does not want to, it does not want to, and then it runs.
+func _cough(d: Dorm, b: MeshInstance3D, at: Vector3) -> void:
+	b.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	var s := 0.0
+	for q in [[0.55, 9.0], [0.35, 0.0], [0.45, 12.0], [0.30, 2.0]]:
+		Snd.sfx("fan_blade" if q[1] < 5.0 else "fan_start", at, -2)
+		if q[1] < 5.0: p.shake(0.08)
+		var t := 0.0
+		while t < q[0]:
+			var dt: float = await tick
+			if not is_instance_valid(b): return
+			t += dt
+			s = move_toward(s, q[1], dt * 40.0)
+			b.rotate_object_local(Dorm.FAN_AXIS, s * dt)
+	Snd.sfx("fan_start", at)
+func _too_soon() -> void:
 	while scene == "wake" and not hud.open_tasks().is_empty():
 		if p.global_position.x > 9.5 and p.global_position.x < 11.2 and p.global_position.z < 3.9 and not speaking and not busy:
 			await say("P3_27")
@@ -846,15 +1152,14 @@ func _chores(d: Dorm, l: Person) -> void:
 		await tick
 
 func _spin(d: Dorm) -> void:
-	var b := d.find("fan_blades")
-	var c := b.get_aabb().get_center()
+	var b := d.find("fan_blades")                  # its origin is the hub
+	b.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	var s := 0.0
 	while is_instance_valid(b) and scene == "wake":
 		var dt: float = await tick
 		if not is_instance_valid(b): return
 		s = minf(24.0, s + dt * 7.0)
-		b.transform = b.transform * Transform3D(Basis(), c) * Transform3D(Basis(_axis(b), (s if d.power else 0.0) * dt), Vector3.ZERO) * Transform3D(Basis(), -c)
-func _axis(b: MeshInstance3D) -> Vector3: return Vector3.AXIS_X if b.get_aabb().size.min_axis_index() == 0 else (Vector3(0, 0.34, 0.94).normalized() if b.get_aabb().size.min_axis_index() == 2 else Vector3.UP)
+		b.rotate_object_local(Dorm.FAN_AXIS, (s if d.power else 0.0) * dt)
 
 # ---------- 3. the yard ----------
 func _school() -> void:
@@ -875,6 +1180,11 @@ func _school() -> void:
 	hanh.pose = "tea"
 	d.hot_person("thom", thom, n("thom"))
 	d.hot_person("hanh", hanh, n("hanh"))
+	d.hot_node("notice", ["notice_board"], {"vi": "tờ giấy ghim lệch", "en": "crooked notice"}, "read", 0.03)["front"] = (d.find("notice_board").global_basis * Vector3(0, 0, 1)).normalized()
+	on("notice", func():
+		off("notice")
+		Snd.sfx("paper_small", d.at("notice_board"))
+		await say("P4_20"))
 	on("thom", func():
 		off("thom")
 		await face(thom)
@@ -900,6 +1210,7 @@ func _school() -> void:
 		await wait(1.6)
 		Snd.sfx("tea_glass", d.at("tea_glass_hot"))
 		d.find("tea_glass_hot").visible = true
+		await lines(["P4_15", "P4_16", "P4_17"], {"Mrs Thơm": thom})
 		p.frozen = false)
 	on("hanh", func():
 		off("hanh")
@@ -916,7 +1227,8 @@ func _school() -> void:
 	on("candy", func():
 		off("candy")
 		hide("peanut_candy")
-		Snd.sfx("paper_small"))
+		Snd.sfx("paper_small")
+		await lines(["P4_18", "P4_19"], {"Hạnh": hanh}))
 	await until(func(): return talked[0] and talked[1] and not busy)
 	hud.done("TASK_16")
 	await wait(1.4)
@@ -932,15 +1244,30 @@ func _school() -> void:
 	await say("P4_14")
 	hud.add_task("TASK_17")
 	hanh.pose = "stand"
-	_go_in(hanh)
-	d.hot("class", Place.box(-2.6, 0.2, -20.7, 1.2, 2.2, 0.5), n("class"), "go")
+	_go_in(hanh, d)
+	d.hot("class", Place.box(-2.1, 0.2, -21.0, 1.2, 2.2, 0.4), n("class"), "open")
 	await use("class")
+	d.class_door(95, 1.1, true)
+	_step_in()
+	await reach(Vector3(-2.1, 0.16, -22.1), 0.55)
+	hud.met()
 	hud.done("TASK_17")
 	p.frozen = true
 	await hud.fade(1, 0.9)
-func _go_in(h: Person) -> void:
-	await h.go([Vector3(3.2, 0, -7.4), Vector3(-1.0, 0, -16.6), Vector3(-2.2, 0.15, -19.2)], 1.5)
-	if is_instance_valid(h): h.visible = false
+## He opened the door and stays outside: after 12 s a line says what to do.
+func _step_in() -> void:
+	await wait(12.0)
+	if scene == "school" and step == "reach": hud.need("help_go")
+## Hạnh goes in first and leaves the door ajar, unless he has already opened it wide.
+func _go_in(h: Person, d: School) -> void:
+	await h.go([Vector3(3.2, 0, -7.4), Vector3(-1.0, 0, -16.6), Vector3(-2.0, 0.15, -19.9)], 1.5)
+	if not is_instance_valid(d) or not is_instance_valid(h): return
+	if d.shut(): d.class_door(80, 0.7)
+	await h.go([Vector3(-2.0, 0.16, -21.4), Vector3(-1.6, 0.16, -23.4)], 1.3)
+	if not is_instance_valid(d) or not is_instance_valid(h) or not d.shut(): return
+	d.class_door(15, 1.2)
+	await wait(1.2)
+	if is_instance_valid(h) and is_instance_valid(d) and d.shut(): h.visible = false
 
 # ---------- 4. the class ----------
 const SEAT := Vector3(1.05, 0.60, -2.20)
@@ -961,25 +1288,21 @@ func _class() -> void:
 	Snd.sfx("chair")
 	hud.done("TASK_18")
 	p.sit(SEAT, 0.0, false, 2.1, 0.0)
-	d.people.hanh.watch = p
-	busy = true
-	await wait(0.8)
-	var hum := Snd.src("projector", d, d.at("projector"), 0, 1.6)
-	Snd.sfx("switch", d.at("projector"))
-	d.slide(-1)
-	for i in 6:
-		d.light(1.0 if i % 2 else 0.25)
-		await wait(0.07 + randf() * 0.08)
 	d.people.hanh.watch = v
+	_shy(d, v)
+	_reading(d)
+	await wait(0.8)
+	await say("P5_28", v)
 	for i in 4:
-		Snd.sfx("slide_change", d.at("projector"))
-		d.light(0.25)
-		await wait(0.22)
-		d.slide(i)
+		await _heading(d, v, i)
+		if i == 0: hud.help("help_book", 9.0)
+		await _open_at(d, i + 1)
 		v.pose = "point" if i % 2 == 0 else "stand"
-		if i == 0: p.look_to(d.at("slide_screen"), 1.0)
 		await say("P5_0%d" % (i + 1), v)
-		await wait(1.0)
+		if i == 2: await say("P5_27", v)
+		await wait(1.2)                                          # room for a whisper
+		await _quiet()
+	busy = true
 	v.pose = "stand"
 	v.watch = p
 	hud.task(["TASK_19"])
@@ -992,23 +1315,27 @@ func _class() -> void:
 	# writing
 	busy = true
 	p.frozen = true
-	p.put(Vector3(1.55, 0.18, -7.55), 0.0, 0.0)
+	p.put(Vector3(1.55, 0.18, -7.42), 0.0, 0.0)
 	p.look_to(Vector3(1.55, 1.64, -8.79), 0.5)
-	p.zoom(52, 0.6)
+	p.zoom(60, 0.6)                                            # the whole paper of the pad must be in a 4:3 picture
 	Snd.sfx("chalk", Vector3(1.55, 1.6, -8.7), -6)
-	hud.need("write")
-	pad = d.pad
-	pad.begin()
-	p.still = true
-	d.pad.stroke.connect(func(): d.burst(d.pad_at(), Color(0.95, 0.95, 0.9), 7, 0.25, 0.012, 0.7, -1.2))
-	step = "write"
-	var last := -1.0
-	var scratch: Node = null
-	while pad.on:
-		await tick
-		if pad.way() != last and (scratch == null or not is_instance_valid(scratch) or not scratch.playing): scratch = Snd.sfx("chalk", Vector3(1.55, 1.6, -8.7), -2)
-		last = pad.way()
-	step = ""
+	d.pad.stroke.connect(func(): d.burst(_on_board(d.pad.hand), Color(0.95, 0.95, 0.9), 7, 0.25, 0.012, 0.7, -1.2))
+	var back := 0                                                # how often she has sent him back: twice, then she gives in
+	var tries := [0, 0]
+	var worst := 1.0
+	for c in 2:
+		while true:
+			await _copy(d, c)
+			var m := d.pad.mark(c)
+			var bad := m < StrokePad.BAD
+			if not bad or back >= 2:
+				worst = minf(worst, m)
+				if c == 0 or bad: await _judged("P5_25" if bad and c == 0 else ("P5_26" if bad else ("P5_20" if m < 0.68 else "P5_19")), v, c == 0)
+				break
+			await _judged([["P5_21", "P5_22"], ["P5_23", "P5_24"]][c][tries[c]], v, true)
+			tries[c] += 1
+			back += 1
+			await _rub_out(d, c)
 	pad = null
 	p.still = false
 	hud.met()
@@ -1016,20 +1343,29 @@ func _class() -> void:
 	p.zoom(62, 0.8)
 	await wait(0.6)
 	await face(v)
-	await say("P5_13", v)
-	await say("P5_14")
+	if worst > StrokePad.NEAT and back == 0:
+		await say("P5_16", v)
+		await say("P5_17")
+	elif worst > 0.68:
+		await say("P5_13", v)
+		await say("P5_14")
+	elif d.pad.mark(1) >= StrokePad.BAD: await say("P5_18", v)
 	await hud.fade(1, 0.35)
 	p.sit(SEAT, 0.0, false, 2.1, 0.0)
 	await wait(0.3)
 	await hud.fade(0, 0.4)
 	hud.task([])
-	# the print
-	Snd.sfx("slide_change", d.at("projector"))
-	d.light(0.2)
-	await wait(0.25)
-	d.slide(4)
-	p.look_to(d.at("slide_screen"), 0.9)
-	await wait(0.8)
+	# the print: a chart out of its case on the wall
+	v.position = Vector3(-1.45, 0.16, -8.25)
+	v.pose = "reach"
+	v.face_to(d.at("lesson_print"), 0.1)
+	d.heading(4)
+	p.look_to(Vector3(-2.5, 1.75, -8.8), 0.9)
+	Snd.sfx("unfold", Vector3(-2.6, 2.2, -8.8), 3)
+	glide(d, "chart", 1.0, 1.1).set_trans(Tween.TRANS_SINE)
+	await wait(1.2)
+	v.pose = "stand"
+	v.face_to(p.global_position, 0.6)
 	p.zoom(40, 2.5)
 	await say("P5_06", v)
 	var a := await choose(["P5_07", "P5_08", "P5_09"])
@@ -1038,30 +1374,155 @@ func _class() -> void:
 	await say("P5_10", v)
 	await say("P5_11", v)
 	# for one second, and nobody says a word about it
-	p.look_to(d.at("slide_screen"), 0.8)
+	p.look_to(d.at("lesson_print"), 0.8)
 	p.still = true
 	p.zoom(30, 2.2)
-	for i in 5:
-		d.light(1.0 - i * 0.13)
-		await wait(0.16)
+	await wait(1.0)
 	Snd.beds({"classroom": 0.02}, 0.15)
-	hum.stream_paused = true
 	d.fans = 0.1
-	d.slide(5, 0.5)
+	d.cat(true)
 	await wait(1.15)
-	d.slide(4, 0.5)
-	hum.stream_paused = false
+	d.cat(false)
 	d.fans = 1.0
 	Snd.beds({"classroom": 1.0}, 0.3)
-	await wait(0.25)
-	d.light(1.0)
+	await wait(0.4)
 	p.still = false
 	p.zoom(62, 0.8)
 	await wait(1.0)
 	Snd.sfx("near_drum", Vector3(6, 1.5, -20), -6)
 	await say("P5_15", v)
 	await hud.fade(1, 1.4)
-	hum.queue_free()
+
+## She turns to the board and writes the next heading.
+func _heading(d: Classroom, v: Person, i: int) -> void:
+	v.watch = null
+	v.pose = "point"
+	v.turn(PI - 0.7, 0.4)
+	await wait(0.45)
+	for k in 3:
+		Snd.sfx("chalk", Vector3(-0.6, 1.7, -8.7), -1)
+		if k == 1: d.heading(i)
+		await wait(0.42)
+	v.turn(0.35, 0.5)
+	v.pose = "stand"
+	v.watch = p
+	await wait(0.5)
+## He turns the page himself; if he sits and dreams, his hand does it after a while.
+func _open_at(d: Classroom, n_: int) -> void:
+	d.hot("book", Place.box(Classroom.BOOK.x, Classroom.BOOK.y - 0.03, Classroom.BOOK.z, 0.36, 0.09, 0.25), n("textbook"), "flip")
+	var hit := [false]
+	on("book", func(): hit[0] = true)
+	step = "book"
+	var t := 0.0
+	while not hit[0] and t < 12.0:
+		var dt: float = await tick
+		if not speaking and not _aside: t += dt
+	off("book")
+	step = ""
+	hud.met()
+	await _quiet()
+	await d.turn_page(n_)
+## While he sits: his eyes go nearer to the page he looks at.
+func _reading(d: Classroom) -> void:
+	var near := false
+	while scene == "class" and is_instance_valid(d) and not busy and p.seat != Vector3.INF:
+		var a := (-p.cam.global_basis.z).angle_to(Classroom.BOOK - p.cam.global_position)
+		if near != (a < (0.34 if near else 0.22)):
+			near = not near
+			p.zoom(27 if near else 62, 0.7)
+		await tick
+
+## Hạnh, on the same bench. Look at her long enough and she looks back, goes red, and says so.
+const SHY := [["P5_30"], ["P5_31"], ["P5_32", "P5_33", "P5_34"], ["P5_35"], ["P5_36", "P5_37"]]
+var _aside := false                    ## a whisper is going on: the lesson waits for it
+func _quiet() -> void: while _aside: await tick
+func _shy(d: Classroom, v: Person) -> void:
+	var h: Person = d.people.hanh
+	var by := {"Hạnh": h, Lang.lines["P5_36"].who.en: v}
+	var t := 0.0
+	var red := 0.0
+	var told := 0
+	var rest := 0.0
+	var turned := false
+	while scene == "class" and is_instance_valid(h):
+		var dt: float = await tick
+		if not is_instance_valid(h): return
+		var eyes: Vector3 = h.parts.head.global_position + Vector3.UP * 0.10
+		var on_her := p.seat != Vector3.INF and not p.still and (-p.cam.global_basis.z).angle_to(eyes - p.cam.global_position) < 0.42
+		t = minf(t + dt, 3.0) if on_her else maxf(0.0, t - dt * 1.6)
+		rest -= dt
+		if turned != (t > (0.2 if turned else 0.9)):
+			turned = not turned
+			h.watch = p if turned else v
+			glide(h.parts.torso, "rotation:y", 0.55 if turned else 0.0, 0.8).set_trans(Tween.TRANS_SINE)
+		red = move_toward(red, 1.0 if turned else 0.0, dt * (0.45 if turned else 0.15))
+		h.blush(red)
+		if t < 1.9 or rest > 0.0 or busy or speaking or _aside or told >= SHY.size(): continue
+		_aside = true
+		for i in SHY[told]:
+			if i == "P5_36": v.watch = p
+			await say(i, by.get(Lang.lines[i].who.en))
+			if not is_instance_valid(h): break
+		told += 1
+		rest = 2.5
+		_aside = false
+
+## A place on the board, from the paper of the pad.
+func _on_board(q: Vector2) -> Vector3:
+	var u := q / Classroom.PAD - Vector2(0.5, 0.5)
+	return Vector3(1.55 + u.x * 1.9, 1.64 - u.y * 1.9 * Classroom.PAD.y / Classroom.PAD.x, -8.76)
+func _to_board() -> void:
+	p.look_to(Vector3(1.55, 1.64, -8.79), 0.45)
+	await wait(0.45)
+	p.still = true
+## He writes one character.
+func _copy(d: Classroom, c: int) -> void:
+	d.pad.write(c)
+	pad = d.pad
+	p.still = true
+	hud.need("write")
+	step = "write"
+	var last := pad.way()
+	var scratch: Node = null
+	while pad.on:
+		await tick
+		if absf(pad.way() - last) > 0.2 and (scratch == null or not is_instance_valid(scratch) or not scratch.playing): scratch = Snd.sfx("chalk", Vector3(1.55, 1.6, -8.7), -2)
+		last = pad.way()
+	step = ""
+	pad = null
+	hud.met()
+	await wait(0.35)
+## She looks at it and says what she thinks.
+func _judged(id: String, v: Person, again: bool) -> void:
+	p.still = false
+	v.pose = "stand"
+	p.look_to(v.global_position + Vector3.UP * 1.5, 0.5)
+	await wait(0.45)
+	await say(id, v)
+	if again: await _to_board()
+## He rubs it out himself.
+func _rub_out(d: Classroom, c: int) -> void:
+	d.pad.wipe(c)
+	pad = d.pad
+	hud.need("w_wipe")
+	step = "wipe"
+	var last := pad.way()
+	var gone := 0.0
+	var cloth: Node = null
+	while pad.on:
+		await tick
+		var by := pad.way() - last
+		last = pad.way()
+		if by <= 0.05 or not pad.on: continue
+		gone += by
+		if cloth == null or not is_instance_valid(cloth) or not cloth.playing: cloth = Snd.sfx("cloth", Vector3(1.55, 1.6, -8.7), 1, 1.15)
+		if gone > 26.0:
+			gone = 0.0
+			d.burst(_on_board(pad.hand) + Vector3(0, -0.06, 0.02), Color(0.92, 0.92, 0.87), 9, 0.22, 0.013, 1.1, -0.7)
+	step = ""
+	pad = null
+	hud.met()
+	await wait(0.3)
 
 # ---------- 5. the letter ----------
 func _letter() -> void:
@@ -1122,7 +1583,7 @@ func _letter() -> void:
 		off("guard")
 		p.frozen = true
 		p.look_to(Vector3(6.92, -2.25, 3.6), 0.5)
-		await lines(["P6_10", "P6_01", "P6_11"], {"Guard": g})
+		await lines(["P6_10", "P6_01", "P6_18", "P6_11"], {"Guard": g})
 		hud.done("TASK_21")
 		Snd.sfx("mouse", Vector3(9.5, -3.3, 2.0), -4)
 		p.frozen = false)
@@ -1320,8 +1781,7 @@ func _night() -> void:
 	hud.help("help_down", 7.0)
 	for k in 3:
 		await until(func(): return p.global_position.y < -1.45 and p.global_position.z < 0.3)
-		p.global_position.y += 3.4
-		p.reset_physics_interpolation()
+		p.carry(Vector3(0, 3.4, 0))
 		Snd.sfx(["far_drum", "pipes", "far_drum"][k], Vector3.INF, [-4, -2, 0][k])
 		route = [Vector3(8.68, 0, -0.5), Vector3(8.68, 0, 4.9), Vector3(10.37, 0, 4.9), Vector3(10.37, 0, 3.4), Vector3(10.37, 0, -0.45), Vector3(8.68, -1.7, -0.5), Vector3(8.68, -3.4, 4.6)]
 		await until(func(): return p.global_position.y < 0.4)
@@ -1598,9 +2058,8 @@ func _pack() -> void:
 	on("floor", func():
 		off("floor")
 		p.look_to(Vector3(-1.8, 0.05, -2.35), 0.4)
-		for i in 3:
-			await hold(0.6, "sweep", 0.62)
-			d.burst(Vector3(-1.6, 0.05, -2.3 + i * 0.2), Color(0.55, 0.50, 0.42), 16, 0.5, 0.018, 1.0, -0.6)
+		_each(8, func(i: int): d.burst(Vector3(-1.65 + 0.25 * (i % 2), 0.05, -2.45 + i * 0.07), Color(0.55, 0.50, 0.42), 14, 0.5, 0.018, 1.0, -0.6))
+		await work("rub", {"strokes": 8, "every": 0.12}, "sweep", "w_sweep")
 		drop_hand()
 		Snd.sfx("coins", Vector3(-1.8, 0.05, -2.3), -8)
 		d.find("broom").visible = true
@@ -1608,10 +2067,14 @@ func _pack() -> void:
 	d.hot_node("blanket", ["dung_blanket"], n("blanket"), "fold", 0.04)
 	on("blanket", func():
 		off("blanket")
-		await hold(1.5, "cloth", 0.7)
 		var b := d.find("dung_blanket")
 		var c := b.get_aabb().get_center()
-		b.transform = b.transform * Transform3D(Basis(), c) * Transform3D(Basis.from_scale(Vector3(0.55, 2.2, 0.34)), Vector3(0.0, 0.05, 0.30)) * Transform3D(Basis(), -c)
+		var flat := b.transform
+		p.look_to(d.at("dung_blanket"), 0.4)
+		_each(3, func(i: int):                                  # half, half again, and the pillow end over it
+			var k: Array = [[Vector3(1.0, 1.35, 0.55), Vector3(0.0, 0.02, 0.20)], [Vector3(0.55, 1.8, 0.55), Vector3(0.0, 0.035, 0.20)], [Vector3(0.55, 2.2, 0.34), Vector3(0.0, 0.05, 0.30)]][i]
+			b.transform = flat * Transform3D(Basis(), c) * Transform3D(Basis.from_scale(k[0]), k[1]) * Transform3D(Basis(), -c))
+		await work("drag", {"paths": [Vector2.UP, Vector2.RIGHT, Vector2.UP], "every": 0.17}, "cloth", "w_fold")
 		hud.done("TASK_23"))
 	var bowl := prop("bowl_item", Vector3(-0.12, 0.765, -3.22), 0.0, "bowl")
 	on("bowl", func():
@@ -1740,6 +2203,7 @@ func _station() -> void:
 		await wait(0.7)
 		Snd.sfx("ticket", d.at("ticket_window"))
 		await inspect("ticket_item", [], -1, "ticket")
+		await say("P7_27", seller)
 		leave()
 		have.ticket = true
 		hud.done("TASK_14")
@@ -1754,7 +2218,7 @@ func _station() -> void:
 		await say(a)
 		if a == "P7_14": await say("P7_16", watch)
 		Snd.sfx("coins", watch.global_position + Vector3.UP * 0.8)
-		await say("P7_17", watch)
+		await lines(["P7_25", "P7_26", "P7_17"], {"Watch dealer": watch})
 		leave()
 		have.money = true
 		hud.done("TASK_26")

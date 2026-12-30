@@ -8,6 +8,7 @@ var watch: Node3D                       ## looks at this one
 var watch_at := Vector3.INF             ## or at this point
 var stare := false                      ## the blank night face
 var asleep := false
+var stare_pace := 1.6                   ## how fast a staring head comes round
 var speed := 1.0
 var seat := 0.44                        ## height he sits at
 var parts := {}
@@ -53,6 +54,7 @@ func give(item: String, at := Vector3(0, -0.35, 0.02), turned := Vector3.ZERO) -
 	parts.foreR.add_child(m)
 	m.position = at
 	m.rotation = turned
+func blush(v: float) -> void: if _face: _face.set_shader_parameter("blush", v)
 func layer(n: int) -> void: for m in parts.values(): m.layers = n
 func shadow_only() -> void: for m in parts.values(): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 func set_pose(v: String) -> void:
@@ -203,7 +205,7 @@ func _process(dt: float) -> void:
 		var l: Vector3 = parts.torso.global_transform.affine_inverse() * to - Vector3(0, 0.62, 0)
 		if l.z > -0.25 * l.length() or stare: want = Vector2(clampf(atan2(l.x, l.z), -3.0 if stare else -1.25, 3.0 if stare else 1.25), clampf(-atan2(l.y, Vector2(l.x, l.z).length()), -0.5, 0.5))
 	elif not asleep and pose in ["stand", "sit", "tea"]: want = Vector2(sin(_t * 0.31) * 0.35 * sin(_t * 0.13 + 1.0), 0.05)
-	_yaw = lerpf(_yaw, want.x, minf(1.0, dt * (1.6 if stare else 4.5)))
+	_yaw = lerpf(_yaw, want.x, minf(1.0, dt * (stare_pace if stare else 4.5)))
 	_tilt = lerpf(_tilt, want.y + _now.nod * (1.0 if to == Vector3.INF or asleep else 0.0), minf(1.0, dt * 4.5))
 	_talk = maxf(0.0, _talk - dt)
 	var chat := sin(_t * 6.1) * 0.03 if _talk > 0 else 0.0

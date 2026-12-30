@@ -1,8 +1,8 @@
 {
- "total": 175,
- "tris": 10650,
+ "total": 242,
+ "tris": 31619,
  "places": {
-  "class": 149,
-  "out": 26
+  "class": 141,
+  "out": 101
  }
 }

@@ -18,7 +18,7 @@ vec4 stand(vec3 v, mat4 model, mat4 eye, mat4 mv, mat4 proj, float t, float live
 	vec4 p = proj * e;
 	if (!shadow && p.w > 0.05) {
 		vec2 grid = mix(vec2(480.0, 360.0), vec2(200.0, 150.0), night);
-		p.xy = mix(p.xy, round(p.xy / p.w * grid) / grid * p.w, 0.85);
+		p.xy = mix(p.xy, round(p.xy / p.w * grid) / grid * p.w, 0.85 * smoothstep(0.1, 0.5, night));      // by day the walls stand still
 	}
 	return p;
 }

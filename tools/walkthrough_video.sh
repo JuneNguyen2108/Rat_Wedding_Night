@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Joins the recordings of tools/walkthrough.sh into one 60 fps film on the graphics card.   tools/walkthrough_video.sh
+cd "$(dirname "$0")/.."; set -e; V=video/Dam_Cuoi_Lang_Chuot_walkthrough_full.mp4; T=shots/tmp; S="dream wake school class letter night pack station busend"
+for s in $S; do [ -s $T/rec_$s.avi ] && grep -aq RESULT $T/rec_$s.txt || { echo "recording of $s is missing or unfinished"; exit 1; }; done
+enc() { ffmpeg -y -v error -i $T/rec_$1.avi -c:v h264_nvenc -preset p5 -rc vbr -cq 27 -maxrate 6M -bufsize 12M -g 120 -pix_fmt yuv420p -r 60 -c:a aac -b:a 160k -ar 48000 $T/seg_$1.mp4 && echo "$1 $(ffprobe -v error -show_entries format=duration -of csv=p=0 $T/seg_$1.mp4)"; }
+export -f enc; export T; echo $S | tr ' ' '\n' | xargs -P 3 -I{} bash -c 'enc {}'
+for s in $S; do echo "file 'seg_$s.mp4'"; done > $T/list.txt
+ffmpeg -y -v error -f concat -safe 0 -i $T/list.txt -c copy -movflags +faststart $V
+ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate -show_entries format=duration,size -of default=nw=1 $V

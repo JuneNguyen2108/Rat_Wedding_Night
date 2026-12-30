@@ -159,6 +159,11 @@ func neighbour(d: float, side: float) -> Person:
 	q.give("broom_item", Vector3(0.0, -0.33, 0.03), Vector3(0.75, 0, 0.12))
 	q.watch = who
 	return q
+## Somebody of the village at his gate, who has something to say to him.
+func greeter(kind: String, d: float, side: float, pose := "stand") -> Person:
+	var q := person(kind, Vector3(side * 1.18, 0.02, ahead(d)), -side * 0.7, pose)
+	q.watch = who
+	return q
 func children_play() -> void:
 	for i in 2:
 		var q := person(["kid", "kidb"][i], Vector3(0.7 - i * 0.9, 0.0, -13.0 - i * 1.1), PI, "run")
@@ -207,6 +212,9 @@ func come_home() -> Person:
 	s.name = "pot_steam"
 	var mum := person("mum", Vector3(-0.16, 0.02, -LONG - 2.36), PI, "cook")
 	return mum
+## The fire goes down to embers; only the oil lamp is left, and not much of that.
+func fire_low(seconds: float, v := 0.10) -> void:
+	for c in get_children(): if c is OmniLight3D and c.has_meta("home"): create_tween().tween_property(c, "light_energy", c.light_energy * v, seconds)
 func open_all() -> void:
 	for d in doors:
 		d.shut = false
@@ -301,8 +309,7 @@ func _process(dt: float) -> void:
 	if who == null: return
 	var p := who.global_position
 	if p.z < -LONG and not still:              # the joint he never sees
-		who.global_position.z += LONG
-		who.reset_physics_interpolation()
+		(who as Player).carry(Vector3(0, 0, LONG))
 		for c in get_children(): if c is Person and not c in puppets or c == march: c.position.z += LONG
 		p = who.global_position
 		loops += 1

@@ -35,6 +35,8 @@ Not goals: blood and gore, showing the rats or the cat, explaining the plot, fai
 
 ## Nightmare 1: "Con đường" (about 2 min 30 s)
 
+> **Changed on 2026-12-30 after June played it (this wins over the table):** the picture stays clear until he looks at his hands (66 m), then everything gives way. A blink ends the illusion; he looks at his hands once more and runs home. After the masked crowd he turns back and sees Mum's head come round, gasps, blinks, and she is gone. The player looks round himself; when hair hanging in the air comes into view the eyes go up and the face drops at him.
+
 Fear: *I am losing my head.* Steps follow distance walked, so a slow player is not left behind and a runner is not cheated.
 
 | # | About | Player sees | Player hears | Player does |

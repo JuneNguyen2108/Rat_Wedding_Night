@@ -1,7 +1,7 @@
 extends Node
 ## Settings and the scene he has reached. Kept in user://.
 var file := "user://prologue.json"
-var settings := {"lang": "", "master": 0.9, "music": 0.8, "world": 1.0, "voice": 1.0, "mouse": 1.0, "invert": false, "full": true, "shake": true, "calm": false, "text": 1.0}
+var settings := {"lang": "", "master": 0.9, "music": 0.8, "world": 1.0, "voice": 1.0, "mouse": 1.0, "invert": false, "arrows": false, "full": true, "shake": true, "calm": false, "text": 1.0}
 var story := {"scene": "", "film_seen": false, "bag": [], "answers": {}}
 
 func _enter_tree() -> void:
@@ -14,6 +14,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void: apply.call_deferred()
 func apply() -> void:
+	Player.arrows(settings.arrows)
 	if settings.lang in ["vi", "en"]: Lang.set_code(settings.lang)
 	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(settings.master, 0.0001)))
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Voice"), linear_to_db(maxf(settings.voice, 0.0001)))

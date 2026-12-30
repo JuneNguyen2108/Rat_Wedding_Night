@@ -124,7 +124,7 @@ void fragment() {
 		c = mix(c, c * sick, 0.75 * mad + 0.18 * gone);
 	}
 	c.r = mix(c.r, texture(view, uv - s * 2.0).r, 0.35 * wear);
-	c += (h(px + t * 7.0) - 0.5) * (0.012 + 0.085 * wear);
+	c += (h(px + t * 7.0) - 0.5) * 0.085 * wear;               // tape noise belongs to the night: by day it made plain walls flicker
 	c *= 1.0 - 0.16 * wear * mod(px.y, 2.0);
 	c *= 1.0 - (0.18 + 0.35 * wear) * pow(length(UV - 0.5) * 1.35, 3.0);
 	c += d * 0.10 + drops * 0.05;
@@ -167,6 +167,7 @@ void fragment() {
 	}
 	int i = int(mod(px.x, 4.0)) + int(mod(px.y, 4.0)) * 4;
 	const float B[16] = float[](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0);
-	c = floor(clamp(c, 0.0, 1.0) * 31.0 + (B[i] + 0.5) / 16.0) / 31.0;
+	float steps = mix(63.0, 31.0, wear);                       // finer steps by day, so a wall does not change colour when he moves along it
+	c = floor(clamp(c, 0.0, 1.0) * steps + (B[i] + 0.5) / 16.0) / steps;
 	COLOR = vec4(c, 1.0);
 }

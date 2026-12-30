@@ -14,19 +14,6 @@
  },
  {
   "nodes": [
-   "projector"
-  ],
-  "name": {
-   "vi": "máy chiếu",
-   "en": "overhead projector"
-  },
-  "text": {
-   "vi": "Máy chiếu hắt của khoa. Quạt kêu to hơn cô giảng.",
-   "en": "The department's overhead projector. Its fan is louder than the lecture."
-  }
- },
- {
-  "nodes": [
    "globe"
   ],
   "name": {
@@ -36,19 +23,6 @@
   "text": {
    "vi": "Có ai chấm một dấu bút đỏ ở miền núi phía Bắc.",
    "en": "Someone put a red dot in the northern mountains."
-  }
- },
- {
-  "nodes": [
-   "vase"
-  ],
-  "name": {
-   "vi": "lọ hoa",
-   "en": "vase"
-  },
-  "text": {
-   "vi": "Hoa giấy. Cô Vân bảo hoa thật hay làm cô buồn.",
-   "en": "Paper flowers. Ms Vân says real ones make her sad."
   }
  },
  {
@@ -88,32 +62,6 @@
   "text": {
    "vi": "Chỗ huyện Mường Khoang để trắng, không có ký hiệu gì.",
    "en": "Mường Khoang district is left blank. No symbol at all."
-  }
- },
- {
-  "nodes": [
-   "banner"
-  ],
-  "name": {
-   "vi": "khẩu hiệu",
-   "en": "slogan"
-  },
-  "text": {
-   "vi": "Thi đua dạy tốt, học tốt.",
-   "en": "Teach well, study well."
-  }
- },
- {
-  "nodes": [
-   "teacher_table"
-  ],
-  "name": {
-   "vi": "bàn giáo viên",
-   "en": "teacher's desk"
-  },
-  "text": {
-   "vi": "Sổ điểm danh để mở. Bốn mươi tên, mười hai người đến.",
-   "en": "The roll book is open. Forty names, twelve people."
   }
  }
 ]

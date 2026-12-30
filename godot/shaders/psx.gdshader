@@ -3,13 +3,14 @@ shader_type spatial;
 render_mode cull_disabled, diffuse_lambert, specular_disabled;
 #include "body.gdshaderinc"
 uniform float alive = 0.0;        // walls and ground that breathe and flow when his head is gone
-uniform sampler2D tex : source_color, filter_nearest_mipmap, repeat_enable;
+uniform sampler2D tex : source_color, filter_nearest_mipmap_anisotropic, repeat_enable;
 uniform float cut = 0.0;          // see-through textures
 uniform float glow = 0.0;         // lit by itself (outside views)
 uniform vec3 glow_tint : source_color = vec3(1.0);
 uniform vec2 shift = vec2(0.0);   // which of the four painted faces
 uniform float wet = 0.0;          // water lying in the ruts gives back the light of the sky or the lanterns
 uniform vec3 wet_tint : source_color = vec3(0.5, 0.08, 0.05);
+uniform float blush = 0.0;       // a face that goes red: the cheeks most
 uniform vec2 slide = vec2(0.0);   // scenery that runs past a window
 void vertex() { POSITION = stand(VERTEX, MODEL_MATRIX, VIEW_MATRIX, MODELVIEW_MATRIX, PROJECTION_MATRIX, TIME, alive, 1.0, IN_SHADOW_PASS); }
 void fragment() {
@@ -17,6 +18,11 @@ void fragment() {
 	vec4 c = texture(tex, UV + shift + slide + flow);
 	if (cut > 0.5 && c.a < 0.5) discard;
 	vec3 a = c.rgb * COLOR.rgb;
+	if (blush > 0.0) {
+		vec2 f = fract((UV + shift) * 2.0);
+		vec2 q = vec2((abs(f.x - 0.5) - 0.27) / 0.15, (f.y - 0.58) / 0.11);
+		a = mix(a, a * vec3(1.22, 0.50, 0.46), blush * (0.22 + 0.78 * exp(-dot(q, q))));
+	}
 	ALBEDO = a * (1.0 - glow);
 	EMISSION = c.rgb * glow_tint * glow;
 	if (wet > 0.0) {

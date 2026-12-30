@@ -1,7 +1,10 @@
 {
- "total": 247,
- "tris": 39713,
+ "total": 382,
+ "tris": 66016,
  "places": {
-  "yard": 247
+  "yard": 265,
+  "rooms": 57,
+  "vestibule": 38,
+  "around": 22
  }
 }

@@ -87,7 +87,7 @@ func bend(yaw: float, tilt: float, quick := 1.0) -> float:
 	p.cam.rotation.x += turn.y * DT
 	return e.length()
 
-func interrupted() -> bool: return over or main.hud.choosing or st.step in ["close", "hold", "write", "answer"] or p.frozen
+func interrupted() -> bool: return over or main.hud.choosing or st.step in ["close", "hold", "work", "write", "wipe", "answer"] or p.frozen
 
 # ---------- feet ----------
 var _sign := ""
@@ -263,8 +263,19 @@ func study(e: Dictionary, q: Vector3) -> void:
 		t += DT
 		gaze(c + Vector3(sin(clock * 0.8), sin(clock * 1.1), 0) * 0.03, 0.5)
 
+var _page := -1
+var _page_t := 0.0
 func idle_eyes() -> void:                                      # nothing to do: he looks about a little
 	if p.still or p._pull and p._pull.is_running() or st.scene in ["film", "end"]: return
+	if st.scene == "class" and p.seat != Vector3.INF and not st.busy:      # a little in the book, and then rather long at the girl beside him
+		var r = main.room
+		if r.page != _page:
+			_page = r.page
+			_page_t = clock
+		if r.page > 0 and clock - _page_t < 4.0: gaze(r.BOOK, 0.8)
+		elif r.page > 0: gaze(r.people.hanh.parts.head.global_position + Vector3.UP * 0.10, 0.8)
+		else: gaze(r.people.van.global_position + Vector3.UP * 1.4, 0.7)
+		return
 	if st.scene == "bus" and p.seat != Vector3.INF and not st.speaking:
 		var k := sin(clock * 0.33)
 		bend(p.yaw_mid + (1.15 * signf(k) if absf(k) > 0.45 else 0.0), 0.0 + 0.05 * sin(clock * 0.5), 0.45)
@@ -308,13 +319,34 @@ func play() -> void:
 			await rest(0.2)
 			let_go()
 			return
+		"work":
+			await step()
+			if st.job.on:
+				var g: Array = st.job.guide()
+				press("use", g[1])
+				st.job.move(g[0], g[1])
+			return
 		"write":
 			await step()
 			var pad = st.pad
-			if pad and pad.on:
+			if pad and pad.on and pad.strict:
+				_grip = pad._draw_on or pad.hand.distance_to(pad.spot(pad.now, 0)) <= 1.0
+				press("use", _grip)
+				if _grip: pad.move((pad.spot(pad.now, pad._way + 5.0) - pad.hand) / 0.22 * 0.4, true)
+			elif pad and pad.on:
 				var ahead: Vector2 = pad.spot(pad.now, pad._way + 5.0) - pad.spot(pad.now, pad._way)
 				var off: Vector2 = pad.spot(pad.now, pad._way) - pad.hand
 				pad.move(off * 0.9 if off.length() > 3.0 else ahead.normalized() * 6.0, true)
+			return
+		"wipe":
+			await step()
+			var rag = st.pad
+			if rag and rag.on: rag.move((rag.dirty() + Vector2(sin(clock * 20.0) * 22.0, 0) - rag.hand).limit_length(20.0), true, false)
+			return
+		"search":                                                  # an empty kitchen: he looks slowly all round
+			await step()
+			let_go()
+			bend(p.rotation.y + 0.9, -0.05 + 0.08 * sin(clock * 0.9), 0.42)
 			return
 		"mirror":
 			await step()

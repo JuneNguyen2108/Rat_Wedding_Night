@@ -13,11 +13,12 @@ var _music_name := ""
 var _duck := 0.0
 var bend := 0.0                       ## extra dB for a moment: a scare
 var level := 0.0                      ## dB for the whole scene, measured so that days are not whispers and the nightmare is not a wall
-const LEVEL := {"dream": -3.0, "wake": 4.5, "school": 6.5, "class": 10.0, "letter": 4.5, "night": 3.0, "pack": 5.0, "station": 5.5, "bus": 6.0, "film": 3.0}
+const LEVEL := {"dream": -3.0, "wake": 3.0, "school": 6.5, "class": 13.0, "letter": 4.5, "night": 3.0, "pack": 5.0, "station": 5.5, "bus": 6.0, "film": 3.0}
 var _echo: AudioEffectReverb
 var _muffle: AudioEffectLowPassFilter
 var world: Node3D                     ## where sounds with a place are put (inside the picture's world)
 var log: Array = []                   ## names played, for the tests
+var quiet := false                    ## places shown behind the menu make no sound of their own
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -61,6 +62,7 @@ func stream(n: String) -> AudioStream:
 
 ## The room: how much it rings (0 to 1), its size, and whether everything sounds behind a wall.
 func room(wet: float, size := 0.5, cutoff := 20000.0) -> void:
+	if quiet: return
 	var t := create_tween().set_parallel()
 	t.tween_property(_echo, "wet", wet, 0.6)
 	t.tween_property(_echo, "room_size", size, 0.6)
@@ -68,6 +70,7 @@ func room(wet: float, size := 0.5, cutoff := 20000.0) -> void:
 
 ## One sound. With a place it comes from there, else from the player himself.
 func sfx(n: String, at := Vector3.INF, db := 0.0, pitch := 1.0) -> Node:
+	if quiet and not n.begins_with("ui_"): return null
 	log.append(n)
 	var s := stream(n)
 	if s == null: return null
@@ -97,9 +100,16 @@ func sfx(n: String, at := Vector3.INF, db := 0.0, pitch := 1.0) -> Node:
 		return a
 	return null
 
+## A foot on the ground: soft, never twice alike, and not lifted by the loudness of the scene.
+var _foot := 1.0
+func step(kind: String, hard: float) -> void:
+	_foot = -_foot
+	var a := sfx("step_" + kind, Vector3.INF, -level * 0.75 + (1.5 if hard > 1.2 else (-6.0 if hard < 0.5 else 0.0)) + _foot * 0.5 + randf_range(-1.8, 0.0), randf_range(0.95, 1.05) + _foot * 0.02)
+	if a: a.set_meta("step", true)
+
 ## A sound that goes on, tied to a thing or a spot. Free it or stop() it to end it.
 func src(n: String, parent: Node3D, at := Vector3.ZERO, db := 0.0, size := 1.6) -> AudioStreamPlayer3D:
-	log.append(n)
+	if not quiet: log.append(n)
 	var a := AudioStreamPlayer3D.new()
 	a.stream = stream(n)
 	a.volume_db = _list[n].db + db + 5.0
@@ -109,8 +119,9 @@ func src(n: String, parent: Node3D, at := Vector3.ZERO, db := 0.0, size := 1.6) 
 	a.attenuation_filter_cutoff_hz = 7000
 	parent.add_child(a)
 	a.position = at
-	a.play(randf() * maxf(0.0, a.stream.get_length() - 0.5))
 	a.set_meta("name", n)
+	if quiet: return a
+	a.play(randf() * maxf(0.0, a.stream.get_length() - 0.5))
 	_going = _going.filter(func(q): return is_instance_valid(q))
 	_going.append(a)
 	return a
@@ -137,6 +148,7 @@ func going() -> Array: return _going.filter(func(a): return is_instance_valid(a)
 
 ## Background of the place: {name: weight}. What is not named fades out.
 func beds(w: Dictionary, seconds := FADE) -> void:
+	if quiet: return
 	for n in w:
 		if _beds.has(n) and is_instance_valid(_beds[n]): continue
 		var a := AudioStreamPlayer.new()

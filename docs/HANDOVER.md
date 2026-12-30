@@ -29,7 +29,8 @@ Where the finished prologue and the plot draft differ, the prologue wins (the he
 ## Small leftovers in the prologue
 - Class: the character 婚 on the board is slightly cut at its right edge when seen from the seat.
 - The sweet jars (tea stall) and the fuse box (dorm) are hard to aim at.
-- The test bot was once caught in the classroom at about (2.95, 0.16, -7.62). Cause not found.
+- Brand names and logos (Vinawind, Rạng Đông, Manchester United, World Cup, Chuyện của Pao, Bức Tường and others) are drawn as easter eggs: clear the rights before selling the game.
+- Nightmare and night scene measure about -18 and -16 LUFS because of their scares; the day scenes are inside -22 to -25, class about -25.
 - `tools/mix.sh film`: the new film's loudness was measured in the video files, not inside the game.
 
 ## What the author wants

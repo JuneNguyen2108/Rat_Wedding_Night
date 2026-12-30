@@ -519,6 +519,54 @@
 "vi": "Trống trường thôi mà.",
 "en": "It's only the school drum."
 },
+"P4_15": {
+"who": {
+"vi": "Bà Thơm",
+"en": "Mrs Thơm"
+},
+"vi": "Có đứa sinh viên đang làm trò chơi điện tử về đám cưới chuột, nợ bà bốn mươi chén trà. Nó hẹn bao giờ làm xong thì trả.",
+"en": "There's a student making a computer game about a mouse wedding. Owes me forty glasses of tea, payable when it's finished."
+},
+"P4_16": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Thế bao giờ xong hả bà?",
+"en": "And when will that be?"
+},
+"P4_17": {
+"who": {
+"vi": "Bà Thơm",
+"en": "Mrs Thơm"
+},
+"vi": "Nó bảo sắp. Bà nghe chữ sắp ấy từ hồi World Cup.",
+"en": "Soon, apparently. I've been hearing that since the World Cup."
+},
+"P4_18": {
+"who": {
+"vi": "Hạnh",
+"en": "Hạnh"
+},
+"vi": "Long đỡ buồn vụ Zidane chưa? Chung kết hai tháng rồi đấy.",
+"en": "Is Long over the Zidane business yet? The final was two months ago."
+},
+"P4_19": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Nó gỡ ảnh xuống rồi. Hôm qua lại dán lên.",
+"en": "He took the poster down. Yesterday it was back up."
+},
+"P4_20": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Muck Studio tuyển người biết vẽ chuột. Lương: trà đá.",
+"en": "Muck Studio seeks someone who can draw mice. Salary: iced tea."
+},
 "P5_01": {
 "who": {
 "vi": "Cô Vân",
@@ -638,6 +686,102 @@
 },
 "vi": "Hết giờ. Dũng, đề tài mới của em, cô vẫn chờ.",
 "en": "Time's up. Dũng, I'm still waiting for your new topic."
+},
+"P5_16": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Nét đẹp đấy. Chữ này cô đã dạy đâu, em học ở đâu ra?",
+"en": "That's a fine hand. I haven't taught these yet. Where did you learn them?"
+},
+"P5_17": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Dạ... em cũng không nhớ ạ.",
+"en": "I... don't remember, miss."
+},
+"P5_18": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Đọc được. Nhưng đem viết thiệp cưới thì nhà gái trả lại.",
+"en": "Readable. Put it on a wedding card, though, and the bride's family would send it back."
+},
+"P5_19": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Được. Còn chữ nữa.",
+"en": "Good. One more to go."
+},
+"P5_20": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Tạm. Chữ sau viết cho thẳng, kẻo cô dâu đi lạc.",
+"en": "It'll do. Keep the next one straight, or the bride will lose her way."
+},
+"P5_21": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Chữ Nghênh hay con giun thế em? Xóa đi, viết lại cho cô.",
+"en": "Is that the character, or an earthworm? Wipe it off and write it again."
+},
+"P5_22": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Con giun thứ hai. Con này trông còn ốm hơn. Xóa đi em.",
+"en": "A second worm. This one looks unwell. Wipe it off."
+},
+"P5_23": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Chữ Hôn có bộ Nữ bên trái. Em vẽ con cua. Xóa, viết lại.",
+"en": "The left half of Hôn means woman. You have drawn a crab. Wipe it, and again."
+},
+"P5_24": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Cua bò mất rồi. Viết lại đi, cô đợi được. Cô có biên chế.",
+"en": "The crab has wandered off. Again, please. I can wait. I have tenure."
+},
+"P5_25": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Thôi, để đấy. Bùa viết cho ma đọc cũng chỉ xấu đến thế. Sang chữ sau.",
+"en": "All right, leave it. Charms are written for ghosts, and even those are neater. Next one."
+},
+"P5_26": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Thôi em. Hoa tay là trời cho, cô không cãi với trời.",
+"en": "That will do. Handwriting is a gift from heaven, and I don't argue with heaven."
+},
+"P5_27": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Em nào chưa xem Chuyện của Pao thì đi xem. Xem phim không tính là chép bài.",
+"en": "If you haven't seen Pao's Story, go and see it. It does not count as taking notes."
 },
 "P6_01": {
 "who": {
@@ -774,6 +918,14 @@
 },
 "vi": "Gọi nhà văn hóa xã xem sao.",
 "en": "Let me try the commune hall."
+},
+"P6_18": {
+"who": {
+"vi": "Bảo vệ",
+"en": "Guard"
+},
+"vi": "Chỉ có hai đứa phòng cháu đi xuống, hát Bức Tường mà sai hết cả lời.",
+"en": "Only your two roommates going down, singing Bức Tường with all the wrong words."
 },
 "PN_01": {
 "who": {
@@ -1046,6 +1198,30 @@
 },
 "vi": "Cái bút này... đúng cái trong mơ.",
 "en": "This brush... it is the one from the dream."
+},
+"P7_25": {
+"who": {
+"vi": "Ông đồng hồ",
+"en": "Watch dealer"
+},
+"vi": "Cái Nokia kia có bán không? Rắn săn mồi, bác hơn nghìn điểm đấy.",
+"en": "Selling that Nokia too? I've scored over a thousand on the snake."
+},
+"P7_26": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Không ạ. Cháu còn phải phá kỷ lục.",
+"en": "No, sir. I still have a record to break."
+},
+"P7_27": {
+"who": {
+"vi": "Người bán vé",
+"en": "Ticket seller"
+},
+"vi": "Ghế cuối, cạnh bà mang gà. Gà có vé hẳn hoi, đừng giành chỗ.",
+"en": "Back row, next to the lady with the hens. The hens have tickets, so don't argue."
 },
 "P8_01": {
 "who": {
@@ -1558,5 +1734,285 @@
 },
 "vi": "Còn tiếp",
 "en": "To be continued"
+},
+"P1_10": {
+"who": {
+"vi": "Hàng xóm",
+"en": "Neighbour"
+},
+"vi": "Ô Dũng, lâu lắm mới gặp cháu!",
+"en": "Well, if it isn't Dũng! It's been ages, child!"
+},
+"P1_11": {
+"who": {
+"vi": "Ông cụ",
+"en": "Old man"
+},
+"vi": "Bao giờ lấy vợ thế cháu?",
+"en": "So when are you getting married, eh?"
+},
+"P1_12": {
+"who": {
+"vi": "Bà hàng gà",
+"en": "Hen seller"
+},
+"vi": "Học xa mãi giờ mới về à?",
+"en": "All that time away studying, and only now you come home?"
+},
+"P1_13": {
+"who": {
+"vi": "Thím hàng xóm",
+"en": "Auntie"
+},
+"vi": "Gầy thế này thì con gái nhà nào nó theo?",
+"en": "Skinny as that, whose daughter is ever going to have you?"
+},
+"P1_14": {
+"who": {
+"vi": "Cụ già",
+"en": "The elder"
+},
+"vi": "Cả làng đợi cháu mãi.",
+"en": "The whole village has been waiting for you."
+},
+"P1_15": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Chuyện gì đang xảy ra vậy?",
+"en": "What's happening to me?"
+},
+"P1_16": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Sao mọi thứ lại mờ ảo đi như vậy?",
+"en": "Why is everything going so blurred?"
+},
+"P1_17": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Tay mình... sao nhiều ngón thế?",
+"en": "My hands... why so many fingers?"
+},
+"P1_18": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Con tới đây!",
+"en": "I'm coming!"
+},
+"P1_19": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mẹ ở đâu?",
+"en": "Mum, where are you?"
+},
+"P1_20": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mẹ đâu rồi!!",
+"en": "Mum, where did you go!!"
+},
+"P1_21": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Chuyện gì vừa xảy ra vậy?",
+"en": "What just happened?"
+},
+"P1_22": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Ảo giác này là gì?",
+"en": "What was that... a hallucination?"
+},
+"P1_23": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mẹ ơi, con về rồi!!!",
+"en": "Mum, I'm home!!!"
+},
+"P1_24": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cháu chào bác ạ.",
+"en": "Good evening, auntie."
+},
+"P1_25": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Dạ... cháu còn đi học mà ông.",
+"en": "Er... I'm still a student, sir."
+},
+"P1_26": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mẹ...? Mẹ đâu rồi?",
+"en": "Mum...? Where did you go?"
+},
+"P2_18": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Dũng! Này, Dũng! Dậy!",
+"en": "Dũng! Hey, Dũng! Wake up!"
+},
+"P2_19": {
+"who": {
+"vi": "Hải",
+"en": "Hải"
+},
+"vi": "À, còn chầu bia hơi thua trận chung kết đấy nhé. Tao tính cả lãi.",
+"en": "Oh, and you still owe me beers from the World Cup final. I'm charging interest."
+},
+"P2_20": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mày học y hay học cho vay?",
+"en": "Is that a medical school or a loan shark school?"
+},
+"P3_28": {
+"who": {
+"vi": "Giấy dán trên quạt",
+"en": "Note taped to the fan"
+},
+"vi": "Chiếc quạt Thống Nhất này tốn cả sào ruộng ở quê mới mua được đấy. Cả bọn chúng mày dùng cho cẩn thận vào!",
+"en": "This Thống Nhất fan cost a whole rice plot back home. So be careful with it, the lot of you!"
+},
+"P3_29": {
+"who": {
+"vi": "Tuấn",
+"en": "Tuấn"
+},
+"vi": "... Khò... Di-đan... đừng húc em...",
+"en": "... Zzz... Zidane... don't headbutt me..."
+},
+"P3_30": {
+"who": {
+"vi": "Tuấn",
+"en": "Tuấn"
+},
+"vi": "... Em không quay cóp... giấy của bạn Long ạ...",
+"en": "... I wasn't cheating, miss... those are Long's notes..."
+},
+"P3_31": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Nghe chưa? Vẫn mơ trận chung kết. Nó bắt Pháp, còn nợ tao hai chục từ tháng Bảy.",
+"en": "Hear that? Still dreaming of the final. He bet on France. Owes me twenty thousand since July."
+},
+"P3_32": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Zidane mà không húc đầu thì giờ mày là con nợ.",
+"en": "If Zidane had kept his head to himself, you'd be the one in debt."
+},
+"P3_33": {
+"who": {
+"vi": "Long",
+"en": "Long"
+},
+"vi": "Hai chục là mười cốc bia hơi. Ngày nào tao cũng đếm lại một lần.",
+"en": "Twenty thousand is ten glasses of bia hơi. I count them again every day."
+},
+"P5_28": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Mở giáo trình ra, trang một trăm mười hai. Cô ghi đề mục, các em lật theo.",
+"en": "Open your textbooks, page one hundred and twelve. I write the headings, you follow along."
+},
+"P5_30": {
+"who": {
+"vi": "Hạnh",
+"en": "Hạnh"
+},
+"vi": "Cậu cứ nhìn gì vậy, lo học đi.",
+"en": "What are you staring at? Pay attention to the class."
+},
+"P5_31": {
+"who": {
+"vi": "Hạnh",
+"en": "Hạnh"
+},
+"vi": "Kìa, cậu nhìn như vậy tớ ngại lắm.",
+"en": "Hey, you're making me shy, looking at me like that."
+},
+"P5_32": {
+"who": {
+"vi": "Hạnh",
+"en": "Hạnh"
+},
+"vi": "Nè, tối nay bố mẹ tớ không có nhà đó.",
+"en": "You know, my parents won't be home tonight."
+},
+"P5_33": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Hả...?",
+"en": "Huh...?"
+},
+"P5_34": {
+"who": {
+"vi": "Hạnh",
+"en": "Hạnh"
+},
+"vi": "Nên tớ phải trông nhà. Cậu vừa nghĩ đi đâu đấy?",
+"en": "So I have to mind the house. What did you think I meant?"
+},
+"P5_35": {
+"who": {
+"vi": "Hạnh",
+"en": "Hạnh"
+},
+"vi": "Mặt tớ có chữ à? Hay cậu định chép bài trên mặt tớ?",
+"en": "Is there writing on my face? Or are you taking notes off it?"
+},
+"P5_36": {
+"who": {
+"vi": "Cô Vân",
+"en": "Ms Vân"
+},
+"vi": "Dũng, trang một trăm mười hai không nằm trên mặt bạn Hạnh.",
+"en": "Dũng, page one hundred and twelve is not on Hạnh's face."
+},
+"P5_37": {
+"who": {
+"vi": "Hạnh",
+"en": "Hạnh"
+},
+"vi": "Đấy, thấy chưa! Quay lên đi, đồ ngốc.",
+"en": "See? Eyes on the board, silly."
 }
 }
