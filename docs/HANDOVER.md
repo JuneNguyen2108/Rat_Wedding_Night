@@ -1,6 +1,6 @@
 # Handover (2026-12-30): start here on a new computer
 
-**The game:** Vietnamese retro horror, first person, Godot 4.7.2 + Blender 5.2. Dũng, a Hanoi student in September 2006, gets a letter from home and goes back to a village that has emptied. The prologue is finished and playable. Chapter 1 is designed on paper only.
+**The game:** Vietnamese retro horror, first person, Godot 4.7.2 + Blender 5.2. Dũng, a Hanoi student in September 2006, gets a letter from home and goes back to a village that has emptied. The prologue is finished and playable. Chapter 1 is designed and decided, not built.
 
 ## Read in this order
 | | File | What it is |
@@ -18,13 +18,15 @@ Where the finished prologue and the plot draft differ, the prologue wins (the he
 ## Chapter 1: where it stopped
 | Paper | State |
 |---|---|
-| `docs/2026-12-30-plot-check.md` | Done. Section 2 lists the story decisions only the author can make |
-| `docs/2026-12-30-chapter1-design-draft.md` | A proposal, written before the two papers around it were finished. Not matched to them yet |
-| `docs/2026-12-30-village-research.md` | Written, not reviewed. Its section 0 answers the draft's section 14 |
-| `docs/reference/terrain/` | Drawings and the scripts that make them. The explaining document was never written |
+| `docs/2026-12-30-chapter1-design-draft.md` | **Start here.** Second version, matched to the three papers below. Section 12: the 21 decisions, all final |
+| `docs/2026-12-30-chapter1-method.md` | How the research was done, how Chapter 1 is built, prologue faults to avoid |
+| `docs/2026-12-30-plot-check.md` | Done. Faults in the plot and how to repair them |
+| `docs/2026-12-30-village-research.md` | Reviewed. Houses, objects, rituals, people, build list. Section 9: what is not proved |
+| `docs/2026-12-30-terrain-research.md` | Land, distances, sun and moon, rice, plants, weather, how to build it |
+| `docs/reference/terrain/` | Drawings to scale and the scripts that make them |
 | `docs/reference/village/` | 30 photographs to look at, with sources and licences. Not for use as textures |
 
-**Next steps:** 1. fix the small leftovers. 2. Write the terrain document and review the village one. 3. Match the design draft to all of them. 4. Give the author one short list of decisions. 5. Brainstorm. Build nothing of Chapter 1 before the author has chosen.
+**Next steps:** The author has accepted all picks (2026-12-30), so building may start. 1. Write the repairs of the plot check into the plot. 2. Build step 0 of section 10: one grey room at night. 3. Then the rest in that order, with a check after each big step.
 
 ## Small leftovers in the prologue
 - Class: the character 婚 on the board is slightly cut at its right edge when seen from the seat.

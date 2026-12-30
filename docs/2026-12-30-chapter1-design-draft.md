@@ -1,15 +1,15 @@
 # Chapter 1 "Thư Về / The Letter Home": design draft
 
-Status: proposal for a brainstorm, 2026-12-30. Nothing is built. Nothing here is decided until you say so.
+Status: **decided**, 2026-12-30. The author left all choices to the picks in section 12. Second version, matched to the plot check, the village research and the terrain research. Nothing is built yet. How it is built: `2026-12-30-chapter1-method.md`.
 Source: plot draft, Chương 1. The finished prologue wins where they differ (list in §13).
 **NEW** = not in the plot. Each NEW thing says why. "Pick" = what I would choose.
 
 Contents: 1 Summary · 2 Big decisions · 3 Flow · 4 Fear curve · 5 Player abilities · 6 People · 7 Places and map · 8 Things to discover ·
-9 Sound and music · 10 Build list · 11 Risks and tests · 12 Questions for you · 13 Changes from the plot · 14 Facts to check
+9 Sound and music · 10 Build list · 11 Risks and tests · 12 Decisions · 13 Changes from the plot · 14 Facts, checked
 
 ## 1. One page
 
-**What it is about.** Dũng comes home after four years. Everybody is gone, but nothing looks like flight: rice in the bowls, nappies folded.
+**What it is about.** Dũng comes home after three years. Everybody is gone, but nothing looks like flight: rice in the bowls, nappies folded.
 He keeps finding a sensible reason. The village keeps taking the reason away. By the end he lies under a blanket like a child of seven.
 
 **The one idea to protect:** the player walks in by their own choice. No push, no cut-scene at the gate. In Chapter 4 a cat explains why:
@@ -65,12 +65,12 @@ The other houses stay shut in Chapter 1 for a story reason, not a game reason. D
 ### Decision 2: how the 6 km and the night work
 | | Option | For | Against |
 |---|---|---|---|
-| **A (pick)** | He walks. Fade at a milestone, start again at the landslide 2 km from the village. Night follows **distance walked** and tasks | Nobody is late, nobody waits. A slow player sees as much as a fast one | A player who runs cannot arrive in daylight |
+| **A (pick)** | He walks. Fade at a milestone, start again at the landslide, at the last hairpin above the field. Night follows **distance walked** and tasks | Nobody is late, nobody waits. A slow player sees as much as a fast one | A player who runs cannot arrive in daylight |
 | B | A xe ôm drives him to the landslide, and turns the bike round before he gets off | Very good small gesture, fast | A ride scene, a vehicle, one more actor. The plot wants him alone |
 | C | A real clock. Run and you may arrive in daylight | Fair | The whole story needs him inside after dark. We would have to cheat at the end |
 
 With A, he tries: he says he must hurry, and the task page says "Vào làng trước khi trời tối". He fails by one bridge. That failure is the story.
-Real light for that day (calculated for 21.8° N): sunset 18:15, dark by 18:37. "Trời tối như người ta kéo một cái chăn."
+Real light for that day (terrain document, section 5): the rock walls take the sun from the bridge at 16:40, sunset is 18:11, dark by 18:59. "Trời tối như người ta kéo một cái chăn."
 
 ### Decision 3: the first threat
 | | Option | For | Against |
@@ -127,34 +127,35 @@ Lines are drafts. Vietnamese first, English caption after.
 
 | # | s | Player does | Sees and hears | Said | What changes, what is wrong | Stuck or wrong way |
 |---|---|---|---|---|---|---|
-| B1 | 45 | Landslide. Red mud over the road. Pushes the bag under a fallen bamboo, crouches after it | White lime line across the road. A board: "VÙNG CÓ DỊCH. HẠN CHẾ QUA LẠI. UBND XÃ MƯỜNG KHOANG" / *Disease area. Restricted.* | **Dũng:** Dịch cúm gà thôi mà. / *Just bird flu.* | NEW. Pays off "đường sạt" (newspaper) and sets up "một đợt dịch" in Chapter 6. A fair excuse for the empty road | Hint: crouch key |
-| B2 | 60 | Comes round the bend: the valley opens | 30 mẫu of gold rice, terraces, limestone wall, power poles **with no wires** | **Dũng:** Lúa chín rạp rồi. Sao chưa ai gặt? / *The rice is falling over. Why has no one cut it?* | No birds over ripe rice. The only insects are far behind him | |
-| B3 | 50 | Puts the bag down (E) and shades his eyes: slow zoom. Looks at each scarecrow; each one looked at rings very softly | Six scarecrows wrapped in new red cloth, neck to foot, tied with banana string. All the same | **Dũng:** Một... hai... Sáu con. Quấn y như nhau. / *One... two... Six. All wrapped the same.* **Dũng:** Vải điều. Vải này để phủ mâm cỗ mà. / *That's altar cloth. You cover offerings with it.* | Wind: the six cloths swell at the same moment. **The rice does not move** | Not found in 20 s: he counts them himself |
+| B1 | 45 | Landslide at the last hairpin, 8 m above the field. Red mud over the road, tyre marks that end in it. Pushes the bag under a fallen bamboo, crouches after it | White lime line across the road. A board: "VÙNG CÓ DỊCH. HẠN CHẾ QUA LẠI. UBND XÃ MƯỜNG KHOANG" / *Disease area. Restricted.* | **Dũng:** Dịch cúm gà thôi mà. / *Just bird flu.* **Dũng:** Sạt từ bao giờ mà không ai xúc? / *How long has this been down? Nobody's cleared it?* | NEW. Pays off "đường sạt" (newspaper) and sets up "một đợt dịch" in Chapter 6. A fair excuse for the empty road. In truth there was no new outbreak in 2006, so the board is a lie or a mistake: somebody wanted the road shut | Hint: crouch key |
+| B2 | 60 | Comes round the bend: the valley opens | 30 mẫu of gold rice, terraces, limestone wall, power poles **with no wires** | **Dũng:** Mới đầu tháng Chín mà đã chín rạp? ... Sao chưa ai gặt? / *Flat with ripeness, and it's only the start of September? ... Why has no one cut it?* | Ripe a month too early. No birds over it. The field is already in shadow; the hills behind him still glow. The only insects are far behind him | |
+| B3 | 50 | Puts the bag down (E) and shades his eyes: slow zoom. Looks at each scarecrow; each one looked at rings very softly | Six scarecrows wrapped in new red cloth, neck to foot, tied with banana string. All the same | **Dũng:** Một... hai... Sáu con. Quấn y như nhau. / *One... two... Six. All wrapped the same.* **Dũng:** Vải điều. Vải này để phủ đồ quý mà. / *Good red cloth. You cover precious things with it.* | Wind: the six cloths swell at the same moment. **The rice does not move** | Not found in 20 s: he counts them himself |
+| | 1.5 | **Short fade** at the foot of the slope: 233 m of field are skipped. The light is lower when it comes back | | | | |
 | B4 | 45 | Walks the bank | Half a sheaf cut, a sickle stuck in the bank, a nón, a water flask, one plastic sandal. All set down, not dropped | | The sickle is the shape of Mẹ's letter D. If he looks: "Chữ của mẹ." / *Mum's letter.* | Steps into the rice: slow mud, he climbs back |
-| B5 | 25 | Passes scarecrow six, close to the road | The cloth on this one is torn from the bottom, small bites. Behind it the bamboo post has scratches in groups | **Dũng:** Chuột gặm. / *Mice.* | NEW detail from Chapter 5: Cộc took this cloth two nights ago. The post has **8** groups. Look 3 s and he counts them. No comment | Optional |
-| B6 | 45 | The ditch where he caught cá cờ. Kneels, washes the red ink off his finger (hold E) | Water clear to the bottom. No fish. The ink runs out in one thin red thread and waves like a fin | **Tí (memory, 4 years old):** Cá đám cưới! Con nào cũng mặc áo đỏ! / *Wedding fish! They're all in red!* | The water clears. The ink on his finger is **still there** | After 3 rubs it goes on by itself |
+| B5 | 25 | Passes one scarecrow, 3 m from the bank | The cloth on this one is torn from the bottom, small bites. Behind it the bamboo post has scratches in groups | **Dũng:** Chuột gặm. / *Mice.* | NEW detail from Chapter 5: Cộc took this cloth two nights ago. The post has **8** groups. Look 3 s and he counts them. No comment | Optional |
+| B6 | 45 | The ditch where he caught cá cờ. Kneels, washes the red ink off his finger (rub, `handwork.gd`) | Water clear to the bottom. No fish. The ink runs out in one thin red thread and waves like a fin | **Tí (memory, 4 years old):** Cá đám cưới! Con nào cũng mặc áo đỏ! / *Wedding fish! They're all in red!* | The water clears. The ink on his finger is **still there** | After 3 rubs it goes on by itself |
 
 ### C. Cây gạo · 18:00 · 3 min · grandfather's voice (memory) · night 0.30 to 0.45
 
 | # | s | Player does | Sees and hears | Said | What changes, what is wrong | Stuck or wrong way |
 |---|---|---|---|---|---|---|
-| C1 | 25 | Walks up. A small prompt: "[E] Hắng giọng" / *Clear your throat* | The great tree. The first thing that looks as he remembers | **Dũng:** E hèm. ... Bốn năm rồi vẫn thế. / *Four years and I still do it.* | The hill gives the sound back **one beat late and a little lower** | Walks past without it: his throat does it by itself ten steps later |
+| C1 | 25 | Walks up. A small prompt: "[E] Hắng giọng" / *Clear your throat* | The great tree. The first thing that looks as he remembers | **Dũng:** E hèm. ... Ba năm rồi vẫn thế. / *Three years and I still do it.* | The hill gives the sound back **one beat late and a little lower** | Walks past without it: his throat does it by itself ten steps later |
 | C2 | 30 | Finds the nail at head height, takes the red paper | Rain-soaked giấy điều. Two characters can still be read: 迎婚 | **Dũng:** Nghênh hôn. Hai chữ hôm qua mình chép trên bảng. / *Welcome the bride. I copied these on the board yesterday.* | Four scratches across the paper, three and one | Not seen: the paper flaps, a small sound |
 | C3 | 45 | Memory. Sepia, no fear. A stick in the hand, bare earth. Writes 人 (NHÂN), two strokes | A hand with three short fingers guides his. Smell caption: [Mùi thuốc lào] | **Ông nội:** Chữ này là NHÂN. Người. / *This is NHÂN. A person.* **Dũng 7 tuổi:** Nhà mình có dán chữ nghênh hôn không ông? / *Do we put up "welcome the bride" too?* **Ông nội:** ... Nhà mình thì dán chữ khác. / *... Our house puts up a different word.* | NEW as play, the talk is the plot's. The player learns NHÂN, needed in Chapter 6 | Hand finishes the stroke after 18 s |
-| C4 | 20 | Back. Red dust on his palm | Sun behind the rock wall. Colour goes out of the field; the red cloths keep theirs | **Dũng:** Nhanh lên. Trước khi tối. / *Quick. Before dark.* | Task: "Vào làng trước khi trời tối" | |
+| C4 | 20 | Back. Red dust on his palm | The sun has been behind the rock wall for an hour. Now the sky fades too. Colour goes out of the field; the red cloths keep theirs | **Dũng:** Nhanh lên. Trước khi tối. / *Quick. Before dark.* | Task: "Vào làng trước khi trời tối" | |
 | C5 | 60 | *Optional.* Path behind the thorny dứa dại to the shrine | Only a stone base. Broken brick still sharp and clean. A sledgehammer mark. Four empty slots. A burnt smell. A saucer, licked clean | **Dũng:** Miếu đâu rồi? / *Where's the shrine?* | NEW here (from Chapter 4). A wet notice: "bài trừ hủ tục", signed Trưởng thôn Chánh Hợi | Optional |
 
 ### D. Cầu đá and cổng làng · 18:30 · 2.5 min · nobody · night 0.45 to 0.80
 
 | # | s | Player does | Sees and hears | Said | What changes, what is wrong | Stuck or wrong way |
 |---|---|---|---|---|---|---|
-| D1 | 25 | Walks onto the bridge (26 m, three spans) | Light falls with every step, all gone at the far end. The stream | **Dũng:** Giờ này phải thấy đèn chứ. / *You should see lamps by now.* | Black roofs, no lamp, no smoke, no dog. He lights the phone torch: one battery bar | |
+| D1 | 35 | Through the gap in the thorny hedge, down to the bridge (9 m, three spans of stone slabs) | First sight of the village. Light falls with every step over 39 m, all gone at the far end of the bridge. The stream | **Dũng:** Giờ này phải thấy đèn chứ. / *You should see lamps by now.* | Black roofs, no lamp, no smoke, no dog. He lights the phone torch: one battery bar | |
 | D2 | 20 | Stands | From the far end of the village: one horn. Then a hand drum, double beat. A gong, a little lame | **Dũng:** ... Kèn. / *... A horn.* | The band plays **ahead** of him, warm and in tune | |
 | D3 | 25 | Listens | Same tune as the hum on the bus | **Dũng:** Nhịp đôi. Nhịp cưới. ... Có đám cưới! Thảo nào chẳng ai ở đồng. / *Double beat. Wedding beat. ... It's a wedding! No wonder the fields are empty.* He laughs once | The only real relief in the chapter. The music under the scene opens for 10 s | |
 | D4 | 20+ | **The choice.** Nothing takes control. Letter line on screen as his thought: "Đừng vào làng sau khi trời tối." | Two brick pillars, a beam with four worn words | *If he waits 15 s:* **Dũng:** Mẹ lo hão. Cả làng đang ăn cỗ kia kìa. / *Mum worries over nothing. The whole village is at the feast.* | **Walk in:** E1. **Walk back 60 m:** see below | No hint pushes him in. The task page only says "Về nhà" |
 | D5 | 5 | Crosses the line on his own feet | The band jumps **one step** louder, not gradually. Frogs, stream and wind stop in the same instant | | As if a door opened. The ink on his finger is wet again (NEW) | |
 
-**The ending "Không về" (NEW, optional, 40 s).** Walk back past the tree without stopping. Crickets return, then stars. Text: "Dũng đi bộ sáu cây số trong đêm.
+**The ending "Không về" (NEW, optional, 40 s).** Walk back past the tree without stopping. Crickets return, then stars. **Decide first:** the plot check says the road should lead back to the bridge (1.7), and Mẹ's line "qua cầu rồi cũng thấy mình đứng ở cổng". Then this ending is a dream: he wakes on the bridge. Text: "Dũng đi bộ sáu cây số trong đêm.
 Không ai gọi cậu lại." / *Dũng walked six kilometres in the dark. Nobody called him back.* Then a tray, five bowls, and one drumbeat. Text: "Làng thiếu một." / *The village is one short.*
 The player is put back on the bridge. It costs a fade and one close-up, and it makes the entry a real choice.
 
@@ -187,17 +188,17 @@ Then it lights again, behind him, by his own house. There is no wall. In front o
 | # | s | Player does | Sees and hears | Said | What changes, what is wrong | Stuck or wrong way |
 |---|---|---|---|---|---|---|
 | F1 | 15 | Pushes the door. It is not locked | Hinge: "óooc". Cold air | **Dũng:** Mẹ ơi! Con về rồi! / *Mum! I'm home!* | September, a tiled house that baked all day, and his breath shows | |
-| F2 | 25 | Black. Feels along the wall for the niche with the matches. Strikes one (hold E, let go) | A circle of light as wide as a hand. 10 s, then it burns his fingers | **Dũng:** Vẫn để chỗ cũ. / *Still in the same place.* | **Teaches matches** | The hand finds the niche after 18 s |
-| F3 | 30 | Second match. Lifts the lồng bàn on the food cabinet | Five bowls, five pairs of chopsticks. Rice dried grey and cracked. Morning glory black and dry. A white ring in the soup bowl. No smell, no flies | **Dũng:** Dọn rồi. Chia ra bát rồi. Mà không ai ăn. / *Laid out. Served. And nobody ate.* | He counts: "Năm bát. Nhà có bốn người... Chắc có khách." / *Five bowls. Four people at home... They must have had a guest.* | |
+| F2 | 25 | Black. Feels along the wall for the niche with the matches. Strikes one (short drag) | A circle of light as wide as a hand. 10 s, then it burns his fingers | **Dũng:** Vẫn để chỗ cũ. / *Still in the same place.* | **Teaches matches** | The hand finds the niche after 18 s |
+| F3 | 30 | Second match. Lifts the lồng bàn on the table | Five bowls, five pairs of chopsticks. Rice dried hard as gravel, grey with old mould. Morning glory black and dry. It has stood there **one month**. A white ring in the soup bowl. No smell, no flies | **Dũng:** Dọn rồi. Chia ra bát rồi. Mà không ai ăn. / *Laid out. Served. And nobody ate.* | He counts: "Năm bát. Nhà có bốn người... Chắc có khách." / *Five bowls. Four people at home... They must have had a guest.* | |
 | F4 | 20 | Finds the oil lamp, lights it, carries it | The light does not shine. It pushes the dark back two metres and the dark stays there looking | | **Teaches the lamp**: carry, put down. A second lamp is on the altar | |
-| F5 | 90 | Task "Tìm mọi người": four sleeping places in any order | **Bố mẹ:** blanket folded, a tin box under the bed behind the seed jar ("Đồ của mẹ." / *Mum's things.* He leaves it). **Chị Thắm:** basket, nappies washed, dried, folded in a stack. **Tí:** mat, an exercise book face down, a blue marble in the corner. **Window side:** a bed made up for nobody: his own | **Dũng:** Tã? ... Chị Thắm đẻ rồi à? / *Nappies? ... Thắm had the baby?* **Dũng:** Mẹ vẫn trải giường cho mình. / *Mum still makes my bed.* | No case missing, no bag gone. The mirror is turned to the wall (NEW, to check) | Hint names the next place |
+| F5 | 90 | Task "Tìm mọi người": four sleeping places in any order | **Bố mẹ:** blanket folded, a tin box under the bed behind the seed jar ("Đồ của mẹ." / *Mum's things.* He leaves it). **Chị Thắm:** basket, nappies washed, dried, folded in a stack. **Tí:** mat, an exercise book face down, a blue marble in the corner. **Window side:** a bed made up for nobody: his own | **Dũng:** Tã? ... Chị Thắm đẻ rồi à? / *Nappies? ... Thắm had the baby?* **Dũng:** Mẹ vẫn trải giường cho mình. / *Mum still makes my bed.* | No case missing, no bag gone. The wall calendar has stopped at **Saturday 5 August** (12/7) | Hint names the next place |
 | F6 | 75 | Kitchen, across 3 m of yard under a roof. Lights the stove with rice straw, fills the pot from the jar, cooks Long's noodles, eats | The one warm place. Fire, steam, a full stomach. A hollow in the ash as big as a sleeping cat, with white hairs | **Dũng:** Mì của thằng Long. Cứu mạng thật. / *Long's noodles. He really did save my life.* | **Rest point.** Uses the gift from the prologue. Beside the stove stands an almost empty rice basket (cót): "Cạn đáy rồi. Còn mỗi trấu." / *Down to the bottom. Only husks.* It gives no other sign | Skip eating: allowed, he takes the pot of water only |
 
 ### F2. The altar · 19:40 · 2 min · night 0.95
 
 | # | s | Player does | Sees and hears | Said | What changes, what is wrong | Stuck or wrong way |
 |---|---|---|---|---|---|---|
-| G1 | 30 | Lifts the lamp to the altar | Bronze gone black. Ash baked hard, dust on top, **not one incense stick** | **Dũng:** Mẹ thắp ngày hai lần. Chín năm chưa bỏ hôm nào. / *Mum lights it twice a day. Nine years, never missed one.* | The reasonable story breaks here for the first time | |
+| G1 | 30 | Lifts the lamp to the altar | Bronze gone black. Ash with small deep holes: every stub has been **pulled out**. Not one stick | **Dũng:** Mẹ thắp ngày hai lần. Chưa bỏ hôm nào. / *Mum lights it twice a day. Never missed one.* | Plucked, not forgotten. The reasonable story breaks here for the first time | |
 | G2 | 25 | Opens the small tin: three sticks. Tries to light one | The match goes out. And the next. And the next. No wind | **Dũng:** Còn đúng ba nén. ... Thôi, để mẹ. / *Only three left. ... I'll leave them for Mum.* | NEW. There must still be three in Chapter 5 | Skip: he closes the tin |
 | G3 | 25 | Looks at the photos | Ông nội: hands on knees, three fingers short. Bà nội: smiling. **Dũng:** "Hai." He counts again: "Hai." | **Dũng:** Tất nhiên là hai. / *Of course it's two.* | He was afraid to find more. The player feels it before he says it | |
 | G4 | 30 | Lowers the lamp: light goes flat across the wood | Two parallel tracks in the dust, edge to photos and back, worn by many nights. One grain of rice under bà nội's frame | *(no line)* | **Teaches slanted light** for Chapter 2. Hold on the grain for 4 s. Then: feet in the yard | After 18 s his hand lowers the lamp |
@@ -235,9 +236,9 @@ The player always has something to do. Gaps between rounds: 8 to 12 s, shorter e
 | Round | s | What passes | Player does | Said | Wrong | Stuck or wrong way |
 |---|---|---|---|---|---|---|
 | J2 (2nd) | 60 | Slower. A parasol scrapes a branch. A man coughs twice: old, wet | Gets up, pulls the bar, opens | **Dũng:** Bố? ... Bố! | Bố's cough, 18 years of nights. Yard empty, **bar still in its place on the outside gate**. Then **JUMP 2:** the whole band bursts out **behind him, inside, at the altar**. He turns: two lamps, tray, nothing moved. It is outside again | Stays down: the cough comes to the door itself. No second jump then, only the band inside, soft. That is worse |
-| J3 (3rd) | 40 | Faster | Does not open. Puts his eye to a gap in the window board (hold E) | **Dũng:** Không mở nữa. / *I'm not opening it again.* | He sees dust rising, leaves moving, the shirt lifted from below. A red dome goes by **below the sill**, knee high. He never sees who carries it | No peek: the red light slides through the gaps over the wall |
-| J4 (4th) | 40 | Behind the house, by the kitchen | Puts his hand on the back door bar (hold) | | Earth is pushed in under the door by something small and busy. When he puts the lamp down there, it stops | The earth makes a small heap. It is still there after |
-| J5 (5th) | 50 | The band falters and is quiet. Over it, **on the roof**: one tile, then another. Heavy, slow, the **other way round** | Shields the flame with his hand (hold) while dust falls | **Dũng:** Mèo thôi. / *Just a cat.* | True, and not a comfort. Something bigger walks above the small ones, and they are afraid of it. In the quiet: a dry "óc... óc..." from the kitchen. **He oiled the hinge.** **Dũng:** Mình tra dầu rồi mà. / *But I oiled it.* | Lamp out: he lights it again, no loss |
+| J3 (3rd) | 40 | Faster | Does not open. Leans in to a gap in the window board (E in, E out) | **Dũng:** Không mở nữa. / *I'm not opening it again.* | He sees dust rising, leaves moving, the shirt lifted from below. A red dome goes by **below the sill**, knee high. He never sees who carries it | No peek: the red light slides through the gaps over the wall |
+| J4 (4th) | 40 | Behind the house, by the kitchen | Puts his hand on the back door bar and leans on it (press forward) | | Earth is pushed in under the door by something small and busy. When he puts the lamp down there, it stops | The earth makes a small heap. It is still there after |
+| J5 (5th) | 50 | The band falters and is quiet. Over it, **on the roof**: one tile, then another. Heavy, slow, the **other way round** | Shields the flame: moves his hand to the side the wind comes from | **Dũng:** Mèo thôi. / *Just a cat.* | True, and not a comfort. Something bigger walks above the small ones, and they are afraid of it. In the quiet: a dry "óc... óc..." from the kitchen. **He oiled the hinge.** **Dũng:** Mình tra dầu rồi mà. / *But I oiled it.* | Lamp out: he lights it again, no loss |
 | J6 (6th) | 40 | Quick, close, all round, inside the wall | Lies down, pulls the blanket up (E) like at seven | *(memory, bà nội)* Ông bà ăn rồi. Ông bà phù hộ cho cháu. / *The old ones have eaten. They'll look after you.* | Red light runs round the room through every gap, one after another. The shadow of a parasol crosses the wall, as big as a real one | Stays standing: his knees fold after the round |
 
 ### F6. The voice · about 01:00 · 1.5 min
@@ -254,11 +255,11 @@ The player always has something to do. Gaps between rounds: 8 to 12 s, shorter e
 | # | s | Player does | Sees and hears | What changes | Stuck |
 |---|---|---|---|---|---|
 | L1 | 10 | Lies under the blanket | **Total silence.** The band, the "óc" from the kitchen, all of it | The first real silence since the gate | |
-| L2 | 20 | "[Giữ E] Nhắm mắt" / *Keep your eyes shut* | A small scratching on the earth floor, inside, a hand from his ear. Three together. One apart | If he lets go: the lamp, the floor, four fresh lines as wide as a hand. Nobody. The scratching waits until the eyes close | Eyes close by themselves after 8 s |
+| L2 | 20 | "[E] Nhắm mắt" / *Shut your eyes*. One press, they stay shut | A small scratching on the earth floor, inside, a hand from his ear. Three together. One apart | If he presses again they open: the lamp, the floor, four fresh lines as wide as a hand. Nobody. The scratching waits until the eyes close | Eyes close by themselves after 8 s |
 | L3 | 6 | | Breathing gets slow | | |
 | L4 | 15 | **Hard cut, no fade.** Standing on the field bank. No bag. No colour but the red cloth. One step, and it makes no sound | Card: **CHƯƠNG HAI / Rạp Cưới Không Người** | Chapter 1 ends | |
 
-Time check: A 290 s, B 270, C 180, D 95, E 130, inside 255, altar 110, yard 90, tasks 105, rounds 270 with gaps, voice 55, claw 51. That is about 32 minutes of written beats.
+Time check: A 290 s, B 275, C 180, D 105, E 130, inside 255, altar 110, yard 90, tasks 105, rounds 270 with gaps, voice 55, claw 51. That is about 32 minutes of written beats.
 Walking between beats and looking about add about 4. Total about 36.
 
 ## 4. Fear curve
@@ -313,7 +314,7 @@ Rests: the tea (A4), the wedding logic (D3), the noodles (F6), the chores (I1–
 |---|---|
 | Walk 1.7, run 3.4, crouch, step up | Road, landslide |
 | Look, use, take, turn a thing in the hand | Paper, tin, bowl |
-| Hold E to work | Wash, stove, oil, bars |
+| Hand work (turn, drag, pull, rub, aim). **No "hold E"** (project rule) | Wash, stove, oil, bars, match |
 | Talk, choose | Bà Lượt, Chiến |
 | Phone: call, message, torch | Junction to lane |
 | Write strokes | 人 with grandfather |
@@ -334,7 +335,7 @@ Not in: health, stamina, combat, inventory grid, hiding places, mini-map. The da
 | Who | Look | Voice | Hides | When |
 |---|---|---|---|---|
 | **Tài xế** (plot) | 50s, faded blue shirt, tobacco tin | Flat, tired, same words twice | That he has said this sentence many times | A1–A3 |
-| **Bà Lượt** (NEW) | 60s, brown áo bà ba, black teeth, checked scarf | Warm, slow. Stops in the middle of things | She sent Chiến in the other day and will not forgive herself | A4–A8. She closes at dark: her shutter is heard as he leaves |
+| **Bà Lượt** (NEW) | 60s, brown northern blouse (áo cánh nâu), black trousers, black scarf (khăn mỏ quạ), black teeth | Warm, slow. Stops in the middle of things | She sent Chiến in the other day and will not forgive herself | A4–A8. She closes at dark: her shutter is heard as he leaves |
 | **Chiến** (NEW) | 9, too big school shirt, one chopstick | Clear, no fear at all | What he saw. He tells the truth and nobody asks properly | A4–A8 |
 | **Ông nội Khảm** (memory) | A hand, a sleeve, three short fingers | Low, tobacco | "Chữ khác" | C3 |
 | **Bà nội Đoan** (memory) | Photo, voice | Soft, laughing | Who really ate the rice | J6, photo |
@@ -349,7 +350,7 @@ Bà Lượt and Chiến can use the bodies of two prologue villagers with new fa
 |---|---|
 | The band, footsteps, giggle, "suỵt", red dome, tiny prints, swept earth | 342 rats of Đụn Rạ practising the wedding, seven rounds a night (Chapter 5) |
 | Red shape at the đình | Their small practice tent. Mist makes the glow large. The real thing is "bằng cái nón úp" |
-| Bố's cough, one of Mẹ's lines, the late echo | Cat shadows. "Chúng chỉ cần làm một việc: khiến người ta quay đầu lại" |
+| Bố's cough, one of Mẹ's lines, the late echo | The taken ones, or cat shadows that use their voices (plot check 1.4 allows both). "Chúng chỉ cần làm một việc: khiến người ta quay đầu lại" |
 | The other line of Mẹ | Open. Pick: **"Đừng mở cửa" is Mẹ** (question 4) |
 | Steps on the roof | Hắc Tuyền and Tam Chân |
 | Dry "óc... óc..." | **Thắm's baby in the cót in the kitchen.** Its worn voice is "như một cái bản lề khô" (Chapter 6) |
@@ -358,7 +359,7 @@ Bà Lượt and Chiến can use the bodies of two prologue villagers with new fa
 | Six posts with scratches | Tam Chân's register: 24, 21, 18, 16, 12, 8 |
 | Yard gate barred from inside, cold house | The spell on the house. In Chapter 5 the doors are held by red paper on the inside |
 
-**Rule to agree on:** 3 + 1 marks as wide as a finger = Cộc. As wide as a hand = a cat. Then every scratch in the game can be read by a careful player.
+**Rule to agree on (plot check P10):** 3 + 1 marks as wide as a finger = Cộc. As wide as a hand = a cat, and then **not** in the 3 + 1 pattern, or a friend's sign becomes a monster's. Then every scratch in the game can be read by a careful player.
 
 ## 7. Places
 
@@ -366,23 +367,25 @@ Detail rule as in the prologue: small, dense, no bare wall over 1 m, nothing rep
 
 ### Map and walking times (1.6 m/s, no stops)
 
+Real positions: `docs/reference/terrain/plan_chapter1.png`. The whole land is built and visible; the fade only cuts the crossing.
+
 ```
  A  JUNCTION 25 x 20 m                 (separate place)
     [bus stop]--[tea stall][hall]--[sign 6 km] ==> fade, 4 km
 
- B  landslide 0 m
-      |  30 m, bend
-    valley view ............. rice, scarecrows 1-5 in the distance
-      |  90 m bank path
-    scarecrow 6 (3 m off the path)
-      |  40 m
-    ditch, small bank bridge
+ B  landslide 0 m, last hairpin, valley view, all six scarecrows
+      |  76 m slope
+    foot of the slope ==> short fade, 233 m of field skipped
+      |  58 m bank path
+    one scarecrow (3 m off the bank)
       |  50 m
- C  cây gạo 210 m ---- 20 m side path ---- shrine base behind dứa dại
-      |  60 m slope
- D  cầu đá 270-296 m, stream below
-      |  20 m
-    CỔNG LÀNG 316 m  =============== line: after dark
+    ditch, 41 m along it
+      |  12 m
+ C  cây gạo 237 m ---- side path ---- shrine base behind dứa dại
+      |  46 m, gap in the thorny hedge: the light begins to fall
+ D  cầu đá 9 m, stream below
+      |  17 m
+    CỔNG LÀNG 327 m  =============== line: after dark
       |
  E  [1 L][1 R] [2 L][2 R] [3 L][3 R]          45 m
     [HOME, 4 L]  [4 R]
@@ -394,8 +397,9 @@ Detail rule as in the prologue: small, dense, no bare wall over 1 m, nothing rep
 | From, to | Metres | Seconds |
 |---|---|---|
 | Bus to stall, stall to sign | 12 + 15 | 17 |
-| Landslide to cây gạo | 210 | 131 |
-| Cây gạo to the gate | 106 | 66 |
+| Landslide to the foot of the slope | 76 | 48 |
+| Field bank to cây gạo | 161 | 101 |
+| Cây gạo to the gate | 90 | 56 |
 | Gate to home | 45 | 28 |
 | Yard gate to door | 9 | 6 |
 | Longest line inside the house | 10 | 6 |
@@ -407,7 +411,7 @@ bird flu poster, commune hall with loudspeaker, locked door with chain, window w
 power pole and transformer, schoolbag, one chopstick, puddles.
 **Light:** white sky, no shadow, green hills. No night version. **Sound:** kettle, radio with a weak signal, hens, far chain saw, a passing motorbike, Chiến's beat.
 
-### B. Road and field, 210 m, 4 to 8 m wide in reach; the rest is backdrop
+### B. Road and field, 76 + 161 m, 4 to 8 m wide in reach; the rest is backdrop
 **Objects (34):** red mud slope, broken bamboo, root plate, lime line, notice board, rope with red rags, old tyre marks that end, buffalo prints that end, sheaf half cut, sickle, nón, flask, sandal, carrying pole,
 two baskets, bundle of banana string, whetstone, six scarecrows, cọc tre with marks, power poles without wires, cement bags gone hard, terrace steps, bank path, plank over the ditch, eel trap (empty), broken glass jar,
 water hyacinth, snail eggs, thorny dứa dại, wild taro, grave mounds in the field, small incense pot (empty), kilometre stone, backdrop of rock wall and Núi Trọc.
@@ -416,12 +420,12 @@ water hyacinth, snail eggs, thorny dứa dại, wild taro, grave mounds in the f
 ### C. Cây gạo and shrine, 20 x 20 m
 **Objects (25):** trunk three people wide with thorns lower down, buttress roots, old lime pots hung on a root, iron nail, red paper, second older nail holes, dry pods, stone seat worn smooth, bottle with old flowers, ash, bench of one plank,
 path, dứa dại wall, shrine base, broken bricks, tile pieces, four slots, burnt wood end with half a carved stroke, notice, stone step, saucer, spider thread, hammer handle, grass of another colour in one patch, view of the field.
-**Light:** last sun on the crown only, trunk already grey. **Sound:** leaves, the late echo, nothing else.
+**Light:** no sun. The tree is a dark shape on a bright yellow-grey sky. Green leaves, **no red flowers** in September. **Sound:** leaves, the late echo, nothing else.
 
-### D. Bridge and gate, 26 m + 20 m
-**Objects (22):** three stone spans, worn parapet, one carved beast without a face, moss, washing stone, a shirt left on the washing stone, soap dish, bamboo pole, stream, ferns, two brick pillars, lime plaster falling, concrete beam with four words
+### D. Bridge and gate, 9 m + 17 m
+**Objects (22):** three spans of stone slabs, low worn kerb, one carved beast without a face, moss, washing stone, a shirt left on the washing stone, soap dish, bamboo pole, stream, ferns, two brick pillars, lime plaster falling, concrete beam with four words
 (two readable), date of building, loudspeaker without a wire, iron hook, torn red paper corners on both pillars, culture village plate, broken lamp bracket, wheel ruts, bamboo hedge, gate bar on the ground.
-**Light:** falls from 0.45 to 0.80 across the bridge. **Sound:** stream, frogs, first horn. All cut at the line.
+**Light:** falls from 0.45 to 0.80 between the hedge and the far end of the bridge (39 m). **Sound:** stream, frogs, first horn. All cut at the line.
 
 ### E. Lane, 45 m in use, 3.6 m wide, 60 m more in the dark
 **Objects (38):** 8 gates of 8 kinds (wood, bamboo, tin, brick, bed frame, bicycle rims, hedge, none), laterite and mud walls, straw stack, pig pen (empty), dog chain without a dog, broom, swept arcs, wheelbarrow, bicycle with a fish trap,
@@ -430,15 +434,15 @@ number plates, meeting board, old slogan, lamp niche, burnt-out hurricane lamp, 
 **Light:** torch, then the red glow and a little moon. **Sound:** band; under it nothing.
 
 ### F. The Tạ house, 9.5 x 5.5 m, plus yard 12 x 9 m, kitchen 4 x 3 m
-**Main room (40):** front door in two leaves, bar, niche and matches, bamboo table and four chairs, food cabinet, tray with five bowls, lồng bàn, fly cover, two oil lamps, altar, bronze set, incense bowl, tin with three sticks, cup set, two photos, dry betel,
-old fruit plate, scroll, calendar stopped on one day (which day: question 3), wall clock stopped, school certificates of Dũng in a row (four years of dust on the newest), mirror turned to the wall, Bố's plane and saw, wood shavings, spirit bottle, bamboo pipe,
+**Main room (40):** front door in two leaves, **high threshold**, bar, niche and matches, bamboo table and four chairs, food cabinet (normally in the kitchen: here because the kitchen roof leaks, one line says so), tray with five bowls, lồng bàn, fly cover, two oil lamps, altar, bronze set, incense bowl, tin with three sticks, cup set, two photos, dry betel,
+old fruit plate, scroll, calendar stopped on one day (which day: question 3), wall clock stopped, school certificates of Dũng in a row (three years of dust on the newest), Bố's plane and saw, wood shavings, spirit bottle, bamboo pipe,
 radio with dead batteries, nón, raincoat, fishing basket, slippers in pairs, rat trap with a weak spring, sleeping mat, blanket, dao rựa, door gap, window boards, roof tiles with one glass tile, spider web, rice grain, dust tracks.
 **Rooms (30):** bed of Bố and Mẹ, folded blanket, seed jar, tin biscuit box (seen, not opened), clothes rope, wedding photo with a clean square beside it; Thắm's basket, stack of nappies, bamboo bath, bottle of oil, leaves for washing, tiny hat, blanket with a needle still in it,
 calendar with a circle; Tí's mat, exercise book, blue marble, slingshot, bottle tops, glass jar (new), ink pot, paper boat, drawing of a white cat; Dũng's made bed, old school shoes, cardboard box of books, his exam paper, mosquito net, hook, comb.
 **Kitchen (26):** three-stone stove, pots black with soot, rice straw, firewood, water jar, coconut scoop, ash heap with a round hollow, white hairs, cót on four stones, husks, fish sauce jar, salt pot, garlic string, drying rack, knives, board, chillies dried hard, pickles jar,
 basket, broom, tripod, old rat hole, trap place, bench, tin of pork fat, plastic basin.
 **Yard (20):** stone mortar, persimmon tree, washing line, one shirt, water jar, well ring, chicken coop with its door open, gate of gỗ trám, inner bar, carved cross, wood pile, saw horse, half-sawn plank, swept earth, chipped bowl, burnt rice, areca, tool hook with an empty place, moon in the jar, step.
-**Light:** lamp 2 m, moon through cloud, red from the gaps. Moon: almost full, rose 16:31, sets 02:41, so clouds are needed to keep the yard dark, and one gap in the clouds is a tool for us.
+**Light:** lamp 2 m, moon through cloud, red from the gaps. Moon: 92 % full, rose 16:29, stands 48° high in the south at 22:00, sets 03:44, so clouds are needed to keep the yard dark, and one gap in the clouds is a tool for us.
 **Sound:** lamp flame, wood, a mouse (one), tiles, the "óc", the band.
 
 This is the house of Chapters 2, 3, 5 and 6. Build it once, at full quality. The gap behind the food cabinet, the hole under the altar and the roof beam must be real, because in Chapter 3 the player goes through them.
@@ -451,7 +455,7 @@ This is the house of Chapters 2, 3, 5 and 6. Build it once, at full quality. The
 | A | Call log through the broken pane: the last lines are all "Bồ Hóng, không nhấc" / *did not pick up* | Lazy office | The commune knew |
 | B | Two fishing lines pulled tight, seen from the slope at the đình pond | Someone fishing | Chapter 5, night 1 |
 | B | Post with 8 groups of marks | Mice, children | Chapter 5: 24+21+18+16+12+8 = 99 |
-| B | Grass of another colour beside the dứa dại and the ditch | Damp ground | Chapter 6: Vằn's grave, east corner |
+| B | Grass of another colour beside the ditch, at (60, 15) | Damp ground | Chapter 6: Vằn's grave, east corner |
 | C | Shrine base, four slots, notice | An old custom ended | Chapters 2 and 4 |
 | C | Burnt wood with half a carved name | Rubbish | Chapter 4: they burnt four names |
 | E | Child's chalk game, last square not finished | Play | How fast it was |
@@ -534,17 +538,42 @@ Order reason: fear first, then the house (most reused place), then outwards. The
 Fear test: 5 people, alone, headphones, evening, filmed hands only. Ask two things: "When did you want to stop?" and "What was outside the door?"
 A good result: five different answers to the second question.
 
-## 12. Questions for you
+## 12. Decisions (all final)
 
-1. The five decisions in §2: agree with my picks, or change?
-2. Tea stall with bà Lượt and Chiến: keep, or is Dũng alone from the first second as in the plot?
-3. **When did the family vanish?** The plot says the rice lies there "nhiều tháng", but the last letter is 11 July and the baby is alive after 7 days. Chapter 1 needs one answer for the calendar and the food. My pick: about one week. Then the ash and dust need another cause, for example that Mẹ was not allowed to light incense since the shrine was broken.
-4. Which line is really Mẹ: "Mở cửa" or "Đừng mở cửa"? My pick: the second.
-5. The oiled hinge that is really the baby: do you want it? It is the strongest new idea here, and Chapter 6 becomes much harder to forget.
-6. The "Không về" ending at the gate: yes or no?
-7. The scratch rule: small = Cộc, large = cats? With it, the scratch at the ear is a cat. (Cộc is under the đình that night in Chapter 5.)
-8. The fifth bowl: may the player learn it is Dũng's (only with the family photo), or wait for Chapter 4?
-9. Voice: can the same person record Mẹ's four words in one take, whispering?
+One list for all papers. "PC" = plot check. On 2026-12-30 the author accepted every pick below.
+
+**Must be known before Chapter 1 is built**
+
+| # | Question | My pick | Where |
+|---|---|---|---|
+| 1 | Calendar | Leap month. The family vanished on **5 August** (12/7), one month ago. Bowls, dust and calendar follow | PC 1, 1.1 |
+| 2 | Where are the 99? | No bodies. Clothes lie flat where people stood | PC 6 |
+| 3 | How long was Dũng away? | Three years | PC P13 |
+| 4 | The road | Landslide at the last hairpin, one short fade over the field, 327 m on foot | Terrain 4 |
+| 5 | Village open or closed? | Free outside by day, short lane at night, one full house | §2.1 |
+| 6 | Can anything catch him? | No. Looking back has a price, never death | §2.3 |
+| 7 | Tea stall with bà Lượt and Chiến | Yes | §2 |
+| 8 | "Không về" at the gate | Yes, as a dream: he wakes on the bridge | §3 D |
+| 9 | Which line is really Mẹ? | "Đừng mở cửa" | F6 |
+| 10 | The oiled hinge is really the baby | Yes | J5 |
+| 11 | Scratch at the ear | A cat, wide marks, not Cộc's sign | PC P10 |
+| 12 | Phone | One bar at the junction, dies in the lane | §2.4 |
+| 13 | End of the chapter | Scratch at the ear, then the white field | §2.5 |
+
+**Can wait, but later chapters need them**
+
+| # | Question | My pick | Where |
+|---|---|---|---|
+| 14 | Ending maths | He writes only his own name, then calls Hạt | PC 2 |
+| 15 | How does he know the rule? | One sentence in Mẹ's note | PC 3 |
+| 16 | How does the baby live? | No name, so days do not count for him | PC 4 |
+| 17 | When was the contract broken? | 36 years ago; Tam Chân knew, Hắc Tuyền did not | PC 5 |
+| 18 | "Willing" | Three steps: walk in, stay to the full moon, sign | PC 7 |
+| 19 | The boy with the snake; the father | The boy was Dũng. The cough names the father | PC 8 |
+| 20 | Twelve cats, four names | Three in each hole, one name for each corner | PC 9 |
+| 21 | Why smash the shrine in 2006? | The "làng văn hóa" title and a road | Village 4 |
+
+Voice: can the same person whisper both lines of Mẹ (K1 to K3) in one take?
 
 ## 13. Where this differs from the plot
 
@@ -557,7 +586,7 @@ A good result: five different answers to the second question.
 | 6 km on foot | Fade over 4 km, landslide and lime line **NEW** | Fits the newspaper and Chapter 6 |
 | Six scarecrows all wrapped | The sixth is bitten **NEW** | Cộc took its cloth before this day (Chapter 5, night 3) |
 | Shrine is not mentioned | Optional ruin **NEW here** | Sets up Chapters 2 and 4 |
-| He knows Thắm came home to give birth from a letter four years old | He finds out from the nappies | The date cannot be right, and finding out is stronger |
+| He knows Thắm came home to give birth from a letter that is years old | He finds out from the nappies | The date cannot be right, and finding out is stronger |
 | He opens the door, calls, goes in | Chipped bowl on the step **NEW here** | Chapter 4 leaves it there |
 | No food | He cooks Long's noodles **NEW** | A warm rest before the night, uses the prologue |
 | No sticks in the bowl | Also three in a tin | Chapter 5 needs exactly three |
@@ -572,22 +601,27 @@ The dates now fit well. Arrival is lunar 13, the wedding is lunar 15, and Chapte
 **A gift from the real sky.** On the wedding night, 7 September 2006, there really was a partial lunar eclipse. Its middle was at 18:51 UTC, which is **01:51 on 8 September in Vietnam**.
 A small bite out of the full moon, seen across Asia. That is worth a scene in Chapter 6. Source: https://en.wikipedia.org/wiki/September_2006_lunar_eclipse
 
-## 14. To check against the research
+## 14. Facts, checked
 
-The three other documents (plot check, village, terrain) were not finished when this was written. Check here first when they arrive.
+Details and sources: village research section 0, terrain research.
 
-| Fact used here | Where |
+| Fact used here | Answer |
 |---|---|
-| House of three rooms: size, wall of earth and husk, tile roof, food cabinet in the main room or in the kitchen | F |
-| Turning or covering a mirror after a death: found for other countries, **no source yet for northern Vietnam**. Drop it if not confirmed | F5 |
-| Clearing the throat at a cây gạo, not calling children's names after dark | C1, H3 |
-| Double beat for weddings, triple for funerals, trống cơm in a northern wedding band | D, J |
-| Yellow post boxes, commune phone and child runner still believable in 2006 | A |
-| Mobile signal at a mountain junction in 2006 | A5 |
-| Power poles without wires, culture village plates, bird flu notices in September 2006 | A, B |
-| Rice ripe in early September in a mountain valley, and what lies on the bank at harvest | B |
-| Colour and use of vải điều | B3 |
-| Limestone valley and "trung du" together, terraces beside a flat field of 30 mẫu | B, terrain |
-| Persimmon tree (cây cậy) height: can a rat's parasol touch a branch? Low branch or bean frame if not | J2 |
-| Burnt rice, five bowls, who sits where; inviting elders before eating | F3, F6 |
-| Sunset and moon times are my own calculation, good to a few minutes; mountains hide the sun earlier | D, F |
+| House 9.5 x 5.5 m, tile roof | Good |
+| Walls | Earth with **straw** on a bamboo lattice |
+| Food cabinet in the main room | Unusual, so the leaking kitchen roof explains it |
+| Mirror turned to the wall | **Dropped**, no Vietnamese source |
+| Do not call names after dark (H3) | Real ghost-month rule |
+| **Do not look back, even if somebody calls you** | Real ghost-month rule |
+| Slippers with the toes towards the sleeper (K4) | Real ghost-month fear |
+| Throat at the kapok tree | No source: his family's habit |
+| Double beat wedding, triple funeral | No source: grandfather's rule |
+| Horn and drum at night | To most people today this means a **funeral**. Nobody corrects Dũng |
+| Commune phone, signal at the junction | Believable |
+| Bird flu board | No new outbreaks in the first eight months of 2006: the board is a lie or a mistake |
+| Rice ripe on 5 September | Too early for most fields. He says so (B2) |
+| Limestone and midlands together | Works at the border of the two |
+| Persimmon tree (cây cậy) | A rat's parasol is knee high: use a low bean frame in J2 for the scraping sound |
+| Sun and moon | Calculated again with the hills, terrain section 5 |
+
+Still open: `NEAR` is 1.15 m, so every object in §7 must stand within reach of a place where he can stand. Everything must also work without a mouse.
