@@ -10,6 +10,7 @@ var in_rice := false
 var sky := MeshInstance3D.new()
 var moon_up := 0.0
 var crows: Array = []
+var flora: Array = []                ## [kind, MultiMeshInstance3D]
 var _sky: ShaderMaterial
 var _cloth: ShaderMaterial
 var _water: ShaderMaterial
@@ -17,6 +18,8 @@ var _t := 0.0
 var _swell := 0.0
 var lag := 1.0                       ## how much the mud holds him
 signal waded
+var life: Wildlife
+var creeping := false                ## the scarecrows come nearer, but only those he is not looking at
 
 const HOURS := [
 	{"low": Color("d8d8cc"), "high": Color("aeb8ba"), "side": Color("ffe9b0"), "k": 0.10, "amb": Color(0.86, 0.88, 0.86), "e": 0.98, "sun": 0.62, "sc": Color(1.0, 0.95, 0.84), "fog": Color("d2d2c6"), "f0": 40.0, "f1": 980.0, "red": 0.10},
@@ -37,7 +40,7 @@ func _ready() -> void:
 			if not pts.is_empty(): L += Vector2(q[0], -q[1]).distance_to(pts[-1].p)
 			pts.append({"p": Vector2(q[0], -q[1]), "w": q[2], "s": L})
 		ways[k] = {"pts": pts, "len": L, "h": d.heights[k]}
-	_plant(d.rice)
+	_plant(JSON.parse_string(FileAccess.get_file_as_string("res://data/flora.json")))
 	air(HOURS[0].low, HOURS[0].amb, 1.0, HOURS[0].low, 40, 900)
 	sunlight(Vector3(-38, 60, 0), Color.WHITE, 0.5, 40)
 	sun.shadow_enabled = false
@@ -59,43 +62,91 @@ func _ready() -> void:
 	for i in 6: crows.append([at("cloth_%d" % i), find("cloth_%d" % i)])
 	for m: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	find("strange_grass").visible = false
+	life = Wildlife.new()
+	life.who = who
+	add_child(life)
+	for q in d.life.egret: life.bird("egret", Vector3(q[0], q[2], -q[1]), 19.0, Vector3(-0.5, 0, -1.0))
+	for q in d.life.wire: life.bird("drongo", Vector3(q[0], q[2], -q[1]), 9.0, Vector3(randf_range(-1, 1), 0, -1.0))
+	life.bird("crow", Vector3(d.life.crow[0], d.life.crow[2], -d.life.crow[1]), 6.5, Vector3(-0.7, 0, 0.7))
+	for m: float in [40.0, 58.0, 66.0, 84.0, 103.0]: life.dragonfly(spot_at("b", m) + Vector3(0, 1.15, -1.6 if int(m) % 4 == 0 else 1.6))
+	for m: float in [141.0, 149.0, 154.5]: life.frog(spot_at("b", m) + Vector3(-0.85, 0.0, 0.0), Vector3(spot_at("b", m).x - 2.1, -2.0, spot_at("b", m).z))
+	for q in [Vector3(26, 5.5, -5), Vector3(8, 5.0, 5), Vector3(2, 4.2, -4), Vector3(-8, 5.5, -9)]: life.bat(q)
 	hour = 0.0
 	start = Transform3D(Basis(Vector3.UP, yaw_at("a", 6.0)), spot_at("a", 6.0))
 	(who as Player).cam.far = 1300.0
 
-## 5000 ears, in groups of 24 m, so that only those before his eyes are drawn.
-func _plant(rice: Array) -> void:
+## What grows on cards: crossed pictures in groups, so that only those before his eyes are drawn. width, height, cards, group (m), seen from (m), sway, two colours it lies between
+const KINDS := {
+	"rice": ["rice_card", 0.86, 0.94, 3, 24.0, 95.0, 0.05, Color(0.92, 0.86, 0.62), Color(1.0, 0.95, 0.80)],
+	"rice_g": ["rice_card", 0.86, 0.90, 3, 24.0, 95.0, 0.05, Color(0.60, 0.80, 0.42), Color(0.74, 0.88, 0.52)],
+	"tuft": ["tuft", 0.95, 0.62, 3, 24.0, 62.0, 0.09, Color(0.80, 0.90, 0.72), Color(1.05, 1.05, 0.86)],
+	"low": ["grass_low", 0.92, 0.34, 2, 16.0, 38.0, 0.05, Color(0.98, 1.0, 0.78), Color(1.24, 1.16, 0.92)],
+	"fern": ["fern", 1.10, 0.80, 3, 24.0, 60.0, 0.05, Color(0.62, 0.66, 0.52), Color(1.0, 0.96, 0.80)],
+	"bush": ["bush", 1.9, 1.35, 3, 90.0, 2000.0, 0.0, Color(0.55, 0.62, 0.50), Color(0.95, 0.98, 0.80)],
+	"reed": ["reed", 1.05, 2.1, 3, 40.0, 160.0, 0.07, Color(0.70, 0.74, 0.62), Color(1.0, 1.0, 0.90)],
+	"corn": ["corn", 1.45, 1.75, 2, 24.0, 90.0, 0.04, Color(0.80, 0.86, 0.66), Color(1.05, 1.02, 0.84)],
+	"cassava": ["cassava", 1.6, 1.7, 2, 24.0, 90.0, 0.04, Color(0.80, 0.88, 0.70), Color(1.05, 1.04, 0.86)],
+	"greens": ["greens", 0.72, 0.34, 2, 24.0, 45.0, 0.01, Color(0.80, 0.88, 0.70), Color(1.05, 1.05, 0.90)],
+	"palm": ["co_palm", 5.0, 7.0, 2, 90.0, 900.0, 0.004, Color(0.78, 0.84, 0.70), Color(1.0, 1.0, 0.86)],
+	"areca": ["areca_far", 4.2, 9.0, 2, 90.0, 900.0, 0.004, Color(0.80, 0.86, 0.74), Color(1.0, 1.0, 0.88)],
+	"tree": ["tree_far", 5.6, 9.6, 2, 120.0, 3000.0, 0.0, Color(0.55, 0.62, 0.54), Color(1.0, 0.98, 0.80)],
+	"bamboo": ["bamboo_far", 8.0, 9.4, 3, 60.0, 900.0, 0.004, Color(0.66, 0.70, 0.56), Color(1.0, 0.98, 0.84)]}
+func _plant(all: Dictionary) -> void:
+	for kind: String in KINDS:
+		var K: Array = KINDS[kind]
+		var a: Array = all[kind]
+		var meshes: Array = [_card(K, 0), _card(K, 1)] if kind in ["tree", "tuft"] else [_card(K, -1)]
+		var groups := {}
+		for i in range(0, a.size(), 6):
+			if web and (i / 6) % 2 == 1 and not kind.begins_with("rice"): continue      # the browser gets half of it
+			var g := Vector3i(floori(a[i] / K[4]), floori(a[i + 1] / K[4]), (i / 6) % meshes.size())
+			if not groups.has(g): groups[g] = []
+			groups[g].append(i)
+		for g: Vector3i in groups:
+			var mm := MultiMesh.new()
+			mm.transform_format = MultiMesh.TRANSFORM_3D
+			mm.use_colors = true
+			mm.mesh = meshes[g.z]
+			mm.instance_count = groups[g].size()
+			var c := Vector3((g.x + 0.5) * K[4], 0, (g.y + 0.5) * K[4])
+			for n in groups[g].size():
+				var i: int = groups[g][n]
+				mm.set_instance_transform(n, Transform3D(Basis(Vector3.UP, a[i + 3]) * Basis(Vector3.RIGHT, a[i + 4]) * Basis.from_scale(Vector3.ONE * a[i + 5]), Vector3(a[i], a[i + 2], a[i + 1]) - c))
+				mm.set_instance_color(n, K[7].lerp(K[8], fposmod(a[i + 3] * 7.7 + a[i + 5] * 3.1, 1.0)))
+			var m := MultiMeshInstance3D.new()
+			m.multimesh = mm
+			m.position = c
+			m.visibility_range_end = K[5] * (0.6 if web and K[5] < 500.0 else 1.0)
+			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(m)
+			flora.append([kind, m])
+## The browser on a weak computer: plants are left out sooner (level 0 to 5 of web_demo.gd).
+func thin(level: int) -> void:
+	for f in flora:
+		var K: Array = KINDS[f[0]]
+		var far: float = K[5]
+		var m: MultiMeshInstance3D = f[1]
+		if far < 500.0: m.visibility_range_end = far * [0.6, 0.6, 0.55, 0.5, 0.42, 0.34, 0.28, 0.24][level]
+		elif level >= 4: m.visibility_range_end = [700.0, 420.0, 300.0, 240.0][level - 4]
+		m.multimesh.visible_instance_count = -1 if level < 4 else maxi(1, int(m.multimesh.instance_count * [0.75, 0.6, 0.5, 0.4][level - 4]))
+func _card(K: Array, half: int) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for k in 2:
-		var x := Vector3(0.46, 0, 0) if k == 0 else Vector3(0, 0, 0.46)
-		var q := [[-x, Vector2(0, 1)], [x, Vector2(1, 1)], [x + Vector3.UP * 0.92, Vector2(1, 0)], [-x + Vector3.UP * 0.92, Vector2(0, 0)]]
+	var u0 := 0.0 if half < 1 else 0.5
+	var u1 := 0.5 if half == 0 else 1.0
+	for k: int in K[3]:
+		var x := Vector3(K[1] * 0.5, 0, 0).rotated(Vector3.UP, PI * k / K[3])
+		var up: Vector3 = Vector3.UP * K[2]
+		var q := [[-x, Vector2(u0, 1)], [x, Vector2(u1, 1)], [x + up, Vector2(u1, 0)], [-x + up, Vector2(u0, 0)]]
 		for i in [0, 1, 2, 0, 2, 3]:
 			st.set_normal(Vector3.UP)
 			st.set_uv(q[i][1])
-			st.set_color(Color(0.62, 0.62, 0.62) if q[i][1].y > 0.5 else Color.WHITE)
+			st.set_color(Color(0.55, 0.55, 0.55) * (1.5 if K[0] == "grass_low" else 1.0) if q[i][1].y > 0.5 else Color.WHITE)
 			st.add_vertex(q[i][0])
-	st.set_material(surface("rice_card"))
-	var mesh := st.commit()
-	var groups := {}
-	for r in rice:
-		var k := Vector2i(floori(r[0] / 24.0), floori(r[1] / 24.0))
-		if not groups.has(k): groups[k] = []
-		groups[k].append(r)
-	for k in groups:
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.mesh = mesh
-		mm.instance_count = groups[k].size()
-		var c := Vector3((k.x + 0.5) * 24.0, 0, (k.y + 0.5) * 24.0)
-		for i in groups[k].size():
-			var r: Array = groups[k][i]
-			mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, r[3]) * Basis(Vector3.RIGHT, r[4]) * Basis.from_scale(Vector3.ONE * r[5]), Vector3(r[0], r[2], r[1]) - c))
-		var n := MultiMeshInstance3D.new()
-		n.multimesh = mm
-		n.position = c
-		n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(n)
+	var m := surface(K[0]).duplicate() as ShaderMaterial
+	m.set_shader_parameter("sway", K[6])
+	st.set_material(m)
+	return st.commit()
 
 # ---------- the ways ----------
 ## The nearest point of a way: {d, s, half, p}
@@ -194,6 +245,7 @@ func _keep_dry(p: Player, dt: float) -> void:
 # ---------- light, wind ----------
 func _set_hour(v: float) -> void:
 	hour = clampf(v, 0.0, 3.0)
+	if life: life.hour = hour
 	var i := mini(int(hour), 2)
 	var a: Dictionary = HOURS[i]
 	var b: Dictionary = HOURS[i + 1]
@@ -223,6 +275,7 @@ func gust() -> void:
 	for c in crows: if c[0].distance_to(who.global_position) < 60.0: Snd.sfx("cloth_wind", c[0], 4)
 ## The end of the chapter: no colour, no way, only the six of them, close by.
 func blank() -> void:
+	life.visible = false
 	sky.visible = false
 	env.background_color = Color(0.94, 0.94, 0.93)
 	env.fog_light_color = Color(0.94, 0.94, 0.93)
@@ -241,7 +294,18 @@ func blank() -> void:
 			var m := find(n)
 			var c: Vector3 = crows[i][0]
 			m.position += Vector3(to.x - c.x, spot_at("b", 66.0).y - 0.5 - foot, to.y - c.z)
+func _creep(dt: float) -> void:
+	var cam: Camera3D = (who as Player).cam
+	for i in crows.size():
+		var c: Vector3 = crows[i][0]
+		var d := c - cam.global_position
+		d.y = 0.0
+		if i == 1 or d.length() < 9.0 or d.length() > 80.0 or (-cam.global_basis.z).angle_to(d) < 1.0: continue
+		var by := -d.normalized() * dt * 0.9
+		crows[i][0] = c + by
+		for n in ["crow_%d" % i, "cloth_%d" % i, "tie_%d" % i]: find(n).position += by
 func _process(dt: float) -> void:
+	if creeping: _creep(dt)
 	_t += dt
 	sky.global_position = who.global_position
 	_water.set_shader_parameter("slide", Vector2(0.0, _t * 0.035))

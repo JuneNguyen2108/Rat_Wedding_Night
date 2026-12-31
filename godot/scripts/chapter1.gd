@@ -90,8 +90,12 @@ func _house(stage: int) -> House:
 	h.moon = 0.35
 	h.muffled = true
 	Snd.room(0.10, 0.4)
-	Snd.beds({"lane_dead": 0.35}, 2.0)
+	Snd.beds({"lane_dead": 0.2}, 2.0)
+	if stage > 0: _inside(1.0)
 	return h
+## The house at night: wood, a gecko, wind in the thatch; the insects are behind the walls.
+func _inside(seconds := 2.5) -> void: Snd.air({"night_house": 0.9, "night_insects": 0.3, "night_wind": 0.25}, {"far_dog": 45.0, "bamboo_groan": 30.0}, seconds)
+func _outside(seconds := 1.0) -> void: Snd.air({"night_insects": 0.8, "night_wind": 0.5, "night_frogs": 0.35}, {"far_dog": 30.0, "owl": 40.0, "bamboo_groan": 20.0}, seconds)
 
 ## The lamp in his hand, or back on the table.
 func lamp_up(on_: bool) -> void:
@@ -151,6 +155,7 @@ func _c1_home() -> void:
 	h.moon = 0.9
 	p.put(Vector3(0, 0.05, 7.3), 0.0)
 	Snd.sfx("door_close" if Snd.has("door_close") else "block", h.at("gate_a"), -4, 0.9)
+	_outside()
 	hud.place_card("c_home")
 	hud.fade(0, 1.6)
 	hud.task(["CT_13"])
@@ -160,6 +165,7 @@ func _c1_home() -> void:
 	busy = true
 	await h.door("front", true, 1.5)
 	h.breath.emitting = true
+	_inside()
 	hud.done("CT_13")
 	await say("CF_01")
 	create_tween().tween_property(h, "moon", 0.22, 2.5)
@@ -218,6 +224,7 @@ func _c1_home() -> void:
 	# the one warm place
 	await say("CF_23")
 	hud.task(["CT_21"])
+	_outside(4.0)
 	h.band_loud = -80.0
 	spot("bar_side", ["bar_side"], "unbar", 1.5)
 	await use("bar_side")
@@ -228,22 +235,20 @@ func _c1_home() -> void:
 	await use("stove")
 	h.cool("stove")
 	h.vis("straw_wisp", true)
-	await work("rub", {"strokes": 5, "every": 0.2}, "sweep", "w_straw")
+	Snd.sfx("sweep", h.at("stove_fire"), -4)
+	await wait(0.9)
 	Snd.sfx("match", h.at("stove_fire"))
 	h.light("stove", true, 1.5)
 	var fire := Snd.src("straw_fire", h, h.at("stove_fire"), 0, 1.4)
-	spot("water_jar", ["water_jar"], "take", 1.5)
-	await use("water_jar")
-	h.cool("water_jar")
+	await wait(1.0)
 	Snd.sfx("bucket_pour", h.at("water_jar"), -4)
 	await say("CF_24")
-	spot("cook_pot", ["cook_pot"], "cook", 1.6)
-	await use("cook_pot")
-	h.cool("cook_pot")
 	Snd.sfx("bucket_pour", h.at("cook_pot"), -8, 1.3)
 	var steam := h.steam(h.at("cook_pot") + Vector3(0, 0.25, 0), 0.10, 12)
 	var bubble := Snd.src("boil", h, h.at("cook_pot"), -4)
-	await wait(5.0)
+	await wait(2.6)
+	_at_the_door(h)
+	await wait(1.4)
 	spot("cook_pot", ["cook_pot"], "eat", 1.6)
 	await use("cook_pot")
 	h.cool("cook_pot")
@@ -261,6 +266,19 @@ func _c1_home() -> void:
 	h.door("front", false, 0.0)                                  # he left it open. Nobody says a word about it
 	await wait(1.5)
 
+## While the water boils: one pair, in the doorway of the kitchen, at the height of a knee.
+func _at_the_door(h: House) -> void:
+	Snd.hold_breath(5.0, 0.4)
+	var e := Eyes.open(h, p)
+	e.add(Vector3(6.75, 0.50, -3.35), 1.6, 0.8)
+	var gone := [false]
+	e.went.connect(func(at: Vector3):
+		gone[0] = true
+		Snd.sfx("rat_run", at, 2))
+	await wait(1.6)
+	if not gone[0]: Snd.sfx("block", Vector3(6.75, 0.3, -3.35), -14, 1.4)
+	await until(func(): return gone[0] or scene != "c1_home")
+	if is_instance_valid(e): e.queue_free()
 func _house_extras(h: House) -> void:
 	extra("x_tin", ["biscuit_tin"], ["CF_07"], 1.7)
 	extra("x_photo", ["wedding_photo", "clean_square"], ["CF_20"], 1.5)
@@ -296,7 +314,6 @@ func _c1_altar() -> void:
 		for i in 3:
 			Snd.sfx("match", Vector3.INF, -2)
 			await wait(0.8)
-			Snd.sfx("breath_low", Vector3.INF, -16)
 			main.pulse(0.3)
 			await wait(0.5)
 		await lines(["CG_07", "CG_03"])
@@ -321,7 +338,7 @@ func _c1_altar() -> void:
 	spot("low", Place.box(0.0, 1.26, -5.0, 1.2, 0.08, 0.5), "lower", 1.5)
 	await use("low")
 	h.cool("low")
-	await work("drag", {"paths": [Vector2.DOWN], "every": 2.0}, "wood" if Snd.has("wood") else "cloth", "w_low")
+	Snd.sfx("cloth", Vector3.INF, -8)
 	p.frozen = true
 	p.still = true
 	h.held.light_energy = 0.0
@@ -358,7 +375,8 @@ func _c1_altar() -> void:
 	h.moon = 1.0
 	await h.door("front", true, 0.6)
 	h.muffled = false
-	Snd.beds({"lane_dead": 0.5}, 0.4)
+	Snd.beds({"lane_dead": 0.4}, 0.4)
+	Snd.hold_breath(0.0, 0.1)                                      # not one insect
 	await wait(1.6)
 	await say("CH_06")
 	hud.task(["CT_24"])
@@ -373,6 +391,12 @@ func _c1_altar() -> void:
 	await wait(1.8)
 	Snd.room(0.08, 0.4)
 	await say("CH_04")
+	# he turns round: something has gone in before him
+	var in_ := Eyes.open(h, p)
+	in_.add(Vector3(-0.30, 0.62, -1.5), 3.4, 0.45)
+	in_.went.connect(func(at: Vector3):
+		Snd.sfx("rat_run", at, 3)
+		p.shake(0.15))
 	hud.done("CT_24")
 	hud.add_task("CT_25")
 	spot("bar_front", Place.box(0, 0.9, -0.12, 1.2, 0.5, 0.14), "bar", 1.3)["front"] = Vector3(0, 0, -1)
@@ -424,11 +448,13 @@ func _c1_chores() -> void:
 	hud.task(["CT_32", "CT_26", "CT_27", "CT_28", "CT_29", "CT_30"])
 	spot("hinge_front", Place.box(-0.62, 1.45, -0.12, 0.16, 0.36, 0.20), "oil", 1.4)
 	chore("CT_32", "hinge_front", func():
-		await work("aim", {}, "drip" if Snd.has("drip") else "sip", "w_oil")
+		Snd.sfx("drip" if Snd.has("drip") else "sip")
+		await wait(0.8)
 		await say("CI_02"))
 	spot("hinge_kitchen", Place.box(7.25, 1.30, -3.30, 0.30, 0.4, 0.24), "oil", 1.5)
 	chore("CT_26", "hinge_kitchen", func():
-		await work("aim", {}, "sip", "w_oil")
+		Snd.sfx("drip" if Snd.has("drip") else "sip")
+		await wait(0.8)
 		p.frozen = true
 		var leaf := h.find("kitchen_leaf")
 		var yaw: float = leaf.get_meta("yaw")
@@ -446,14 +472,12 @@ func _c1_chores() -> void:
 			if p.global_position.x > 4.1: p.carry(Vector3(4.05 - p.global_position.x, 0, 0))
 			await h.door("side", false)
 			p.frozen = false
-			await work("drag", {"paths": [Vector2.RIGHT], "every": 2.0}, "cloth", "w_bar")
 			h.bar("side", true)))
 	var wins := [0]
 	for w in ["win0", "win1"]:
 		spot("bar_" + w, Place.box(-3.4 if w == "win0" else 2.9, 1.0, -0.16, 1.0, 0.5, 0.16), "bar", 1.5)
 		on("bar_" + w, func():
 			off("bar_" + w)
-			await work("drag", {"paths": [Vector2.RIGHT], "every": 2.0}, "cloth", "w_bar")
 			h.bar(w, true)
 			wins[0] += 1
 			if wins[0] == 2: hud.done("CT_28"))
@@ -526,6 +550,7 @@ func march(u0: float, u1: float, seconds: float, loud := -3.0, shine := 1.0) -> 
 	var me := _round
 	var h: House = room
 	h.strike_up()
+	Snd.hold_breath(0.0, 1.2)
 	var l0 := h.band_loud if h.band_loud > -60.0 else -34.0
 	var g0 := h.glow
 	var t := 0.0
@@ -546,7 +571,9 @@ func fade_band(seconds: float) -> void:
 		h.band_loud = lerpf(a, -50.0, t / seconds)
 		h.glow = lerpf(g, 0.0, t / seconds)
 		t += await tick
-	if me == _round and room == h: h.hush_band()
+	if me == _round and room == h:
+		h.hush_band()
+		Snd.sing(7.0)
 
 func _c1_rounds() -> void:
 	var h := _house(3)
@@ -597,12 +624,19 @@ func _cough_round(h: House) -> void:
 		h.band_loud = 5.0
 		h.glow = 1.6
 		Snd.sfx("near_drum", Vector3(0, 1.2, -4.6), 8)
+		Snd.sfx("scare", Vector3(0, 1.2, -4.6), -8)
+		for q in ["lamp_table", "lamp_altar"]: h.flames[q].set_meta("e", 0.15)
+		var row := Eyes.open(h, p)
+		row.brave = true
+		for q in [-0.95, -0.5, -0.08, 0.42, 0.9]: row.add(Vector3(q, 0.55 + 0.09 * sin(q * 9.0), -4.2))
 		p.shake(0.6)
 		main.pulse(1.0)
 		hud.hear("CS_13")
 		await p.look_to(Vector3(0, 1.3, -4.9), 0.55)
 		await wait(0.9)
 		h.hush_band()
+		row.queue_free()
+		for q in ["lamp_table", "lamp_altar"]: h.flames[q].set_meta("e", 0.9)
 		await wait(1.8)
 		march(0.6, 0.75, 5.0, -12.0, 0.3)
 		p.frozen = false
@@ -631,7 +665,7 @@ func _gap_round(h: House) -> void:
 	await wait(2.0)
 	march(0.0, 0.10, 14.0, -5.0, 0.8)
 	spot("gap", ["shutter_1", "bar_win1"], "peek", 1.5)
-	hud.help("h_up" if p.seat != Vector3.INF else "help_look" if Lang.UI.has("help_look") else "h_door", 5.0)
+	hud.help("h_up" if p.seat != Vector3.INF else "h_gap", 5.0)
 	await _use_or("gap", 13.0)
 	var looked := p.seat == Vector3.INF and Vector2(p.global_position.x - 2.9, p.global_position.z + 0.5).length() < 1.6
 	h.cool("gap")
@@ -676,8 +710,21 @@ func _gap_round(h: House) -> void:
 	shirt.position.y = sy
 	shirt.rotation.x = 0.0
 	dust.emitting = false
-	await wait(0.8)
-	await hud.fade(1, 0.25)
+	h.band_loud = -40.0
+	h.glow = 0.0
+	Snd.silence()
+	await wait(2.4)                                                # the yard is empty. Then something looks in
+	var in_ := Eyes.open(h, p)
+	in_.brave = true
+	in_.add(p.cam.global_position - p.cam.global_basis.z * 0.46, 0.0, 9.0, 0.10)
+	Snd.sfx("scare", Vector3.INF, -11)
+	Snd.sfx("teeth", Vector3.INF, -2)
+	p.shake(0.7)
+	main.pulse(1.0)
+	await wait(0.30)
+	await hud.fade(1, 0.04)
+	in_.queue_free()
+	await wait(0.5)
 	dome.queue_free()
 	slit(false)
 	for q in ["shutter_1", "bar_win1"]: h.vis(q, true)
@@ -692,6 +739,7 @@ func _gap_round(h: House) -> void:
 	march(0.30, 0.42, 4.0, -10.0, 0.5)
 	await wait(2.0)
 	fade_band(2.0)
+	Snd.beds({"lane_dead": 0.2}, 3.0)
 	dust.queue_free()
 ## Two black boards at the edge of the picture: he looks through a crack.
 var _boards: Array = []
@@ -734,6 +782,12 @@ func _earth_round(h: House) -> void:
 	if p.seat == Vector3.INF and Vector2(p.global_position.x - 4.7, p.global_position.z + 3.7).length() < 2.0:
 		await work("drag", {"paths": [Vector2.UP, Vector2.UP], "every": 0.4}, "bed_creak", "w_lean")
 		dig[0] = false
+		await wait(1.1)
+		Snd.sfx("thud", Vector3(4.6, 0.4, -3.7), 7)                    # and once, from the other side, with all its weight
+		Snd.sfx("door_slam", Vector3(4.6, 0.4, -3.7), -2)
+		p.shake(0.6)
+		main.pulse(0.9)
+		await wait(0.9)
 		var glow_ := h.lamp(Vector3(4.2, 0.4, -3.7), Color(1.0, 0.66, 0.32), 1.1, 3.0)        # he sets a light down beside it
 		Snd.sfx("put_down", Vector3(4.2, 0.2, -3.7))
 		h.flames["floor"] = glow_
@@ -748,6 +802,7 @@ func _roof_round(h: House) -> void:
 	await march(0.60, 0.72, 5.0, -8.0, 0.6)
 	await fade_band(0.4)
 	Snd.beds({}, 0.5)
+	Snd.hold_breath(0.0, 0.5)
 	await wait(1.2)
 	hud.hear("CS_15")
 	var up := [Vector3(3.6, 3.4, -4.2), Vector3(2.7, 3.7, -3.9), Vector3(1.8, 3.9, -3.5), Vector3(1.0, 4.0, -3.1), Vector3(0.3, 4.1, -2.8)]
@@ -755,7 +810,7 @@ func _roof_round(h: House) -> void:
 		Snd.sfx("tile_step", up[i], 6, 0.92)
 		if i == 2: _flutter(h)
 		await wait([1.3, 1.5, 1.4, 1.9, 1.2][i])
-	await work("drag", {"paths": [Vector2.LEFT], "every": 2.0}, "breath_low", "w_shield")
+	await work("drag", {"paths": [Vector2.LEFT], "every": 2.0}, "cloth", "w_shield")
 	for l in ["lamp_table", "lamp_altar"]: h.flames[l].set_meta("e", 0.9)
 	await say("CJ_03")
 	Snd.sfx("tile_step", Vector3(-1.4, 4.0, -2.7), 4, 0.9)
@@ -766,7 +821,8 @@ func _roof_round(h: House) -> void:
 	Snd.sfx("oc", Vector3(8.6, 0.9, -4.2), 9)
 	await wait(2.0)
 	await say("CJ_04")
-	Snd.beds({"lane_dead": 0.35}, 2.0)
+	Snd.beds({"lane_dead": 0.2}, 2.0)
+	Snd.sing(5.0)
 func _flutter(h: House) -> void: for l in ["lamp_table", "lamp_altar"]: h.flames[l].set_meta("e", 0.35)
 
 ## J6: all round, close, as quick as it can go. He is seven years old.
@@ -849,6 +905,7 @@ func _claw(h: House) -> void:
 	h.hush_band()
 	Snd.silence()
 	Snd.beds({}, 0.1)
+	Snd.hold_breath(0.0, 0.1)
 	hud.hear("CS_08", 3.0)
 	await wait(5.0)
 	var shut := false
@@ -868,8 +925,7 @@ func _claw(h: House) -> void:
 			shut = not shut
 			_lids(1.0 if shut else 0.0, 0.5)
 			room.thing("claw_eyes").verb = "open" if shut else "shut_"
-			if shut: Snd.sfx("breath_low", Vector3.INF, -8)
-			else:
+			if not shut:
 				h.vis("claws", scratched > 0)
 				if scratched > 0: p.look_to(h.at("claws") if h.at("claws").length() > 1.0 else Vector3(-1.36, 0.17, -3.9), 0.6)
 			t = 0.0
@@ -888,6 +944,17 @@ func _claw(h: House) -> void:
 	hud.met()
 	h.vis("claws", true)
 	if not shut: await _lids(1.0, 0.4)
+	await wait(1.8)
+	# his eyes open once more by themselves
+	var near_ := Eyes.open(h, p)
+	near_.brave = true
+	near_.add(p.cam.global_position - p.cam.global_basis.z * 0.50 + Vector3(0, 0.04, 0), 0.0, 9.0, 0.10)
+	Snd.sfx("scare_big", Vector3.INF, -14)
+	p.shake(0.6)
+	await _lids(0.0, 0.10)
+	await wait(0.22)
+	await _lids(1.0, 0.08)
+	near_.queue_free()
 	await wait(2.4)
 	Save.story.answers["chapter1"] = "done"
 	Save.write()

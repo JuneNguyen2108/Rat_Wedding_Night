@@ -150,6 +150,7 @@ w_under: Giữ chuột trái, đẩy túi qua gầm tre | Hold the left button a
 w_under_k: Giữ E và mũi tên lên để đẩy túi qua | Hold E and the up arrow to push the bag under
 h_up: Đi để ngồi dậy, hoặc cứ nằm yên | Walk to get up, or stay where you are
 h_door: Có thể ra cửa, hoặc cứ nằm yên | You can go to the door, or stay where you are
+h_gap: Ánh đỏ lọt qua khe cửa sổ bên phải, có thể ghé mắt nhìn | Red light through the boards of the right window: you can look out
 h_shut: [E] Nhắm mắt | [E] Shut your eyes
 h_open: [E] Mở mắt | [E] Open your eyes
 h_look: Quay lại nhìn | Turn round and look

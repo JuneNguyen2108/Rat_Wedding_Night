@@ -1,8 +1,9 @@
 """What the real lane has and the dreamt one had not: the village gate behind him, the home gate with its carved cross, forty things left lying.   blender -b -P art/village.py
-Same axes as art/lane.py: y runs along the lane (Godot z = -y). The three lengths of lane.glb are set in scripts/village.gd."""
+Same axes as art/lane_v.py: y runs along the lane (Godot z = -y). The lengths of lane_v0/1.glb are set in scripts/village.gd."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit; from kit import *; reset()
 from parts import *
+from viet import *
 kit.ZONE = "village"; W = 1.75; KP = ["gate_bar", "cross_mark", "rice_line", "chalk_game", "pole_box", "gate_text"]
 def rut(x, y): return -.045*math.exp(-((abs(x)-.62)/.22)**2) + .03*math.exp(-(x/.35)**2) + .012*math.sin(y*2*pi/5+x*3) + .07*max(0, abs(x)-1.35)
 def lay(n, x, y, w, d, tex, dz=.012, rz=0, uv=(0, 0, 1, 1)):                      # something flat that follows the ground
@@ -12,10 +13,10 @@ def lay(n, x, y, w, d, tex, dz=.012, rz=0, uv=(0, 0, 1, 1)):                    
 # ---------- the village gate, from inside ----------
 O("ground_out").sheet(lambda u, v: ((u-.5)*9, -14+14.02*v, rut((u-.5)*4.4, v*14)), 12, 24, "mud").put(); solid("out", None, (0, -7, -.1), (9, 14, .2))
 for s in (-1, 1):
-    o = O(nm("gate_pillar")); o.box((s*1.62, -.9, 0), (.62, .62, .35), "laterite"); o.box((s*1.62, -.9, .35), (.54, .54, 2.35), "village_wall"); o.box((s*1.62, -.9, 2.7), (.68, .68, .10), "concrete"); o.lathe([(.26, 2.8), (.30, 2.92), (.16, 3.08), (.20, 3.2), (.03, 3.42)], "concrete", 9, (s*1.62, -.9, 0)); o.put(col=True)
-    o = O(nm("gate_wing")); [o.box((s*(2.1+k*.62), -.9, 0), (.64, .30, 1.9-.14*k), "laterite" if k % 2 else "village_wall") for k in range(4)]; o.put(); solid("wing", None, (s*3.0, -.9, 1.2), (2.4, .4, 2.4))
+    o = O(nm("gate_pillar")); o.box((s*1.62, -.9, 0), (.62, .62, .35), "da_ong"); o.box((s*1.62, -.9, .35), (.54, .54, 2.35), "wall_old"); o.box((s*1.62, -.9, 2.7), (.68, .68, .10), "concrete"); o.lathe([(.26, 2.8), (.30, 2.92), (.16, 3.08), (.20, 3.2), (.03, 3.42)], "concrete", 9, (s*1.62, -.9, 0)); o.put(col=True)
+    o = O(nm("gate_wing")); [o.box((s*(2.1+k*.62), -.9, 0), (.64, .30, 1.9-.14*k), "da_ong" if k % 2 else "wall_old") for k in range(4)]; o.put(); solid("wing", None, (s*3.0, -.9, 1.2), (2.4, .4, 2.4))
     O(nm("couplet")).box((s*1.62, -.625, .8), (.30, .012, 1.5), "couplet", {"back": ("couplet", (0, 0, 1, 1))}).put()
-O("gate_text").box((0, -.9, 3.05), (3.5, .40, .46), "village_wall").put(); [O(nm("gate_roof")).sheet(lambda u, v, q=q: (-2.1+4.2*u, -.9+q*.55*v, 3.78-.30*v+.10*(2*u-1)**4), 10, 2, "roof_tile").put() for q in (-1, 1)]
+O("gate_text").box((0, -.9, 3.05), (3.5, .40, .46), "wall_old").put(); MG = at(0, -.9, 3.52); [tiled(-2.35, 2.35, q*.80, 0, 0, .52, "ngoi", 12, 3, .05, .05, True, MG) for q in (-1, 1)]; ridge(-2.3, 2.3, 0, .52, MG, .08); [O(nm("gate_rafter")).box((x_, -.9, 3.46), (.07, 1.45, .08), "post_wood").put() for x_ in (-2.0, -1.5, -1.0, -.5, 0, .5, 1.0, 1.5, 2.0)]
 [solid("out_side", None, (s*2.4, -7, 1.2), (.3, 14, 2.4)) for s in (-1, 1)]
 b = O("gate_bar"); [b.tube([(-1.45, -.5, z), (-.4, -.5, z-.03), (.5, -.5, z-.03), (1.45, -.5, z)], .045, "wood_pale", 7) for z in (.55, 1.08)]; [b.box((q*1.36, -.52, .42), (.05, .05, .8), "mat_sedge") for q in (-1, 1)]; b.put()
 # ---------- swept earth in front of four gates, by brooms that were no brooms ----------
@@ -37,7 +38,7 @@ for k in range(46): x = -1.62+3.24*k/45; y = 25.2+.22*math.sin(k*.33)+R.uniform(
 o.put(shade=False); O("torn_sack").lathe([(.22, 0), (.27, .16), (.23, .42), (.10, .52), (.13, .60)], "mat_sedge", 9).put(at(1.50, 25.35, .03, ry=8)); [O(nm("grain")).box((0, 0, 0), (.02, .012, .01), "c_cream").put(at(1.3+R.uniform(-.12, .1), 25.3+R.uniform(-.2, .2), .035, rz=R.uniform(0, 180)), shade=False) for _ in range(30)]
 # ---------- the fourth gate on the left ----------
 HX, HY = -(W+.28), 32.4
-c = O("cross_mark"); [c.face([(HX+.2535, HY+.78+a*.07+b*.010, .80+d*a*.07-d*b*.010) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], "soot", (0, 0, 1, 1)) for d in (-1, 1)]; c.put(shade=False)
+c = O("cross_mark"); [c.face([(HX+.267, HY+.90+a*.07+b*.010, .80+d*a*.07-d*b*.010) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], "soot", (0, 0, 1, 1)) for d in (-1, 1)]; c.put(shade=False)
 O("incense_cup").lathe([(.045, 0), (.05, .09), (.04, .09), (.035, .02), (0, .02)], "c_blue", 8, caps=False).tube([(0, 0, .02), (.01, 0, .24)], .003, "c_red", 3).tube([(.012, .01, .02), (.02, .02, .21)], .003, "c_red", 3).put(at(-1.62, HY+1.18, .05))
 # ---------- things put down and not taken up again ----------
 def crate(x, y, rz=0): O(nm("crate")).box((0, 0, 0), (.42, .3, .26), "wood_pale").put(at(x, y, .03, rz=rz))

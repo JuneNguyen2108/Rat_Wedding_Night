@@ -9,6 +9,16 @@
 "loop": false,
 "kind": "sfx"
 },
+"bamboo_groan": {
+"files": [
+"sfx/bamboo_groan_0",
+"sfx/bamboo_groan_1",
+"sfx/bamboo_groan_2"
+],
+"db": -5,
+"loop": false,
+"kind": "sfx"
+},
 "bar_in": {
 "files": [
 "sfx/bar_in_0",
@@ -370,6 +380,16 @@
 "loop": false,
 "kind": "sfx"
 },
+"crows": {
+"files": [
+"sfx/crows_0",
+"sfx/crows_1",
+"sfx/crows_2"
+],
+"db": -6,
+"loop": false,
+"kind": "sfx"
+},
 "dog": {
 "files": [
 "sfx/dog"
@@ -445,6 +465,14 @@
 "loop": false,
 "kind": "sfx"
 },
+"dusk_field": {
+"files": [
+"bed/dusk_field"
+],
+"db": -4,
+"loop": true,
+"kind": "bed"
+},
 "earth": {
 "files": [
 "sfx/earth_0",
@@ -504,11 +532,29 @@
 "loop": true,
 "kind": "src"
 },
+"far_dog": {
+"files": [
+"sfx/far_dog_0",
+"sfx/far_dog_1",
+"sfx/far_dog_2"
+],
+"db": -4,
+"loop": false,
+"kind": "sfx"
+},
 "far_drum": {
 "files": [
 "sfx/far_drum"
 ],
 "db": -4,
+"loop": false,
+"kind": "sfx"
+},
+"far_howl": {
+"files": [
+"sfx/far_howl"
+],
+"db": -5,
 "loop": false,
 "kind": "sfx"
 },
@@ -775,6 +821,38 @@
 "loop": false,
 "kind": "sfx"
 },
+"night_frogs": {
+"files": [
+"bed/night_frogs"
+],
+"db": -4,
+"loop": true,
+"kind": "bed"
+},
+"night_house": {
+"files": [
+"bed/night_house"
+],
+"db": -4,
+"loop": true,
+"kind": "bed"
+},
+"night_insects": {
+"files": [
+"bed/night_insects"
+],
+"db": -4,
+"loop": true,
+"kind": "bed"
+},
+"night_wind": {
+"files": [
+"bed/night_wind"
+],
+"db": -4,
+"loop": true,
+"kind": "bed"
+},
 "nightmare_bed": {
 "files": [
 "music/nightmare_bed"
@@ -798,6 +876,16 @@
 "sfx/oc_2"
 ],
 "db": -7,
+"loop": false,
+"kind": "sfx"
+},
+"owl": {
+"files": [
+"sfx/owl_0",
+"sfx/owl_1",
+"sfx/owl_2"
+],
+"db": -5,
 "loop": false,
 "kind": "sfx"
 },
@@ -994,6 +1082,16 @@
 "db": -12,
 "loop": true,
 "kind": "src"
+},
+"rat_run": {
+"files": [
+"sfx/rat_run_0",
+"sfx/rat_run_1",
+"sfx/rat_run_2"
+],
+"db": -5,
+"loop": false,
+"kind": "sfx"
 },
 "riser": {
 "files": [
@@ -1428,6 +1526,14 @@
 "loop": false,
 "kind": "sfx"
 },
+"tu_hu": {
+"files": [
+"sfx/tu_hu"
+],
+"db": -6,
+"loop": false,
+"kind": "sfx"
+},
 "tube_flicker": {
 "files": [
 "sfx/tube_flicker"
@@ -1539,9 +1645,10 @@
 },
 "wings": {
 "files": [
-"sfx/wings"
+"sfx/wings_0",
+"sfx/wings_1"
 ],
-"db": -9,
+"db": -5,
 "loop": false,
 "kind": "sfx"
 },

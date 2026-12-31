@@ -423,3 +423,21 @@ Real recordings, all released as CC0 on Freesound and taken from the FSD50K data
 | in_breath | [inhale](https://freesound.org/s/394732/) | inseedee |
 | heart | [Timpani - A#2 (Timpani2_Hit_v3_rr1_Sum.wav)](https://freesound.org/s/373915/) | Samulis |
 | ink | [Pencil Drawing on Paper - Closer Aspect](https://freesound.org/s/387927/) | rylandbrooks |
+| night_insects | [Cicada Insects 8_25_13 10_06 PM 2.wav](https://freesound.org/s/268955/) | harryScary |
+| night_insects | [Cicada Insects 8_25_13 9_55 PM.wav](https://freesound.org/s/268960/) | harryScary |
+| night_insects | [Cicada Insects 8_26_13 8_01 AM.wav](https://freesound.org/s/268958/) | harryScary |
+| night_insects | [CricketFallEveningNov2011.wav](https://freesound.org/s/134772/) | kvgarlic |
+| night_insects | [Night Ambiance - 44.1k, 16-Bit Depth.aif](https://freesound.org/s/248103/) | DidntGoToFilmSchool |
+| night_frogs | [frogs_chirping.wav](https://freesound.org/s/414659/) | johnb820 |
+| night_frogs | [Frogs.wav](https://freesound.org/s/98453/) | williew705 |
+| night_frogs | [Down by the lake](https://freesound.org/s/363112/) | FractalStudios |
+| night_frogs | [frog crocking (Floey)_1-2.aif](https://freesound.org/s/86123/) | acrober |
+| night_frogs | [sapos.wav](https://freesound.org/s/430176/) | jvidalmc90 |
+| owl | [SCOPS OWL - 1](https://freesound.org/s/429185/) | SamuelGremaud |
+| owl | [Owl Hooting with far away dog barking](https://freesound.org/s/159726/) | gfrog |
+| owl | [01-ChouetteCosto-19_08_13.WAV](https://freesound.org/s/203520/) | DandyManchot |
+| night_wings | [antwerpen duiven vleugels.wav](https://freesound.org/s/415019/) | NickPeeters |
+| night_wings | [wings.wav](https://freesound.org/s/240476/) | Godowan |
+| far_howl | [Dog Disonant Howl](https://freesound.org/s/155310/) | Jace |
+| crows | [crows squawking](https://freesound.org/s/391841/) | LimitSnap_Creations |
+| tu_hu | [TuHú2.wav](https://freesound.org/s/398080/) | SieuAmThanh |

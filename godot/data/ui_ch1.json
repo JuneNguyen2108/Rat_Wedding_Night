@@ -595,6 +595,10 @@
 "vi": "Có thể ra cửa, hoặc cứ nằm yên",
 "en": "You can go to the door, or stay where you are"
 },
+"h_gap": {
+"vi": "Ánh đỏ lọt qua khe cửa sổ bên phải, có thể ghé mắt nhìn",
+"en": "Red light through the boards of the right window: you can look out"
+},
 "h_shut": {
 "vi": "[E] Nhắm mắt",
 "en": "[E] Shut your eyes"

@@ -1,17 +1,17 @@
 {
- "total": 754,
- "tris": 49927,
+ "total": 879,
+ "tris": 67962,
  "places": {
-  "shell": 101,
-  "moving": 38,
+  "shell": 115,
+  "moving": 33,
   "altar": 34,
   "table": 26,
   "middle": 58,
   "parents": 19,
   "tham": 31,
   "boys": 45,
-  "walls": 74,
-  "kitchen": 140,
-  "yard": 188
+  "walls": 72,
+  "kitchen": 143,
+  "yard": 303
  }
 }

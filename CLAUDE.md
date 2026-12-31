@@ -30,6 +30,7 @@ Run them in Git Bash. On another computer set `GODOT` (the console program) and,
 | Stills of film shots | `tools/film_look.sh out.jpg "10+12 40+41" [cols]` |
 | How evenly the picture moves, flicker near walls | `tools/smooth.sh` (20 s) |
 | Browser demo, into `web/` (then `tools/web.sh play`: http://127.0.0.1:8060) | `tools/web.sh` |
+| Bot plays the browser demo in a hidden Chrome, or measures it | `tools/web_test.sh`; `tools/web_test.sh bench 6 gpu 0,3,5 field,house` (how to: head of the file) |
 | Flashes in a video (limit 3 a second) | `python tools/flashes.py video.mp4` |
 | A slow, curious player plays, to find places to get stuck | `tools/walkbots.sh wake pack` (no picture), `tools/walkthrough.sh` (records video) |
 
@@ -60,12 +61,19 @@ Rules learned from faults:
 - No "hold E": hand work goes through `Story.work()` and `handwork.gd` (turn, drag, pull, rub, aim). The blackboard is judged (`stroke_pad.gd` strict), two rejections at most.
 - Everything must also work without a mouse (Settings, Arrow keys: `Player.stick`; `main._arrows`; UI texts have a twin `<name>_k`). `tests/arrow_test.gd` presses real keys. Never put an `if` behind another `if` on one line before an `elif`: it swallows the `elif`.
 - The browser version is only a quick demo for Albert and friends (his choice, 2026-12-30); the real game is Godot and the exe. Never lower the exe for it: web-only code sits behind `Place.web`, `OS.has_feature("web")` (`web_demo.gd`) or `CURRENT_RENDERER` (`web.gdshaderinc`). `.github/workflows/web-demo.yml` puts it on GitHub Pages from `game-reboot`.
+- `web_demo.gd` lowers the picture in 7 steps for weak computers (and one lamp at most throws a shadow). The browser draws every circle by itself: many dots go through one small picture (`stroke_pad.gd` `_dot`). `OmniLight3D` dual paraboloid does not exist there.
 - Open country: a place with `allowed(Vector3)` keeps the player near its paths and lets the tests search it. `tools/ways.sh` walks every path of the field both ways; `tools/test1.sh lane_test` checks the price of looking back.
 - The ditch in the field has an invisible lid at bank height (`art/field.py`): nobody can get stuck in it. Do the same for any other hole with steep sides.
 - Never move the player per drawn frame (`tick`, `_process`) without `dt`: the laptop draws 500 pictures a second, the bots 60. It threw June through the bus and under the ground. To stop him use `Place.wall()` and a spoken line. Test with `FPS=500 tools/test1.sh junction_test`, `FPS=500 tools/human.sh c1_road`.
 - A property's setter does not run for its default value (the house was black because of it): set it once in `_ready`.
 - Labels of Chapter 1 are in `tools/ch1_ui.py`; run it with `python -X utf8` after a change.
 - The table fan is a Vinawind / Điện cơ Thống Nhất with a cage (his photo), not the "con cóc".
+
+- Plants and houses of Chapter 1 stand where they have a reason: rice only in plots, low grass where people walk, gardens behind fences, bamboo on boundaries, areca before and bananas behind a house. Kinds of house are in `art/viet.py` (`house`, `home`: rom, gachvo, cap4, go, ba, bep, chuong); the lane is `art/lane_v.py`; materials `art/textures_viet.py`. Yards are packed earth with broken brick, never tiles.
+- Animals (`wildlife.gd`): a few, only what a valley without people has in early September; none after the bridge. No kites, smoke, herds or sparrows.
+- Outdoor and night sound is `Snd.air(beds, calls)`. When something is near, the insects stop: `Snd.hold_breath()`, then `Snd.sing()`. Never his own breathing as a loop.
+- `eyes.gd`: pairs of eyes at knee height are all that is ever shown of them; they shut when looked at. A jump scare is at most about 8 dB over the scene (measure with `tools/mix.sh`).
+- Before the village gate only the story's own actions need E; anything else he does while walking.
 
 ## Sub agents (Albert's plan has few tokens: spend as little as possible)
 - The main Claude does all the building. The two sub agents only check: `qa-tester` (behaviour), `art-director` (pictures).
@@ -85,4 +93,4 @@ Speed: `--bench` (all places over 450 fps on an RTX 3070; weak laptop not measur
 
 ## Status
 2026-12-30: full prologue built, from the nightmare to the opening film and the Chapter One card. See `docs/audit.md`.
-2026-12-31: Chapter 1 built, from the junction to the white field; plot holes closed in `plot_v2.md`. Next: see `docs/HANDOVER.md`.
+2026-12-31: Chapter 1 built, from the junction to the white field; plot holes closed in `plot_v2.md`. Later that day Chapter 1 was rebuilt after his criticism (land, lane, house, sound, scares, fewer chores). Next: see `docs/HANDOVER.md`.

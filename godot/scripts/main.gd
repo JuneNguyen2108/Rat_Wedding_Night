@@ -123,8 +123,40 @@ func clean() -> void:
 	if body: body.visible = true
 ## The film is printed on finer paper than the game.
 func fine(on: bool) -> void:
-	view.size = RES * 2 if on else RES
+	_fine = on
+	view.size = Vector2i(Vector2(RES) * ((1.0 if _scale < 1.0 else 2.0) if on else _scale))
 	screen.set_shader_parameter("size", Vector2(view.size))
+	if _print: _print.size = view.size
+var _fine := false
+var _scale := 1.0
+## Only the browser asks for this (web_demo.gd): a smaller picture for a weak computer.
+func scale_picture(v: float) -> void:
+	_scale = v
+	fine(_fine)
+## Also for the browser: the work of the screen shader is done once for every point of the small picture, not for every point of the window. It looks the same, for every value in it belongs to a point of the small picture.
+var _print: SubViewport
+func print_small() -> void:
+	if _print: return
+	_print = SubViewport.new()
+	_print.disable_3d = true
+	_print.size = view.size
+	_print.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	var sheet := ColorRect.new()
+	sheet.set_anchors_preset(PRESET_FULL_RECT)
+	sheet.material = screen
+	_print.add_child(sheet)
+	add_child(_print)
+	picture.material = null
+	picture.color = Color.BLACK
+	var big := TextureRect.new()
+	big.texture = _print.get_texture()
+	big.texture_filter = TEXTURE_FILTER_NEAREST
+	big.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	big.stretch_mode = TextureRect.STRETCH_SCALE
+	big.set_anchors_preset(PRESET_FULL_RECT)
+	big.mouse_filter = MOUSE_FILTER_IGNORE
+	picture.add_child(big)
+	picture.move_child(big, 0)
 var _flashes := {}
 
 func open(n: String) -> Place:
@@ -301,7 +333,7 @@ func _sparks() -> void:
 		for e in room.things:
 			if not e.has("id"): continue
 			var d: float = e.center.distance_to(player.cam.global_position)
-			if d < 3.4 and not player.cam.is_position_behind(e.center): want.append([player.cam.unproject_position(e.center) / Vector2(RES) * c.size, d])
+			if d < 3.4 and not player.cam.is_position_behind(e.center): want.append([player.cam.unproject_position(e.center) / Vector2(view.size) * c.size, d])
 	while c.get_child_count() < want.size():
 		var r := ColorRect.new()
 		r.mouse_filter = MOUSE_FILTER_IGNORE

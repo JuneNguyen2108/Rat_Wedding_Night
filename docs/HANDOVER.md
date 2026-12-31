@@ -19,8 +19,8 @@ Where the built game and the plot differ, the game wins (the hero is Dũng, not 
 | Scene | Place | Main thing to do |
 |---|---|---|
 | `c1_junction` | `junction.gd`, `art/junction.py` | Take the bag, drink tea, one phone message, find the right road |
-| `c1_road`, `c1_tree`, `c1_bridge` | `field.gd`, `art/field.py` | Landslide, rice, plank, kapok tree, smashed shrine, village gate |
-| `c1_lane` | `village.gd`, `art/village.py` | The wedding band behind him; looking back has a price; the torch dies |
+| `c1_road`, `c1_tree`, `c1_bridge` | `field.gd`, `art/field.py` | Landslide, rice, scarecrows that come nearer, birds, plank, kapok tree, smashed shrine, village gate |
+| `c1_lane` | `village.gd`, `art/lane_v.py`, `art/village.py` | The wedding band behind him; looking back has a price; eyes behind a gate; the torch dies and the lane is blocked |
 | `c1_home`, `c1_altar`, `c1_chores`, `c1_rounds`, `c1_voice` | `house.gd`, `art/ta_house.py` | Light, altar, noodles, locking up, the procession, the voice at the door |
 | `c1_end` | `earth_page.gd` | The white field, card "Chương Hai" |
 

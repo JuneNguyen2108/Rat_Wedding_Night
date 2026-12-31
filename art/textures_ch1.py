@@ -43,13 +43,31 @@ def head_(d, cx, cy, s, skin, hair, kind):                                      
     if kind == "man": d.line((cx-5*s, cy+11.5*s, cx+5*s, cy+11.5*s), fill=dk, width=max(1, int(s)))
     else: d.arc((cx-7*s, cy+5*s, cx+7*s, cy+13*s), 20, 160, fill=dk, width=max(1, int(1.4*s))); d.line((cx-3*s, cy+12*s, cx+3*s, cy+12*s), fill=(60, 30, 30))
 def pictures():
+    # altar portraits as a village photographer made them: retouched, grey, straight at the lens. Painted large with soft light from the left, then shrunk.
     for n, kind in (("pt_ong", "man"), ("pt_ba", "woman")):
-        i, d = page(128, 160, "a8a294"); d.ellipse((14, 4, 114, 124), fill=(188, 182, 168)); i = i.filter(ImageFilter.GaussianBlur(9)); d = ImageDraw.Draw(i); c = (52, 50, 48) if kind == "man" else (78, 70, 64)
-        if kind == "man":                                                             # sits, hands on his knees; the right hand is three fingers short
-            d.polygon([(28, 160), (34, 92), (52, 76), (76, 76), (94, 92), (100, 160)], fill=c); d.polygon([(54, 78), (64, 94), (74, 78)], fill=(150, 146, 134)); head_(d, 64, 48, 1.15, (176, 166, 148), (70, 68, 64), kind); [d.line((64, 96+q*12, 64, 98+q*12), fill=(120, 116, 104), width=3) for q in range(4)]
-            for x, f in ((38, 2), (90, 5)): d.ellipse((x-9, 132, x+9, 148), fill=(170, 160, 142)); [d.line((x-7+q*3.6, 144, x-8+q*4, 156), fill=(170, 160, 142), width=3) for q in range(f)]
-        else: d.polygon([(18, 160), (30, 108), (52, 92), (76, 92), (98, 108), (110, 160)], fill=c); d.polygon([(52, 94), (64, 112), (76, 94)], fill=(196, 188, 170)); head_(d, 64, 58, 1.35, (184, 172, 154), (58, 54, 52), kind)
-        save(n, aged(arr(i), .3, "7a6440"))
+        W4, H4 = 512, 640; yy, xx = np.mgrid[0:H4, 0:W4].astype(float); g = 150 - 46*np.hypot((xx-256)/330, (yy-270)/420)
+        def ball(cx, cy, rx, ry, c, soft=.10, flat=1.0):                                # an egg lit from the left and above
+            global_ = None; u, v = (xx-cx)/rx, (yy-cy)/ry; r2 = u*u+v*v; z = np.sqrt(np.clip(1-r2, 0, 1)); L = np.clip(-.42*u-.40*v*flat+.80*z, 0, 1); m = np.clip((1-r2)/soft, 0, 1); return m, c*(.42+.62*L)
+        def lay(m, c): nonlocal_g[0] = nonlocal_g[0]*(1-m) + c*m
+        def blot(cx, cy, rx, ry, c, k=1.0): m = np.exp(-((xx-cx)/rx)**2-((yy-cy)/ry)**2)*k; lay(np.clip(m, 0, 1), c)
+        def line(P, w, c, k=1.0): i_ = Image.new("L", (W4, H4), 0); ImageDraw.Draw(i_).line(P, fill=255, width=w, joint="curve"); lay(np.asarray(i_.filter(ImageFilter.GaussianBlur(w*.45)), float)/255*k, c)
+        def poly(P, c, b=3): i_ = Image.new("L", (W4, H4), 0); ImageDraw.Draw(i_).polygon(P, fill=255); lay(np.asarray(i_.filter(ImageFilter.GaussianBlur(b)), float)/255, c)
+        nonlocal_g = [g]; man = kind == "man"; cy = 205 if man else 235; k = 1.0 if man else 1.12; cloth = 44 if man else 62
+        poly([(70, 640), (96, 420), (190, 345), (322, 345), (416, 420), (442, 640)] if man else [(40, 640), (90, 450), (196, 385), (316, 385), (422, 450), (472, 640)], cloth, 5); [blot(x, 520, 26, 150, cloth*1.35, .5) for x in (140, 372)]; lay(*ball(256, cy+118*k, 44*k, 66*k, 118))           # shoulders, neck
+        poly([(214, 330), (256, 372), (298, 330), (306, 352), (258, 396), (206, 352)] if man else [(212, 372), (256, 420), (300, 372), (310, 392), (258, 446), (202, 392)], 172, 3); line([(256, 385 if man else 432), (252, 470), (300, 640)], 4, cloth*.45)
+        [lay(*ball(256+e*76*k, cy+14, 13*k, 26*k, 128)) for e in (-1, 1)]; m, c = ball(256, cy, 78*k, 104*k, 188, .06); lay(m, c); m, c = ball(256, cy+52*k, 58*k, 56*k, 184, .3); lay(m*.85, c)                                                                    # ears, skull, jaw
+        blot(256-44*k, cy+30*k, 24*k, 40*k, 120, .30); blot(256+46*k, cy+30*k, 24*k, 44*k, 84, .42)                              # hollow cheeks
+        for e in (-1, 1):
+            x = 256+e*32*k; blot(x, cy-2, 23*k, 13*k, 78, .55); line([(x-17*k, cy+4), (x-7*k, cy-3), (x+8*k, cy-3), (x+17*k, cy+4)], 5, 40, .85); blot(x, cy+4, 9*k, 6*k, 168, .6); blot(x+1, cy+3, 6.5*k, 6.5*k, 18, 1.2); blot(x-2, cy+1, 1.8, 1.8, 220, .9); line([(x-15*k, cy+13*k), (x, cy+18*k), (x+16*k, cy+13*k)], 4, 92, .5); line([(x-e*14*k, cy-22*k), (x+e*4*k, cy-28*k), (x+e*22*k, cy-20*k)], 7 if man else 4, 96 if man else 70, .7)
+        line([(256+7*k, cy-8), (256+13*k, cy+36*k), (256+4*k, cy+44*k)], 7, 104, .55); blot(256-3, cy+24*k, 6*k, 26*k, 214, .45); [blot(256+e*9*k, cy+43*k, 5*k, 3.5*k, 58, .7) for e in (-1, 1)]; [line([(256+e*20*k, cy+40*k), (256+e*34*k, cy+68*k)], 4, 104, .5) for e in (-1, 1)]
+        line([(256-24*k, cy+66*k), (256-8*k, cy+64*k), (256+8*k, cy+64*k), (256+24*k, cy+67*k)], 5, 58, .8); blot(256, cy+74*k, 18*k, 5*k, 150, .5); blot(256, cy+82*k, 18*k, 4*k, 96, .4)
+        if man:                                                                         # turban, thin beard, hands on his knees; the right hand is three fingers short
+            [lay(*ball(256, cy-64-q*13, 88-q*3, 26, 48+q*7, .2)) for q in range(4)]; [line([(256+a, cy+56+abs(a)*.1), (256+a*1.4, cy+62)], 3, 200, .6) for a in range(-20, 21, 5)]; [line([(256+a, cy+92), (256+a*.7+2, cy+140-abs(a)*1.1)], 3, 208, .5) for a in range(-16, 17, 3)]
+            for x, f in ((150, 2), (362, 5)): lay(*ball(x, 566, 38, 32, 172)); [line([(x-28+q*14, 580), (x-31+q*15.5, 628)], 12, 158, .95) for q in range(f)]; [line([(x-21+q*14, 584), (x-23+q*15.5, 626)], 3, 70, .5) for q in range(f)]
+        else:                                                                           # hair parted in the middle under a velvet roll, black-lacquered teeth not shown
+            m, c = ball(256, cy-46, 96, 78, 46, .1); lay(m*(yy < cy-40+26*np.abs((xx-256)/80)**1.6), c); line([(256, cy-122), (256, cy-46)], 3, 120, .6); i_ = Image.new("L", (W4, H4), 0); ImageDraw.Draw(i_).arc((256-108, cy-142, 256+108, cy+70), 184, 356, fill=255, width=30); mm = np.asarray(i_.filter(ImageFilter.GaussianBlur(4)), float)/255; lay(mm, 34+26*np.clip(-(xx-256)/110, 0, 1)); [line([(256+e*52*k, cy-10), (256+e*66*k, cy-4), (256+e*72*k, cy+6)], 3, 100, .4) for e in (-1, 1)]
+        g = nonlocal_g[0]; g = np.asarray(Image.fromarray(np.clip(g, 0, 255).astype("uint8")).resize((128, 160), Image.LANCZOS), float); e = np.minimum.outer(np.minimum(np.arange(160), np.arange(160)[::-1]), np.minimum(np.arange(128), np.arange(128)[::-1])); a = g[..., None]/255*np.array([232, 214, 180.]); a[e < 6] = (206, 194, 166); i = img(a)
+        save(n, aged(arr(i), .22, "7a6440"))
     i, d = page(160, 128, "8c9aa0"); d.rectangle((0, 78, 160, 128), fill=(108, 92, 70)); d.rectangle((20, 14, 140, 76), fill=RED); ctext(d, 80, 20, "囍", han(40), rgb("e0b84a"))
     d.polygon([(48, 128), (52, 74), (66, 66), (78, 74), (80, 128)], fill=(226, 208, 214)); head_(d, 65, 50, .72, (222, 178, 148), (34, 28, 26), "woman"); d.polygon([(82, 128), (84, 72), (97, 62), (112, 72), (116, 128)], fill=(56, 58, 70)); head_(d, 98, 46, .74, (204, 160, 128), (34, 28, 26), "man"); d.ellipse((60, 92, 82, 112), fill=(210, 60, 70)); save("p_wed", aged(arr(i), .4))
     i, d = page(128, 176, "efe6d0"); d.rectangle((0, 0, 127, 26), fill=RED); ctext(d, 64, 3, "2006", font(15), rgb("f0d080")); ctext(d, 64, 28, "THÁNG 8", font(13), (40, 70, 110)); ctext(d, 64, 40, "5", font(74), (40, 70, 110)); ctext(d, 64, 122, "THỨ BẢY", font(15), (40, 70, 110)); d.line((10, 143, 118, 143), fill=K); ctext(d, 64, 146, "12 tháng Bảy, Bính Tuất", font(9), K); ctext(d, 64, 159, "ngày Đinh Sửu"[:0], font(8), K); save("p_aug5", aged(arr(i), .3))
@@ -85,13 +103,13 @@ def outside():
         ex, ey = P[-1]; s = 1 if b > 0 else -1; [d.ellipse((ex+s*q*2.0-1.5, ey+q*q*.42-1.5, ex+s*q*2.0+1.8, ey+q*q*.42+2), fill=(*rgb(rng.choice(["d8b450", "e4c468", "c09a3a"])), 255)) for q in range(8)]
     save("rice_card", arr(i.convert("RGB")) * (.86, .82, .80), np.asarray(i)[..., 3] / 255)
     a = fill(256, 256, "9c8038"); a = tint(a, fbm(256, 256, 5, 5), "75682e", 1); a = tint(a, vn(256, 256, 64, 64) - .4, "b89c50", 1.1); a = tint(a, fbm(256, 256, 3, 3) - .55, "6c6c2c", 2); a *= (.88 + .12*np.sin(np.arange(256)*np.pi/8))[:, None, None]; save("rice_top", grain(a, 9))
-    a = fill(256, 256, "6e6a5e"); a = tint(a, fbm(256, 256, 3, 6), "3e4034", 1.2); a = tint(a, fbm(256, 256, 10, 4, .4) - .5, "a8a492", 1.4); a = tint(a, np.clip((fbm(256, 256, 4, 5) - .5) * 4, 0, 1), "3a4a28", .8); save("rock", grain(run_down(a, 26, "2e2c26", .9, 60, 250), 7))
+    a = fill(256, 256, "6e6a5e"); a = tint(a, fbm(256, 256, 3, 6), "3e4034", 1.2); a = tint(a, fbm(256, 256, 10, 4, .4) - .5, "a8a492", 1.4); a = tint(a, np.clip((fbm(256, 256, 4, 5) - .46) * 4, 0, 1), "34442a", 1.5); save("rock", grain(run_down(a, 26, "2e2c26", .9, 60, 250), 7))
     a = fill(256, 256, "744430"); a = tint(a, fbm(256, 256, 4, 5), "4a2a1c", 1); a = tint(a, fbm(256, 256, 16, 3) - .5, "966048", 1.2); save("red_mud", grain(a, 7))
     a = fill(256, 256, "525a36"); a = tint(a, fbm(256, 256, 5, 5), "363e24", 1); a = tint(a, vn(256, 256, 60, 60) - .45, "77744a", 1.0); save("turf", grain(a, 8))
     w, h = 512, 160; al = np.zeros((h, w)); xs = np.arange(w); top = np.full(w, 150.0)                 # limestone towers, seen far off
     for _ in range(26): c, r, H = rng.integers(0, w), rng.uniform(18, 52), rng.uniform(40, 140); dd = np.minimum(np.abs(xs - c), w - np.abs(xs - c)); top = np.minimum(top, h - H*np.clip(1 - (dd/r)**3.2, 0, 1))
     top += 5*vn(w, 1, 60, 1)[0]; yy = np.arange(h)[:, None]; al = yy > top[None]; a = fill(w, h, "6f7f78"); a = tint(a, fbm(w, h, 9, 4), "4c5c50", 1); a = tint(a, fbm(w, h, 30, 3, .5) - .5, "9aa49a", 1.3); a = tint(a, np.clip((yy - top[None]) / 120, 0, 1), "5c6c50", .8); save("karst", grain(a, 5), al)
-    a = fill(128, 128, "4a5a44"); a = tint(a, fbm(128, 128, 3, 4), "2c3a34", 1); a = tint(a, fbm(128, 128, 12, 3, .4) - .56, "9ab0a8", 1.6); save("stream", grain(a, 5))
+    a = fill(128, 128, "525a44"); a = tint(a, fbm(128, 128, 4, 4), "414a38", 1); a = tint(a, fbm(128, 128, 14, 3, .4) - .56, "8a9684", .7); save("stream", grain(a, 5))
     a = fill(128, 128, "b41c16"); a = tint(a, fbm(128, 128, 3, 4), "8a120e", .8); a *= (.86 + .14*np.sin(np.arange(128)*np.pi/8 + 1.2*np.sin(np.arange(128)/20)))[None, :, None]; save("cloth_dieu", grain(a, 5))
     a = fill(256, 256, "6a625a"); a = tint(a, fbm(256, 256, 4, 5), "4a443c", 1); a = tint(a, fbm(256, 256, 24, 2) - .5, "8c8478", 1.2); a = tint(a, np.clip((fbm(256, 256, 3, 4) - .56) * 9, 0, 1), "3e4a52", .9); save("wet_road", grain(a, 6))
 def land():

@@ -5,7 +5,9 @@ from mathutils.bvhtree import BVHTree
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TEX = ROOT + "/godot/art/tex/"
 R = random.Random(3); MATS = {}; OBJS = []; pi = math.pi
 SIZE = {"floor": 1.6, "ceiling": 3.2, "mat_sedge": 1.0, "wood": .9, "wood_dark": .9, "wood_green": .9, "wood_pale": .8, "concrete": 1.5, "net": .16, "tile_plain": 1.6, "tile_wet": .8, "tile_white": 1.2, "yard": 3.0, "granito": .8, "vent": .22, "bark": .8, "facade": 3.4, "gallery": 5.0, "tin_roof": .8,
-    "mud": 3.0, "laterite": 1.4, "village_wall": 2.6, "roof_tile": 1.0, "thatch": 1.0, "door_old": 1.0, "red_cloth": .8, "puddle": 1, "asphalt": 3.0, "desk_top": 1.1, "bus_seat": .5, "bus_floor": .8, "bus_panel": 1.0, "bus_curtain": .5, "sand": .8, "fur": .35, "rice": .12, "straw": .4, "jungle": 5.0, "coal": .4}   # metres per repeat, else .5
+    "mud": 3.0, "paddy_mud": 3.0, "laterite": 1.4, "village_wall": 2.6, "roof_tile": 1.0, "thatch": 1.0, "door_old": 1.0, "red_cloth": .8, "puddle": 1, "asphalt": 3.0, "desk_top": 1.1, "bus_seat": .5, "bus_floor": .8, "bus_panel": 1.0, "bus_curtain": .5, "sand": .8, "fur": .35, "rice": .12, "straw": .4, "jungle": 5.0, "coal": .4, "ngoi": 1.7, "brick_lane": 1.5, "da_ong": 1.9, "wall_old": 2.5, "door_board": .8, "post_wood": .7, "yard_brick": 2.4, "bamboo_stem": .6, "yard_earth": 3.2, "gachvo_floor": 1.5, "wall_gachvo": 1.6, "vach_dat": 2.0, "wall_vang": 2.8, "la_co": 1.8, "fibro": 2.4, "soil_rows": 2.4, "stubble": 3.0}   # metres per repeat, else .5
+TONE = {}                                          # start of an object's name -> f(x, y, z) giving (r, g, b) 0..1: large patches of colour on land and walls
+CARDS = ("net", "back_city", "back_block", "leaves", "vent", "flame_leaves", "flame_flowers", "pine", "grass", "canopy", "bamboo_leaf", "bamboo_far", "tuft", "fern", "reed", "bush", "tree_far", "banana", "dua", "road_dirt", "bank", "grass_low", "corn", "cassava", "greens", "co_palm", "areca_far")
 SHIFT = False; ORIGIN = Matrix(); ZONE = "out"; KEEP = set(); COUNT = {}
 def ramp(v): return max(0, min(1, (v - .85) / .2))
 def shifted(p, soft=False):                      # spreads the old 4 x 7 m room to 5 x 8 m
@@ -89,12 +91,12 @@ def solid(name, o=None, c=None, d=None, tilt=0):             # invisible box to 
 def corner_shade(rays=18, reach=.55, floor=.34):     # soft dark in corners and under things, kept in vertex colours
     V = []; F = []; dep = bpy.context.evaluated_depsgraph_get(); 
     for o, sh in OBJS:
-        if any(m.name in ("net", "back_city", "back_block", "leaves", "vent", "flame_leaves", "flame_flowers", "pine", "grass") or m.name.startswith("stain") for m in o.data.materials): continue
+        if any(m.name in CARDS or m.name.startswith("stain") for m in o.data.materials): continue
         b = len(V); V += [o.matrix_world @ v.co for v in o.data.vertices]; F += [tuple(b+i for i in p.vertices) for p in o.data.polygons]
     T = BVHTree.FromPolygons(V, F); g = random.Random(1); D = []
     for i in range(rays): z = 1 - (i+.5)/rays; a = i*2.39996; r = math.sqrt(1-z*z); D.append(Vector((r*math.cos(a), r*math.sin(a), z)))
     for o, sh in OBJS:
-        me = o.data; ca = me.color_attributes.new("Color", "BYTE_COLOR", "CORNER"); N = o.matrix_world.to_3x3()
+        me = o.data; ca = me.color_attributes.new("Color", "BYTE_COLOR", "CORNER"); N = o.matrix_world.to_3x3(); tone = next((f for q, f in TONE.items() if o.name.startswith(q)), None)
         for p in me.polygons:
             n = (N @ p.normal).normalized(); q = n.to_track_quat("Z", "Y"); cen = o.matrix_world @ p.center
             for li in p.loop_indices:
@@ -105,7 +107,8 @@ def corner_shade(rays=18, reach=.55, floor=.34):     # soft dark in corners and 
                         h = T.ray_cast(w, q @ d, reach)
                         if h[0]: hit += 1 - (h[3] / reach) * .7
                     k = max(floor, 1 - 1.15 * hit / rays)
-                ca.data[li].color = (k, k, k, 1)
+                if tone: t = tone(*(o.matrix_world @ me.vertices[me.loops[li].vertex_index].co)); ca.data[li].color = (k*t[0], k*t[1], k*t[2], 1)
+                else: ca.data[li].color = (k, k, k, 1)
         me.color_attributes.active_color = ca
 def merge():                                     # one mesh per place, except the things the game talks to
     zones = {}

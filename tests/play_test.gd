@@ -328,7 +328,7 @@ func _use(e: Dictionary) -> void:
 	if p.target.get("id", "") == e.id:
 		idle = 0
 		main.use()
-	elif p.seat != Vector3.INF and not never.has(e.id):
+	elif p.seat != Vector3.INF and not never.has(e.id) and st.wants(e.id):      # else the story went on by itself meanwhile
 		never.append(e.id)
 		ok(false, "%s: from the seat '%s' is not in reach (%.1f m)" % [st.scene, e.id, eye.distance_to(c)])
 		st.used(e.id)

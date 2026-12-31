@@ -1,5 +1,5 @@
 class_name Village extends Place
-## The real lane of Bồ Hóng at night: the lane of the nightmare again (lane.glb, three lengths) with what is only here (village.glb).
+## The real lane of Bồ Hóng at night: the lane of the nightmare again, but as it really is (lane_v0 and lane_v1.glb, art/lane_v.py) with what is only here (village.glb).
 ## The band walks behind him and never touches him. Looking back costs something, each time something else.
 const LONG := 40.0
 const HOME := Vector3(-2.03, 0, -32.4)
@@ -22,11 +22,11 @@ signal looked_back(n: int)
 
 func _ready() -> void:
 	name = "village"
-	step_kind = "mud"
+	step_kind = "dirt"
 	room_echo = 0.04
 	start = Transform3D(Basis(), Vector3(0, 0.05, -1.7))
 	for k in 3:
-		load_model("res://art/lane.glb")
+		load_model("res://art/lane_v%d.glb" % (k % 2))
 		model.position.z = -LONG * k
 		for i in GATES.size():
 			var g := {"a": find("leaf_%da" % i), "b": find("leaf_%db" % i), "z": -GATES[i][1] - LONG * k, "side": GATES[i][0], "open": 0.0}
@@ -44,7 +44,7 @@ func _ready() -> void:
 	surface("mud").set_shader_parameter("wet", 0.6)
 	surface("mud").set_shader_parameter("tex", load("res://art/tex/mud_dark.png"))
 	surface("mud").set_shader_parameter("wet_tint", Color(0.040, 0.044, 0.046))
-	for m in ["mud", "village_wall", "laterite", "roof_tile", "thatch", "door_old", "couplet", "red_cloth", "clay", "wood_dark"]: surface(m).set_shader_parameter("alive", 0.0)
+	for m in ["mud", "village_wall", "laterite", "roof_tile", "thatch", "door_old", "couplet", "red_cloth", "clay", "wood_dark", "brick_lane", "da_ong", "wall_old"]: surface(m).set_shader_parameter("alive", 0.0)
 	load_model("res://art/village.glb")
 	find("gate_bar").visible = false
 	wall(box(0, 0, 0.5, 3.6, 2.4, 0.15))

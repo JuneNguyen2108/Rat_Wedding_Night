@@ -51,3 +51,31 @@
 | Director, not changed | Rice patches with stair edges far away; the village behind the gate is small; writing on the flask is cut by its curve | Seen from far, or part of the style |
 
 The prologue's open questions about the calendar and the twelve cats are answered in `docs/plot/plot_v2.md`.
+
+## Chapter 1 rebuilt, 2026-12-31 (June: ugly land, needless chores, crude houses, no fear, breathing too loud)
+| Complaint | Done |
+|---|---|
+| Land not Vietnamese, plants without reason | Small irregular plots at different stages, bunds, fenced gardens, pond, plants by kind of land (`art/field.py`) |
+| Tiled yards, equal houses | Packed earth with broken brick; seven kinds of house, poor and better off (`art/viet.py`, `art/lane_v.py`, `art/ta_house.py`) |
+| Too many small tasks | Gone: tea glass, dialling, digging, counting scarecrows, clearing the throat, straw, water, pot, oil and bars by hand. Washing the finger is optional |
+| No fear | Eyes that shut when seen, a gate that slams, the blocked lane, something in the house before him, a face at the crack, a blow on the side door, the last look |
+| Breathing too loud, no night | Breathing removed as a loop; crickets, frogs, wind, far dogs, owl, bamboo; they stop when something is near |
+| Birds and animals | Egrets, drongos, one crow, dragonflies, frogs, bats; fewer towards the village, none in it |
+
+## The browser demo, 2026-12-31 (June: smooth, no faults, 30 pictures a second on strong and weak computers)
+Chrome, 1280 x 960. All 20 scenes were played by the bot in the browser: Vietnamese and English, all three choices, and once without any graphics card. 80 runs, 0 failed at the end (`tools/web_test.sh`).
+
+| Computer | Pictures a second |
+|---|---|
+| Built-in graphics (Intel UHD 770) | 65 to 268 |
+| The same with a processor 6 times slower | 29 to 81, then the picture steps down by itself: 58 to 97 |
+| No graphics card at all (Chrome draws with the processor) | 17 to 30 at the lowest step. Playable, not smooth; the page says how to turn hardware acceleration on |
+
+| Fault | Done |
+|---|---|
+| Writing on the blackboard fell to 15 a second: every dot of chalk was a polygon of its own | Dots cut from one small picture (browser only): 70 and more |
+| Every lamp with a shadow drew the room six times | Only the nearest lamp casts one |
+| The picture stopped getting lighter at step 3 | 7 steps, quicker; a step that does not help is taken back; the next place starts better if there is room; the choice is remembered |
+| The screen shader ran for every point of the window | Once for every point of the small picture |
+
+Open: loading a big place stops the picture for 1 to 3 seconds. Once, with eight pages open and no graphics card, the lesson never answered again; 17 more runs did not repeat it, and the tool now reports such a hang by itself. Not tried: Firefox, Safari, telephones (a keyboard is needed).

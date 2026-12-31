@@ -1,13 +1,13 @@
 {
- "total": 2230,
- "tris": 177098,
+ "total": 1387,
+ "tris": 285022,
  "places": {
-  "slope": 294,
-  "bank": 506,
-  "edge": 1078,
-  "mid": 3,
+  "slope": 254,
+  "bank": 94,
+  "edge": 334,
+  "mid": 243,
   "far": 1,
   "bridge": 68,
-  "gate": 280
+  "gate": 393
  }
 }

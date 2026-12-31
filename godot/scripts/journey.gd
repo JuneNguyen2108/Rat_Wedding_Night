@@ -164,9 +164,7 @@ func _stall(j: Junction) -> void:
 	await say("CA_08")
 	luot.set_pose("sit")
 	luot.watch = p
-	spot("j_glass", ["table_glass"], "drink", 1.6)
-	await use("j_glass")
-	j.cool("j_glass")
+	await wait(0.5)
 	for i in 2:
 		j.vis("table_glass", false)
 		Snd.sfx("sip")
@@ -189,10 +187,7 @@ func _stall(j: Junction) -> void:
 	await say("CA_11")
 	phone.raise(false)
 	phone.lcd.mode = "idle"
-	hud.add_task("CT_03")
-	spot("j_num", ["hallnum"], "dial_", 1.8)
-	await use("j_num")
-	j.cool("j_num")
+	await wait(0.6)
 	busy = true
 	phone.lcd.title = "NHA VAN HOA" if Lang.code == "vi" else "COMMUNE"
 	phone.lcd.mode = "call"
@@ -223,7 +218,6 @@ func _stall(j: Junction) -> void:
 	await wait(1.4)
 	phone.raise(false)
 	await say("CA_15")
-	hud.done("CT_03")
 	busy = false
 	p.look_to(chien.global_position + Vector3.UP * 0.9, 1.0)
 	await wait(1.0)
@@ -256,7 +250,8 @@ func _c1_road() -> void:
 	hud.fade(1, 0)
 	var f := _field(["a"], 3.0, 1.0, 21.2, 0.0)
 	Mood.night = 0.05
-	Snd.beds({"field_far": 0.8}, 1.0)
+	Snd.beds({"field_far": 0.5}, 1.0)
+	Snd.air({"dusk_field": 0.9}, {"crows": 26.0, "tu_hu": 30.0}, 1.0)
 	hud.place_card("c_road")
 	hud.fade(0, 1.6)
 	hud.task(["CT_05"])
@@ -276,7 +271,6 @@ func _c1_road() -> void:
 	p.look_to(mouth + Vector3.UP * 0.35, 0.6)
 	Snd.sfx("bag")
 	await wait(0.7)
-	await work("drag", {"paths": [Vector2.UP], "every": 0.3}, "cloth", "w_under")
 	Snd.sfx("bag", mouth)
 	# after it, on hands and knees
 	p.frozen = true
@@ -289,7 +283,7 @@ func _c1_road() -> void:
 	quick(0.0, 1.0, 1.1, func(v: float): p.global_position = from.lerp(f.spot_at("a", 22.2) + Vector3.DOWN * 0.95, v))
 	await wait(0.6)
 	hud.fade(1, 0.6)
-	for q in ["earth", "cloth", "breath_low", "earth"]:
+	for q in ["earth", "cloth", "earth"]:
 		Snd.sfx(q, Vector3.INF, -3)
 		p.shake(0.25)
 		await wait(0.65)
@@ -307,64 +301,28 @@ func _c1_road() -> void:
 	busy = false
 	hud.add_task("CT_06")
 	# the valley
-	await come("a", 60.0)
+	await come("a", 50.0)
 	await say("CB_04")
-	f.to_s = 66.0
-	spot("bag_down", AABB(p.global_position - p.global_basis.z * 1.0 + Vector3(-0.8, 0.2, -0.8), Vector3(1.6, 1.8, 1.6)), "look", 2.05)
-	await use("bag_down")
+	await come("a", 61.0)
 	busy = true
-	f.cool("bag_down")
-	Snd.sfx("bag")
+	f.to_s = 66.0
 	p.frozen = true
-	hud.need("w_count")
-	p.look_to(f.at("crow_1") + Vector3(0, 6, 0), 1.0)
-	p.zoom(24, 1.6)
-	await wait(1.2)
-	var left := f.crows.map(func(c): return c[0])
-	var n_ := 0
-	var t := 0.0
-	var on_it := 0.0
-	step = "count"
-	while not left.is_empty() and t < 15.0:
-		var dt: float = await tick
-		t += dt
-		var eye := p.cam.global_position
-		var look := -p.cam.global_basis.z
-		var hit := -1
-		for i in left.size(): if look.angle_to(left[i] - eye) < 0.075: hit = i
-		on_it = on_it + dt if hit >= 0 else 0.0
-		if on_it > 0.35:
-			on_it = 0.0
-			n_ += 1
-			ring(left[hit])
-			hud.note.text = str(n_)
-			hud._note_t = 2.0
-			left.remove_at(hit)
-	for q in left:                                     # he counts the rest himself
-		p.look_to(q, 0.55)
-		await wait(0.65)
-		n_ += 1
-		ring(q)
-		hud.note.text = str(n_)
-		hud._note_t = 1.5
-	step = ""
-	hud.met()
+	p.look_to(f.at("crow_1"), 1.2)
+	p.zoom(22, 1.8)
 	await say("CB_05")
-	p.look_to(f.at("crow_1"), 0.8)
-	p.zoom(16, 1.0)
-	await wait(0.7)
 	f.gust()
 	Snd.sfx("cloth_wind", Vector3.INF, -8)
+	await wait(0.5)
 	await say("CB_06")
 	p.zoom(62, 0.8)
 	hud.done("CT_06")
-	await wait(0.7)
 	await hud.fade(1, 0.9)
 	# down on the bank
 	f = _field(["b"], 24.0, 20.0, 157.0, 0.22)
 	p.frozen = false
 	busy = false
-	Snd.beds({"field_far": 0.42}, 1.5)
+	Snd.beds({"field_far": 0.3}, 1.5)
+	Snd.air({"dusk_field": 0.9}, {"crows": 30.0, "tu_hu": 34.0}, 1.5)
 	hud.task(["CT_07"])
 	hud.fade(0, 1.2)
 	spot("x_sickle", ["sickle"], "look", 2.0)
@@ -401,8 +359,11 @@ func _c1_road() -> void:
 		if wet[0] or busy or speaking or scene != "c1_road": return
 		wet[0] = true
 		say("CB_13"))
-	passing("b", [[52.0, func(): await say("CB_15")], [92.0, func(): f.gust()]])
+	passing("b", [[52.0, func(): await say("CB_15")], [92.0, func():
+		f.gust()
+		f.creeping = true]])                                     # from here on they are nearer whenever he looks round
 	await come("b", 137.0)
+	f.creeping = false
 	hud.done("CT_07")
 	hud.add_task("CT_08")
 	Snd.beds({"field_far": 0.22, "stream": 0.25}, 2.0)
@@ -410,7 +371,18 @@ func _c1_road() -> void:
 	var edge := f.spot_at("b", s)
 	var water := Vector3(edge.x - 1.45, -2.0, edge.z)
 	spot("ditch", AABB(water + Vector3(-0.5, -0.1, -7.0), Vector3(1.1, 1.0, 12.0)), "wash", 2.05)
-	await use("ditch")
+	var washed := [false]                                             # he may, he need not
+	on("ditch", func(): washed[0] = true)
+	step = "ditch"
+	while not washed[0] and f.along("b") < 155.8: await tick
+	step = ""
+	off("ditch")
+	if not washed[0]:
+		f.cool("ditch")
+		await say("CB_12")
+		hud.done("CT_08")
+		await hud.fade(1, 0.9)
+		return
 	busy = true
 	f.cool("ditch")
 	p.frozen = true
@@ -420,8 +392,10 @@ func _c1_road() -> void:
 	await wait(0.6)
 	p.zoom(46, 0.8)
 	var thread := _ink_in(water + Vector3(0.1, 0.03, 0.0))
-	await work("rub", {"strokes": 6}, "splash", "w_rub")
-	p.frozen = true
+	for i in 3:
+		Snd.sfx("splash", water, -10)
+		p.nod(0.05)
+		await wait(0.7)
 	var it := [thread]                                                # in a list: the thread may be gone before the five seconds are over
 	quick(0.0, 1.0, 5.0, func(v: float): if is_instance_valid(it[0]): _swim(it[0], v))
 	await wait(1.0)
@@ -465,7 +439,8 @@ func _swim(n_: Node3D, v: float) -> void:
 func _c1_tree() -> void:
 	hud.fade(1, 0)
 	var f := _field(["b", "s"], 153.0, 146.0, 188.0, 0.80)
-	Snd.beds({"field_far": 0.12, "stream": 0.16}, 1.0)
+	Snd.beds({"field_far": 0.10, "stream": 0.16}, 1.0)
+	Snd.air({"dusk_field": 0.6, "night_insects": 0.35}, {"tu_hu": 26.0, "far_dog": 40.0}, 1.0)
 	hud.place_card("c_tree")
 	hud.fade(0, 1.6)
 	hud.task(["CT_09"])
@@ -477,7 +452,6 @@ func _c1_tree() -> void:
 	var hawk := func():
 		if hawked[0]: return
 		hawked[0] = true
-		off("throat")
 		p.look_to(trunk + Vector3.UP * 5.0, 1.6)
 		Snd.sfx("cough", Vector3.INF, -8, 1.05)
 		await wait(1.3)
@@ -485,12 +459,11 @@ func _c1_tree() -> void:
 		hud.hear("CS_03", 3.5)
 		await wait(1.0)
 		await say("CC_01")
-	beside("throat", trunk, "b", 168.0, "clear", 1.5)
-	f.thing("throat").near = 3.0
-	on("throat", hawk)
 	spot("nghenh", AABB(tree + Vector3(-0.35, -0.35, -0.55), Vector3(0.7, 0.7, 0.6)), "take", 2.05)
-	extra("x_grass", AABB(f.at("strange_grass") + Vector3(-1.4, 0.0, -1.2), Vector3(2.8, 0.7, 2.0)), ["CB_14"], 2.05)
-	_shrine(f)
+	beside("x_grass", f.at("strange_grass"), "b", 173.0)
+	on("x_grass", func():
+		off("x_grass")
+		await say("CB_14"))
 	hud.done("CT_09")
 	var got := [false]
 	on("nghenh", func():
@@ -502,13 +475,12 @@ func _c1_tree() -> void:
 		if t > 14.0:
 			t = 0.0
 			Snd.sfx("paper_small", tree, 2)
-		if not hawked[0] and not busy and not speaking and f.along("b") > 178.0:
+		if not hawked[0] and not busy and not speaking and f.along("b") > 166.0:
 			busy = true
 			await hawk.call()
 			busy = false
 	busy = true
 	p.frozen = true
-	off("throat")
 	p.look_to(tree, 0.5)
 	p.zoom(34, 0.9)
 	await wait(0.9)
@@ -520,6 +492,8 @@ func _c1_tree() -> void:
 	hud.fade(0, 1.2)
 	glide(f, "hour", 1.45, 12.0)
 	Snd.beds({"stream": 0.10}, 2.0)
+	Snd.air({"night_insects": 0.7, "dusk_field": 0.15, "night_wind": 0.2}, {"far_dog": 26.0, "owl": 40.0}, 3.0)
+	Eyes.open(f, p).add(f.at("strange_grass") + Vector3(0.2, 0.42, 0.0), 2.6, 0.5)      # the first of them, and only for as long as he does not look
 	await say("CC_07")
 	p.frozen = false
 	busy = false
@@ -579,19 +553,22 @@ func _c1_bridge() -> void:
 	var fresh := not room is Field
 	if fresh: hud.fade(1, 0)
 	var f: Field
-	if fresh: f = _field(["b"], 196.0, 150.0, INF, 1.5)
+	if fresh: f = _field(["b", "s"], 196.0, 150.0, INF, 1.5)
 	else:
 		f = room
 		for e in f.things.duplicate(): if e.has("id"): f.cool(e.id)
-		f.open_ways = ["b"]
+		f.open_ways = ["b", "s"]
 		f.from_s = 150.0
 		f.to_s = INF
 		f.set_meta("ways", f.get_meta("ways", 0) + 1)
 	has_phone = true
+	_shrine(f)
 	hud.place_card("c_bridge")
 	if fresh: hud.fade(0, 1.4)
 	hud.task(["CT_10"])
-	Snd.beds({"stream": 0.45, "frogs": 0.5}, 3.0)
+	Snd.beds({"stream": 0.45}, 3.0)
+	Snd.air({"night_insects": 0.8, "night_frogs": 0.9, "night_wind": 0.3}, {"far_dog": 22.0, "owl": 35.0}, 3.0)
+	_hedge_eyes(f)
 	var start_hour := maxf(f.hour, 1.45)
 	var dusk := func():                                        # it gets dark with every step, and never lighter again
 		while scene == "c1_bridge" and is_instance_valid(f):
@@ -613,7 +590,9 @@ func _c1_bridge() -> void:
 	p.torch.spot_angle = 30.0
 	p.torch.light_energy = 3.0
 	await _to_x(f, 3.0)
-	# far off, ahead
+	# far off, ahead. Every frog has stopped
+	Snd.hold_breath(0.0, 0.25)
+	await wait(1.6)
 	var band: Array = []
 	var far_ := Vector3(-62, 3, 0)
 	for q in [["wedding_horn", 0.0], ["wedding_drum", 1.0], ["wedding_gong", 1.4]]:
@@ -624,6 +603,7 @@ func _c1_bridge() -> void:
 		if band.size() == 1:
 			hud.hear("CS_05", 4.0)
 			await say("CD_02")
+	Snd.sing(9.0, 0.5)
 	await wait(2.0)
 	await say("CD_03")
 	Snd.sfx("laugh", Vector3.INF, -12)
@@ -654,6 +634,7 @@ func _c1_bridge() -> void:
 	hint = ""
 	# one step: as if a door had been opened
 	Snd.beds({}, 0.0)
+	Snd.hold_breath(0.0, 0.05)
 	for a in band:
 		if not is_instance_valid(a): continue
 		a.volume_db += 9.0
@@ -665,6 +646,18 @@ func _c1_bridge() -> void:
 	f.lag = 0.7
 	await wait(3.2)
 	await hud.fade(1, 1.2)
+## Squatting on top of the wall, left and right of the gate. They go out one after another as he comes.
+func _hedge_eyes(f: Field) -> void:
+	var y := f.spot_at("b", f.on_way("b", Vector2(-20.0, 0)).s).y
+	var e := Eyes.open(f, p)
+	e.visible = false
+	for q in [[-23.2, 3.3, 5.0], [-23.2, -4.1, 7.0], [-23.2, 6.6, 9.0], [-23.2, -7.2, 11.0]]: e.add(Vector3(q[0], y + 1.95, q[1]), q[2], 1.4)
+	e.set_process(false)
+	await until(func(): return scene != "c1_bridge" or f.hour > 2.35)
+	if not is_instance_valid(e): return
+	e.visible = true
+	e.set_process(true)
+	e.went.connect(func(at: Vector3): Snd.sfx("rat_run", at, -10))
 func _to_x(f: Field, x: float) -> void:
 	step = "reach"
 	hint = "h_gate"
@@ -729,7 +722,8 @@ func _not_home(f: Field, band: Array, times: int) -> void:
 	f.hour = 3.0
 	p.put(f.spot_at("b", f.on_way("b", Vector2(0.5, 0)).s), PI / 2)
 	p.torch.visible = true
-	Snd.beds({"stream": 0.45, "frogs": 0.5}, 1.0)
+	Snd.beds({"stream": 0.45}, 1.0)
+	Snd.sing(3.0, 0.5)
 	for a in band: if is_instance_valid(a): a.stream_paused = false
 	await hud.fade(0, 1.4)
 	await say("CD_12")
@@ -743,7 +737,9 @@ func _c1_lane() -> void:
 	has_phone = true
 	Snd.room(0.05, 0.8)
 	_torch()
+	Snd.air({"night_insects": 0.35, "night_wind": 0.6}, {"bamboo_groan": 14.0, "far_dog": 45.0}, 2.0)
 	v.strike_up(-34.0, -9.0)
+	_lane_life(v)
 	hud.place_card("c_lane")
 	hud.fade(0, 1.4)
 	hud.task(["CT_11"])
@@ -770,6 +766,7 @@ func _c1_lane() -> void:
 	# in one step they are behind him
 	v.pause_band(true)
 	Snd.beds({}, 0.0)
+	Snd.hold_breath(6.0, 0.05, 10.0)
 	await wait(0.7)
 	v.gap = 15.0
 	v.band_z = 1.0
@@ -797,7 +794,9 @@ func _c1_lane() -> void:
 	if p.torch.visible: await _torch_dies()
 	v.pause_band(true)                                             # it listens
 	Snd.beds({}, 0.0)
-	await wait(1.1)
+	Snd.hold_breath(0.0, 0.05)
+	await wait(1.3)
+	await _in_the_way(v)
 	v.gap = 8.0
 	v.band_db = -3.0
 	v.pause_band(false)
@@ -815,7 +814,7 @@ func _c1_lane() -> void:
 		p.zoom(44, 0.7)
 		await say("CE_07")
 		p.zoom(62, 0.5)
-	spot("x_cross", Place.box(-1.76, 0.62, -33.18, 0.10, 0.40, 0.32), "touch", 1.6)
+	spot("x_cross", Place.box(-1.76, 0.62, -33.30, 0.10, 0.40, 0.32), "touch", 1.6)
 	on("x_cross", feel)
 	spot("gate_home", Place.box(-1.86, 0.4, -32.4, 0.22, 1.5, 1.16), "push", 1.6)
 	step = ""
@@ -836,6 +835,95 @@ func _c1_lane() -> void:
 	Save.story.answers["looked_back"] = v.looks
 	Save.write()
 	v.looked_back.disconnect(price)
+	busy = false
+## What the lane does while he goes down it: somebody small behind a gate, feet along the top of a wall, a gate that shuts before he is there.
+func _lane_life(v: Village) -> void:
+	var me := scene
+	var on_ := func(z: float): await until(func(): return scene != me or not is_instance_valid(v) or p.global_position.z < z)
+	var g: Dictionary = v.gate_at(-1, -13.0)
+	v._turn(g, 1.05)
+	var e := Eyes.open(v, p)
+	var pair := e.add(Vector3(-2.12, 0.50, -13.12), 2.7, 0.6)
+	e.went.connect(func(at: Vector3):
+		if not is_instance_valid(v): return
+		Snd.sfx("rat_run", at + Vector3(-1, 0, 0), -2)
+		_swing(v, g, "door_creak"))
+	await on_.call(-14.6)
+	if scene != me or not is_instance_valid(v): return
+	e.shut(pair)
+	await on_.call(-16.6)
+	if scene != me or not is_instance_valid(v): return
+	for i in 4:                                                  # along the wall on his right, overtaking him
+		Snd.sfx("rat_run", Vector3(1.9, 2.1, p.global_position.z + 1.5 - i * 2.2), 1)
+		if i == 2: Snd.sfx("tile_step", Vector3(1.9, 2.1, p.global_position.z - 3.0), -4)
+		await wait(0.55)
+	await on_.call(-18.4)
+	if scene != me or not is_instance_valid(v): return
+	_swing(v, v.gate_at(-1, -21.5), "door_slam", 0.12)
+func _swing(v: Village, g: Dictionary, sound: String, seconds := 0.9) -> void:
+	if g.open <= 0.0: return
+	var from: float = g.open
+	g.open = 0.0
+	Snd.sfx(sound, Vector3(g.side * 1.9, 1.0, g.z), 4 if sound == "door_slam" else -2)
+	if sound == "door_slam":
+		p.shake(0.35)
+		main.pulse(0.6)
+	quick(from, 0.0, seconds, func(a: float): if is_instance_valid(v): v._turn(g, a))
+## The telephone gives light twice more. The first time the lane is full, from wall to wall and no higher than his knees. The second time it is empty.
+func _in_the_way(v: Village) -> void:
+	busy = true
+	var lit: Array = [v.sun.light_energy, v.env.ambient_light_energy]                  # a cloud goes over the moon, and stays there
+	v.sun.light_energy *= 0.08
+	v.env.ambient_light_energy *= 0.10
+	var row := Node3D.new()
+	v.add_child(row)
+	row.position = Vector3(0, 0, p.global_position.z - 4.4)
+	for i in 3:                                                  # a little red at their backs, so that heads and hats stand out; then two rows
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		m.albedo_texture = load("res://art/tex/p_crowd.png")
+		m.albedo_color = Color(0.42, 0.045, 0.025) if i == 0 else Color(0.030, 0.012, 0.012) if i == 1 else Color(0.006, 0.005, 0.006)
+		m.uv1_scale = Vector3([0.8, 0.66, 0.5][i], 1, 1)
+		m.uv1_offset = Vector3([0.004, 0.3, 0.12][i], 0, 0)
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		var q := MeshInstance3D.new()
+		var s := QuadMesh.new()
+		s.size = Vector2(3.5, [1.06, 0.94, 0.70][i])
+		q.mesh = s
+		q.material_override = m
+		q.position = Vector3(0, s.size.y / 2 + 0.02, 0.30 * i)
+		row.add_child(q)
+	var e := Eyes.open(v, p)
+	e.brave = true
+	for q in [[-1.25, 0.52], [-0.62, 0.60], [0.05, 0.50], [0.66, 0.63], [1.22, 0.48]]: e.add(row.position + Vector3(q[0], q[1], 0.70))
+	row.visible = false
+	e.visible = false
+	p.look_to(row.position + Vector3.UP * 0.75, 0.25)
+	await wait(0.3)
+	_torch()
+	row.visible = true
+	e.visible = true
+	Snd.sfx("near_drum", row.position + Vector3.UP * 0.5, 6)
+	p.shake(0.4)
+	main.pulse(0.9)
+	await wait(0.34)
+	p.torch.visible = false
+	row.visible = false
+	await wait(0.75)                                               # only the eyes are left
+	e.visible = false
+	Snd.sfx("rat_run", row.position, 2)
+	await wait(0.9)
+	_torch()
+	await wait(0.22)
+	p.torch.visible = false
+	Snd.sfx("phone_key", Vector3.INF, -6)
+	row.queue_free()
+	e.queue_free()
+	var t := create_tween().set_parallel()
+	t.tween_property(v.sun, "light_energy", lit[0] * 0.7, 5.0)
+	t.tween_property(v.env, "ambient_light_energy", lit[1] * 0.75, 5.0)
 	busy = false
 func _torch() -> void:
 	p.torch.visible = true

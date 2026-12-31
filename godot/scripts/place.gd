@@ -1,7 +1,8 @@
 class_name Place extends Node3D
 ## Base of every place: model, retro surfaces, lamps, things to look at or use, doors, particles, people.
 const SURFACE := preload("res://shaders/psx.gdshader")
-const CUT := ["net", "leaves", "vent", "flame_leaves", "flame_flowers", "pine", "grass", "p_torn", "flame", "claw_wide", "p_nghenh", "rice_card", "karst", "p_step", "banana"]
+const CUT := ["net", "leaves", "vent", "flame_leaves", "flame_flowers", "pine", "grass", "p_torn", "flame", "claw_wide", "p_nghenh", "rice_card", "karst", "p_step", "banana", "road_dirt", "bank"]
+const FOLIAGE := ["canopy", "bamboo_leaf", "bamboo_far", "tuft", "fern", "reed", "bush", "tree_far", "rice_card", "grass_low", "corn", "cassava", "greens", "co_palm", "areca_far"]      ## cards that sway and must not thin out far away
 static var _mats := {}
 var things: Array = []           ## entries that can be looked at or used: {name, text, id, verb, center ...}
 var people := {}                 ## who -> Person
@@ -22,6 +23,7 @@ static func surface(n: String) -> ShaderMaterial:
 		m.shader = SURFACE
 		m.set_shader_parameter("tex", load("res://art/tex/%s.png" % n))
 		if n in CUT or n.begins_with("stain"): m.set_shader_parameter("cut", 1.0)
+		if n in FOLIAGE: m.set_shader_parameter("cut", 2.0)
 		if n.begins_with("back_") or n.begins_with("scene_") or n in ["flame", "ember"]: m.set_shader_parameter("glow", 1.0)
 		_mats[n] = m
 	return _mats[n]
