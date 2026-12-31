@@ -24,7 +24,7 @@ var _path: Array = []
 signal arrived
 
 static func make(who: String) -> Person:
-	if _lib == null: _lib = (load("res://art/people.glb") as PackedScene).instantiate()
+	if _lib == null: _lib = Place.scene("res://art/people.glb").instantiate()
 	var p := Person.new()
 	p.kind = who
 	p.name = who
@@ -32,7 +32,11 @@ static func make(who: String) -> Person:
 	p.add_child(h)
 	Place.dress(p)
 	for n in [h] + h.find_children("*", "MeshInstance3D", true, false): p.parts[String(n.name).get_slice("_", 1)] = n
-	for m: MeshInstance3D in p.parts.values():
+	if p.parts.has("skin"):                      # in the browser he is one mesh (tools/web_lean.gd)
+		p._face = Place.surface("lean_p_person").duplicate()
+		p.parts.skin.set_surface_override_material(0, p._face)
+		p._bones()
+	else: for m: MeshInstance3D in p.parts.values():
 		for s in m.mesh.get_surface_count():
 			var q: String = m.mesh.surface_get_material(s).resource_name
 			if q.begins_with("face_"):
@@ -173,6 +177,17 @@ func _angles() -> Dictionary:                    ## target angles about x (and z
 		"lie": a.h = 0.13
 	return a
 
+## Where every part is, seen from the hips; three rows each. The order is that of tools/web_lean.gd.
+func _bones() -> void:
+	var b := PackedVector4Array()
+	var torso: Transform3D = parts.torso.transform
+	var at := [Transform3D(), parts.legL.transform, parts.legL.transform * parts.shinL.transform, parts.legR.transform, parts.legR.transform * parts.shinR.transform, torso,
+		torso * parts.armL.transform, torso * parts.armL.transform * parts.foreL.transform, torso * parts.armR.transform, torso * parts.armR.transform * parts.foreR.transform, torso * parts.head.transform]
+	for q: Transform3D in at:
+		b.append(Vector4(q.basis.x.x, q.basis.y.x, q.basis.z.x, q.origin.x))
+		b.append(Vector4(q.basis.x.y, q.basis.y.y, q.basis.z.y, q.origin.y))
+		b.append(Vector4(q.basis.x.z, q.basis.y.z, q.basis.z.z, q.origin.z))
+	_face.set_shader_parameter("bones", b)
 func _process(dt: float) -> void:
 	_t += dt
 	if not _path.is_empty():
@@ -219,3 +234,4 @@ func _process(dt: float) -> void:
 	elif _talk > 0 and fmod(_t * 5.4 + sin(_t * 3.0), 1.0) < 0.5: f = "talk"
 	elif _blink < 0: f = "shut"
 	if _face: _face.set_shader_parameter("shift", FACE[f])
+	if parts.has("skin") and visible: _bones()

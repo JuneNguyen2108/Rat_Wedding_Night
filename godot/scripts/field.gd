@@ -96,10 +96,11 @@ func _plant(all: Dictionary) -> void:
 		var K: Array = KINDS[kind]
 		var a: Array = all[kind]
 		var meshes: Array = [_card(K, 0), _card(K, 1)] if kind in ["tree", "tuft"] else [_card(K, -1)]
+		var cell: float = K[4] * (_wide(K) if web else 1.0)
 		var groups := {}
 		for i in range(0, a.size(), 6):
 			if web and (i / 6) % 2 == 1 and not kind.begins_with("rice"): continue      # the browser gets half of it
-			var g := Vector3i(floori(a[i] / K[4]), floori(a[i + 1] / K[4]), (i / 6) % meshes.size())
+			var g := Vector3i(floori(a[i] / cell), floori(a[i + 1] / cell), (i / 6) % meshes.size())
 			if not groups.has(g): groups[g] = []
 			groups[g].append(i)
 		for g: Vector3i in groups:
@@ -108,7 +109,7 @@ func _plant(all: Dictionary) -> void:
 			mm.use_colors = true
 			mm.mesh = meshes[g.z]
 			mm.instance_count = groups[g].size()
-			var c := Vector3((g.x + 0.5) * K[4], 0, (g.y + 0.5) * K[4])
+			var c := Vector3((g.x + 0.5) * cell, 0, (g.y + 0.5) * cell)
 			for n in groups[g].size():
 				var i: int = groups[g][n]
 				mm.set_instance_transform(n, Transform3D(Basis(Vector3.UP, a[i + 3]) * Basis(Vector3.RIGHT, a[i + 4]) * Basis.from_scale(Vector3.ONE * a[i + 5]), Vector3(a[i], a[i + 2], a[i + 1]) - c))
@@ -116,17 +117,19 @@ func _plant(all: Dictionary) -> void:
 			var m := MultiMeshInstance3D.new()
 			m.multimesh = mm
 			m.position = c
-			m.visibility_range_end = K[5] * (0.6 if web and K[5] < 500.0 else 1.0)
+			m.visibility_range_end = K[5] * (0.6 if web and K[5] < 500.0 else 1.0) + (cell - K[4]) * 0.35
 			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(m)
 			flora.append([kind, m])
+## Every bed of plants is one order to the graphics card, and orders are what a telephone is slow at: the browser gets fewer, larger beds.
+func _wide(K: Array) -> float: return 2.0 if K[4] < 60.0 else 2.5
 ## The browser on a weak computer: plants are left out sooner (level 0 to 5 of web_demo.gd).
 func thin(level: int) -> void:
 	for f in flora:
 		var K: Array = KINDS[f[0]]
 		var far: float = K[5]
 		var m: MultiMeshInstance3D = f[1]
-		if far < 500.0: m.visibility_range_end = far * [0.6, 0.6, 0.55, 0.5, 0.42, 0.34, 0.28, 0.24][level]
+		if far < 500.0: m.visibility_range_end = far * [0.6, 0.6, 0.55, 0.5, 0.42, 0.34, 0.28, 0.24][level] + (_wide(K) - 1.0) * K[4] * 0.35
 		elif level >= 4: m.visibility_range_end = [700.0, 420.0, 300.0, 240.0][level - 4]
 		m.multimesh.visible_instance_count = -1 if level < 4 else maxi(1, int(m.multimesh.instance_count * [0.75, 0.6, 0.5, 0.4][level - 4]))
 func _card(K: Array, half: int) -> ArrayMesh:

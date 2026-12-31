@@ -33,6 +33,8 @@ Run them in Git Bash. On another computer set `GODOT` (the console program) and,
 | How evenly the picture moves, flicker near walls | `tools/smooth.sh` (20 s) |
 | Browser demo, into `web/` (then `tools/web.sh play`: http://127.0.0.1:8060) | `tools/web.sh` |
 | Bot plays the browser demo in a hidden Chrome, or measures it | `tools/web_test.sh`; `tools/web_test.sh bench 6 gpu 0,3,5 field,house` (how to: head of the file) |
+| What each part of a picture costs in the browser (ms, orders to the graphics card) | `tools/web_test.sh cost 4 gpu wake,c1_road 3` |
+| The buttons for telephones, redrawn into `godot/art/ui/touch.svg` | `python art/touch_icons.py` |
 | Flashes in a video (limit 3 a second) | `python tools/flashes.py video.mp4` |
 | A slow, curious player plays, to find places to get stuck | `tools/walkbots.sh wake pack` (no picture), `tools/walkthrough.sh` (records video) |
 
@@ -65,6 +67,10 @@ Rules learned from faults:
 - The browser version is only a quick demo for Albert and friends (his choice, 2026-12-30); the real game is Godot and the exe. Never lower the exe for it: web-only code sits behind `Place.web`, `OS.has_feature("web")` (`web_demo.gd`) or `CURRENT_RENDERER` (`web.gdshaderinc`). `.github/workflows/web-demo.yml` puts it on GitHub Pages from `game-reboot`.
 - Telephones (browser demo only): `fingers.gd` is the stick on the left, the swipe on the right and the buttons beside the picture; `data/phone.js.txt` asks for a phone lying on its side and the full screen before play. Everything hangs on `Save.touch` (start option `--touch`); without it the game is the same as before. A new kind of screen or task needs its mode in `Fingers`, its text in `Lang.TOUCH`, and `tools/touch.sh`.
 - While `tools/walkthrough*.sh` records, start nothing else that draws: twelve games at once restarted the graphics driver and killed six recordings (2026-12-31).
+- A telephone is slow at orders to the graphics card, not at dots: aim under 3500 WebGL calls a picture (`tools/web_test.sh cost`). `tools/web.sh` therefore builds from a copy whose models `tools/web_lean.gd` has joined (textures in stacks, a person in one piece; shaders `lean_*`); `Place.scene()` takes the twin from `res://lean/`. `godot/` and the exe never contain them. Load every model through `Place.scene()`.
+- `fingers.gd`: small push walks, at the rim for 0.3 s runs. It redraws only when something changes; never draw there every frame.
+- Telephones get 0.18 s of stored sound (`tools/web.sh`), or it crackles at every slow picture.
+- Settings: every row is made by `Menu._setting(key)` with an arrow at each side; a new setting needs its key in `_keys()`, its text in `Lang.UI`, its value in `Save` and `_value`.
 - `web_demo.gd` lowers the picture in 7 steps for weak computers (and one lamp at most throws a shadow). The browser draws every circle by itself: many dots go through one small picture (`stroke_pad.gd` `_dot`). `OmniLight3D` dual paraboloid does not exist there.
 - Open country: a place with `allowed(Vector3)` keeps the player near its paths and lets the tests search it. `tools/ways.sh` walks every path of the field both ways; `tools/test1.sh lane_test` checks the price of looking back.
 - The ditch in the field has an invisible lid at bank height (`art/field.py`): nobody can get stuck in it. Do the same for any other hole with steep sides.

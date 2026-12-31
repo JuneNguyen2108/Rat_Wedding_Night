@@ -92,3 +92,25 @@ Stick on the left, swipe on the right, buttons for hand, crouch, torch, notes, p
 | Found and mended | The put-away list of tasks stuck out beside the picture on wide screens (also in the exe) |
 
 Open: only an imitated telephone was used, no real iPhone or Android. Safari on an iPhone does not let a page take the full screen: there "Add to Home Screen" is needed.
+
+## Lag and crackling on a real telephone, 2026-12-31
+June's strong telephone was far too slow and the sound crackled. The imitated telephone had not shown it: a PC takes 15,000 WebGL calls a picture without trouble, a telephone does not.
+
+| WebGL calls for one picture | Before | After |
+|---|---|---|
+| Dormitory (wake) | 15,654 | 2,726 |
+| Field road (c1_road) | 12,000 | 3,475 |
+| Village lane (c1_lane) | 12,381 | 2,610 |
+| Altar (c1_altar) | 9,629 | 1,702 |
+
+| Fault | Done (browser only) |
+|---|---|
+| Every texture was a separate order | Models joined, textures in stacks (`tools/web_lean.gd`); a person is one piece, not eleven |
+| The stick and buttons were drawn anew in every picture | One sheet of icons; redrawn only when something changes |
+| The sun's shadow drew the place again | Off on telephones (level 3 is the best automatic level; Settings, Picture quality, Best brings it back) |
+| Small things and doors far away were drawn | Left out when smaller than a few dots |
+| Field: too many small beds of plants | Beds twice as wide |
+| Crackling: 0.05 s of sound in store | 0.18 s on telephones |
+
+Also new: a small push walks, a full push that is held runs; all icons redrawn; arrows beside every setting (exe, browser, telephone); frame rate display in Settings.
+Open: again no real telephone here. The icons of the men, hand and torch follow Google's Material Icons (Apache License 2.0).

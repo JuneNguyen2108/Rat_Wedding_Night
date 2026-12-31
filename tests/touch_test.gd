@@ -98,6 +98,36 @@ func _phone() -> void:
 	await button("crouch")
 	await frames(20)
 	ok(not p._low, "and stands up again")
+	# a small push walks, a full push that is held runs, half way back walks again
+	h = ui.home()
+	touch(0, h, true)
+	slide(0, h + Vector2(0, -0.5 * ui._r()), h)
+	await frames(40)
+	ok(not ui.running and Input.is_action_pressed("fwd"), "a small push of the stick walks")
+	slide(0, h + Vector2(0, -1.0 * ui._r()), h + Vector2(0, -0.5 * ui._r()))
+	await frames(6)
+	ok(not ui.running, "the rim alone does not run yet")
+	await frames(30)
+	ok(ui.running or not p.can_run, "held at the rim he runs")
+	slide(0, h + Vector2(0, -0.5 * ui._r()), h + Vector2(0, -1.0 * ui._r()))
+	await frames(4)
+	ok(not ui.running and not Input.is_action_pressed("run"), "half way back he walks again")
+	touch(0, h + Vector2(0, -0.5 * ui._r()), false)
+	await frames(4)
+	# an arrow beside a setting
+	main.pause(true)
+	main.menu.show_page("settings")
+	await frames(6)
+	for b in main.menu.list.get_children(): if b.has_meta("key") and b.get_meta("key") == "music":
+		var v0: float = root.get_node("Save").settings.music
+		var q: Vector2 = b.get_node("less").get_global_rect().get_center()
+		touch(3, q, true)
+		await frames(4)
+		touch(3, q, false)
+		await frames(6)
+		ok(absf(v0 - root.get_node("Save").settings.music - 0.1) < 0.02, "the arrow of a setting takes one step (%.2f)" % root.get_node("Save").settings.music)
+	main.pause(false)
+	await frames(6)
 	_asking = false
 
 func press(a: String, on: bool) -> void:
@@ -123,7 +153,7 @@ func _walk() -> void:
 		if thumb: touch(0, h + _stick, false)
 		thumb = false
 		return
-	var to := v.normalized() * r * (1.25 if want.get("run", false) else 0.95)
+	var to := v.normalized() * r * (1.05 if want.get("run", false) else 0.60)
 	if not thumb:
 		touch(0, h, true)
 		thumb = true

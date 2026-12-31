@@ -4,7 +4,7 @@ const SCENES := ["dream", "wake", "school", "class", "letter", "night", "pack", 
 const PAGES := ["scenes", "scenes1"]          ## the prologue; chapter one
 var main
 var page := ""
-var list := VBoxContainer.new()
+var list := GridContainer.new()          ## one column; two for the scenes on a telephone
 var head := Label.new()
 var sub := Label.new()
 var veil := ColorRect.new()
@@ -75,7 +75,8 @@ func _ready() -> void:
 	list.anchor_right = 0.60
 	list.anchor_top = 0.27
 	list.anchor_bottom = 0.92
-	list.add_theme_constant_override("separation", 6)
+	list.add_theme_constant_override("v_separation", 6)
+	list.add_theme_constant_override("h_separation", 14)
 	add_child(roll)
 	roll.anchor_left = 0.065
 	roll.anchor_right = 0.94
@@ -93,6 +94,7 @@ func _button(text: String, act: Callable, off := false) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.flat = true
+	b.size_flags_horizontal = SIZE_EXPAND_FILL
 	b.disabled = off
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_font_override("font", Hud.font("BeVietnamPro-SemiBold"))
@@ -111,7 +113,7 @@ func _button(text: String, act: Callable, off := false) -> Button:
 	for s in ["normal", "hover", "pressed", "disabled"]:
 		var e := StyleBoxEmpty.new()
 		e.content_margin_left = 16
-		var pad := 11 if Save.touch and page in ["home", "pause", "lang"] else 3       # a finger is thicker than an arrow
+		var pad := (14 if page != "settings" else 12) if Save.touch else (5 if page == "settings" else 3)       # a finger is thicker than an arrow
 		e.content_margin_top = pad
 		e.content_margin_bottom = pad
 		b.add_theme_stylebox_override(s, e)
@@ -271,30 +273,94 @@ func _start(scene: String) -> void:
 	Snd.music("", 1.2)
 	main.play(scene)
 
+## A setting with an arrow at each side of its value; held down, an arrow goes on. Everything a finger, a mouse or the arrow keys need.
+const ARROW := 58.0
+func _setting(k: String) -> void:
+	var b := _button(Lang.ui("language" if k == "lang" else k), _step.bind(k, 1.0))
+	b.set_meta("key", k)
+	b.gui_input.connect(func(e: InputEvent):
+		for d in [["ui_left", -1.0], ["ui_right", 1.0]]:
+			if e.is_action_pressed(d[0], true):
+				b.accept_event()
+				_step(k, d[1])
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT: _step(k, -1.0))
+	var v := Label.new()
+	v.add_theme_font_override("font", Hud.font("BeVietnamPro-SemiBold"))
+	v.add_theme_font_size_override("font_size", 25)
+	v.add_theme_color_override("font_color", Color("ffcf72"))
+	v.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.02, 0.85))
+	v.add_theme_constant_override("outline_size", 7)
+	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	v.mouse_filter = MOUSE_FILTER_IGNORE
+	b.add_child(v)
+	v.anchor_left = 0.52
+	v.anchor_right = 1.0
+	v.anchor_bottom = 1.0
+	v.offset_left = ARROW
+	v.offset_right = -ARROW
+	b.set_meta("value", v)
+	for by: float in [-1.0, 1.0]:
+		var a := Button.new()
+		a.focus_mode = FOCUS_NONE
+		a.name = "less" if by < 0.0 else "more"
+		for s in ["normal", "hover", "pressed"]:
+			var box := StyleBoxFlat.new()
+			box.bg_color = {"normal": Color(1.0, 0.89, 0.65, 0.14), "hover": Color(0.45, 0.10, 0.06, 0.75), "pressed": Color(0.77, 0.27, 0.18, 0.95)}[s]
+			box.set_corner_radius_all(8)
+			a.add_theme_stylebox_override(s, box)
+		b.add_child(a)
+		a.anchor_left = 0.52 if by < 0.0 else 1.0
+		a.anchor_right = a.anchor_left
+		a.anchor_bottom = 1.0
+		a.offset_left = 0.0 if by < 0.0 else -ARROW
+		a.offset_right = ARROW if by < 0.0 else 0.0
+		a.offset_top = 3
+		a.offset_bottom = -3
+		a.draw.connect(func():
+			var m := a.size * 0.5
+			var t := minf(a.size.y * 0.24, 13.0)
+			a.draw_colored_polygon(PackedVector2Array([m + Vector2(by * t, 0), m + Vector2(-by * t * 0.7, -t), m + Vector2(-by * t * 0.7, t)]), Color("ffe3a6")))
+		a.button_down.connect(func():
+			b.grab_focus()
+			Snd.sfx("ui_ok")
+			_step(k, by)
+			if not is_instance_valid(a) or k == "lang": return
+			_hold = [a, k, by, 0.45])
+		a.button_up.connect(func(): _hold = [])
+	_show_value(b)
+var _hold: Array = []                  ## the arrow kept down: button, setting, way, seconds until the next step
+func _show_value(b: Button) -> void: (b.get_meta("value") as Label).text = _value(b.get_meta("key"))
 func _step(k: String, by: float) -> void:
 	var s: Dictionary = Save.settings
 	match k:
 		"lang": s.lang = "en" if Lang.code == "vi" else "vi"
-		"invert", "full", "shake", "calm", "arrows": s[k] = not s[k]
+		"invert", "full", "shake", "calm", "arrows", "fps": s[k] = not s[k]
+		"gfx": s.gfx = fposmod(s.gfx + by, 4.0)
 		"mouse": s.mouse = clampf(snappedf(s.mouse + by * 0.1, 0.1), 0.3, 3.0)
 		"text": s.text = clampf(snappedf(s.text + by * 0.1, 0.1), 0.8, 1.5)
 		_: s[k] = clampf(snappedf(s[k] + by * 0.1, 0.1), 0.0, 1.0)
 	Save.apply()
 	Save.write()
 	main.hud.sizes()
-	var i := get_viewport().gui_get_focus_owner().get_index() if get_viewport().gui_get_focus_owner() else 0
-	show_page("settings")
-	if i < list.get_child_count(): list.get_child(i).grab_focus()
+	if page != "settings": return
+	for b in list.get_children():
+		if b.has_meta("key"): _show_value(b)
 
 func _value(k: String) -> String:
 	var v: Variant = Save.settings[k]
 	if k == "lang": return Lang.ui("language_pick")
 	if k == "arrows": return Lang.ui("arrows_on" if v else "arrows_off")
+	if k == "gfx": return Lang.ui("gfx%d" % int(v))
 	if v is bool: return Lang.ui("on" if v else "off")
 	return "%d%%" % roundi(v * 100)
 
 func show_page(p: String) -> void:
 	page = p
+	_hold = []
+	list.columns = 2 if Save.touch and p in PAGES else 1
+	list.anchor_right = (0.96 if Save.touch else 0.86) if p == "settings" else (0.97 if list.columns == 2 else 0.60)
+	list.add_theme_constant_override("v_separation", (0 if Save.touch else 2) if p == "settings" else 6)
 	visible = true
 	list.remove_meta("ready")
 	for c in list.get_children():
@@ -328,16 +394,10 @@ func show_page(p: String) -> void:
 			for s in Journey.WAY + Chapter1.CH1: if s != "c1_end": _button(Lang.ui("s_" + s), _start.bind(s))
 			_button(Lang.ui("back"), back)
 		"settings":
-			for k in ["lang", "master", "music", "world", "voice", "arrows", "mouse", "invert", "text", "shake", "calm", "full"]:
-				if Save.touch and k in ["arrows", "full"]: continue
-				var b := _button("%s:   %s" % [Lang.ui("language" if k == "lang" else k), _value(k)], _step.bind(k, 1.0))
-				b.set_meta("key", k)
-				b.gui_input.connect(func(e: InputEvent):
-					for d in [["ui_left", -1.0], ["ui_right", 1.0]]:
-						if e.is_action_pressed(d[0]):
-							b.accept_event()
-							_step.call_deferred(k, d[1])
-					if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT: _step.call_deferred(k, -1.0))
+			for k: String in _keys(): _setting(k)
+			if Save.touch: _button(Lang.ui("more") + "   ›", func():
+				_second = not _second
+				show_page("settings"))
 			_button(Lang.ui("back"), back)
 		"credits":
 			roll.text = _credits()
@@ -354,6 +414,14 @@ func show_page(p: String) -> void:
 	if list.get_child_count() > 0: list.get_child(0).grab_focus()
 	list.set_meta("ready", true)
 
+## What can be set here. A telephone has room for half of it at a time.
+var _second := false
+func _keys() -> Array:
+	if Save.touch: return ["mouse", "invert", "shake", "calm", "text", "fps"] if _second else ["lang", "gfx", "master", "music", "world", "voice"]
+	var k := ["lang", "master", "music", "world", "voice", "arrows", "mouse", "invert", "text", "shake", "calm", "full", "fps"]
+	if OS.has_feature("web"): k.insert(1, "gfx")
+	return k
+
 func _credits() -> String:
 	var s := ""
 	for i in [2, 6]: s += "[b]%s[/b]\n" % Lang.line("CREDIT_0%d" % i)
@@ -361,10 +429,17 @@ func _credits() -> String:
 	return s
 
 func _process(dt: float) -> void:
+	if not _hold.is_empty():
+		if not is_instance_valid(_hold[0]) or not _hold[0].is_pressed(): _hold = []
+		else:
+			_hold[3] -= dt
+			if _hold[3] <= 0.0:
+				_hold[3] = 0.11
+				if not Save.settings[_hold[1]] is bool and _hold[1] != "gfx": _step(_hold[1], _hold[2])
 	if slide >= 0 and visible and not main.playing:
 		slides_t += dt
 		_aim(clampf(slides_t / (EVERY + DARK), 0.0, 1.0))
-		if slides_t >= EVERY and slides_t - dt < EVERY: _turn_slide()
+		if slides_t >= EVERY and slides_t - dt < EVERY and not Save.touch: _turn_slide()      # a telephone keeps the print: every new place costs it a second
 	if not visible or page != "credits": return
 	var v := roll.get_v_scroll_bar()
 	var d := Input.get_axis("ui_up", "ui_down")

@@ -199,7 +199,7 @@ func come_home() -> Person:
 	clear_road()
 	for c in get_children():
 		if c is Node3D and c != home and c.position.z < -39.5 and not (c is OmniLight3D): c.visible = false
-	home = (load("res://art/kitchen.glb") as PackedScene).instantiate()
+	home = Place.scene("res://art/kitchen.glb").instantiate()
 	add_child(home)
 	dress(home)
 	home.position.z = -LONG

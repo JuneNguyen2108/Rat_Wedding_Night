@@ -2,13 +2,17 @@ class_name Fingers extends Control
 ## Playing with the fingers on a telephone: a stick on the left, looking on the right, and only the buttons that are of use just now.
 ## They lie in the black beside the 4:3 picture as far as the screen allows. Everything goes through the same actions as keys and mouse.
 ## Only there when Save.touch is set (web_demo.gd on a telephone, or --touch on a computer).
-const CREAM := Color("f2e6c8")
-const GOLD := Color("ffcf72")
-const INK := Color(0.05, 0.035, 0.025)
+## One sheet of pictures (art/touch_icons.py). Nothing is drawn anew while nothing changes: the first version drew every circle in every picture and took a quarter of a telephone's time.
+const SHEET := preload("res://art/ui/touch.svg")
+const CELL := {"disc": 0, "lit": 1, "ring": 2, "knob": 3, "use": 4, "crouch": 5, "stand": 6, "torch": 7, "notes": 8, "phone": 9, "next": 10, "pause": 11, "shut": 12, "nearer": 13, "farther": 14, "walk": 15, "run": 16}
+const DEAD := 0.16                     ## less than this is a resting thumb
+const FAR := 0.86                      ## the thumb at the rim ...
+const HOLD := 0.30                     ## ... for so many seconds: he runs
+const NEARER := 0.68                   ## and walks again when it comes back to here
 const WALKING := ["fwd", "back", "left", "right"]
 var main: Control
 var mode := ""                         ## walk, talk, choose, phone, item, hand, film, "" (menu)
-var stick := Vector2.ZERO              ## 1 is the rim; past the rim he runs
+var stick := Vector2.ZERO              ## 1 is the rim
 var low := false                       ## crouching stays until the button is pressed again
 var _f := {}                           ## finger -> {role, from, at, way, t}
 var _scene := ""
@@ -16,36 +20,60 @@ var _base := Vector2.ZERO              ## where the stick lies now: under the th
 var _last_key := Vector2i.ZERO
 var _again := 0.0
 var _glow := 0.0
+var running := false
+var _rim := 0.0                        ## how long the thumb has been at the rim
+var _pad := Control.new()              ## ring and knob: moved, not drawn again
+var _ring: TextureRect
+var _knob: TextureRect
+var _man: TextureRect
+var _shown := ""                       ## what the buttons look like now
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
 	process_mode = PROCESS_MODE_ALWAYS
+	texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_pad.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(_pad)
+	_ring = _sprite("ring", _pad)
+	_knob = _sprite("knob", _pad)
+	_man = _sprite("walk", _knob)
+	resized.connect(func(): _shown = "")
+func _sprite(n: String, to: Control) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = AtlasTexture.new()
+	t.texture.atlas = SHEET
+	t.texture.region = _cell(n)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.mouse_filter = MOUSE_FILTER_IGNORE
+	to.add_child(t)
+	return t
+func _cell(n: String) -> Rect2: return Rect2(CELL[n] % 5 * 128, CELL[n] / 5 * 128, 128, 128)
 
 # ---------- where things lie ----------
-func _r() -> float: return size.y * 0.145
+func _r() -> float: return size.y * 0.165
 func _bar() -> float: return maxf(0.0, (size.x - size.y * 4.0 / 3.0) * 0.5)
 func home() -> Vector2: return Vector2(maxf(_r() * 1.25, _bar() * 0.5), size.y * 0.70)
 ## name -> [middle, radius]; only what can be used now
 func buttons() -> Dictionary:
 	var x := size.x - maxf(size.y * 0.13, _bar() * 0.5)
-	var s := size.y * 0.056
-	var d := size.y * 0.085
+	var s := size.y * 0.066
+	var d := minf(size.y * 0.088, maxf(size.y * 0.074, _bar() * 0.24))
 	var out := {}
 	if mode != "": out["pause"] = [Vector2(x, size.y * 0.09), s]
 	match mode:
 		"walk":
-			out["use"] = [Vector2(x, size.y * 0.58), size.y * 0.095]
-			out["crouch"] = [Vector2(x - d, size.y * 0.79), s]
-			if main.story.phone_free(): out["phone"] = [Vector2(x + d, size.y * 0.79), s]
+			out["use"] = [Vector2(x, size.y * 0.59), size.y * 0.108]
+			out["crouch"] = [Vector2(x - d, size.y * 0.83), s]
+			if main.story.phone_free(): out["phone"] = [Vector2(x + d, size.y * 0.83), s]
 			out["torch"] = [Vector2(x - d, size.y * 0.35), s]
 			if not main.hud.open_tasks().is_empty(): out["notes"] = [Vector2(x + d, size.y * 0.35), s]
-		"talk", "film": out["next"] = [Vector2(x, size.y * 0.58), size.y * 0.085]
+		"talk", "film": out["next"] = [Vector2(x, size.y * 0.58), size.y * 0.100]
 		"phone":
-			out["use"] = [Vector2(x, size.y * 0.58), size.y * 0.095]
+			out["use"] = [Vector2(x, size.y * 0.58), size.y * 0.108]
 			out["shut"] = [Vector2(x, size.y * 0.82), s]
 		"item":
-			out["next"] = [Vector2(x, size.y * 0.58), size.y * 0.085]
+			out["next"] = [Vector2(x, size.y * 0.58), size.y * 0.100]
 			out["nearer"] = [Vector2(x - d, size.y * 0.80), s]
 			out["farther"] = [Vector2(x + d, size.y * 0.80), s]
 	return out
@@ -124,14 +152,23 @@ func _up(q: Dictionary) -> void:
 func _push(q: Dictionary) -> void:
 	stick = (q.at - _base) / _r()
 	if mode != "walk": return
-	var d := stick.limit_length(1.0) if stick.length() > 0.20 else Vector2.ZERO
+	var far := stick.length()
+	var d := stick.normalized() * smoothstep(DEAD - 0.12, 0.42, far) if far > DEAD else Vector2.ZERO      # a little push is enough to walk
 	for k in [["right", d.x], ["left", -d.x], ["back", d.y], ["fwd", -d.y]]:
 		if k[1] > 0.0: Input.action_press(k[0], k[1])
 		else: Input.action_release(k[0])
-	if stick.length() > 1.12: Input.action_press("run")
+	if far < NEARER: _run(false)
+## Up to the rim and held there he runs; the knob shows which of the two it is.
+func _run(on: bool) -> void:
+	if not on: _rim = 0.0
+	if on == running: return
+	running = on
+	if on: Input.action_press("run")
 	else: Input.action_release("run")
+	_man.texture.region = _cell("run" if on else "walk")
 func _loose() -> void:
 	stick = Vector2.ZERO
+	_run(false)
 	_last_key = Vector2i.ZERO
 	for k in WALKING + ["run"]: Input.action_release(k)
 
@@ -183,9 +220,31 @@ func _process(dt: float) -> void:
 		drop()
 	Input.emulate_mouse_from_touch = mode == ""                  # menus are pressed like with a mouse
 	if mode == "phone": _keys(dt)
+	if mode == "walk" and stick.length() > FAR and main.player.can_run:
+		_rim += dt
+		if _rim > HOLD: _run(true)
 	_glow = move_toward(_glow, 1.0 if mode == "walk" and main.hud.prompt.text != "" else 0.0, dt * 6.0)
 	visible = mode != ""
-	queue_redraw()
+	_place_stick()
+	var look := "%s %s %d %s %s %s" % [mode, buttons().keys(), roundi(_glow * 4.0), _f.values().map(func(q): return q.role), low, main.player.torch.visible]
+	if look != _shown:
+		_shown = look
+		queue_redraw()
+func _place_stick() -> void:
+	_pad.visible = mode in ["walk", "phone"]
+	if not _pad.visible: return
+	var held: bool = _busy("stick")
+	var r := _r()
+	_pad.modulate.a = 0.85 if held else 0.42
+	_pad.position = _base if held else home()
+	if _ring.size.x != r * 2.0:
+		for q in [[_ring, r], [_knob, r * 0.44], [_man, r * 0.36]]:
+			q[0].size = Vector2.ONE * q[1] * 2.0
+			q[0].position = -Vector2.ONE * q[1]
+		_man.position = Vector2.ONE * r * 0.08
+	_knob.position = stick.limit_length(1.0) * r * 0.70 - Vector2.ONE * r * 0.44
+	_knob.modulate = Color("ffc861") if running else Color.WHITE
+	_man.visible = mode == "walk"
 ## The telephone in his hand knows only four directions.
 func _keys(dt: float) -> void:
 	var d := Vector2i.ZERO
@@ -197,54 +256,15 @@ func _keys(dt: float) -> void:
 		_last_key = d
 		main.phone.key(d, false)
 
-# ---------- the drawing: thin and pale, never more than the thumb needs ----------
+# ---------- the buttons ----------
 func _draw() -> void:
-	if mode in ["walk", "phone"]:
-		var held: bool = _busy("stick")
-		var c := _base if held else home()
-		var r := _r()
-		var a := 0.50 if held else 0.26
-		draw_circle(c, r, Color(INK, a * 0.55))
-		draw_arc(c, r, 0, TAU, 48, Color(GOLD if held and stick.length() > 1.12 else CREAM, a), r * 0.035, true)
-		for i in 4:
-			var v := Vector2.RIGHT.rotated(i * PI / 2)
-			_chevron(c + v * r * 0.78, v, r * 0.09, Color(CREAM, a))
-		draw_circle(c + stick.limit_length(1.0) * r * 0.72, r * 0.40, Color(CREAM, a * 0.85))
 	var b := buttons()
 	for n in b:
 		var c: Vector2 = b[n][0]
 		var r: float = b[n][1]
 		var held: bool = _busy(n) or (n == "crouch" and low) or (n == "torch" and main.player.torch.visible)
-		var a := 0.62 if held else (0.30 + 0.45 * _glow if n == "use" and mode == "walk" else (0.24 if n == "pause" else 0.32))
-		var k := GOLD if held or (n == "use" and _glow > 0.5) else CREAM
-		draw_circle(c, r, Color(INK, a * 0.7))
-		draw_arc(c, r, 0, TAU, 40, Color(k, a), r * 0.05, true)
-		_icon(n, c, r * 0.5, Color(k, minf(1.0, a + 0.22)))
-func _chevron(p: Vector2, d: Vector2, s: float, c: Color) -> void:
-	var n := d.orthogonal() * s
-	draw_polyline(PackedVector2Array([p - d * s * 0.5 + n, p + d * s * 0.5, p - d * s * 0.5 - n]), c, maxf(2.0, s * 0.45), true)
-func _icon(n: String, p: Vector2, s: float, c: Color) -> void:
-	var w := s * 0.17
-	match n:
-		"use":                                                   # an open hand
-			for i in 4: draw_line(p + Vector2((i - 1.3) * s * 0.36, s * 0.1), p + Vector2((i - 1.3) * s * 0.42, -s * (0.92 - 0.14 * absf(i - 1.3))), c, s * 0.25, true)
-			draw_line(p + Vector2(-s * 0.35, s * 0.55), p + Vector2(-s * 0.98, s * 0.0), c, s * 0.25, true)
-			draw_rect(Rect2(p + Vector2(-s * 0.58, s * 0.0), Vector2(s * 1.32, s * 0.85)), c)
-		"next": for x in [-0.35, 0.35]: _chevron(p + Vector2(x * s, 0), Vector2.RIGHT, s * 0.55, c)
-		"pause": for x in [-0.32, 0.32]: draw_line(p + Vector2(x * s, -s * 0.6), p + Vector2(x * s, s * 0.6), c, w * 1.7)
-		"crouch":
-			_chevron(p + Vector2(0, -s * 0.05), Vector2.UP if low else Vector2.DOWN, s * 0.6, c)
-			draw_line(p + Vector2(-s * 0.7, s * 0.75), p + Vector2(s * 0.7, s * 0.75), c, w)
-		"torch":
-			draw_rect(Rect2(p + Vector2(-s * 0.85, -s * 0.2), Vector2(s * 0.75, s * 0.4)), c)
-			for y in [-0.6, 0.0, 0.6]: draw_line(p + Vector2(s * 0.12, y * s * 0.4), p + Vector2(s * 0.85, y * s), c, w)
-		"phone":
-			draw_rect(Rect2(p + Vector2(-s * 0.42, -s * 0.85), Vector2(s * 0.84, s * 1.7)), c, false, w)
-			draw_rect(Rect2(p + Vector2(-s * 0.22, -s * 0.6), Vector2(s * 0.44, s * 0.55)), c)
-		"notes": for y in [-0.55, 0.0, 0.55]:
-			draw_circle(p + Vector2(-s * 0.7, y * s), w * 0.8, c)
-			draw_line(p + Vector2(-s * 0.35, y * s), p + Vector2(s * 0.8, y * s), c, w)
-		"shut": for k in [1, -1]: draw_line(p + Vector2(-s * 0.55, -s * 0.55 * k), p + Vector2(s * 0.55, s * 0.55 * k), c, w * 1.3, true)
-		"nearer", "farther":
-			draw_line(p + Vector2(-s * 0.65, 0), p + Vector2(s * 0.65, 0), c, w * 1.3)
-			if n == "nearer": draw_line(p + Vector2(0, -s * 0.65), p + Vector2(0, s * 0.65), c, w * 1.3)
+		var ready_: bool = n == "use" and (mode != "walk" or _glow > 0.5)
+		var a := 1.0 if held else (0.50 + 0.45 * _glow if n == "use" and mode == "walk" else (0.50 if n == "pause" else 0.62))
+		var box := Rect2(c - Vector2.ONE * r, Vector2.ONE * r * 2.0)
+		draw_texture_rect_region(SHEET, box, _cell("lit" if held or (ready_ and mode == "walk") else "disc"), Color(1, 1, 1, a))
+		draw_texture_rect_region(SHEET, box.grow(r * (0.24 if n == "torch" else 0.18)), _cell("stand" if n == "crouch" and low else n), Color(1, 1, 1, minf(1.0, a + 0.25)))

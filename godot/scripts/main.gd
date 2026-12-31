@@ -79,6 +79,7 @@ func _ready() -> void:
 	Lang.changed.connect(_texts)
 	if OS.has_feature("web"):
 		var demo := WebDemo.new()
+		demo.name = "WebDemo"
 		demo.main = self
 		add_child(demo)
 	var shots := ""
@@ -218,6 +219,7 @@ func hand(rel: Vector2) -> void:
 func with_fingers() -> void:
 	if fingers: return
 	Save.touch = true
+	Engine.max_fps = 60                                       # a screen of 120 pictures a second only makes a telephone hot, and then slow
 	get_window().content_scale_factor = 1.25
 	fingers = Fingers.new()
 	fingers.main = self
@@ -316,7 +318,30 @@ func say(e: Dictionary) -> void:           ## the short text of a thing he looks
 	hud.caption.text = Lang.pick(e.text)
 	_left = 2.2 + hud.caption.text.length() * 0.055
 
+## Settings, "Show frame rate": pictures a second, the slowest of them, and in the browser the picture level.
+var _count: Label
+var _ticks := [0, 0.0, 0.0]
+func _speed(dt: float) -> void:
+	if not Save.settings.fps:
+		if _count: _count.visible = false
+		return
+	if _count == null:
+		_count = Label.new()
+		_count.z_index = 5
+		_count.position = Vector2(10, 6)
+		_count.mouse_filter = MOUSE_FILTER_IGNORE
+		_count.add_theme_font_size_override("font_size", 19)
+		_count.add_theme_constant_override("outline_size", 6)
+		_count.add_theme_color_override("font_outline_color", Color.BLACK)
+		add_child(_count)
+	_count.visible = true
+	_ticks = [_ticks[0] + 1, _ticks[1] + dt, maxf(_ticks[2], dt)]
+	if _ticks[1] < 0.5: return
+	var demo := get_node_or_null("WebDemo") as WebDemo
+	_count.text = "%d FPS  (%d ms)%s" % [roundi(_ticks[0] / _ticks[1]), roundi(_ticks[2] * 1000.0), "  L%d" % demo.less if demo else ""]
+	_ticks = [0, 0.0, 0.0]
 func _process(dt: float) -> void:
+	_speed(dt)
 	trail.render_target_update_mode = SubViewport.UPDATE_ALWAYS if Mood.trip > 0.12 else SubViewport.UPDATE_DISABLED
 	if body:
 		body.global_position = player.global_position

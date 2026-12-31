@@ -3,13 +3,15 @@
 #   tools/web_test.sh                                      every scene, eight at a time (about 4 minutes); "0 failed" behind each
 #   tools/web_test.sh play "wake:wake bus:bus" en 1 6 gpu  some scenes, language, choice, a processor 6 times slower, gpu or soft (no graphics card)
 #   tools/web_test.sh bench 6 gpu 0,3,5 field,house        pictures per second by place and level of web_demo.gd
+#   tools/web_test.sh cost 6 gpu wake,c1_road 2            what each part of a picture costs (milliseconds, calls to the graphics card)
 cd "$(dirname "$0")/.."; ROOT="$(cygpath -m "$PWD" 2>/dev/null || pwd)"; export ROOT
 G="${GODOT:-C:/Users/LucyS/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe}"
-MODE="${1:-play}"; [ "$MODE" = bench ] && MAIN=web_bench || MAIN=play_test
+MODE="${1:-play}"; case "$MODE" in bench) MAIN=web_bench;; cost) MAIN=web_cost;; *) MAIN=play_test;; esac
 W="${WEBTEST:-${TMPDIR:-/tmp}/rwn_web}/$MODE"; T="$W/game"; O="$W/out"; mkdir -p "$T/tests" "$O"; M="$(cygpath -m "$W" 2>/dev/null || echo "$W")"; export M
 if [ -z "$SKIP_BUILD" ]; then
   (cd godot && tar cf - --exclude=shader_cache .) | tar xf - -C "$T"
   for t in play_test human_test lane_test junction_test menu_test; do cp "tests/$t.gd" "$T/tests/"; done
+  [ -n "$FAT" ] || tools/web_lean.sh "$M/game" | grep -E "$LEAN|FAIL|ERR|NO "
   printf 'class_name WebBot\n' | cat - "tests/$MAIN.gd" > "$T/tests/web_bot.gd"
   printf '[gd_scene format=3]\n[node name="none" type="Node"]\n' > "$T/none.tscn"
   sed -i 's#^run/main_scene=.*#run/main_scene="res://none.tscn"\nrun/main_loop_type="WebBot"#' "$T/project.godot"
@@ -23,6 +25,8 @@ if [ "$MODE" = bench ]; then
   page "b$PORT" ",\"levels=${4:-0,3,5}\",\"places=${5:-all}\",\"secs=${6:-1.2}\""
   FREE=1 node --experimental-websocket --no-warnings tools/web_bot.mjs $((PORT+1000)) "http://127.0.0.1:$PORT/b$PORT.html" "$M/out/b$PORT" 170 "${2:-1}" "${3:-gpu}" | grep -E "NOT FIN|EXC|SCRIPT|SHADER" | cut -c1-200
   grep -hE "BENCH|web demo" "$O/b$PORT.log" | sed 's/^[0-9]*s //'
+elif [ "$MODE" = cost ]; then
+  i=0; for q in $(echo "${4:-wake,c1_road,c1_lane,c1_altar}" | tr , ' '); do i=$((i+1)); (page "k$q" ",\"scenes=$q\",\"level=${5:-2}\",\"touch=1\""; FREE=1 node --experimental-websocket --no-warnings tools/web_bot.mjs $((PORT+1000+i)) "http://127.0.0.1:$PORT/k$q.html" "$M/out/k$q" 170 "${2:-6}" "${3:-gpu}" | grep -E "NOT FIN|EXC|SCRIPT|SHADER" | cut -c1-300; grep -hE "BENCH" "$O/k$q.log" | sed 's/^[0-9]*s BENCH//') ; done
 else
   ALL="class:class night:night dream:dream c1_rounds:c1_rounds wake:wake c1_junction:c1_junction bus:bus c1_voice:c1_end letter:letter c1_altar:c1_altar pack:pack c1_lane:c1_lane c1_home:c1_home c1_road:c1_road c1_tree:c1_tree c1_bridge:c1_bridge station:station c1_chores:c1_chores school:school film:end"
   i=0; for q in ${2:-$ALL}; do i=$((i+1)); a=${q%:*}; page "s_$a" ",\"from=$a\",\"to=${q#*:}\",\"lang=${3:-vi}\",\"pick=${4:-0}\""; echo "$((PORT+1000+i)) $a"; done \

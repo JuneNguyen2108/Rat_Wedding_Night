@@ -18,6 +18,12 @@ var room_echo := 0.12            ## how much the place rings
 var beds := {}                   ## background sounds and their weight
 
 static func surface(n: String) -> ShaderMaterial:
+	if not _mats.has(n) and n.begins_with("lean_"):            # only in the browser: many textures in one stack (tools/web_lean.gd)
+		var j := ShaderMaterial.new()
+		j.shader = load("res://shaders/lean_%s.gdshader" % n.get_slice("_", 2))
+		j.set_shader_parameter("tex", load("res://lean/%s.png" % n.get_slice("_", 1)))
+		j.set_shader_parameter("alive", 1.0 if n.ends_with("_alive") else 0.0)
+		_mats[n] = j
 	if not _mats.has(n):
 		var m := ShaderMaterial.new()
 		m.shader = SURFACE
@@ -30,14 +36,23 @@ static func surface(n: String) -> ShaderMaterial:
 
 static func dress(root: Node) -> void:
 	for m: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		if m.mesh == null: continue
 		for s in m.mesh.get_surface_count():
 			var q := m.mesh.surface_get_material(s)
 			if q: m.set_surface_override_material(s, surface(q.resource_name))
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+		if web and not String(m.name).split("_")[0] in ["zone", "backdrop", "stain", "scenery", "gate"]:      # a cup in the distance is less than a dot, and costs as much as a house
+			var big := m.get_aabb().size.length()
+			if big < 4.0: m.visibility_range_end = maxf(8.0, big * 32.0)
+			if big < 0.45: m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if m.name.begins_with("backdrop") or m.name.begins_with("stain") or m.name.begins_with("scenery"): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
+## A model; in the browser its lighter twin, when there is one.
+static func scene(path: String) -> PackedScene:
+	var twin := "res://lean/%s.scn" % path.get_file().get_basename()
+	return load(twin if web and ResourceLoader.exists(twin) else path)
 func load_model(path: String) -> void:
-	model = (load(path) as PackedScene).instantiate()
+	model = scene(path).instantiate()
 	add_child(model)
 	dress(model)
 

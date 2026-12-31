@@ -24,7 +24,7 @@ func _ready() -> void:
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval(FileAccess.get_file_as_string("res://data/phone.js.txt"))
 		if JavaScriptBridge.eval("window.__phone.touch", true):
-			less = maxi(less, 2)
+			less = maxi(less, 3)
 			main.with_fingers.call_deferred()
 	get_tree().node_added.connect(func(n: Node): if n is Light3D: _dim.call_deferred(n))
 ## Where to begin: what the browser says about the graphics card, and what this computer needed last time (one step better, in case something else was busy then).
@@ -71,7 +71,7 @@ func _process(dt: float) -> void:
 		_wait = 0.0
 		_stop = false
 		_was = 0.0
-		if _good >= 4 and less > 0:        # it ran easily: a little more in the next place
+		if _good >= 4 and less > (3 if Save.touch else 0) and _wish() < 0:        # it ran easily: a little more in the next place
 			less -= 1
 			_remember()
 		_good = 0
@@ -81,6 +81,9 @@ func _process(dt: float) -> void:
 	if _wait <= 0.0:
 		_wait = 0.4
 		_nearest()
+	if _wish() >= 0 and _wish() != less:
+		less = _wish()
+		_spare()
 	var caught := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 	if get_tree().paused:
 		_had = false
@@ -98,9 +101,9 @@ func _process(dt: float) -> void:
 	_rest()
 	_good = _good + 1 if fps > 56.0 else 0
 	_bad = _bad + (2 if fps < 28.0 else 1) if fps < (SLOW if less < 3 else 34.0) else 0      # from level 3 on the picture itself suffers: only for 30 a second
-	if _bad < 2 or less >= TOP or _stop: return
+	if _bad < 2 or less >= TOP or _stop or _wish() >= 0: return
 	_bad = 0
-	if less > 4 and _was > 0.0 and fps < _was * 1.06:      # it did not help: the computer is busy with something else
+	if (less > 4 or Save.touch) and _was > 0.0 and fps < _was * 1.06:      # it did not help: the computer is busy with something else
 		less -= 1
 		_stop = true
 	else: less = mini(TOP, less + (2 if fps < 22.0 else 1))
@@ -116,6 +119,8 @@ func _upright(dt: float) -> void:
 	if _peep > 0.0: return
 	_peep = 0.25
 	if main.playing and not get_tree().paused and JavaScriptBridge.eval("window.__phone.gate", true): main.pause(true)
+## Settings, "Picture quality": -1 when the game itself decides.
+func _wish() -> int: return [-1, 5, 3 if not Save.touch else 4, 1 if not Save.touch else 2][int(Save.settings.gfx)]
 func _rest() -> void:
 	_n = 0
 	_sum = 0.0

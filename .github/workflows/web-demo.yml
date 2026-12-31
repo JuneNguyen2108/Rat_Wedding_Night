@@ -5,7 +5,7 @@ name: Web demo to GitHub Pages
 on:
   push:
     branches: [game-reboot]
-    paths: ["godot/**", "tools/web.sh", "tools/web_templates.py", ".github/workflows/web-demo.yml"]
+    paths: ["godot/**", "tools/web.sh", "tools/web_lean.*", "tools/web_templates.py", ".github/workflows/web-demo.yml"]
 permissions:
   contents: read
   pages: write
