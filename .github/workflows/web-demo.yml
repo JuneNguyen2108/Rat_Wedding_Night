@@ -34,5 +34,6 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
+      - run: sleep 20      # GitHub sometimes does not see the upload at once (failed so on 2026-12-31)
       - id: deployment
         uses: actions/deploy-pages@v4
