@@ -1,6 +1,6 @@
 # Đám cưới Làng Chuột: the rebuild (Godot 4.7.2 + Blender 5.2)
-New here, or on a new computer: read `docs/HANDOVER.md` first. Style guide: `.claude/skills/viet-retro-horror-style/SKILL.md`. Whole plot: `docs/plot/plot_draft.md`.
-Vietnamese retro horror, first person. Story and scenes: `docs/2026-12-29-prologue-design.md`; all lines: `docs/prologue_script.csv`.
+New here, or on a new computer: read `docs/HANDOVER.md` first. Style guide: `.claude/skills/viet-retro-horror-style/SKILL.md`. Whole plot: `docs/plot/plot_v2.md` (made by `make_v2.py`; the draft stays untouched).
+Vietnamese retro horror, first person. Story and scenes: `docs/2026-12-29-prologue-design.md`; all lines: `docs/prologue_script.csv`, `docs/chapter1_script.csv`.
 The old games (branches `godot-3d` and `main`; on the laptop `../Rat_Wedding_Night_3D`, `../Rat_Wedding_Night`) are reference only; never change them from here.
 The owner is Nguyen Ngoc Dung (June; called Albert below). Albert likes short answers, small tables, one step at a time, and is asked before big rebuilds.
 
@@ -38,7 +38,8 @@ Run them in Git Bash. On another computer set `GODOT` (the console program) and,
 |---|---|
 | `main.gd` | picture, input, menu, pause; `open(place)`, `play(scene)` |
 | `story.gd` | the whole prologue, one function per scene: dream, wake, school, class, letter, night, pack, station, bus, film, end |
-| `place.gd` | base of every place (lane, dorm, school, classroom, station, bus, film) |
+| `journey.gd`, `chapter1.gd` | Chapter 1: the way to the village; the night in the house |
+| `place.gd` | base of every place (lane, dorm, school, classroom, station, bus, film, junction, field, village, house, earth_page) |
 | `person.gd`, `items.gd`, `phone.gd`, `mirror.gd`, `stroke_pad.gd`, `hud.gd`, `menu.gd` | people, held things, phone with snake, true mirrors, chalk writing, captions and tasks, menus |
 | `snd.gd` | all sound; `LEVEL` = loudness per scene |
 Extra start options: `--scene=bus`, `--bench`, `--profile=name` (own save file), `--idle` (tests: no menu, no pause when the window loses focus).
@@ -59,6 +60,11 @@ Rules learned from faults:
 - No "hold E": hand work goes through `Story.work()` and `handwork.gd` (turn, drag, pull, rub, aim). The blackboard is judged (`stroke_pad.gd` strict), two rejections at most.
 - Everything must also work without a mouse (Settings, Arrow keys: `Player.stick`; `main._arrows`; UI texts have a twin `<name>_k`). `tests/arrow_test.gd` presses real keys. Never put an `if` behind another `if` on one line before an `elif`: it swallows the `elif`.
 - The browser version is only a quick demo for Albert and friends (his choice, 2026-12-30); the real game is Godot and the exe. Never lower the exe for it: web-only code sits behind `Place.web`, `OS.has_feature("web")` (`web_demo.gd`) or `CURRENT_RENDERER` (`web.gdshaderinc`). `.github/workflows/web-demo.yml` puts it on GitHub Pages from `game-reboot`.
+- Open country: a place with `allowed(Vector3)` keeps the player near its paths and lets the tests search it. `tools/ways.sh` walks every path of the field both ways; `tools/test1.sh lane_test` checks the price of looking back.
+- The ditch in the field has an invisible lid at bank height (`art/field.py`): nobody can get stuck in it. Do the same for any other hole with steep sides.
+- Never move the player per drawn frame (`tick`, `_process`) without `dt`: the laptop draws 500 pictures a second, the bots 60. It threw June through the bus and under the ground. To stop him use `Place.wall()` and a spoken line. Test with `FPS=500 tools/test1.sh junction_test`, `FPS=500 tools/human.sh c1_road`.
+- A property's setter does not run for its default value (the house was black because of it): set it once in `_ready`.
+- Labels of Chapter 1 are in `tools/ch1_ui.py`; run it with `python -X utf8` after a change.
 - The table fan is a Vinawind / Điện cơ Thống Nhất with a cage (his photo), not the "con cóc".
 
 ## Sub agents (Albert's plan has few tokens: spend as little as possible)
@@ -78,4 +84,5 @@ Origin = middle of 204, second floor z 0, storey 3.4 m. All objects of one place
 Speed: `--bench` (all places over 450 fps on an RTX 3070; weak laptop not measured).
 
 ## Status
-2026-12-30: full prologue built, from the nightmare to the opening film and the Chapter One card. See `docs/audit.md`. Next: see `docs/HANDOVER.md`; nothing of Chapter 1 is built before Albert has chosen.
+2026-12-30: full prologue built, from the nightmare to the opening film and the Chapter One card. See `docs/audit.md`.
+2026-12-31: Chapter 1 built, from the junction to the white field; plot holes closed in `plot_v2.md`. Next: see `docs/HANDOVER.md`.

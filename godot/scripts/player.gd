@@ -154,6 +154,9 @@ func reset() -> void:
 	velocity = Vector3.ZERO
 	set_physics_process(true)
 	torch.visible = false
+	torch.spot_range = 6.0
+	torch.spot_angle = 24.0
+	torch.light_energy = 1.6
 	target = {}
 func shake(v: float) -> void: _shake = maxf(_shake, v if Save.settings.shake else v * 0.15)
 

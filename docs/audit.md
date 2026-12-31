@@ -38,7 +38,16 @@
 - A weak laptop. All places run above 450 fps on this PC (RTX 3070).
 - A person playing it for the first time. A bot played it, and a bot does not get lost or bored.
 
-## Open story questions for Albert
-1. The dates of the mother's letters do not fit each other in the plot draft.
-2. Twelve cats are buried, but only four have names.
-3. (Answered: June is the author's own nickname, no extra credit.)
+## Chapter 1, 2026-12-31: what the audits found, and what was done
+| Found by | Fault | Done |
+|---|---|---|
+| Slow bot | Beside the plank he slid into the ditch and never got out | A lid nobody sees at bank height; he stops at the edge and is led on to the plank. `tools/ways.sh` tests it |
+| Real keys test | The washing place in the ditch could not be reached | Edge made narrower |
+| Menu test | 20 scenes did not fit on one page | Chapter One has its own page in the menu |
+| June, playing | At the junction he was thrown through the bus and under the ground; the way was shut and nothing said why; the driver did not answer twice | He was moved per drawn frame (500 a second on the laptop, 60 in the tests). Invisible walls and spoken lines instead, a task "Lấy túi của mình", tests also at 500 |
+| Tester | Dũng could leave the junction without his bag; two waits were longer than 15 s | He says "Quên túi rồi." and turns round; the bag can be taken at once; waits 12 s and 15 s. `tests/junction_test.gd` tests it, the wrong road and leaving without tea |
+| Director | Black ruts, red squares on the slope, blue puddles, snow-white yard, brick-like asphalt, bare field before the gate | All changed |
+| Director | The tea seller looked like a man in a helmet | Grey hair in a bun, no turban |
+| Director, not changed | Rice patches with stair edges far away; the village behind the gate is small; writing on the flask is cut by its curve | Seen from far, or part of the style |
+
+The prologue's open questions about the calendar and the twelve cats are answered in `docs/plot/plot_v2.md`.

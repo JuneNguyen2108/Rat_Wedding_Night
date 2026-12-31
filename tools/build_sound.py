@@ -428,6 +428,7 @@ def thud(): return [lev(lp(pitch(h, .62), 700), -11) for h in events(load(400188
 def in_breath(): return lev(fade(hp(cut(load(394732)), 90), .01, .1), -17)
 import importlib.util as _u
 _s = _u.spec_from_file_location("score", R + "/tools/score.py"); score = _u.module_from_spec(_s); _s.loader.exec_module(score); score.register(sys.modules[__name__])
+_s = _u.spec_from_file_location("sound_ch1", R + "/tools/sound_ch1.py"); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.register(sys.modules[__name__])
 # ---------- write ----------
 def make(n):
     try: return _make(n)

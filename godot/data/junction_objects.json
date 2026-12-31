@@ -1,0 +1,14 @@
+{
+ "total": 963,
+ "tris": 27280,
+ "places": {
+  "road": 396,
+  "far": 167,
+  "green": 138,
+  "bus": 2,
+  "stall": 101,
+  "hall": 109,
+  "lot": 47,
+  "animals": 3
+ }
+}

@@ -42,6 +42,7 @@ func _process(dt: float) -> void:
 # ---------- nobody is left standing about ----------
 const LATER := ["notice", "marble", "tea", "candy", "calendar", "charger", "reread", "coach1", "coach2"]      ## extras, never hinted at while there is something to do
 const STEPS := {"rise": "down", "home": "help_home", "reach": "help_out", "walk": "help_go", "thread": "help_thread", "down": "help_down", "mirror": "to_mirror", "book": "help_book", "search": "help_search", "write": "write", "work": "work", "hold": "hold", "close": "turn"}
+var hint := ""                         ## a UI text that says what to do now, when the things themselves do not
 var calm_for := 0.0                    ## seconds without anything new while the story waits for him
 var _state := ""
 func _nudge(dt: float) -> void:
@@ -53,11 +54,12 @@ func _nudge(dt: float) -> void:
 	calm_for += dt
 	if calm_for < 18.0 or hud.tip.text != "" or hud.prompt.text != "": return
 	var t := ""
-	if STEPS.has(step) and step != "work": t = Lang.ui(STEPS[step])
+	if hint != "": t = Lang.ui(hint)
+	elif STEPS.has(step) and step != "work": t = Lang.ui(STEPS[step])
 	else:
 		for pass_ in 2:
 			for id in _on:
-				if t != "" or (id in LATER) != (pass_ == 1) or room.thing(id).is_empty(): continue
+				if t != "" or (id in LATER or id.begins_with("x_")) != (pass_ == 1) or room.thing(id).is_empty(): continue
 				t = "%s: %s, %s" % [Lang.ui("hint"), Lang.ui(room.thing(id).verb).to_lower(), Lang.pick(room.thing(id).name)]
 	if t == "": return
 	hud.tip.text = t
@@ -66,12 +68,14 @@ func _nudge(dt: float) -> void:
 	calm_for = 6.0
 
 # ---------- tools ----------
+func order() -> Array: return ORDER          ## chapter1.gd adds its scenes behind these
 func run(from: String) -> void:
-	for s in ORDER.slice(maxi(0, ORDER.find(from))):
+	for s in order().slice(maxi(0, order().find(from))):
 		scene = s
 		_say += 1
 		speaking = false
 		step = ""
+		hint = ""
 		for t in _glides: if t.is_valid(): t.kill()
 		_glides.clear()
 		job.end()
@@ -1782,6 +1786,7 @@ func _night() -> void:
 	for k in 3:
 		await until(func(): return p.global_position.y < -1.45 and p.global_position.z < 0.3)
 		p.carry(Vector3(0, 3.4, 0))
+		o.come_round()
 		Snd.sfx(["far_drum", "pipes", "far_drum"][k], Vector3.INF, [-4, -2, 0][k])
 		route = [Vector3(8.68, 0, -0.5), Vector3(8.68, 0, 4.9), Vector3(10.37, 0, 4.9), Vector3(10.37, 0, 3.4), Vector3(10.37, 0, -0.45), Vector3(8.68, -1.7, -0.5), Vector3(8.68, -3.4, 4.6)]
 		await until(func(): return p.global_position.y < 0.4)
@@ -1812,9 +1817,12 @@ func _night() -> void:
 			p.frozen = false
 			d._sound(Mood.night)
 			step = "down"
+		await until(func(): return p.global_position.z > 3.95 or p.global_position.x > 9.65)      # clear of the door
+		o.shut_up()
 	await until(func(): return p.global_position.y < -3.0)
 	# the book
 	step = "thread"
+	hud.help("help_thread", 7.0)
 	route = [Vector3(8.4, -3.4, 5.1), Vector3(6.95, -3.4, 5.25)]
 	var g := d.person("guard", Vector3(6.80, -3.28, 3.40), PI, "sit")
 	Snd.src("wedding_horn", d, Vector3(2.0, -2.0, 26.0), -4, 6.0)

@@ -29,6 +29,7 @@ func _ready() -> void:
 	step_kind = "mud"
 	start = Transform3D(Basis(), Vector3(0, 0.05, -1.5))
 	glass = surface("mud")
+	glass.set_shader_parameter("tex", load("res://art/tex/mud.png"))          # the village of chapter one gives it dark water
 	glass.set_shader_parameter("wet", 0.9)
 	for k in 3:
 		load_model("res://art/lane.glb")

@@ -1,6 +1,6 @@
-# Handover (2026-12-30): start here on a new computer
+# Handover (2026-12-31): start here on a new computer
 
-**The game:** Vietnamese retro horror, first person, Godot 4.7.2 + Blender 5.2. Dũng, a Hanoi student in September 2006, gets a letter from home and goes back to a village that has emptied. The prologue is finished and playable. Chapter 1 is designed and decided, not built.
+**The game:** Vietnamese retro horror, first person, Godot 4.7.2 + Blender 5.2. Dũng, a Hanoi student in September 2006, gets a letter from home and goes back to a village that has emptied. The prologue and Chapter 1 ("Thư Về / The Letter Home") are built and playable from start to end. Chapter 2 is not started.
 
 ## Read in this order
 | | File | What it is |
@@ -8,17 +8,29 @@
 | 1 | `README.md` | Install and play |
 | 2 | `CLAUDE.md` | Rules, commands, how the code fits together, faults to avoid |
 | 3 | `.claude/skills/viet-retro-horror-style/SKILL.md` | The look: day, night, colours, triangles, textures |
-| 4 | `docs/plot/plot_draft.md` | The whole story, 6 chapters (original: `plot_draft.docx`) |
+| 4 | `docs/plot/plot_v2.md` | The whole story, 6 chapters, with the holes closed (94 changes, listed at its end). Made by `docs/plot/make_v2.py` from the untouched draft `plot_draft.md` / `.docx` |
 | 5 | `docs/2026-12-29-prologue-design.md`, `docs/2026-12-30-nightmares-and-film-design.md` | What the prologue is and why |
 | 6 | `docs/audit.md` | What was wrong, what was fixed, what was never checked |
-| 7 | The Chapter 1 papers below | Only when Chapter 1 starts |
+| 7 | The Chapter 1 papers below | When something in Chapter 1 is changed |
 
-Where the finished prologue and the plot draft differ, the prologue wins (the hero is Dũng, not Lãm).
+Where the built game and the plot differ, the game wins (the hero is Dũng, not Lãm).
 
-## Chapter 1: where it stopped
+## Chapter 1: what is built
+| Scene | Place | Main thing to do |
+|---|---|---|
+| `c1_junction` | `junction.gd`, `art/junction.py` | Take the bag, drink tea, one phone message, find the right road |
+| `c1_road`, `c1_tree`, `c1_bridge` | `field.gd`, `art/field.py` | Landslide, rice, plank, kapok tree, smashed shrine, village gate |
+| `c1_lane` | `village.gd`, `art/village.py` | The wedding band behind him; looking back has a price; the torch dies |
+| `c1_home`, `c1_altar`, `c1_chores`, `c1_rounds`, `c1_voice` | `house.gd`, `art/ta_house.py` | Light, altar, noodles, locking up, the procession, the voice at the door |
+| `c1_end` | `earth_page.gd` | The white field, card "Chương Hai" |
+
+Story code: `journey.gd` (the way there), `chapter1.gd` (the house). Lines: `docs/chapter1_script.csv`; labels: `tools/ch1_ui.py`.
+Answers kept for later chapters: `looked_back`, `chien`, `turned_back`.
+
+The papers behind it:
 | Paper | State |
 |---|---|
-| `docs/2026-12-30-chapter1-design-draft.md` | **Start here.** Second version, matched to the three papers below. Section 12: the 21 decisions, all final |
+| `docs/2026-12-30-chapter1-design-draft.md` | Second version, matched to the three papers below. Section 12: the 21 decisions, all final |
 | `docs/2026-12-30-chapter1-method.md` | How the research was done, how Chapter 1 is built, prologue faults to avoid |
 | `docs/2026-12-30-plot-check.md` | Done. Faults in the plot and how to repair them |
 | `docs/2026-12-30-village-research.md` | Reviewed. Houses, objects, rituals, people, build list. Section 9: what is not proved |
@@ -26,7 +38,7 @@ Where the finished prologue and the plot draft differ, the prologue wins (the he
 | `docs/reference/terrain/` | Drawings to scale and the scripts that make them |
 | `docs/reference/village/` | 30 photographs to look at, with sources and licences. Not for use as textures |
 
-**Next steps:** The author has accepted all picks (2026-12-30), so building may start. 1. Write the repairs of the plot check into the plot. 2. Build step 0 of section 10: one grey room at night. 3. Then the rest in that order, with a check after each big step.
+**Next steps:** 1. The author plays Chapter 1 and says what is wrong. 2. Record the voices of Chapter 1 (`docs/chapter1_script.csv`). 3. Chapter 2, from `plot_v2.md`.
 
 ## Small leftovers in the prologue
 - Class: the character 婚 on the board is slightly cut at its right edge when seen from the seat.

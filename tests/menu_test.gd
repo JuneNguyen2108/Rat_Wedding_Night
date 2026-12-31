@@ -33,7 +33,7 @@ func _slides() -> void:
 	var slow := 0
 	snd.log.clear()
 	for i in m.SLIDES.size() + 1:
-		var pages := ["home", "scenes", "settings", "credits"]
+		var pages := ["home", "scenes", "scenes1", "settings", "credits"]
 		if pics == "": m.show_page(pages[i % 4])
 		if i > 0:
 			m.slides_t = m.EVERY - 0.001                      # as if the twelve seconds were over
@@ -111,7 +111,7 @@ func _run() -> void:
 	for c in ["vi", "en"]:
 		save.settings.lang = c
 		save.apply()
-		for p in ["home", "scenes", "settings", "credits"]:
+		for p in ["home", "scenes", "scenes1", "settings", "credits"]:
 			m.show_page(p)
 			await frames(6)
 			var wide := true

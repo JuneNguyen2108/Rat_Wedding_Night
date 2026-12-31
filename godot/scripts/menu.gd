@@ -1,6 +1,7 @@
 class_name Menu extends Control
 ## Title screen over the old print, and every page of it: language, scenes, settings, credits, pause.
 const SCENES := ["dream", "wake", "school", "class", "letter", "night", "pack", "station", "bus", "film"]
+const PAGES := ["scenes", "scenes1"]          ## the prologue; chapter one
 var main
 var page := ""
 var list := VBoxContainer.new()
@@ -256,6 +257,7 @@ func back() -> void:
 	match page:
 		"pause": main.pause(false)
 		"settings", "scenes", "credits": show_page(_from)
+		"scenes1": show_page("scenes")
 		_: pass
 
 func _go(p: String) -> void:
@@ -298,7 +300,7 @@ func show_page(p: String) -> void:
 		list.remove_child(c)
 		c.queue_free()
 	var over: bool = main.playing
-	veil.color = Color(0.03, 0.02, 0.015, 0.78 if over else (0.62 if p in ["credits", "settings", "scenes"] else 0.12))
+	veil.color = Color(0.03, 0.02, 0.015, 0.78 if over else (0.62 if p in ["credits", "settings"] + PAGES else 0.12))
 	roll.visible = p == "credits"
 	foot.text = "© Muck Studio - 2027" if p in ["home", "lang"] else "Esc: " + Lang.ui("back")
 	head.text = {"home": Lang.lines.CREDIT_07.vi, "lang": Lang.lines.CREDIT_07.vi, "pause": Lang.ui("paused")}.get(p, Lang.ui(p) if Lang.UI.has(p) else "")
@@ -319,6 +321,10 @@ func show_page(p: String) -> void:
 			if not OS.has_feature("web"): _button(Lang.ui("quit"), get_tree().quit)
 		"scenes":
 			for s in SCENES: _button(Lang.ui("s_" + s), _start.bind(s))
+			_button(Lang.ui("scenes1") + "   ›", show_page.bind("scenes1"))
+			_button(Lang.ui("back"), back)
+		"scenes1":
+			for s in Journey.WAY + Chapter1.CH1: if s != "c1_end": _button(Lang.ui("s_" + s), _start.bind(s))
 			_button(Lang.ui("back"), back)
 		"settings":
 			for k in ["lang", "master", "music", "world", "voice", "arrows", "mouse", "invert", "text", "shake", "calm", "full"]:
@@ -342,7 +348,7 @@ func show_page(p: String) -> void:
 				get_tree().paused = false
 				get_tree().reload_current_scene())
 			if not OS.has_feature("web"): _button(Lang.ui("quit"), get_tree().quit)
-	list.anchor_top = 0.86 if p == "credits" else (0.17 if p in ["settings", "scenes"] else 0.27)
+	list.anchor_top = 0.86 if p == "credits" else (0.17 if p in ["settings"] + PAGES else 0.27)
 	if list.get_child_count() > 0: list.get_child(0).grab_focus()
 	list.set_meta("ready", true)
 

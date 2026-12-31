@@ -2,7 +2,7 @@
 # All headless checks at the same time: the dorm block, the menus, and a bot that plays from the nightmare to the end (vi and en, all answers).
 cd "$(dirname "$0")/.."; R="$(cygpath -m "$PWD")"; mkdir -p shots/tmp; ALL="$1"
 G="${GODOT:-C:/Users/LucyS/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe}"
-t() { n=$1; f=$2; shift 2; timeout 560 "$G" --headless --path godot --fixed-fps 60 --script "$R/tests/$f.gd" -- --profile=check_$n --idle "$@" 2>&1 | grep -E "PASS|FAIL|RESULT|stuck|SCRIPT ERROR|ERROR: no|Parse Error|at: .*gd" | uniq > shots/tmp/check_$n.txt; }
+t() { n=$1; f=$2; shift 2; r=60; case "$1" in fps=*) r=${1#fps=}; shift;; esac; timeout 560 "$G" --headless --path godot --fixed-fps $r --script "$R/tests/$f.gd" -- --profile=check_$n --idle "$@" 2>&1 | grep -E "PASS|FAIL|RESULT|stuck|SCRIPT ERROR|ERROR: no|Parse Error|at: .*gd" | uniq > shots/tmp/check_$n.txt; }
 export -f t; export G R
 # The bot's game is cut at the scenes: every part ends by entering the next scene, so what is left over is still looked for at each change.
 JOBS="walk dorm_test walk
@@ -12,7 +12,16 @@ move move_test
 arrows arrow_test"
 [ -f tests/pad_test.gd ] && JOBS="$JOBS
 pad pad_test"
-for v in "vi 0" "en 1" "vi 2"; do set -- $v; for q in "dream dream" "wake wake" "school class" "letter night" "pack station" "bus end"; do JOBS="$JOBS
+# The red line and the stairs of "Bóng đè"; then every scene with nothing but real keys and clicks.
+JOBS="$JOBS
+thread thread_test
+lane lane_test
+junction junction_test
+junction_fast junction_test fps=500
+ways ways_test"
+for q in dream wake school class letter night pack station bus c1_junction c1_road c1_tree c1_bridge c1_lane c1_home c1_altar c1_chores c1_rounds c1_voice c1_end; do JOBS="$JOBS
+human_$q human_test lang=vi explore=0 from=$q to=$q"; done
+for v in "vi 0" "en 1" "vi 2"; do set -- $v; for q in "dream dream" "wake wake" "school class" "letter night" "pack station" "bus end" "c1_junction c1_junction" "c1_road c1_road" "c1_tree c1_tree" "c1_bridge c1_lane" "c1_home c1_altar" "c1_chores c1_chores" "c1_rounds c1_rounds" "c1_voice c1_end"; do JOBS="$JOBS
 $1$2_${q% *} play_test lang=$1 pick=$2 from=${q% *} to=${q#* }"; done; done
 rm -f shots/tmp/check_*.txt
 echo "$JOBS" | xargs -P "${CHECK_JOBS:-10}" -L 1 bash -c 't "$@"' _

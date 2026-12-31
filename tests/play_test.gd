@@ -40,7 +40,7 @@ func _run() -> void:
 	root.get_node("Lang").set_code(opt.lang)
 	root.get_node("Save").story.film_seen = opt.shots == "" and opt.get("film", "") == ""
 	load("res://scripts/film.gd").follow = false
-	order = load("res://scripts/story.gd").ORDER
+	order = main.story.order()
 	_on_cam = p.cam.get_child_count()
 	st.entered.connect(_entered)
 	main.play(opt.from)
@@ -76,7 +76,7 @@ var _slow := 0.0
 var _rang := false
 ## Lazy player: true while he still waits to be told.
 func _lazy(dt: float) -> bool:
-	if not opt.has("lazy") or st.speaking or main.hud.choosing or st.scene in ["film", "end"]: return false
+	if not opt.has("lazy") or st.speaking or main.hud.choosing or st.scene in ["film", "end", "c1_end"]: return false
 	var key := "%s/%s/%s" % [st.scene, st.step, st._on.keys()]
 	if key != _key:
 		_key = key
@@ -284,11 +284,11 @@ func _frame() -> void:
 	if st.scene == "night" and opt.shots != "" and st.busy and int(scene_t * 60) % 40 == 0: await _shot("b")
 	if st.scene == "dream" and opt.shots != "" and st.busy and int(scene_t * 60) % 12 == 0: await _shot("scare")
 	if st.scene == "bus" and opt.shots != "" and (main.room.guest.visible or said.has("P8_05")) and int(scene_t * 60) % 36 == 0: await _shot("scare")
-	if st.scene in ["film", "end"]:
+	if st.scene in ["film", "end", "c1_end"]:
 		idle = minf(idle, 1)
 		if opt.shots != "" and int(scene_t * 60) % 180 == 0: await _shot("t%d" % scene_t)
 		press("skip", opt.shots == "" and st.scene == "film" and opt.get("film", "") == "")
-		if st.scene == "end" and not main.playing: over = true
+		if st.scene in ["end", "c1_end"] and not main.playing: over = true
 		return
 	if st.busy or main.phone.mine or p.frozen and p.seat == Vector3.INF: return
 	if int(scene_t * 60) % 20 != 0: return
@@ -350,12 +350,12 @@ func _free(v: Vector3, tall := 1.6) -> bool:
 
 ## Every spot on foot from where he stands now, in 20 cm steps.
 func _walkable() -> Dictionary:
-	if flood_place == main.room and flood.size() > 40 and flood.get("n") == main.room.get_child_count() / 400: return flood
+	if flood_place == main.room and flood.size() > 40 and flood.get("n") == main.room.get_child_count() / 400 and flood.get("w") == main.room.get_meta("ways", 0): return flood
 	flood_place = main.room
-	flood = {"n": main.room.get_child_count() / 400}
+	flood = {"n": main.room.get_child_count() / 400, "w": main.room.get_meta("ways", 0)}         # a door that opened or shut is another map
 	var s: Vector3 = p.global_position
 	var todo: Array = [Vector3(snappedf(s.x, 0.2), s.y, snappedf(s.z, 0.2))]
-	while not todo.is_empty() and flood.size() < 26000:
+	while not todo.is_empty() and flood.size() < (60000 if main.room.has_method("allowed") else 26000):
 		var v: Vector3 = todo.pop_back()
 		var k := Vector3i(roundi(v.x * 5), roundi(v.y / 1.2), roundi(v.z * 5))
 		if flood.has(k): continue
@@ -364,6 +364,7 @@ func _walkable() -> Dictionary:
 			var y: float = _ground(v.x + d.x, v.y, v.z + d.y)
 			if y < -50 or absf(y - v.y) > 0.32: continue
 			var w := Vector3(v.x + d.x, y, v.z + d.y)
+			if main.room.has_method("allowed") and not main.room.allowed(w): continue
 			if not flood.has(Vector3i(roundi(w.x * 5), roundi(w.y / 1.2), roundi(w.z * 5))) and _free(w + Vector3.UP * 0.12, 1.5): todo.append(w)
 	return flood
 func _can_walk(g: Vector3) -> bool:

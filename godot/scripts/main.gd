@@ -23,6 +23,7 @@ var playing := false                   ## false while a menu page covers everyth
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
 	set_anchors_preset(PRESET_FULL_RECT)
+	mouse_filter = MOUSE_FILTER_IGNORE              # or it keeps every click for itself, and only E works
 	var black := ColorRect.new()
 	black.color = Color.BLACK
 	black.set_anchors_preset(PRESET_FULL_RECT)
@@ -67,7 +68,7 @@ func _ready() -> void:
 	picture.add_child(hud)
 	phone.player = player
 	player.cam.add_child(phone)
-	story = Story.new()
+	story = Journey.new()                       # the prologue and Chapter 1, one after the other
 	story.main = self
 	story.process_mode = PROCESS_MODE_PAUSABLE
 	add_child(story)
@@ -131,7 +132,7 @@ func open(n: String) -> Place:
 		view.remove_child(room)
 		room.queue_free()
 	player.target = {}
-	room = PLACES[n].new()
+	room = (PLACES[n] if PLACES.has(n) else load("res://scripts/%s.gd" % n)).new()           # Chapter 1 places are found by their file name
 	room.who = player
 	Snd.world = room
 	view.add_child(room)
@@ -346,14 +347,16 @@ func _shots(arg: String) -> void:
 			room.march.visible = true
 			room.march.position.z = -15.5
 	player.set_physics_process(false)
+	var spots: Dictionary = VIEWS[p[1]] if VIEWS.has(p[1]) else room.views() if room.has_method("views") else room.get_script().get_script_constant_map().VIEWS
 	for n in p[3].split("+"):
 		Mood.night = float(n)
 		if p.size() > 4: Mood.trip = float(p[4])
+		if room.has_method("shot"): room.shot(float(n))
 		if p[1] == "lane":
 			room.tide = 0.5 * Mood.trip
 			room.dusk = 1.0 - Mood.night
-		for k in (p[2].split("+") if p[2] != "all" else VIEWS[p[1]].keys()):
-			var c: Array = VIEWS[p[1]][k]
+		for k in (p[2].split("+") if p[2] != "all" else spots.keys()):
+			var c: Array = spots[k]
 			player.position = Vector3(c[0], c[1] - 1.6, c[2])
 			player.cam.position.y = 1.6
 			player.rotation.y = deg_to_rad(c[3])
@@ -396,7 +399,7 @@ func _bench() -> void:
 	hud.fade(0, 0)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	player.set_physics_process(false)
-	for q in [["dorm", Vector3(0, 0, 2.6), 0.0], ["dorm", Vector3(9.5, -3.7, 14.5), 0.42], ["lane", Vector3(0, 0, -20), 1.0], ["school", Vector3(0, 0, -4), 0.0], ["classroom", Vector3(0, 0, -1), 0.0], ["station", Vector3(0, 0, 0), 0.1], ["bus", Vector3(0, 0, -1), 0.5]]:
+	for q in [["dorm", Vector3(0, 0, 2.6), 0.0], ["dorm", Vector3(9.5, -3.7, 14.5), 0.42], ["lane", Vector3(0, 0, -20), 1.0], ["school", Vector3(0, 0, -4), 0.0], ["classroom", Vector3(0, 0, -1), 0.0], ["station", Vector3(0, 0, 0), 0.1], ["bus", Vector3(0, 0, -1), 0.5], ["junction", Vector3(-1, 0, -5), 0.05], ["field", Vector3(20, 1, 0), 0.5], ["village", Vector3(0, 0, -20), 0.9], ["house", Vector3(0, 0.15, -2), 0.95]]:
 		open(q[0])
 		if q[0] == "bus": room.hang_mirror(player.cam)
 		player.position = q[1]

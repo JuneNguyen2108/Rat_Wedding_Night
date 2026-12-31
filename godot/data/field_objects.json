@@ -1,0 +1,13 @@
+{
+ "total": 2230,
+ "tris": 177098,
+ "places": {
+  "slope": 294,
+  "bank": 506,
+  "edge": 1078,
+  "mid": 3,
+  "far": 1,
+  "bridge": 68,
+  "gate": 280
+ }
+}

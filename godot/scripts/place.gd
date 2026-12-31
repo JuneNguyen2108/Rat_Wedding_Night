@@ -1,7 +1,7 @@
 class_name Place extends Node3D
 ## Base of every place: model, retro surfaces, lamps, things to look at or use, doors, particles, people.
 const SURFACE := preload("res://shaders/psx.gdshader")
-const CUT := ["net", "leaves", "vent", "flame_leaves", "flame_flowers", "pine", "grass", "p_torn", "flame"]
+const CUT := ["net", "leaves", "vent", "flame_leaves", "flame_flowers", "pine", "grass", "p_torn", "flame", "claw_wide", "p_nghenh", "rice_card", "karst", "p_step", "banana"]
 static var _mats := {}
 var things: Array = []           ## entries that can be looked at or used: {name, text, id, verb, center ...}
 var people := {}                 ## who -> Person

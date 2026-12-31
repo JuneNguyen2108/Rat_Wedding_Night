@@ -5,9 +5,12 @@ const BOOK := Vector3(6.92, -2.345, 4.20)
 const GLASS := Vector3(5.16, -2.42, 4.24)
 ## the way of the thread, from his chest to the guard's window
 const WAY := [Vector3(-1.95, 1.62, -2.75), Vector3(-1.75, 1.60, -2.1), Vector3(-1.40, 1.36, -2.0), Vector3(-1.28, 0.03, -1.85), Vector3(-0.95, 0.03, -1.2), Vector3(-0.98, 0.03, 1.8), Vector3(-0.25, 0.03, 3.3), Vector3(0.05, 0.05, 4.2),
-	Vector3(0.7, 0.03, 5.1), Vector3(4.2, 0.03, 5.45), Vector3(8.0, 0.03, 5.1), Vector3(10.0, 0.03, 4.9), Vector3(10.37, 0.03, 4.1)]
-const STAIR := [Vector3(10.37, 0.03, 4.1), Vector3(10.37, -1.66, -0.1), Vector3(9.9, -1.67, -0.6), Vector3(8.95, -1.67, -0.5), Vector3(8.68, -1.66, -0.1), Vector3(8.68, -3.34, 4.1)]
-const LAST := [Vector3(8.68, -3.34, 4.1), Vector3(8.3, -3.37, 5.2), Vector3(7.1, -3.37, 4.9), Vector3(6.98, -3.30, 4.32), Vector3(6.98, -2.36, 4.36), Vector3(6.96, -2.335, 4.22)]
+	Vector3(0.7, 0.03, 5.1), Vector3(4.2, 0.03, 5.45), Vector3(8.0, 0.03, 5.1), Vector3(10.0, 0.03, 4.9), Vector3(10.37, 0.03, 3.9)]
+## once the stairs have brought him back: out from under the door behind him and down again
+const TURN := [Vector3(8.63, 0.03, 3.66), Vector3(8.85, 0.03, 4.6), Vector3(9.55, 0.03, 4.95), Vector3(10.2, 0.03, 4.6), Vector3(10.37, 0.03, 3.9)]
+const UP := 8.63                               ## the middle of the flight that goes up from a floor, and of the one that comes down to it
+const DOWN := 10.37
+const LAST := [Vector3(UP, -3.37, 3.66), Vector3(8.3, -3.37, 5.2), Vector3(7.1, -3.37, 4.9), Vector3(6.98, -3.30, 4.32), Vector3(6.98, -2.36, 4.36), Vector3(6.96, -2.335, 4.22)]
 var d: Dorm
 var blanket := MeshInstance3D.new()
 var foot: Array[Vector2] = [Vector2(-0.08, 0.7), Vector2(0.09, 0.66), Vector2(-0.09, 0.78), Vector2(0.08, 0.76)]
@@ -17,6 +20,11 @@ var groom: Person
 var mirror: Mirror
 var prints := Node3D.new()
 var threads := Node3D.new()
+var way: Node3D                                ## from his bunk to the stairs
+var turn: Node3D
+var above: Node3D                              ## the lower half of the same stairs, one floor higher, only while he is on them
+var up_door: Node3D                            ## shuts the stairs up
+var back_door: Node3D                          ## shuts the stairs behind him, on the landing
 var front: Node3D                              ## the village door over his own room, once he has left it
 var _cloth := ShaderMaterial.new()
 var _past: Array = []
@@ -42,10 +50,17 @@ func _ready() -> void:
 	# the thread, not there yet
 	add_child(threads)
 	threads.visible = false
-	thread(WAY)
-	thread(STAIR)
-	thread(STAIR.map(func(v): return v + Vector3(0, 3.4, 0)))
+	way = thread(WAY)
+	var stair := _stair()
+	thread(stair, true)
+	above = thread(([Vector3(DOWN, -1.67, 0.55)] + stair.slice(31)).map(func(v): return v + Vector3(0, 3.4, 0)), true)      # from under the door on the landing
+	turn = thread(TURN)
 	thread(LAST)
+	above.visible = false
+	turn.visible = false
+	up_door = _bar(Vector3(UP, 0.0, 3.62), 0.0)
+	back_door = _bar(Vector3(DOWN, 1.7, 0.62), PI)
+	_shut(back_door, false)
 	# wet feet from the door to the bunk
 	add_child(prints)
 	for i in 13:
@@ -69,23 +84,41 @@ func _ready() -> void:
 	_desk()
 	_glass()
 
-func thread(p: Array) -> void:
+## Down one storey, lying on every step (10 of 28 x 17 cm to a flight, art/building.py), so that it never runs through the concrete.
+func _stair() -> Array:
+	var a := [Vector3(DOWN, 0.03, 3.9)]
+	for k in 10:                                 # down to the landing
+		var y := -0.17 * k
+		var z := 3.22 - 0.28 * k
+		var x := DOWN + 0.07 * sin(k * 0.8)
+		a.append_array([Vector3(x, y + 0.025, z + 0.12), Vector3(x, y + 0.04, z - 0.01), Vector3(x, y - 0.135, z - 0.035)])
+	a.append_array([Vector3(10.25, -1.67, 0.2), Vector3(9.9, -1.67, -0.22), Vector3(9.1, -1.67, -0.25), Vector3(8.72, -1.67, 0.1), Vector3(UP, -1.67, 0.6)])
+	for k in 10:                                 # and round, down to the floor
+		var y := -1.7 - 0.17 * k
+		var z := 0.98 + 0.28 * k
+		var x := UP + 0.07 * sin(k * 0.8)
+		a.append_array([Vector3(x, y + 0.025, z - 0.12), Vector3(x, y + 0.04, z + 0.01), Vector3(x, y - 0.135, z + 0.035)])
+	a.append(LAST[0])
+	return a
+
+func thread(p: Array, steps := false) -> Node3D:
 	var c := Curve3D.new()
 	for i in p.size():
 		var a: Vector3 = p[maxi(0, i - 1)]
 		var b: Vector3 = p[mini(p.size() - 1, i + 1)]
 		var t := (b - a) * 0.12
-		if absf(t.y) > 0.05: t = Vector3.ZERO
+		if steps or absf(t.y) > 0.05: t = Vector3.ZERO
 		c.add_point(p[i], -t, t)
 	var s := SurfaceTool.new()
 	s.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var l := c.get_baked_length()
-	var n := int(l / 0.12) + 1
+	var n := int(l / (0.03 if steps else 0.12)) + 1
 	var was := Vector3.INF
 	for i in n + 1:
 		var u := l * i / n
 		var q := c.sample_baked(u)
-		if absf(p[0].y - q.y) < 0.02 or q.y < 0.1: q += Vector3(sin(u * 2.3) * 0.05, 0, sin(u * 1.7 + 1.0) * 0.05) * smoothstep(0.0, 0.6, u) * smoothstep(0.0, 0.6, l - u)
+		if steps: pass
+		elif absf(p[0].y - q.y) < 0.02 or q.y < 0.1: q += Vector3(sin(u * 2.3) * 0.05, 0, sin(u * 1.7 + 1.0) * 0.05) * smoothstep(0.0, 0.6, u) * smoothstep(0.0, 0.6, l - u)
 		if was != Vector3.INF:
 			var r := 0.009
 			for w in [[Vector3(r, 0, r * 0.2), Vector3(-r, 0, -r * 0.2)], [Vector3(0, r, 0), Vector3(0, -r, 0)], [Vector3(0, 0, r), Vector3(0, 0, -r)]]:
@@ -100,6 +133,7 @@ func thread(p: Array) -> void:
 	m.material_override = mat
 	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	threads.add_child(m)
+	return m
 
 ## The real door of 204. It stands open in the model; "swing" is what shuts it.
 func leaf(open: bool) -> void:
@@ -113,6 +147,31 @@ func _gate(x: float) -> Node3D:                 ## a village door in front of a 
 	var w := d.wall(Place.box(x, 0, 4.2, 1.2, 2.2, 0.16))
 	v.set_meta("wall", w)
 	return v
+func _bar(at: Vector3, yaw: float) -> Node3D:    ## a village door across a flight of stairs, as wide as the steps
+	var v := Items.make("vdoor_item")
+	add_child(v)
+	v.position = at
+	v.rotation.y = yaw
+	v.scale.x = 1.46 / (v as MeshInstance3D).get_aabb().size.x
+	v.layers = 1 << 4
+	v.set_meta("wall", d.wall(Place.box(at.x, at.y, at.z, 1.6, 2.6, 0.16)))
+	return v
+func _shut(v: Node3D, on: bool) -> void:
+	v.visible = on
+	(v.get_meta("wall") as StaticBody3D).collision_layer = 1 if on else 0
+## The stairs have put him back a storey: the way down is open, the way he came is shut, and the line goes on from here.
+func come_round() -> void:
+	_shut(up_door, false)
+	_shut(back_door, true)
+	way.visible = false
+	above.visible = true
+	turn.visible = true
+	Snd.sfx("door_close", back_door.position + Vector3.UP, -4)
+## He stands on the floor again: these stairs are shut behind him as well. One line is left, and it goes down.
+func shut_up() -> void:
+	_shut(up_door, true)
+	above.visible = false
+	Snd.sfx("door_close", up_door.position + Vector3.UP, 0)
 func shut_own() -> void:
 	if front == null: front = _gate(0.0)
 func own_door(show: bool) -> void:               ## the green door of 204 back in its place, or the village door over it

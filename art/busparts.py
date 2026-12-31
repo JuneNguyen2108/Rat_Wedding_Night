@@ -23,7 +23,7 @@ def coach(k, M, name=None, door_open=False, rack=True, near=True):
     o.box((0, -L2+.05, 2.42), (1.3, .10, .24), "soot", {"front": (fr, (.273, .81, .727, .97))}); o.box((0, -L2-.06, F0-.10), (2.3, .14, .2), "steel"); o.box((0, L2+.06, F0-.10), (2.3, .14, .2), "steel"); [o.box((q*.95, L2+.01, .85), (.18, .03, .12), "c_red") for q in (-1, 1)]; o.box((0, 0, F0-.12), (2*W-.1, 2*L2-.1, .14), "soot")
     for y in (-2.35 if False else -1.75, 2.0):
         for s in (-1, 1): Mx = at(s*(W-.12), y, .42, ry=90); q = O("w"); q.lathe([(.42, -.13), (.42, .13)], "c_black", 14); q.lathe([(.22, -.15), (.24, .15)], "c_grey", 10); [o.face([Mx @ Vector(q.v[i]) for i in f], m, [q.uv[n+t] for t in range(len(f))]) for f, m, n in zip(q.f, q.m, [sum(len(g) for g in q.f[:i]) for i in range(len(q.f))])]
-    for s in (-1, 1): o.tube([(s*(W-.05), -L2+.05, 2.3), (s*(W+.22), -L2-.22, 2.25), (s*(W+.24), -L2-.24, 1.95)], .014, "c_black", 4); o.box((s*(W+.24), -L2-.24, 1.72), (.16, .03, .28), "c_black")
+    for s in (-1, 1): o.tube([(s*(W-.05), -L2+.05, 2.3), (s*(W+.22), -L2-.22, 2.25), (s*(W+.24), -L2-.24, 1.95)], .014, "c_black", 4); o.box((s*(W+.24), -L2-.24, 1.72), (.16, .03, .28), "c_grey")
     o.tube([(-.75, -L2-.02, 1.60), (-.2, -L2+.05, 1.95)], .008, "c_black", 3); o.tube([(.3, -L2-.02, 1.60), (.85, -L2+.05, 1.95)], .008, "c_black", 3)
     if rack:
         [o.tube([(s*.85, -2.2, 2.86), (s*.85, 3.0, 2.86)], .015, "steel", 4) for s in (-1, 1)]; [o.tube([(-.85, y, 2.70), (-.85, y, 2.86), (.85, y, 2.86), (.85, y, 2.70)], .012, "steel", 4) for y in (-2.2, -.4, 1.3, 3.0)]
