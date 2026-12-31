@@ -59,7 +59,7 @@ The papers behind it:
 | What | Where |
 |---|---|
 | Original recordings | `sound_src/` (needed only to change sounds; the finished ones are in `godot/audio`). The catalogue is packed in `tools/sound_catalogue.zip` |
-| Videos | `video/`. The walkthrough is in five parts because GitHub refuses files over 100 MB |
+| Videos | `video/`. The walkthrough is in five parts because GitHub refuses files over 100 MB. One small file per scene, for a telephone: `video/dien_thoai/` (`tools/walkthrough_phone.sh`) |
 | First drafts of the prologue | `docs/archive/early_prologue/`, history only |
 | Test pictures (`shots/tmp`) | Not stored; the tools make them again |
 | The older games | Branches `main` (web) and `godot-3d` (first Godot version). Reference only |

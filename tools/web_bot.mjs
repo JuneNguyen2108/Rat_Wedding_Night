@@ -1,5 +1,5 @@
 // One page of the browser demo in a hidden Chrome: writes down everything it says, and the pictures per second all the way. Used by web_test.sh.
-// node --experimental-websocket web_bot.mjs port url name maxSeconds cpuThrottle gpu|soft [last.png] [actions: wait=2 click=x,y key=Escape hold=w,2 shot=a.png js=code]
+// node --experimental-websocket web_bot.mjs port url name maxSeconds cpuThrottle gpu|soft [last.png] [actions: wait=2 click=x,y key=Escape hold=w,2 tap=x,y drag=x,y,x2,y2,seconds (fingers) size=w,h shot=a.png js=code]
 // gpu is what Chrome takes by itself (on a computer with two cards the weaker one); soft is a computer without any. The end of a test is a line with RESULT, or the last action.
 import {spawn} from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const [,,port,url,name,max,thr,gpu,shot,...acts]=process.argv; const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rwn-'));
@@ -13,6 +13,10 @@ const ask=(m,q)=>Promise.race([send(m,q),wait(25000).then(()=>'silent')]); // a 
 await send('Runtime.enable');await send('Page.enable');await send('Inspector.enable');
 await send('Page.addScriptToEvaluateOnNewDocument',{source:'window.__f=[];(function l(t){__f.push(t);requestAnimationFrame(l)})(0)'});
 if(+thr>1)await send('Emulation.setCPUThrottlingRate',{rate:+thr});
+const phone=process.env.PHONE&&process.env.PHONE.split('x').map(Number); // PHONE=844x390: a telephone with fingers
+const size=(width,height)=>send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:2,mobile:true,screenOrientation:{type:width>height?'landscapePrimary':'portraitPrimary',angle:width>height?90:0}});
+if(phone){await size(...phone);await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});await send('Emulation.setUserAgentOverride',{userAgent:'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36'})}
+const finger=(type,pts)=>send('Input.dispatchTouchEvent',{type,touchPoints:pts.map(([x,y,id=0])=>({x,y,id}))});
 await send('Page.navigate',{url}); let load=0;
 while(!over&&!(acts.length&&load)&&Date.now()-T0<+max*1000){await wait(500);if(load&&await ask('Runtime.evaluate',{expression:'1'})=='silent'){say('FAIL HANG: the page does not answer');hung=true;over=true;break}if(!load){const r=await ask('Runtime.evaluate',{expression:"document.readyState!='complete'?'':getComputedStyle(document.getElementById('status')||document.body).visibility+'|'+!!document.getElementById('status')"});const v=r?.result?.value||'';if(v.startsWith('hidden')||v=='visible|false')load=(Date.now()-T0)/1000}}
 const pic=async n=>fs.writeFileSync(n,Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
@@ -20,6 +24,9 @@ const key=(type,v)=>send('Input.dispatchKeyEvent',{type,key:v,code:v.length==1?'
 for(const a of acts){const i=a.indexOf('='),k=a.slice(0,i),v=a.slice(i+1);
  if(k=='wait')await wait(+v*1000); if(k=='shot')await pic(v); if(k=='js')say('js '+v+' -> '+JSON.stringify((await send('Runtime.evaluate',{expression:v}))?.result?.value));
  if(k=='key'){await key('keyDown',v);await wait(60);await key('keyUp',v)} if(k=='hold'){const[q,s]=v.split(',');await key('keyDown',q);await wait(+s*1000);await key('keyUp',q)}
+ if(k=='size')await size(...v.split(',').map(Number));
+ if(k=='tap'){const q=v.split(',').map(Number);await finger('touchStart',[q]);await wait(90);await finger('touchEnd',[])}
+ if(k=='drag'){const[x,y,X,Y,s]=v.split(',').map(Number);await finger('touchStart',[[x,y]]);const n=Math.max(2,s*30|0);for(let j=1;j<=n;j++){const u=Math.min(1,j/8);await finger('touchMove',[[x+(X-x)*u,y+(Y-y)*u]]);await wait(33)}await finger('touchEnd',[])}
  if(k=='click'){const[x,y]=v.split(',').map(Number);for(const type of['mouseMoved','mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,x,y,button:type=='mouseMoved'?'none':'left',clickCount:1})}}
 if(hung){fs.writeFileSync(name+'.log',log.join('\n'));console.log(`== ${path.basename(name)} HANG after ${((Date.now()-T0)/1000)|0}s | ${log.slice(-3).join(' / ')}`);if(process.env.KEEP)await wait(+process.env.KEEP*1000);c.kill();process.exit(1)}
 if(shot)fs.writeFileSync(shot,Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));

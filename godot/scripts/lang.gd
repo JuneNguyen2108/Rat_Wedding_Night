@@ -44,7 +44,26 @@ const BASE := {
 		"en": "WASD walk   Shift run   Ctrl crouch   E look   F torch\n1 morning   2 evening   3 late   4 nightmare   Esc pause"}}
 
 ## A text about the mouse has a twin, "<name>_k", for whoever plays without one.
-func ui(k: String) -> String: return UI[k + "_k" if Save.settings.arrows and UI.has(k + "_k") else k][code]
+func ui(k: String) -> String:
+	if Save.touch: return _touch(k)
+	return UI[k + "_k" if Save.settings.arrows and UI.has(k + "_k") else k][code]
+## On a telephone nothing may speak of keys or a mouse.
+const TOUCH := {
+	"help_move": {"vi": "Cần gạt bên trái để đi, vuốt bên phải để nhìn", "en": "Stick on the left to walk, swipe on the right to look"},
+	"help_run": {"vi": "Đẩy cần gạt quá vòng tròn để chạy", "en": "Push the stick past its ring to run"},
+	"help_use": {"vi": "Nhìn vào đồ vật rồi chạm nút bàn tay", "en": "Look at a thing and touch the hand"},
+	"help_notes": {"vi": "Giữ nút danh sách: xem lại việc cần làm", "en": "Hold the list button: see the list again"},
+	"help_crouch": {"vi": "Nút mũi tên xuống để cúi, chạm lần nữa để đứng dậy", "en": "The down arrow to crouch, again to stand up"},
+	"help_book": {"vi": "Nhìn xuống sách, chạm nút bàn tay để lật trang theo lời cô", "en": "Look down at the book and touch the hand to turn the page with her"},
+	"hold": {"vi": "Giữ nút bàn tay", "en": "Hold the hand"}, "down": {"vi": "Đẩy cần gạt để xuống", "en": "Push the stick to climb down"},
+	"skip": {"vi": "Giữ nút để bỏ qua", "en": "Hold the button to skip"}, "turn": {"vi": "Vuốt: xoay   + và -: gần, xa   Nút: tiếp", "en": "Swipe: turn   + and -: closer   Button: next"},
+	"warn_go": {"vi": "Chạm để bắt đầu", "en": "Touch to begin"}}
+const WORDS := [["Giữ chuột trái", "Giữ ngón tay"], ["giữ chuột trái", "giữ ngón tay"], ["Hold the left button", "Hold your finger down"], ["hold the left button", "keep your finger down"], ["[E]  ", ""], ["[E] ", ""]]
+func _touch(k: String) -> String:
+	if TOUCH.has(k): return TOUCH[k][code]
+	var s: String = UI[k][code]
+	for w in WORDS: s = s.replace(w[0], w[1])
+	return s
 func pick(d: Dictionary) -> String: return d[code]
 func line(id: String) -> String: return lines[id][code]
 func speaker(id: String) -> String: return lines[id].who[code]

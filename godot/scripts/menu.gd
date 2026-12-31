@@ -111,8 +111,9 @@ func _button(text: String, act: Callable, off := false) -> Button:
 	for s in ["normal", "hover", "pressed", "disabled"]:
 		var e := StyleBoxEmpty.new()
 		e.content_margin_left = 16
-		e.content_margin_top = 3
-		e.content_margin_bottom = 3
+		var pad := 11 if Save.touch and page in ["home", "pause", "lang"] else 3       # a finger is thicker than an arrow
+		e.content_margin_top = pad
+		e.content_margin_bottom = pad
 		b.add_theme_stylebox_override(s, e)
 	b.pressed.connect(func():
 		Snd.sfx("ui_ok")
@@ -302,7 +303,7 @@ func show_page(p: String) -> void:
 	var over: bool = main.playing
 	veil.color = Color(0.03, 0.02, 0.015, 0.78 if over else (0.62 if p in ["credits", "settings"] + PAGES else 0.12))
 	roll.visible = p == "credits"
-	foot.text = "© Muck Studio - 2027" if p in ["home", "lang"] else "Esc: " + Lang.ui("back")
+	foot.text = "© Muck Studio - 2027" if p in ["home", "lang"] else ("" if Save.touch else "Esc: " + Lang.ui("back"))
 	head.text = {"home": Lang.lines.CREDIT_07.vi, "lang": Lang.lines.CREDIT_07.vi, "pause": Lang.ui("paused")}.get(p, Lang.ui(p) if Lang.UI.has(p) else "")
 	sub.text = Lang.lines.CREDIT_07.en if p in ["home", "lang"] else ""
 	match p:
@@ -328,6 +329,7 @@ func show_page(p: String) -> void:
 			_button(Lang.ui("back"), back)
 		"settings":
 			for k in ["lang", "master", "music", "world", "voice", "arrows", "mouse", "invert", "text", "shake", "calm", "full"]:
+				if Save.touch and k in ["arrows", "full"]: continue
 				var b := _button("%s:   %s" % [Lang.ui("language" if k == "lang" else k), _value(k)], _step.bind(k, 1.0))
 				b.set_meta("key", k)
 				b.gui_input.connect(func(e: InputEvent):

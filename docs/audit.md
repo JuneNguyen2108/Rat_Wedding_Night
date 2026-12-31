@@ -78,4 +78,17 @@ Chrome, 1280 x 960. All 20 scenes were played by the bot in the browser: Vietnam
 | The picture stopped getting lighter at step 3 | 7 steps, quicker; a step that does not help is taken back; the next place starts better if there is room; the choice is remembered |
 | The screen shader ran for every point of the window | Once for every point of the small picture |
 
-Open: loading a big place stops the picture for 1 to 3 seconds. Once, with eight pages open and no graphics card, the lesson never answered again; 17 more runs did not repeat it, and the tool now reports such a hang by itself. Not tried: Firefox, Safari, telephones (a keyboard is needed).
+Open: loading a big place stops the picture for 1 to 3 seconds. Once, with eight pages open and no graphics card, the lesson never answered again; 17 more runs did not repeat it, and the tool now reports such a hang by itself. Not tried: Firefox, Safari.
+
+## The browser demo on a telephone, 2026-12-31
+Stick on the left, swipe on the right, buttons for hand, crouch, torch, notes, phone, pause, next, nearer and farther. The page waits until the phone lies on its side and asks for the full screen.
+
+| Check | Result |
+|---|---|
+| Every scene played with nothing but touches (`tools/touch.sh`, headless) | 0 failed |
+| Phone, snake, pause, Continue, crouch by touch | passed |
+| Pictures in Chrome as a telephone: 844 x 390, 568 x 320, tablet 1024 x 768; turned upright in play | right; upright pauses the game |
+| The browser demo with keyboard and mouse, 20 scenes after the change | 0 failed |
+| Found and mended | The put-away list of tasks stuck out beside the picture on wide screens (also in the exe) |
+
+Open: only an imitated telephone was used, no real iPhone or Android. Safari on an iPhone does not let a page take the full screen: there "Add to Home Screen" is needed.

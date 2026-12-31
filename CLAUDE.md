@@ -28,6 +28,8 @@ Run them in Git Bash. On another computer set `GODOT` (the console program) and,
 | Loudness of the real mix | `tools/mix.sh wake station` (aim -22 to -25 LUFS) |
 | Opening film as mp4 | `tools/film_video.sh` (`video/intro_vi.mp4`, `intro_en.mp4`) |
 | Stills of film shots | `tools/film_look.sh out.jpg "10+12 40+41" [cols]` |
+| The whole Godot app as one small video per scene, to watch on a telephone (`video/dien_thoai/`, list in its README) | `tools/walkthrough_phone.sh`; after a change only `tools/walkthrough_phone.sh c1_road` |
+| The game played with nothing but touches (headless) | `tools/touch.sh`, `tools/touch.sh wake pack` |
 | How evenly the picture moves, flicker near walls | `tools/smooth.sh` (20 s) |
 | Browser demo, into `web/` (then `tools/web.sh play`: http://127.0.0.1:8060) | `tools/web.sh` |
 | Bot plays the browser demo in a hidden Chrome, or measures it | `tools/web_test.sh`; `tools/web_test.sh bench 6 gpu 0,3,5 field,house` (how to: head of the file) |
@@ -61,6 +63,8 @@ Rules learned from faults:
 - No "hold E": hand work goes through `Story.work()` and `handwork.gd` (turn, drag, pull, rub, aim). The blackboard is judged (`stroke_pad.gd` strict), two rejections at most.
 - Everything must also work without a mouse (Settings, Arrow keys: `Player.stick`; `main._arrows`; UI texts have a twin `<name>_k`). `tests/arrow_test.gd` presses real keys. Never put an `if` behind another `if` on one line before an `elif`: it swallows the `elif`.
 - The browser version is only a quick demo for Albert and friends (his choice, 2026-12-30); the real game is Godot and the exe. Never lower the exe for it: web-only code sits behind `Place.web`, `OS.has_feature("web")` (`web_demo.gd`) or `CURRENT_RENDERER` (`web.gdshaderinc`). `.github/workflows/web-demo.yml` puts it on GitHub Pages from `game-reboot`.
+- Telephones (browser demo only): `fingers.gd` is the stick on the left, the swipe on the right and the buttons beside the picture; `data/phone.js.txt` asks for a phone lying on its side and the full screen before play. Everything hangs on `Save.touch` (start option `--touch`); without it the game is the same as before. A new kind of screen or task needs its mode in `Fingers`, its text in `Lang.TOUCH`, and `tools/touch.sh`.
+- While `tools/walkthrough*.sh` records, start nothing else that draws: twelve games at once restarted the graphics driver and killed six recordings (2026-12-31).
 - `web_demo.gd` lowers the picture in 7 steps for weak computers (and one lamp at most throws a shadow). The browser draws every circle by itself: many dots go through one small picture (`stroke_pad.gd` `_dot`). `OmniLight3D` dual paraboloid does not exist there.
 - Open country: a place with `allowed(Vector3)` keeps the player near its paths and lets the tests search it. `tools/ways.sh` walks every path of the field both ways; `tools/test1.sh lane_test` checks the price of looking back.
 - The ditch in the field has an invisible lid at bank height (`art/field.py`): nobody can get stuck in it. Do the same for any other hole with steep sides.

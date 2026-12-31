@@ -21,6 +21,11 @@ func _ready() -> void:
 	main.print_small()
 	_fine = main.view.anisotropic_filtering_level
 	_guess()
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval(FileAccess.get_file_as_string("res://data/phone.js.txt"))
+		if JavaScriptBridge.eval("window.__phone.touch", true):
+			less = maxi(less, 2)
+			main.with_fingers.call_deferred()
 	get_tree().node_added.connect(func(n: Node): if n is Light3D: _dim.call_deferred(n))
 ## Where to begin: what the browser says about the graphics card, and what this computer needed last time (one step better, in case something else was busy then).
 func _guess() -> void:
@@ -33,8 +38,6 @@ func _guess() -> void:
 		_tell("Trình duyệt đang vẽ hình không có card đồ họa nên game sẽ chậm. Hãy bật “Sử dụng tăng tốc phần cứng” trong Cài đặt > Hệ thống rồi mở lại trình duyệt.<br>This browser draws without the graphics card, so the game will be slow. Turn on “Use hardware acceleration” in Settings > System and restart the browser.")
 	for k: String in ["intel", "mali", "adreno", "powervr"]: if k in card and not "arc" in card: less = maxi(less, 1)
 	print("web demo: ", card, ", picture level ", less)
-	if JavaScriptBridge.eval("matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches", true):
-		_tell("Bản thử này cần bàn phím: hãy mở bằng máy tính.<br>This demo needs a keyboard: please open it on a computer.")
 ## A line of the page itself, above the game; a click takes it away, or 20 seconds.
 func _tell(words: String) -> void:
 	JavaScriptBridge.eval("(()=>{const d=document.createElement('div');d.innerHTML=%s;d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9;padding:10px 16px;background:#23160f;color:#e8d3ad;font:15px/1.45 sans-serif;text-align:center;cursor:pointer';d.onclick=()=>d.remove();setTimeout(()=>d.remove(),20000);document.body.appendChild(d)})()" % JSON.stringify(words))
@@ -60,6 +63,7 @@ func _nearest() -> void:
 	if best: best.shadow_enabled = less < 2
 
 func _process(dt: float) -> void:
+	if Save.touch and OS.has_feature("web"): _upright(dt)
 	if not main.playing: return
 	if main.room != _room:
 		_room = main.room
@@ -105,13 +109,20 @@ func _process(dt: float) -> void:
 	_remember()
 	print("web demo: ", roundi(fps), " pictures a second, level ", less)
 
+## The page covers the game while the telephone stands upright or its own bars are to be seen: then the game waits.
+var _peep := 0.0
+func _upright(dt: float) -> void:
+	_peep -= dt
+	if _peep > 0.0: return
+	_peep = 0.25
+	if main.playing and not get_tree().paused and JavaScriptBridge.eval("window.__phone.gate", true): main.pause(true)
 func _rest() -> void:
 	_n = 0
 	_sum = 0.0
 
 ## A browser hands over the mouse only after a click, and not at once after Esc.
 func _input(e: InputEvent) -> void:
-	if e is InputEventMouseButton and e.pressed and main.playing and not get_tree().paused and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	if not Save.touch and e is InputEventMouseButton and e.pressed and main.playing and not get_tree().paused and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		main.mouse(true)
 		get_viewport().set_input_as_handled()
 

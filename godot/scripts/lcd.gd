@@ -80,7 +80,7 @@ func _draw() -> void:
 			if on: draw_rect(Rect2(0, 22, 96, 20), INK)
 			_text(title, 0, 37, PAPER if on else INK, 96, HORIZONTAL_ALIGNMENT_CENTER)
 			_text("dang goi..." if Lang.code == "vi" else "calling...", 0, 58, INK, 96, HORIZONTAL_ALIGNMENT_CENTER)
-			_text("[E]", 0, 80, INK, 96, HORIZONTAL_ALIGNMENT_CENTER)
+			_text("[OK]" if Save.touch else "[E]", 0, 80, INK, 96, HORIZONTAL_ALIGNMENT_CENTER)
 		"alarm":
 			_text("BAO THUC" if Lang.code == "vi" else "ALARM", 0, 30, INK, 96, HORIZONTAL_ALIGNMENT_CENTER)
 			if fmod(t, 0.8) < 0.5: _text(clock, 0, 52, INK, 96, HORIZONTAL_ALIGNMENT_CENTER)
@@ -97,4 +97,4 @@ func _draw() -> void:
 			_text("%03d" % (score * 7), 2, 10)
 			for s in snake: draw_rect(Rect2(3 + s.x * 6, 12 + s.y * 6, 5, 5), INK)
 			if fmod(t, 0.4) < 0.28 or dead: draw_rect(Rect2(4 + food.x * 6, 13 + food.y * 6, 3, 3), INK)
-			if dead: _text("[E]", 0, 84, INK, 96, HORIZONTAL_ALIGNMENT_CENTER)
+			if dead: _text("[OK]" if Save.touch else "[E]", 0, 84, INK, 96, HORIZONTAL_ALIGNMENT_CENTER)

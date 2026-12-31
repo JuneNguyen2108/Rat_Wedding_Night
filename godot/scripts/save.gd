@@ -1,6 +1,7 @@
 extends Node
 ## Settings and the scene he has reached. Kept in user://.
 var file := "user://prologue.json"
+var touch := false                      ## played with the fingers (fingers.gd): set at the start, never saved
 var settings := {"lang": "", "master": 0.9, "music": 0.8, "world": 1.0, "voice": 1.0, "mouse": 1.0, "invert": false, "arrows": false, "full": true, "shake": true, "calm": false, "text": 1.0}
 var story := {"scene": "", "film_seen": false, "bag": [], "answers": {}}
 

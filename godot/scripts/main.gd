@@ -18,6 +18,7 @@ var looked: Dictionary = {}
 var _left := 0.0
 var step_lag := 0.0                    ## in the nightmare his steps are heard after his feet
 var trail := SubViewport.new()         ## the last pictures, slowly fading: only while his head is gone
+var fingers: Fingers
 var playing := false                   ## false while a menu page covers everything
 
 func _ready() -> void:
@@ -82,6 +83,7 @@ func _ready() -> void:
 		add_child(demo)
 	var shots := ""
 	var scene := ""
+	if "--touch" in OS.get_cmdline_user_args(): with_fingers()
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="): shots = a.trim_prefix("--shots=")
 		if a.begins_with("--scene="): scene = a.trim_prefix("--scene=")
@@ -185,6 +187,7 @@ func play(scene: String) -> void:
 	story.run(scene)
 
 func mouse(caught: bool) -> void:
+	if Save.touch: return
 	if DisplayServer.get_name() != "headless": Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if caught else Input.MOUSE_MODE_VISIBLE
 
 func pause(on: bool) -> void:
@@ -202,13 +205,25 @@ func _texts() -> void:
 
 func _input(e: InputEvent) -> void:
 	if not playing or get_tree().paused: return
-	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		var rel: Vector2 = e.relative
-		if story.held: story.turn_item(rel)
-		elif story.job.on: story.job.move(rel, _grip())
-		elif story.pad: story.pad.move(rel, _grip())
-		else: player.look(rel)
+	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED: hand(e.relative)
 	if e is InputEventMouseButton and e.pressed and story.held and e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]: story.near_item(1 if e.button_index == MOUSE_BUTTON_WHEEL_UP else -1)
+
+## The mouse, or a finger, has moved so far.
+func hand(rel: Vector2) -> void:
+	if story.held: story.turn_item(rel)
+	elif story.job.on: story.job.move(rel, _grip())
+	elif story.pad: story.pad.move(rel, _grip())
+	else: player.look(rel)
+## A telephone: no mouse to catch, bigger letters and menus, buttons for the fingers.
+func with_fingers() -> void:
+	if fingers: return
+	Save.touch = true
+	get_window().content_scale_factor = 1.25
+	fingers = Fingers.new()
+	fingers.main = self
+	add_child(fingers)
+	Lang.changed.emit()
+	if menu.visible: menu.show_page(menu.page)
 
 ## The hand is closed: left button, or E.
 func _grip() -> bool: return Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_action_pressed("use")
@@ -320,7 +335,7 @@ func _process(dt: float) -> void:
 	if story.speaking: looked = {}
 	var t := player.target
 	var quiet: bool = story.speaking or story.busy or hud.choosing or story.held != null or phone.up or not looked.is_empty() or player.still
-	hud.prompt.text = Lang.ui("answer" if phone.lcd.mode == "ring" else "dial") if story.wants("answer") else ("" if t.is_empty() or quiet else "[E]  %s: %s" % [Lang.ui(_verb(t)), Lang.pick(t.name)])
+	hud.prompt.text = Lang.ui("answer" if phone.lcd.mode == "ring" else "dial") if story.wants("answer") else ("" if t.is_empty() or quiet else ("" if Save.touch else "[E]  ") + "%s: %s" % [Lang.ui(_verb(t)), Lang.pick(t.name)])
 	hud.dot.visible = not quiet and hud.shade.color.a < 0.5 and player.cam.current
 	if hud.prompt.text == "" and not quiet and player.seat != Vector3.INF and player.can_rise and not player.frozen: hud.prompt.text = Lang.ui("down")
 	_sparks()
