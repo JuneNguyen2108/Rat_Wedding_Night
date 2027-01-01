@@ -36,8 +36,8 @@
 "en": "Silence: STAND STILL. Noise: walk"
 },
 "h_hood": {
-"vi": "Chuột phải hoặc Q: che đèn khi chúng nhìn sang",
-"en": "Right button or Q: cover the lamp when they look your way"
+"vi": "Phím Q: che đèn khi chúng nhìn sang",
+"en": "Q: cover the lamp when they look your way"
 },
 "h_hood_t": {
 "vi": "Chạm nút ngọn đèn: che đèn khi chúng nhìn sang",
@@ -162,6 +162,26 @@
 "h_fourth": {
 "vi": "Đi tiếp. Cổng thứ tư bên trái",
 "en": "Keep walking. Fourth gate on the left"
+},
+"h_loop": {
+"vi": "Cứ đi, đừng quay đầu. Nhìn kỹ nhà hai bên: có gì đó khác lúc nãy",
+"en": "Keep walking, do not look back. Look at the houses on both sides: something is different"
+},
+"h_swap_r": {
+"vi": "Đừng quay đầu. Hai dãy nhà đã đổi chỗ: cổng thứ tư bây giờ ở bên PHẢI",
+"en": "Do not look back. The two rows of houses have changed places: the fourth gate is now on the RIGHT"
+},
+"h_swap_l": {
+"vi": "Đừng quay đầu. Hai dãy nhà lại đổi chỗ: cổng thứ tư bây giờ ở bên TRÁI",
+"en": "Do not look back. The rows have changed places again: the fourth gate is now on the LEFT"
+},
+"h_lure_sleeve": {
+"vi": "Có người đang nắm vạt áo bạn. Quay lại xem",
+"en": "Someone is holding your shirt. Turn round and look"
+},
+"h_lure_drop": {
+"vi": "Bạn vừa đánh rơi tấm ảnh bố mẹ. Quay lại nhặt",
+"en": "You have dropped the photo of your parents. Turn round and pick it up"
 },
 "c_home": {
 "vi": "Nhà họ Tạ\n19 giờ",

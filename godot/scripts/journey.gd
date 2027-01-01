@@ -744,20 +744,11 @@ func _c1_lane() -> void:
 	hud.place_card("c_lane")
 	hud.fade(0, 1.4)
 	hud.task(["CT_11"])
-	# every gate can be tried; only one is his
-	for g in v.gates:
-		if g.side == -1 and is_equal_approx(g.z, -32.4) or g.z < -84.0: continue
-		var id := "x_g%d" % v.gates.find(g)
-		var e := v.hot(id, Place.box(g.side * 1.80, 0.5, g.z, 0.24, 1.3, 1.5), n("x_g"), "push")
-		e["near"] = 1.5
-		on(id, func():
-			Snd.sfx("block", Vector3(g.side * 1.9, 1.0, g.z), -3)
-			await say("CE_05" if g.open == 0.0 else "CE_06"))
-	var price := func(n_: int): _price(v, n_)
-	v.looked_back.connect(price)
-	goal = Vector3(-0.7, 0.05, -32.4)
+	_gates(v)
+	var again := func(_n: int): _again(v)
+	v.looked_back.connect(again)
 	step = "reach"
-	hint = "h_fourth"
+	_to_gate(v)
 	_wrong_way(v)
 	await _down_to(-3.6)
 	p.zoom(24, 1.2)
@@ -777,33 +768,11 @@ func _c1_lane() -> void:
 	hud.hear("CS_06", 3.0)
 	await wait(0.8)
 	await say("CE_02")
-	v.rule = true
+	v.rule = true                                                  # from here on: who looks back begins again
 	Snd.beds({"lane_dead": 0.5}, 2.0)
 	hud.done("CT_11")
 	hud.add_task("CT_12")
-	await _down_to(-10.5)
-	await say("CE_03")
-	await _down_to(-19.8)
-	hud.hear("CS_07", 3.5)
-	await wait(1.6)
-	await say("CE_04")
-	await _down_to(-26.0)
-	await until(func(): return not speaking)
-	for i in 3:
-		Snd.sfx("phone_low")
-		await wait(0.55)
-	if p.torch.visible: await _torch_dies()
-	v.pause_band(true)                                             # it listens
-	Snd.beds({}, 0.0)
-	Snd.hold_breath(0.0, 0.05)
-	await wait(1.3)
-	await _in_the_way(v)
-	v.gap = 8.0
-	v.band_db = -3.0
-	v.pause_band(false)
-	Snd.beds({"lane_dead": 0.5}, 1.0)
-	hud.hear("CS_06", 2.5)
-	# his own gate
+	# his own gate. It is there all the time, and always the fourth; only the side changes
 	var felt := [false]
 	var feel := func():
 		if felt[0]: return
@@ -815,28 +784,218 @@ func _c1_lane() -> void:
 		p.zoom(44, 0.7)
 		await say("CE_07")
 		p.zoom(62, 0.5)
-	spot("x_cross", Place.box(-1.76, 0.62, -33.30, 0.10, 0.40, 0.32), "touch", 1.6)
 	on("x_cross", feel)
-	spot("gate_home", Place.box(-1.86, 0.4, -32.4, 0.22, 1.5, 1.16), "push", 1.6)
+	_gates(v)
+	var hit := [false]
+	on("gate_home", func(): hit[0] = true)
+	_on_the_way(v, hit)
+	while not hit[0]:
+		await tick
+		step = "gate_home" if p.global_position.z < -27.0 and not busy and not speaking else "reach"
+	off("gate_home")
 	step = ""
 	hint = ""
-	await use("gate_home")
+	hud.met()
 	v.rule = false
-	v.cool("gate_home")
+	v.looked_back.disconnect(again)
 	busy = true
 	p.frozen = true
+	v.band_db = -3.0
 	if not felt[0]: await feel.call()                               # the hand finds it by itself
 	hud.done("CT_12")
-	Snd.sfx("door_creak", Village.HOME + Vector3.UP)
+	Snd.sfx("door_creak", v.home() + Vector3.UP)
 	var g_ := v.gate_at(-1, -32.4)
-	p.look_to(Village.HOME + Vector3(0, 1.3, 0), 0.7)
+	p.look_to(v.home() + Vector3(0, 1.3, 0), 0.7)
 	await quick(0.0, 1.2, 1.1, func(a: float): v._turn(g_, a))
 	create_tween().tween_property(v, "band_db", -14.0, 1.2)
 	await hud.fade(1, 0.9)
+	Mood.trip = 0.0
 	Save.story.answers["looked_back"] = v.looks
 	Save.write()
-	v.looked_back.disconnect(price)
 	busy = false
+## Every gate can be tried; only one is his. Laid again each time the houses have changed places.
+func _gates(v: Village) -> void:
+	for g in v.gates:
+		if g.side == -1 and is_equal_approx(g.z, -32.4) or g.z < -84.0: continue
+		var id := "x_g%d" % v.gates.find(g)
+		var e := v.hot(id, Place.box(g.side * v.hand * 1.80, 0.5, g.z, 0.24, 1.3, 1.5), n("x_g"), "push")
+		e["near"] = 1.5
+		on(id, func():
+			Snd.sfx("block", Vector3(g.side * v.hand * 1.9, 1.0, g.z), -3)
+			if v.hand < 0.0 and is_equal_approx(g.z, -35.6):             # the fourth on the left, now that left is right
+				_told = true
+				_to_gate(v)
+				await say("CE_12")
+			else: await say("CE_05" if g.open == 0.0 else "CE_06"))
+	if not v.rule and v.looks == 0: return
+	if wants("x_cross"): spot("x_cross", Place.box(-1.76 * v.hand, 0.62, -33.30, 0.10, 0.40, 0.32), "touch", 1.6)
+	spot("gate_home", Place.box(-1.86 * v.hand, 0.4, -32.4, 0.22, 1.5, 1.16), "push", 1.6)
+var _told := false                     ## he has tried the wrong fourth gate: from now on the hint says it plainly
+func _to_gate(v: Village) -> void:
+	if v.looks == 0: _told = false
+	goal = Vector3(-0.7 * v.hand, 0.05, -32.4)
+	hint = "h_fourth" if v.looks == 0 else ("h_swap_r" if v.hand < 0.0 else "h_swap_l") if _told or v.looks > 2 else "h_loop"
+## He has looked back. What he sees is not the way he came: it is the way he goes, from the village gate.
+func _again(v: Village) -> void:
+	v.rule = false
+	var was := p.global_position
+	Snd.sfx("s_loop", Vector3.INF, 3)
+	v.mirror()
+	p.put(Vector3(clampf(-was.x, -0.9, 0.9), 0.05, -1.7), p.rotation.y + PI, p.cam.rotation.x)     # he goes on turning, and it turns out to be forwards
+	v.prints(Vector3(0, 0, maxf(was.z, -24.0)), clampi(int((-was.z - 4.0) / 0.42), 0, 34))             # his own steps go before him, as far as he came
+	v.band_z = 1.0
+	v.gap = 15.0
+	main.pulse(1.0)
+	p.shake(0.5)
+	hud.met()
+	hud.fade(0.55, 0.0)
+	hud.fade(0, 0.30)
+	quick(0.95, 0.0, 3.2, func(k: float): Mood.trip = k)
+	_gates(v)
+	_to_gate(v)
+	await wait(0.9)
+	if scene != "c1_lane" or not is_instance_valid(v): return
+	v._back = false
+	v.rule = true
+	await until(func(): return scene != "c1_lane" or not speaking and not busy)
+	if scene != "c1_lane": return
+	match v.looks:
+		1: await say("CE_10")
+		2: await say("CE_11")
+	if v.looks >= 2: hud.help(hint, 8.0)
+## What happens between the village gate and his own. The things of the story come once; the rest only wants him to turn round, each in its own way.
+func _on_the_way(v: Village, hit: Array) -> void:
+	var story := [[-10.5, "count"], [-19.8, "smell"], [-26.0, "dark"]]
+	var lures := ["run", "call", "two", "sleeve", "home", "drop", "knock"]
+	var places := [-8.6, -14.0, -17.4, -23.0, -28.6]
+	var round_ := v.looks
+	var k := 0
+	var seen := false
+	while not hit[0]:
+		await tick
+		if scene != "c1_lane" or not is_instance_valid(v): return
+		if v.looks != round_:
+			round_ = v.looks
+			k = 0
+		if busy or speaking or not v.rule: continue
+		var z := p.global_position.z
+		if not story.is_empty() and z < story[0][0]:
+			await _beat(v, story.pop_front()[1])
+		elif v.hand < 0.0 and not seen and z < -6.5 and v.looks > 1:
+			seen = true
+			await say("CE_13")
+		elif k < places.size() and z < places[k]:
+			k += 1
+			if not lures.is_empty() and v.looks < 5: await _lure(v, lures.pop_front())
+func _beat(v: Village, what: String) -> void:
+	match what:
+		"count": await say("CE_03")
+		"smell":
+			hud.hear("CS_07", 3.5)
+			await wait(1.0)
+			await until(func(): return not speaking)
+			await say("CE_04")
+		"dark":
+			for i in 3:
+				Snd.sfx("phone_low")
+				await wait(0.55)
+			if p.torch.visible: await _torch_dies()
+			v.pause_band(true)                                             # it listens
+			Snd.beds({}, 0.0)
+			Snd.hold_breath(0.0, 0.05)
+			await wait(1.3)
+			await until(func(): return not busy)
+			if not is_instance_valid(v): return                            # he may have gone in at his gate by now
+			v.rule = false
+			await _in_the_way(v)
+			if not is_instance_valid(v): return
+			v.rule = true
+			v.gap = 8.0
+			v.band_db = -3.0
+			v.pause_band(false)
+			Snd.beds({"lane_dead": 0.5}, 1.0)
+			hud.hear("CS_06", 2.5)
+## Each is used once. None of them is there when he turns.
+func _lure(v: Village, what: String) -> void:
+	var back := p.global_position + Vector3(0, 1.2, 1.6)
+	match what:
+		"run":                                                      # bare feet, and then nothing, where somebody could touch him
+			v.pause_band(true)
+			Snd.sfx("run_up", back, 5)
+			await wait(2.6)
+			if is_instance_valid(v): v.pause_band(false)
+		"call":
+			v.pause_band(true)
+			await wait(0.5)
+			Snd.sfx("name_call", back + Vector3(0, 0.2, 5.0), 6)
+			await say("CE_14")
+			if is_instance_valid(v): v.pause_band(false)
+		"two": await _two_shadows(v)
+		"sleeve":                                                   # the game itself lies to him
+			Snd.sfx("cloth", back, 2)
+			p.shake(0.25)
+			quick(0.0, 1.0, 0.22, func(_k: float): p.rotation.y += 0.022)
+			hud.help("h_lure_sleeve", 6.0)
+			await wait(2.0)
+		"home":
+			Snd.sfx("door_creak", Vector3(1.9 * v.hand, 1.2, p.global_position.z + 4.5), 5)
+			await wait(1.1)
+			await until(func(): return not speaking)
+			await say("CE_15")
+		"drop":
+			Snd.sfx("paper_small", p.global_position + Vector3(0.1, 0.1, 0.5), 6)
+			hud.help("h_lure_drop", 6.0)
+			await wait(2.0)
+		"knock":
+			Snd.sfx("stick_tap", back + Vector3(0.6, -1.0, 1.0), 5)
+			await wait(0.9)
+			await until(func(): return not speaking)
+			await say("CE_16")
+## A light comes up behind him and lays his shadow before his feet. Then there is a second one beside it.
+func _two_shadows(v: Village) -> void:
+	var light := OmniLight3D.new()
+	light.light_color = Color(1.0, 0.46, 0.16)
+	light.omni_range = 12.0
+	light.light_energy = 0.0
+	v.add_child(light)
+	var two: Array[MeshInstance3D] = []
+	for n_ in ["p_shade_man", "p_shade_rat"]:
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		m.albedo_texture = load("res://art/tex/%s.png" % n_)
+		m.albedo_color = Color(1, 1, 1, 0)
+		var q := MeshInstance3D.new()
+		q.mesh = QuadMesh.new()
+		q.mesh.size = Vector2(2.3, 8.4)
+		q.mesh.orientation = PlaneMesh.FACE_Y
+		q.material_override = m
+		q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		v.add_child(q)
+		two.append(q)
+	v.pause_band(true)
+	var t := 0.0
+	var me := v.looks
+	while t < 6.2 and scene == "c1_lane" and is_instance_valid(v) and v.looks == me:
+		t += await tick
+		if not is_instance_valid(v): return
+		var on_ := smoothstep(0.0, 1.2, t) * (1.0 - smoothstep(5.6, 6.2, t))
+		var here := p.global_position
+		light.position = here + Vector3(0.2, 0.9, 2.6)
+		light.light_energy = on_ * (2.6 + 0.3 * sin(t * 17.0) * sin(t * 5.3))
+		var up := smoothstep(2.0, 3.6, t)                            # it rises out of the ground beside his, until it is taller
+		two[0].position = Vector3(here.x - 0.1, here.y + 0.062, here.z - 4.6)
+		two[1].position = Vector3(here.x + 0.85, here.y + 0.066, here.z - 0.3 - 5.2 * up)
+		two[1].scale = Vector3(1.1, 1.0, maxf(0.01, 1.2 * up))
+		(two[0].material_override as StandardMaterial3D).albedo_color.a = on_ * 0.8
+		(two[1].material_override as StandardMaterial3D).albedo_color.a = on_ * up * 0.85
+		if t > 2.0 and not two[1].has_meta("heard"):
+			two[1].set_meta("heard", true)
+			Snd.sfx("sniff", here + Vector3(0.5, 1.5, 0.5), 4)
+	if not is_instance_valid(v): return
+	for o in [light, two[0], two[1]]: o.queue_free()
+	v.pause_band(false)
 ## What the lane does while he goes down it: somebody small behind a gate, feet along the top of a wall, a gate that shuts before he is there.
 func _lane_life(v: Village) -> void:
 	var me := scene
@@ -849,14 +1008,15 @@ func _lane_life(v: Village) -> void:
 		if not is_instance_valid(v): return
 		Snd.sfx("rat_run", at + Vector3(-1, 0, 0), -2)
 		_swing(v, g, "door_creak"))
+	v.looked_back.connect(func(_n: int): if is_instance_valid(e): e.queue_free(), CONNECT_ONE_SHOT)
 	await on_.call(-14.6)
 	if scene != me or not is_instance_valid(v): return
-	e.shut(pair)
+	if is_instance_valid(e) and not e.is_queued_for_deletion(): e.shut(pair)
 	await on_.call(-16.6)
 	if scene != me or not is_instance_valid(v): return
 	for i in 4:                                                  # along the wall on his right, overtaking him
-		Snd.sfx("rat_run", Vector3(1.9, 2.1, p.global_position.z + 1.5 - i * 2.2), 1)
-		if i == 2: Snd.sfx("tile_step", Vector3(1.9, 2.1, p.global_position.z - 3.0), -4)
+		Snd.sfx("rat_run", Vector3(1.9 * v.hand, 2.1, p.global_position.z + 1.5 - i * 2.2), 1)
+		if i == 2: Snd.sfx("tile_step", Vector3(1.9 * v.hand, 2.1, p.global_position.z - 3.0), -4)
 		await wait(0.55)
 	await on_.call(-18.4)
 	if scene != me or not is_instance_valid(v): return
@@ -865,7 +1025,7 @@ func _swing(v: Village, g: Dictionary, sound: String, seconds := 0.9) -> void:
 	if g.open <= 0.0: return
 	var from: float = g.open
 	g.open = 0.0
-	Snd.sfx(sound, Vector3(g.side * 1.9, 1.0, g.z), 4 if sound == "door_slam" else -2)
+	Snd.sfx(sound, Vector3(g.side * v.hand * 1.9, 1.0, g.z), 4 if sound == "door_slam" else -2)
 	if sound == "door_slam":
 		p.shake(0.35)
 		main.pulse(0.6)
@@ -939,30 +1099,6 @@ func _torch_dies() -> void:
 	Snd.sfx("phone_key", Vector3.INF, -6)
 func _down_to(z: float) -> void:
 	while p.global_position.z > z or busy: await tick
-## What it costs to turn round.
-func _price(v: Village, n_: int) -> void:
-	match n_:
-		1:                                                          # the free one: an empty lane, and music that lowers its voice
-			var was := v.band_db
-			create_tween().tween_property(v, "band_db", was - 12.0, 0.4)
-			await wait(2.6)
-			if is_instance_valid(v): create_tween().tween_property(v, "band_db", was, 2.0)
-		2:
-			v.prints(p.global_position)
-			v.shut_all({})
-			await until(func(): return not speaking)
-			await say("CE_10")
-		3:
-			v.put_glow(-0.4, 0.55, PI)
-			await until(func(): return not speaking)
-			if p.torch.visible: _torch_dies()
-			await say("CE_11")
-			await until(func(): return not is_instance_valid(v) or not v._back)
-			if is_instance_valid(v): v.glow.visible = false
-		4:
-			Snd.sfx("cough_kid", p.global_position + p.cam.global_basis.z * 0.5 + Vector3.UP * 1.2, 2)
-			hud.hear("CS_20", 3.0)
-			p.shake(0.25)
 ## Past his own gate, on towards the red light: it goes out, and then it is somewhere else.
 func _wrong_way(v: Village) -> void:
 	await until(func(): return scene != "c1_lane" or p.global_position.z < -44.0)
@@ -1015,6 +1151,10 @@ func _c1_end() -> void:
 	Snd.air({"night_wind": 0.6}, {}, 2.0)
 	await wait(0.6)
 	hud.fade(0, 2.5)
+	var omen := Omen.open(f, p, 54.0, 6)
+	omen.breathing = 0.85
+	omen.greet = true
+	omen.above(4 if Place.web else 8, -8.0)
 	var stride := [0.0]
 	var led := [light_]
 	var pages: Array = []
@@ -1025,21 +1165,24 @@ func _c1_end() -> void:
 		q.afoot = true
 		q.speed = 0.7
 		pages.append(q)
-	quick(0.0, 1.0, 14.0, func(k: float):
+	quick(0.0, 1.0, 15.0, func(k: float):
 		if led.is_empty(): return
 		var s := 60.0 + 9.5 * k
 		p.global_position = f.spot_at("b", s) + Vector3(0.05 * sin(k * 34.0), 0.022 * absf(sin(k * 42.0)), 0)
 		p.rotation.y = f.yaw_at("b", s) + 0.03 * sin(k * 17.0)
-		p.cam.rotation.x = -0.10 + 0.02 * sin(k * 42.0)
+		p.cam.rotation.x = -0.10 + 0.02 * sin(k * 42.0) + 0.86 * smoothstep(0.50, 0.68, k)      # and then he looks up
 		led[0].global_position = f.spot_at("b", s + 2.2) + Vector3(0, 1.1 + 0.1 * sin(k * 42.0), 0)
 		for i in 2:
-			pages[i].global_position = f.spot_at("b", s + 1.9 + 0.25 * i) + Basis(Vector3.UP, f.yaw_at("b", s)) * Vector3(-0.42 + 0.84 * i, 0, 0)
+			pages[i].global_position = f.spot_at("b", s + 2.9 + 0.3 * i) + Basis(Vector3.UP, f.yaw_at("b", s)) * Vector3(-0.42 + 0.84 * i, 0, 0)
 			pages[i].rotation.y = f.yaw_at("b", s) + PI
 		if s - stride[0] > 0.60:
 			stride[0] = s
 			Snd.sfx("step_dirt", Vector3.INF, -4))
-	await wait(4.0)
+	await wait(3.4)
 	await say("CE_02")
+	Snd.sfx("cloth_wind", Vector3.INF, 2)                                 # the wind takes the cloth, just as he lifts his head
+	await call("_veil", -0.25, 1.3, 0.85)
+	hud.hear("CS_21", 3.0)
 	await wait(4.6)
 	hud.fade(1, 0)
 	Snd.silence()

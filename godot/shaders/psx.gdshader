@@ -16,6 +16,9 @@ uniform float black = 0.0;       // only his outline is left (lids.gd)
 uniform float blush = 0.0;       // a face that goes red: the cheeks most
 uniform vec2 slide = vec2(0.0);   // scenery that runs past a window
 void vertex() {
+#if CURRENT_RENDERER != RENDERER_COMPATIBILITY
+	if (determinant(mat3(MODEL_MATRIX)) < 0.0) NORMAL = -NORMAL;          // mirrored (the lane that begins again): or it is dark on the lit side
+#endif
 	if (sway > 0.0) {
 		vec3 w = MODEL_MATRIX[3].xyz;
 		float up = max(VERTEX.y, 0.0);
@@ -24,6 +27,9 @@ void vertex() {
 	POSITION = stand(VERTEX, MODEL_MATRIX, VIEW_MATRIX, MODELVIEW_MATRIX, PROJECTION_MATRIX, TIME, alive, 1.0, IN_SHADOW_PASS);
 }
 void fragment() {
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+	if (determinant(mat3(MODEL_MATRIX)) < 0.0) NORMAL = -NORMAL;          // the same for the browser; earlier, and the walls would shade themselves
+#endif
 	vec2 flow = alive * smoothstep(0.35, 0.95, trip) * 0.085 * vec2(sin(UV.y * 5.0 + TIME * 0.9) + 0.5 * sin(UV.y * 11.0 - TIME * 0.6), cos(UV.x * 6.0 + TIME * 0.7));
 	vec4 c = texture(tex, UV + shift + slide + flow);
 	if (cut > 0.5 && c.a < (cut > 1.5 ? 0.30 : 0.5)) discard;

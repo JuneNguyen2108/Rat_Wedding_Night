@@ -56,6 +56,28 @@ def register(m):
         h = m.lev(m.cut(m.load(371833)), -14); f = h[int(.35*SR):int(1.1*SR)]; h = np.concatenate([h[:int(.35*SR)], np.tile(m.loop(f, .5, .2), 8)])[:int(3.4*SR)]; o = m.blank(9.0); m.put(o, m.fade(h, .01, 1.6), 0)
         T = [(69, 5), (72, .5), (74, .5), (76, 3), (74, .5), (72, .5), (69, 4)]; k = horn(T, 0, 104, 1.6); k = m.lev(k, -14); n = int(2.4*SR); k[:n] *= np.linspace(0, 1, n)**1.5; m.put(o, k, .9); return m.lev(m.room(o, 1.8, .35, 4000)[:, :int(10*SR)], -13)
     S("sfx", -4, False, "horn_morph")(morph)
+    # ---------- the maze: what is played for the dead, and much too fast ----------
+    DIRGE = [(81,1.5),(79,.25),(81,.25),(76,1),(74,1),(72,.5),(74,.5),(76,.5),(74,.5),(69,2),  (74,1),(76,.5),(74,.5),(72,.5),(69,.5),(67,1),(69,.5),(72,.5),(74,1),(69,2),
+             (84,1.5),(81,.5),(79,.5),(81,.5),(76,1),(74,.5),(76,.5),(79,.5),(76,.5),(74,2),  (72,.5),(74,.5),(72,.5),(69,.5),(67,1),(64,1),(67,.5),(69,.5),(72,.5),(67,.5),(69,2)]
+    MB = 144; MBAR = 32*60/MB
+    def mring(o, t, wet=.16): return m.rms(m.ring(m.room(o, .9, wet, 4200), int(MBAR*SR)), t)
+    def maze_drum():                                       # big drum, rim, clappers, cymbals: nobody walks to this
+        o = m.blank(MBAR); g = np.random.default_rng(12); b = 60/MB; A = [drum(False, r, .8) for r in (.98, 1.02, 1.06)]; B = [drum(True, 1.25, .6)]; W = [m.lev(x, -19) for x in m.events(m.load(402465), n=3, longest=.15)]
+        for k in range(8):
+            for t, q, v in ((0, 0, 0), (.75, 1, -5), (1.5, 0, -2), (2, 1, -4), (2.5, 0, -1), (3, 0, -3), (3.25, 1, -6), (3.5, 0, -3), (3.75, 1, -5)): m.put(o, (B if q else A)[g.integers(len(B if q else A))], (k*4+t)*b+abs(g.normal(0, .004)), m.db(v), -.1, True)
+            for q in range(16): m.put(o, snare(q), (k*4+q*.25)*b+abs(g.normal(0, .004)), m.db(-7-5*(q % 4 != 0)+g.normal(0, 1)), .35, True)
+            for q in range(8): m.put(o, W[q % len(W)], (k*4+q*.5+.25)*b, m.db(-7), -.5, True)
+            for q in (1, 3): m.put(o, cym(q//2, .9), (k*4+q)*b, m.db(-6), .4, True)
+        m.put(o, gong(375533, .9, 5), 0, m.db(-3), 0, True); m.put(o, gong(375533, .95, 5), MBAR/2, m.db(-5), 0, True); return mring(o, -20)
+    def maze_horn():                                       # two shawms that weep the same tune and cannot agree
+        a = horn(DIRGE, 0, MB, 1.5, 21); b = horn(DIRGE, 0, MB, 2.6, 22); c = horn(DIRGE, -12, MB, 1.8, 23); o = m.blank(MBAR); m.put(o, a, 0, 1, -.3, True); m.put(o, b, .03, .75, .35, True); m.put(o, c, .01, .5, 0, True); return mring(o, -20, .22)
+    def maze_cry():                                        # near: bows that shiver, the tune a fifth up and torn, a voice that holds one note for ever
+        o = m.blank(MBAR); h = horn(DIRGE, 7, MB, 4.0, 31); m.put(o, m.lev(m.hp(h, 700), -20), 0, 1, .5, True); s = m.loop(m.hp(m.load(372862, .6), 120), 4, 1.0)
+        for r, p in ((1.0, -.6), (1.06, .6), (.5, 0)): x = np.tile(m.pitch(s, r), 12)[:int(MBAR*SR)]; m.put(o, m.fade(m.rms(x, -24), .3, .3), 0, 1, p, True)
+        x, base = hum_note(); L = m.loop(x, .7, .18)
+        for n, p in ((57, -.3), (64, .3), (58, 0)): y = np.tile(m.pitch(L, 2**((n-base)/12)), 40)[:int(MBAR*SR)]; m.put(o, m.fade(m.rms(y, -27), .4, .4), 0, 1, p, True)
+        return mring(o, -19, .25)
+    S("music", -7, True, "maze_drum")(maze_drum); S("music", -9, True, "maze_horn")(maze_horn); S("music", -8, True, "maze_cry")(maze_cry)
     # ---------- pieces ----------
     def pad(o, note, t, d, g=0.0, pan=0.0, cut=2500, wrap=True, a=2.5):
         b = min(CELLO, key=lambda q: abs(q-note)); x = m.loop(smp(CELLO[b])[int(.8*SR):int(6.2*SR)], 4.0, 1.2); x = m.pitch(np.tile(x, int(d/4*2**((note-b)/12))+2), 2**((note-b)/12))[:int(d*SR)]; m.put(o, m.lp(m.fade(x, a, a), cut), t, m.db(g), pan, wrap)

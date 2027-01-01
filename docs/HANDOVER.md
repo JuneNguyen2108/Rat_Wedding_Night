@@ -20,18 +20,20 @@ Where the built game and the plot differ, the game wins (the hero is Dũng, not 
 |---|---|---|
 | `c1_junction` | `junction.gd`, `art/junction.py` | Take the bag, drink tea, one phone message, find the right road |
 | `c1_road`, `c1_tree`, `c1_bridge` | `field.gd`, `art/field.py` | Landslide, rice, scarecrows that come nearer, birds, plank, kapok tree, smashed shrine, village gate |
-| `c1_lane` | `village.gd`, `art/lane_v.py`, `art/village.py` | The wedding band behind him; looking back has a price; eyes behind a gate; the torch dies and the lane is blocked |
+| `c1_lane` | `village.gd`, `art/lane_v.py`, `art/village.py` | The wedding band behind him; who looks back stands at the village gate again and the houses have changed sides; seven lures; the torch dies and the lane is blocked |
 | `c1_home`, `c1_altar`, `c1_chores`, `c1_rounds`, `c1_voice` | `house.gd`, `village.gd`, `hunt.gd`, `beast.gd` | The rats' wedding, one night: a guest at the tray; Mum's note and the key; under the bed while they count bowls; in the row itself, under a red cloth; the cat takes its gifts |
-| `c1_end` | `field.gd` | Led along the field at night under the cloth; goes straight on into Chapter 2 |
+| `c1_end` | `field.gd`, `omen.gd` | Led along the field at night under the cloth; the wind lifts it, they walk over his head; goes straight on into Chapter 2 |
 
 ## Scenes 16 to 27: one rule
-**They make a noise: walk. Silence: stand still and cover the lamp** (`hunt.gd`; Q, right mouse button, phone button). Caught: a short death and back to the last safe place. Design and reasons: `docs/2027-01-01-hunt-design.md` (it replaces `chapter1-night-design` and `chapter2-design`, kept as history).
+**They make a noise: walk. Silence: stand still and cover the lamp** (`hunt.gd`; Q, on a telephone its own button). Caught: a short death and back to the last safe place. Design and reasons: `docs/2027-01-01-hunt-design.md` (it replaces `chapter1-night-design` and `chapter2-design`, kept as history).
+The lane, the field and the maze: `docs/2027-01-01-loop-maze-design.md`.
 Lines: `docs/chapter2_script.csv` (made by `tools/ch2_lines.py`); labels: `tools/ch2_ui.py`. Story code: `chapter2.gd`.
 | Scene | Place | Main thing to do |
 |---|---|---|
-| `c2_field` | `field.gd` | Something as big as a cow in the rice; film 1: what the wedding was for |
+| `c2_field` | `field.gd`, `omen.gd` | Something as big as a cow in the rice; poles that bow, a road that repeats, a procession in the sky; film 1: what the wedding was for |
 | `c2_tent` | `tent.gd`, `art/tent.py` | 95 guests with their backs turned; between the tables while they eat |
-| `c2_eyes` | tent and cloth maze | Lights out; it stands behind him; he runs |
+| `c2_eyes` | tent | Lights out; hundreds of eyes open; he runs behind the curtain |
+| `c2_maze` | `maze.gd`, `art/maze_plan.py` | The maze whose right way writes 迎婚, hundreds of cat shadows behind him |
 | `c2_held` | `house.gd` | Bar window, window and side door before it has gone round the house |
 | `c2_letters` | house | Three letters while it walks on the roof; films 2 to 4 |
 | `c2_marks` | house | The lamp held high shows the claw marks; film 5: the changed word |

@@ -1,9 +1,9 @@
 {
- "total": 701,
- "tris": 47927,
+ "total": 597,
+ "tris": 41325,
  "places": {
   "outside": 52,
   "tent": 538,
-  "maze": 111
+  "maze": 7
  }
 }

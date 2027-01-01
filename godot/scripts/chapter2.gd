@@ -1,7 +1,7 @@
 class_name Chapter2 extends Journey
 ## Chapter 2, "Rạp Cưới Không Người / The Wedding Tent With No One In It" (docs/2027-01-01-hunt-design.md).
 ## The rule is the one of hunt.gd. Five small films (cut) tell what the letters only hint at.
-const CH2 := ["c2_field", "c2_tent", "c2_eyes", "c2_held", "c2_letters", "c2_marks", "c2_names"]
+const CH2 := ["c2_field", "c2_tent", "c2_eyes", "c2_maze", "c2_held", "c2_letters", "c2_marks", "c2_names"]
 func order() -> Array: return ORDER + WAY + CH1 + CH2
 
 # ---------- 21. a dream with open eyes ----------
@@ -12,7 +12,7 @@ func _c2_field() -> void:
 	await card("CL_01", "CL_02", 3.4)
 	await _long_ago()
 	hud.fade(1, 0)
-	var f := _field(["b"], 98.0, 92.0, 150.0, 1.25)
+	var f := _field(["b"], 68.0, 62.0, 124.0, 1.25)
 	has_phone = false
 	f.life.visible = false
 	f.env.fog_depth_begin = 8.0
@@ -21,6 +21,8 @@ func _c2_field() -> void:
 	Mood.night = 0.42
 	Snd.air({"night_wind": 0.8}, {}, 2.0)
 	var red_ := _red_light(f)
+	var omen := Omen.open(f, p, 62.0, 11, 92.0)
+	glide(omen, "breathing", 1.0, 16.0)
 	var band: Array = []
 	for n_ in ["wedding_drum", "wedding_horn", "wedding_gong"]: band.append(Snd.src(n_, f, Vector3.ZERO, -10.0, 9.0))
 	var cat := Beast.make("cat", 1.75)
@@ -30,7 +32,7 @@ func _c2_field() -> void:
 	cat.speed = 1.7
 	cat.afoot = true
 	cat.visible = false
-	var at_ := [101.0, 1.0, 6.5]                                        # where it goes beside him: how far along, which side, how far off
+	var at_ := [71.0, 1.0, 6.5]                                        # where it goes beside him: how far along, which side, how far off
 	var me := scene
 	var keep := func():
 		var t := 0.0
@@ -39,7 +41,7 @@ func _c2_field() -> void:
 			if scene != me or not is_instance_valid(red_): return
 			t += dt
 			var here := p.global_position
-			var to := f.spot_at("b", minf(f.along("b") + 34.0, 150.0)) - here
+			var to := f.spot_at("b", minf(f.along("b") + 34.0, 124.0)) - here
 			to.y = 0
 			red_.global_position = here + to.normalized() * 60.0 + Vector3.UP * 3.0
 			red_.look_at(Vector3(here.x, red_.global_position.y, here.z), Vector3.UP, true)
@@ -57,8 +59,8 @@ func _c2_field() -> void:
 	p.speed_scale = 0.95
 	hud.task(["DT_01"])
 	say("DN_04")
-	_walk_to(range(102, 150, 4).map(func(s): return f.spot_at("b", float(s))), "h_intent")
-	while f.along("b") < 104.0: await tick
+	_walk_to(range(72, 120, 4).map(func(s): return f.spot_at("b", float(s))), "h_intent")
+	while f.along("b") < 74.0: await tick
 	cat.visible = true
 	hunt.begin("purr_big", cat, [cat], {"manual": true, "kind": "cat", "db": 2.0, "noise": Vector2(4.4, 6.8), "hush": Vector2(2.2, 3.2)})
 	Snd.sfx("branches" if Snd.has("branches") else "cloth_wind", cat.global_position, 2)
@@ -73,20 +75,33 @@ func _c2_field() -> void:
 	hunt.flip(false)
 	hunt.manual = false
 	hunt._left = 5.0
-	var safe := [104.0]
+	var safe := [74.0]
 	hunt.back = func(): p.put(f.spot_at("b", safe[0]), f.yaw_at("b", safe[0]))
 	var crossed := false
-	while f.along("b") < 138.0:
+	var said := [false]
+	while f.along("b") < 112.0:
 		var dt: float = await tick
-		safe[0] = maxf(safe[0], floorf((f.along("b") - 104.0) / 9.0) * 9.0 + 104.0)
-		if f.along("b") > 114.0: hud.met()
-		if not crossed and f.along("b") > 119.0 and not hunt.quiet and hunt._left > 3.5:
+		safe[0] = maxf(safe[0], floorf((f.along("b") - 74.0) / 9.0) * 9.0 + 74.0)
+		if f.along("b") > 84.0: hud.met()
+		if f.along("b") > 77.0: omen.greet = true                   # the poles bow as he comes
+		if omen.walkers.is_empty() and f.along("b") > 84.0 and not hunt.quiet:
+			omen.above(4 if Place.web else 8, -11.0)
+			_look_up(omen, said)
+		if omen.folds < 2 and f.along("b") > 95.0 and said[0]:       # the road is folded: the pole with the rag comes again
+			omen.fold()
+			safe[0] = 83.0
+			at_[0] -= 12.0
+			quick(0.75, 0.0, 2.4, func(k: float): Mood.trip = k)
+			main.pulse(0.5)
+			_again_the_pole(omen)
+		if not crossed and f.along("b") > 97.0 and omen.folds > 1 and not hunt.quiet and hunt._left > 3.5:
 			crossed = true                                               # over the road, a few metres before him, against the red: how big it is
 			var t := create_tween().set_trans(Tween.TRANS_SINE)
 			t.tween_method(func(v: float): at_[2] = v, 6.5, -6.5, 2.6)
 			for i in 4: get_tree().create_timer(0.5 + 0.45 * i, false).timeout.connect(func(): if scene == me and is_instance_valid(cat): Snd.sfx("cat_tread", cat.global_position, 5))
-		if f.along("b") > 128.0: at_[2] = move_toward(at_[2], -2.6 if crossed else 2.6, dt * 0.45)
+		if f.along("b") > 102.0: at_[2] = move_toward(at_[2], -2.6 if crossed else 2.6, dt * 0.45)
 	_arrived()
+	Mood.trip = 0.0
 	hunt.end()
 	hud.met()
 	hud.done("DT_01")
@@ -96,6 +111,17 @@ func _c2_field() -> void:
 	await wait(0.9)
 	await hud.fade(1, 0.15)
 	main.screen.set_shader_parameter("faded", 0.0)
+func _look_up(omen: Omen, said: Array) -> void:
+	await wait(1.6)
+	if not is_instance_valid(omen): return
+	p.look_to(omen.lead(), 1.1)
+	await until(func(): return not speaking)
+	if is_instance_valid(omen): await say("DY_01")
+	said[0] = true
+func _again_the_pole(omen: Omen) -> void:
+	await wait(1.2)
+	await until(func(): return not speaking)
+	if is_instance_valid(omen): await say("DY_02" if omen.folds == 1 else "DY_03")
 ## Film 1: how it was meant to be.
 func _long_ago() -> void:
 	var v: Village = _wedding(-CAT_Z + _start - 4.5)
@@ -238,18 +264,15 @@ func _c2_tent() -> void:
 	_walk_to([Vector3(-0.6, 0, -4.0), Vector3(-3.6, 0, -4.0), Vector3(-3.65, 0, -8.9), Vector3(-3.65, 0, -13.6), Vector3(-3.5, 0, -16.1), Vector3(-0.3, 0, -16.1), Vector3(-0.3, 0, -18.5)], "h_far")
 	while p.global_position.z > -6.0: await tick
 	hud.met()
-	# and now the one they are all waiting for
-	var cat := Beast.make("cat", 1.6)
-	t.add_child(cat)
-	cat.position = Vector3(0.1, 0, -18.4)
-	cat.patrol([Vector3(0.1, 0, -16.3)] + CAT_ROUND, 1.25, "stalk")
-	cat.hold = hunt.quiet
-	hunt.beasts = [cat]
-	hunt.near = 1.5
-	hunt.kind = "cat"
+	# and now what they are all waiting for: hundreds of shadows, and nothing that throws them
+	t.haunt([Vector3(0.1, 0, -18.4), Vector3(0.1, 0, -16.3)] + CAT_ROUND)
+	create_tween().tween_property(t, "prowl", 0.93, 2.2)
+	hunt.beasts = [t.pack]
+	hunt.near = 1.55
+	hunt.kind = "swarm"
 	hunt.eyes = true
-	cat.stepped.connect(func(_h: float): Snd.sfx("cat_tread", cat.global_position, 0))
-	Snd.src("purr_big", cat, Vector3(0, 1, 0), 2.0, 2.4)
+	Snd.src("purr_big", t.pack, Vector3(0, 1, 0), 2.0, 2.4)
+	Snd.src("swarm_walk", t.pack, Vector3(0, 0.3, 0), 0.0, 2.2)
 	hud.hear("DS_05", 3.5)
 	say("DN_07")
 	hud.need("h_hide")
@@ -270,8 +293,7 @@ func _c2_tent() -> void:
 	hunt.turned.disconnect(still_)
 	for a in t.get_children(): if a is AudioStreamPlayer3D: a.stop()
 	_feast_to(-14.0, 0.8)
-	cat.stop()
-	cat.queue_free()
+	create_tween().tween_property(t, "prowl", 0.0, 1.2)
 	await p.look_to(Vector3(0, 1.0, -19.5), 0.6)
 	p.zoom(38, 1.0)
 	await say("DN_08")
@@ -306,27 +328,24 @@ func _c2_eyes() -> void:
 	await say("DC_02")
 	await say("DC_03")
 	await say("DC_04")
-	# it is behind him. He must not move, and he may not turn
-	var cat := Beast.make("cat", 1.9)
-	t.add_child(cat)
-	cat.position = Vector3(0.3, 0, -9.5)
-	cat.rotation.y = PI
-	cat.black(true)
-	cat.visible = false
-	hunt.begin("purr_big", cat, [cat], {"manual": true, "kind": "cat", "eyes": false, "grace": 0.9})
+	# they are behind him. He must not move, and he may not turn
+	t.haunt([])
+	t.mood = "dark"
+	t.prowl = 0.0
+	t.woken = 0.0
+	t.pack.position = Vector3(0.3, 0, -15.0)
+	hunt.begin("purr_big", t.pack, [t.pack], {"manual": true, "kind": "swarm", "eyes": false, "grace": 0.9})
 	hunt.back = func(): p.put(Vector3(0.3, 0.05, -18.5), 0.0)
 	hunt.flip(true)
 	hud.need("h_rule2")
 	busy = false
 	p.frozen = false
-	var glare := t.lamp(Vector3(0.3, 2.0, -10.5), Color(0.95, 0.80, 0.25), 0.0, 13.0, true)
-	for i in 6:                                                         # soft steps, and his own shadow grows before him on the red cloth
+	for i in 6:                                                         # soft steps, and each time as many eyes again, on the cloth, on the roof, nearer
 		await wait(0.72)
 		while hunt.dying: await tick
-		cat.position.z -= 1.05
-		Snd.sfx("cat_tread", cat.global_position, 4 + i)
-		glare.position.z = cat.position.z - 0.9
-		create_tween().tween_property(glare, "light_energy", 0.5 + 0.35 * i, 0.6)
+		Snd.sfx("cat_tread", Vector3(-3.0 + 1.2 * i, 0.5, -12.0 - 1.1 * i), 4 + i)
+		create_tween().tween_property(t, "woken", (i + 1) / 6.0, 0.45)
+		if i == 3: Snd.sfx("s_eyes_open", Vector3.INF, 0)
 	Snd.sfx("nose", p.cam.global_position + p.global_basis.z * 0.5, 8, 0.5)
 	await wait(1.7)
 	while hunt.dying: await tick
@@ -334,64 +353,280 @@ func _c2_eyes() -> void:
 	hud.met()
 	busy = true
 	p.frozen = true
-	cat.position = Vector3(0.2, 0, -14.6)
-	cat.rotation.y = PI
-	cat.visible = true
-	cat.black(false)
-	cat.pose = "pounce"
-	cat.watch = p
-	p.look_to(cat.position + Vector3.UP * 1.9, 0.55)                     # he turns round after all
-	await wait(0.55)
+	p.look_to(Vector3(0.2, 1.3, -12.0), 0.5)                             # he turns round after all
+	await wait(0.6)
+	t.prowl = 0.95
 	t.power = 0.8
-	t.mood = "look"
-	cat.open = 1.0
-	Snd.sfx("cat_roar", Vector3.INF, 2)
+	Snd.sfx("s_swarm", Vector3.INF, 2)
 	p.shake(0.8)
 	main.pulse(1.0)
-	await wait(1.0)
+	await wait(0.8)
+	t.mood = "still"
+	t.rush = 1.0
 	say("DC_11")
 	await p.look_to(Vector3(2.6, 1.2, -20.6), 0.35)
 	busy = false
-	var way_: Array = [Vector3(2.15, 0, -18.7), Vector3(2.55, 0, -20.4), Vector3(3.15, 0, -21.8)]
-	for q in range(1, t.data.way.size() - 1): way_.append(Vector3(t.data.way[q][0], 0, -t.data.way[q][1]))
-	way_.append(Vector3(0, 0, -45.6))
-	var mine := t.lamp(p.global_position + Vector3.UP * 1.9, Color(1.0, 0.50, 0.30), 0.0, 7.5, false)
-	var open_ := t.lamp(way_[2] + Vector3.UP * 1.3, Color(0.62, 0.80, 1.0), 0.0, 5.0, false)      # cold air from outside: there is a way
-	var rips := [8.0, 17.0, 24.0]
-	var beat := [0.0]
-	await chase(way_, cat, {"gap": 6.0, "near": 1.3, "run": func(dt: float, _behind: float):
-		beat[0] += dt
-		var here := p.global_position
-		glare.position = cat.global_position + Vector3(0, 1.9, 0) + (here - cat.global_position).normalized() * 1.1
-		mine.position = here + Vector3(-sin(p.rotation.y) * 1.2, 1.9, -cos(p.rotation.y) * 1.2)
-		mine.light_energy = (1.5 if here.z < -20.5 else 0.0) * (0.85 + 0.15 * sin(beat[0] * 11.0) * sin(beat[0] * 4.3))
-		open_.position = open_.position.lerp(_ahead(way_, here, 5.5) + Vector3.UP * 1.2, minf(1.0, dt * 3.0))
-		open_.light_energy = move_toward(open_.light_energy, 2.6, dt * 2.0)
-		if rips.is_empty() or here.z > -21.5 or t.along(here) < rips[0]: return
-		rips.pop_front()                                                 # claws, from the side, through the cloth
-		var side := p.global_basis.x * (1.0 if rips.size() % 2 else -1.0)
-		Snd.sfx("s_rip", p.cam.global_position + side * 0.8, 5)
-		p.shake(0.6)
-		main.screen.set_shader_parameter("tear", 1.0)
-		get_tree().create_timer(0.16, false).timeout.connect(func(): main.screen.set_shader_parameter("tear", 0.0))})
+	p.frozen = false
+	p.can_run = true
+	p.speed_scale = 1.0
+	hud.need("h_flee")
+	fleeing = true
+	var mine := t.lamp(Vector3(2.9, 1.5, -21.0), Color(1.0, 0.50, 0.30), 1.6, 5.0, false)
+	_walk_to([Vector3(2.15, 0, -18.7), Vector3(2.6, 0, -20.3), Vector3(3.15, 0, -21.4), Vector3(3.15, 0, -23.4)], "h_flee")
+	var left := 7.0
+	while p.global_position.z > -22.4:
+		left -= await tick
+		mine.light_energy = 1.6 * (0.85 + 0.15 * sin(left * 11.0))
+		if left < 0.0:
+			await _dragged(func(d: float) -> Array: return [p.global_position + Vector3(0, 0, minf(d, 6.0)), Vector3(0, 0, -1)], t.shades, "d_swarm")
+			p.put(Vector3(0.3, 0.05, -18.5), PI)
+			left = 9.0
+	fleeing = false
+	_arrived()
+	hud.met()
 	busy = true
 	p.frozen = true
-	Snd.sfx("door_slam", Vector3.INF, 0)
 	await hud.fade(1, 0.05)
 	Snd.silence()
 	busy = false
 
-## The point of a way that lies so many metres before him.
-func _ahead(way_: Array, here: Vector3, far: float) -> Vector3:
-	var n := 0
-	for i in way_.size(): if (way_[i] - here).length() < (way_[n] - here).length(): n = i
-	var at_ := here
-	for i in range(mini(n + 1, way_.size() - 1), way_.size()):
-		var d: float = at_.distance_to(way_[i])
-		if d >= far: return at_.lerp(way_[i], far / d)
-		far -= d
-		at_ = way_[i]
-	return at_
+# ---------- 23b. he writes it once more ----------
+## The maze (maze.gd): the way through is the two characters of the blackboard, stroke by stroke. Whoever stops or goes astray is caught, dragged away, and begins with the first stroke.
+func _c2_maze() -> void:
+	hud.fade(1, 0)
+	var m: Maze = main.open("maze")
+	hud.add_child(m.slate)
+	hud.move_child(m.slate, 1)
+	m.slate.modulate.a = 0.0
+	has_phone = false
+	Snd.silence()
+	Snd.room(0.03, 0.4)
+	hunt.deaths = 0
+	p.frozen = true
+	m.bright = 0.0
+	await wait(0.5)
+	hud.fade(0, 0.3)
+	Snd.sfx("lamp_hood", Vector3.INF, 0)
+	create_tween().tween_property(m, "bright", 1.0, 0.8)
+	await say("DM_01")
+	create_tween().tween_property(m.slate, "modulate:a", 1.0, 0.5)
+	Snd.sfx("chalk", Vector3.INF, 0)
+	await say("DM_02")
+	hud.need("h_maze")
+	var band: Array = []
+	for n_ in ["maze_drum", "maze_horn", "maze_cry"]: band.append(_layer(n_, m))
+	var feet := Snd.src("swarm_run", m, Vector3.ZERO, 0.0, 3.0)
+	var at_ := [0, false]                                             # a stroke is whole; he went through a wrong black cloth
+	m.wrote.connect(func(n_: int): at_[0] = n_)
+	m.strayed.connect(func(): at_[1] = true)
+	var told := false
+	var beat := 0.0
+	p.frozen = false
+	p.can_run = true
+	p.speed_scale = 1.0
+	fleeing = true
+	m.gap = 11.0
+	m.begin_again()
+	m.running = true
+	_walk_to(m.rest(), "h_maze")
+	while true:
+		var dt: float = await tick
+		if route.is_empty(): route = m.rest()
+		var close := 1.0 - clampf((m.behind - 1.0) / (m.gap - 2.0), 0.0, 1.0)
+		var rise := m.now / 17.0                                     # with every stroke the burial is in more of a hurry
+		for i in 3: if is_instance_valid(band[i]): band[i].volume_db = move_toward(band[i].volume_db, Snd._list[["maze_drum", "maze_horn", "maze_cry"][i]].db + lerpf(-5.0, 2.5, rise) + [0.0, lerpf(-7.0, 0.0, maxf(close, rise * 0.7)), lerpf(-34.0, 1.0, maxf(smoothstep(0.25, 0.9, close), rise * 0.75))][i], dt * 22.0)
+		for a in band: if is_instance_valid(a): a.pitch_scale = move_toward(a.pitch_scale, 1.0 + 0.10 * close + 0.07 * rise, dt * 0.05)
+		if is_instance_valid(feet) and not m._trail.is_empty(): feet.global_position = m.trail_at(m.behind + 0.5)[0] + Vector3.UP * 0.5
+		Mood.trip = move_toward(Mood.trip, 0.22 * close, dt * 0.4)
+		beat -= dt
+		if close > 0.45 and beat < 0.0:
+			beat = lerpf(0.95, 0.42, close)
+			main.pulse(0.55 * close)
+			if close > 0.7: p.shake(0.10)
+		if m.lost > 7.0 and not told:
+			told = true
+			say("DM_05")
+		if m.behind < 0.75:
+			for a in band: if is_instance_valid(a): create_tween().tween_property(a, "volume_db", -60.0, 0.10)
+			hunt.deaths += 1
+			await _dragged(m.trail_at, m.shades, "d_maze", m)
+			m.gap = minf(17.0, 11.0 + 1.5 * hunt.deaths)
+			m.ease_ = pow(0.85, hunt.deaths)
+			m.sure = minf(1.0, hunt.deaths * 0.5)
+			m.begin_again()
+			p.put(m.spot(0, 0.3) + Vector3.UP * 0.05, m.yaw_of(0, 0.0))
+			at_[0] = 0                                           # not a new list: the signals write into this one
+			at_[1] = false
+			told = false
+			hud.fade(0, 0.4)
+			m.running = true
+			_walk_to(m.rest(), "h_maze")
+			hud.help("h_hand", 8.0)
+			continue
+		if at_[0] > 0:
+			var n_: int = at_[0]
+			at_[0] = 0
+			calm_for = 0.0
+			Snd.sfx("chalk", Vector3.INF, 2)
+			if n_ == m.strokes.size(): break
+			if n_ == 2: hud.met()
+			if m.joined(n_ - 1): m.turn_to(n_)
+			else: await _lift(m, n_)
+			route = m.rest()
+			if n_ == 7: say("DM_03")
+		elif at_[1]:
+			at_[1] = false
+			await _lift(m, m.now)
+			route = m.rest()
+			if not told:
+				told = true
+				say("DM_06")
+	fleeing = false
+	_arrived()
+	hud.met()
+	m.running = false
+	Mood.trip = 0.0
+	await _written(m, band, feet)
+func _layer(n_: String, to: Node) -> AudioStreamPlayer:
+	var a := AudioStreamPlayer.new()
+	a.stream = Snd.stream(n_)
+	a.stream.loop = true
+	a.bus = "Music"
+	a.volume_db = -50.0
+	to.add_child(a)
+	a.play()
+	return a
+## The chalk leaves the board: through the black cloth, and out where stroke n_ begins.
+func _lift(m: Maze, n_: int) -> void:
+	m.running = false
+	p.frozen = true
+	Snd.sfx("s_lift", Vector3.INF, 0)
+	await hud.fade(1, 0.10)
+	m.turn_to(n_)
+	m._trail.clear()
+	m.behind = maxf(m.behind, 5.5)
+	m._slow = -0.8
+	p.put(m.spot(n_, 0.3) + Vector3.UP * 0.05, m.yaw_of(n_, 0.0))
+	await wait(0.12)
+	p.frozen = false
+	m.running = true
+	hud.fade(0, 0.16)
+## They have him: he goes down, lies there for one breath, and something takes his ankles. `path`: metres back -> [place, which way he had come].
+func _dragged(path: Callable, ring: Shades, text: String, m: Maze = null) -> void:
+	hunt.dying = true
+	if m: m.running = false
+	p.frozen = true
+	p.still = true
+	hud.tip.visible = false
+	var eye := Camera3D.new()
+	eye.cull_mask = p.cam.cull_mask
+	eye.near = 0.03
+	eye.far = 60
+	eye.fov = p.cam.fov
+	room.add_child(eye)
+	eye.global_transform = p.cam.global_transform
+	eye.make_current()
+	var from := eye.global_position
+	var yaw := p.rotation.y
+	var tilt := p.cam.rotation.x
+	var fwd := -p.global_basis.z
+	var free := room.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + fwd * 1.1, 1, [p.get_rid()])).is_empty()
+	var low := Vector3(from.x, p.global_position.y + 0.17, from.z) + fwd * (0.75 if free else 0.0)
+	Snd.sfx("s_trip", Vector3.INF, 2)
+	await quick(0.0, 1.0, 0.44, func(k: float):
+		var e := k * k
+		eye.global_position = from.lerp(low, k) * Vector3(1, 0, 1) + Vector3.UP * lerpf(from.y, low.y, e)
+		eye.rotation = Vector3(lerpf(tilt, 0.10, e) - 0.55 * sin(k * PI), yaw + 0.22 * e, 0.85 * e))
+	Snd.sfx("body_fall", Vector3.INF, 2)
+	main.pulse(1.0)
+	quick(1.0, 0.0, 0.35, func(k: float): if is_instance_valid(eye): eye.h_offset = 0.03 * k * sin(k * 40.0); eye.v_offset = 0.05 * k * sin(k * 33.0))
+	# they stand round him and look
+	var n_ := ring.multimesh.instance_count
+	var close := func(c: Vector3, k: float):
+		for i in n_:
+			var a := i * 2.39996
+			var r := lerpf(3.4, 0.55, k) + 2.2 * fmod(i * 0.618, 1.0)
+			var at_ := Vector3(c.x + cos(a) * r, 0.0, c.z + sin(a) * r)
+			var to := ((c - at_) * Vector3(1, 0, 1)).normalized()
+			ring.lay(i, at_, to.cross(Vector3.UP), Vector3.UP, 0.55 + 0.5 * fmod(i * 0.37, 1.0))
+			ring.be(i, [Shades.LOOK, Shades.BACK, Shades.SIT, Shades.LOOK][i % 4], fmod(i * 0.21, 1.0), 1.0, 0.95)
+	await quick(0.0, 0.55, 0.9, func(k: float): close.call(low, k))
+	Snd.sfx("s_drag", Vector3.INF, 2)
+	var nails: Array = []
+	var t := 0.0
+	var gone := 0.0
+	while t < 2.5:
+		var dt: float = await tick
+		t += dt
+		gone += dt * (0.6 + 3.4 * smoothstep(0.15, 1.3, t)) * (1.0 - 0.55 * float(t > 0.75 and t < 0.95))          # it pulls, it takes a better grip, it pulls
+		var q: Array = path.call(gone)
+		var c: Vector3 = q[0]
+		eye.global_position = Vector3(c.x, low.y + 0.03 * absf(sin(t * 13.0)), c.z) + Basis(Vector3.UP, yaw) * Vector3(0.05 * sin(t * 7.0), 0, 0)
+		eye.rotation = Vector3(0.10 + 0.05 * sin(t * 9.0), lerp_angle(eye.rotation.y, atan2(-q[1].x, -q[1].z), minf(1.0, dt * 4.0)), 0.85 - 0.45 * sin(t * 4.5))
+		close.call(c, 0.45 + 0.5 * smoothstep(1.5, 2.5, t))
+		if gone > nails.size() * 0.16 and nails.size() < 50:                 # ten nails through the earth
+			for x in [-0.30, 0.34]:
+				var s := MeshInstance3D.new()
+				s.mesh = QuadMesh.new()
+				s.mesh.size = Vector2(0.20, 0.24)
+				s.mesh.orientation = PlaneMesh.FACE_Y
+				s.material_override = Place.surface("p_chalkline")
+				s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				room.add_child(s)
+				var b := Basis(Vector3.UP, atan2(-q[1].x, -q[1].z))
+				s.transform = Transform3D(b * Basis(Vector3.UP, PI / 2), Vector3(c.x, 0.022, c.z) + b * Vector3(x + randf_range(-0.03, 0.03), 0, -0.55))
+				nails.append(s)
+	hud.fade(1, 0.12)
+	await wait(0.16)
+	Snd.hold_breath(0.0, 0.05)
+	for s in nails: s.queue_free()
+	eye.queue_free()
+	p.cam.make_current()
+	for i in n_: ring.hide_(i)
+	await wait(0.8)
+	hud.small.modulate.a = 1.0
+	hud.small.text = Lang.ui(text)
+	var left := 2.3
+	_skip = false
+	while left > 0.0: left -= await tick
+	hud.small.text = ""
+	hud.tip.visible = true
+	p.still = false
+	p.frozen = false
+	p.velocity = Vector3.ZERO
+	Snd.sing(1.5)
+	hunt.dying = false
+## Seen from above: what his feet have written.
+func _written(m: Maze, band: Array, feet: Node) -> void:
+	busy = true
+	p.frozen = true
+	for a in band: if is_instance_valid(a): create_tween().tween_property(a, "volume_db", -60.0, 0.06)
+	if is_instance_valid(feet): feet.queue_free()
+	await hud.fade(1, 0.05)
+	m.slate.visible = false
+	m.from_above()
+	m._hand.visible = false
+	for b_ in m._black: b_.visible = false
+	var ring := m.shades
+	var g := RandomNumberGenerator.new()
+	g.seed = 5
+	for i in ring.multimesh.instance_count:                            # all of them, in the ways he did not take, looking at it
+		var e: Array = m.data.edges[g.randi() % m.data.edges.size()]
+		while e[4]: e = m.data.edges[g.randi() % m.data.edges.size()]
+		var at_ := Vector3(lerpf(e[0], e[2], g.randf()), 0.3, lerpf(e[1], e[3], g.randf()))
+		ring.lay(i, at_, Vector3.LEFT, Vector3.FORWARD, g.randf_range(1.8, 3.4))
+		ring.be(i, [Shades.LOOK, Shades.SIT, Shades.FACE][i % 3], g.randf(), 1.0, 0.95)
+	main.fine(true)
+	Snd.sfx("s_written", Vector3.INF, 0)
+	hud.fade(0, 0.7)
+	var end_ := m.spot(17, 7.0)
+	await cut([{"a": end_ + Vector3(0, 3.0, 0.3), "b": Vector3(0.3, 44.0, 0.9), "at": end_, "to": Vector3(0.3, 0.0, 0.0), "t": 6.5, "say": "DM_04"},
+		{"a": Vector3(0.3, 44.0, 0.9), "b": Vector3(0.3, 46.0, 0.9), "at": Vector3(0.3, 0, 0), "t": 2.2}])
+	Snd.sfx("near_drum", Vector3.INF, 4)
+	await hud.fade(1, 0.05)
+	main.fine(false)
+	Snd.silence()
+	busy = false
 
 # ---------- 24. hold the door ----------
 const LEAN := {"bar_front": [Vector3(1.02, 0.80, -0.20), Vector3(0.10, 0, 1.50)], "bar_win0": [Vector3(-2.66, 0.74, -0.18), Vector3(0.10, 0, 1.48)], "bar_win1": [Vector3(2.12, 0.74, -0.18), Vector3(0.10, 0, -1.50)], "bar_side": [Vector3(4.56, 0.66, -3.02), Vector3(1.48, 0, 0)]}

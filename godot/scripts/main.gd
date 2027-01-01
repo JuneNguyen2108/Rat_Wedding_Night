@@ -226,6 +226,9 @@ func _speck() -> void:
 			var b := Beast.make(n)
 			b.process_mode = Node.PROCESS_MODE_DISABLED
 			q.add_child(b)
+		if story.scene in ["c2_tent", "c2_eyes", "c2_maze"]:               # and for the shadows on the cloth
+			var h := Shades.open(q, 1, AABB(Vector3.ONE * -2, Vector3.ONE * 4))
+			h.lay(0, Vector3.ZERO, Vector3.RIGHT, Vector3.UP)
 	for i in 4: await get_tree().process_frame
 	if is_instance_valid(q): q.queue_free()
 
@@ -317,7 +320,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		if ok or e.is_action_pressed("skip"): story.close_item()
 		elif e is InputEventKey and e.pressed and e.physical_keycode in [KEY_W, KEY_S]: story.near_item(1 if e.physical_keycode == KEY_W else -1)
 	elif story.job.on or story.pad: return                     # E is his hand now
-	elif e.is_action_pressed("hood") or e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT: story.hunt.press()
+	elif e.is_action_pressed("hood"): story.hunt.press()
 	elif ok: use()
 	elif e.is_action_pressed("torch"):
 		player.torch.visible = not player.torch.visible

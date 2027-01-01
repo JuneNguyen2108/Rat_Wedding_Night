@@ -154,3 +154,15 @@ June: boring, no challenge, hard to use, cheap and repeated scares, rats and cat
 | 134 lines nobody says any more stood in the recording sheets | Removed |
 
 Open: bots and pictures cannot tell whether it is frightening. Nobody but June can.
+
+## The loop, the field and the maze, 2027-01-01
+Plan: `docs/2027-01-01-loop-maze-design.md`.
+| Found and mended while testing | |
+|---|---|
+| Who was caught once in the maze could never finish it | The scene listens to the same list again |
+| After the houses changed sides, torch and moon no longer lit the walls | Shader turns the surface round when a model is mirrored, in both renderers |
+| The film from above showed a broken word | The chalk is lifted over the walls for the film |
+| Each of 260 shadows searched the whole trail, 1.4 ms a picture | Once for all: 0.3 ms |
+| The film before the field broke, its red print look stayed on | A function of the village was put back |
+| New lines had numbers that were taken, wrong subtitles came | Free numbers |
+| In the dark of the tent eyes opened only behind him | Some open on the wall before him |

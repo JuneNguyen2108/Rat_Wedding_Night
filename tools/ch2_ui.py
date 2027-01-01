@@ -5,11 +5,16 @@ scenes2: Chương Hai: Rạp Cưới Không Người | Chapter Two: The Wedding 
 s_c2_field: 21. Con gì đi trong lúa | 21. Something in the rice
 s_c2_tent: 22. Rạp cưới | 22. The wedding tent
 s_c2_eyes: 23. Tắt đèn | 23. Lights out
+s_c2_maze: 23b. Viết lại | 23b. Write it again
 s_c2_held: 24. Cài then | 24. Bar the doors
 s_c2_letters: 25. Mười bốn lá thư | 25. Fourteen letters
 s_c2_marks: 26. Đèn soi chéo | 26. The lamp held high
 s_c2_names: 27. Bốn cái tên | 27. Four names
 h_intent: Vén vải bước vào rạp | Walk in through the cloth
+h_maze: Đi theo từng nét như trên bảng, đúng thứ tự. Hết nét thì chui qua rèm đen. Đừng dừng lại | Walk each stroke as on the blackboard, in order. At its end go through the black cloth. Do not stop
+h_hand: Vệt phấn dưới đất là nét đã viết. Bàn tay trắng in trên đúng tấm rèm | The chalk on the ground is what you have written. A white hand marks the right curtain
+d_swarm: Mắt sáng lên là đứng im. Bóng động lại thì đi | When the eyes light up, stand still. When the shadows move, go
+d_maze: Viết lại từ nét đầu | Write it again, from the first stroke
 h_far: Đi về cuối rạp | Go to the far end of the tent
 h_long: Lại gần cái bàn dài | Go up to the long table
 h_table: Lại gần cái bàn giữa nhà | Go to the table in the middle room

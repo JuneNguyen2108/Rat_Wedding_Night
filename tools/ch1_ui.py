@@ -10,7 +10,7 @@ s_c1_home: 16. Năm cái bát | 16. Five bowls
 s_c1_altar: 17. Hai tấm ảnh | 17. Two photographs
 h_rule: Nó im: ĐỨNG YÊN. Nó nhai: đi | It is silent: STAND STILL. It chews: walk
 h_rule2: Im tiếng: ĐỨNG YÊN. Có tiếng: đi | Silence: STAND STILL. Noise: walk
-h_hood: Chuột phải hoặc Q: che đèn khi chúng nhìn sang | Right button or Q: cover the lamp when they look your way
+h_hood: Phím Q: che đèn khi chúng nhìn sang | Q: cover the lamp when they look your way
 h_hood_t: Chạm nút ngọn đèn: che đèn khi chúng nhìn sang | Touch the lamp button: cover the lamp when they look your way
 h_hood_k: Phím Q: che đèn khi chúng nhìn sang | Q: cover the lamp when they look your way
 h_rail: Giữ phím tới để bò. Trống ngừng thì nằm im | Hold forward to crawl. Lie still when the drum stops
@@ -42,6 +42,11 @@ n_gate_home: cổng thứ tư | fourth gate
 n_x_cross: trụ cổng | gate post
 n_x_g: cánh cổng | gate
 h_fourth: Đi tiếp. Cổng thứ tư bên trái | Keep walking. Fourth gate on the left
+h_loop: Cứ đi, đừng quay đầu. Nhìn kỹ nhà hai bên: có gì đó khác lúc nãy | Keep walking, do not look back. Look at the houses on both sides: something is different
+h_swap_r: Đừng quay đầu. Hai dãy nhà đã đổi chỗ: cổng thứ tư bây giờ ở bên PHẢI | Do not look back. The two rows of houses have changed places: the fourth gate is now on the RIGHT
+h_swap_l: Đừng quay đầu. Hai dãy nhà lại đổi chỗ: cổng thứ tư bây giờ ở bên TRÁI | Do not look back. The rows have changed places again: the fourth gate is now on the LEFT
+h_lure_sleeve: Có người đang nắm vạt áo bạn. Quay lại xem | Someone is holding your shirt. Turn round and look
+h_lure_drop: Bạn vừa đánh rơi tấm ảnh bố mẹ. Quay lại nhặt | You have dropped the photo of your parents. Turn round and pick it up
 c_home: Nhà họ Tạ\\n19 giờ | The Tạ house\\n7 pm
 c_night: 22 giờ | 10 pm
 ends1: Hết chương một | End of chapter one

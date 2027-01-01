@@ -1,5 +1,5 @@
 extends SceneTree
-## The village lane for somebody who does what the letter forbids: looks back four times, then walks past his own gate into the dark. And the field: turns round at the village gate.   -- --profile=<own> --idle
+## The village lane for somebody who does what the letter forbids: looks back again and again (each time he stands at the village gate, and the houses have changed sides), tries the wrong fourth gate, then walks past his own into the dark. And the field: turns round at the village gate.   -- --profile=<own> --idle
 var bad := 0
 var main: Node
 var p: Node
@@ -27,6 +27,15 @@ func go(to: float, axis := "z", pace := 0.06) -> void:
 		else: x = p.global_position[axis]
 		await physics_frame
 	ok(false, "could not go on to %s %.1f" % [axis, to])
+## What he would walk against on one side, every metre of the lane.
+func walls(side: float) -> Array:
+	var out := []
+	var space: PhysicsDirectSpaceState3D = main.room.get_world_3d().direct_space_state
+	for i in 44:
+		var a := Vector3(0, 1.0, -1.0 - i)
+		var h := space.intersect_ray(PhysicsRayQueryParameters3D.create(a, a + Vector3(side * 4.0, 0, 0), 1, [p.get_rid()]))
+		out.append(snappedf(absf(h.position.x), 0.05) if h else 9.0)
+	return out
 func turn(yaw: float) -> void:
 	p.rotation.y = yaw
 	await wait(20)
@@ -47,27 +56,59 @@ func _run() -> void:
 		if v.rule: break
 		await physics_frame
 	ok(v.rule and v.find("gate_bar").visible, "the band is behind him, the bar is down")
-	await turn(PI)
-	ok(v.looks == 1, "first look")
-	await turn(0.0)
-	await go(-12.0)
-	await turn(PI)
+	var left := walls(-1.0)
+	var right := walls(1.0)
+	ok(left != right, "the two sides are not alike")
+	var snd: Node = root.get_node("Snd")
+	# he walks on bravely past everything that wants him to turn round
+	await go(-12.5)
+	await wait(200)
 	await hush()
-	ok(v.looks == 2 and heard.has("CE_10") and v.gates.all(func(g): return g.open == 0.0), "second look: prints, and every gate is shut")
-	await turn(0.0)
-	await go(-17.0)
+	ok(snd.log.has("run_up") and v.looks == 0, "bare feet come running up behind him")
+	await go(-16.0)
+	await wait(200)
+	await hush()
+	ok(heard.has("CE_14"), "somebody calls his name")
 	await turn(PI)
+	await wait(30)
+	ok(v.looks == 1 and p.global_position.z > -3.0 and v.hand < 0.0, "he looks back: he is at the village gate again (%.1f)" % p.global_position.z)
+	ok(absf(wrapf(p.rotation.y, -PI, PI)) < 0.3, "and what he sees is the lane before him, not behind him")
+	ok(walls(-1.0) == right and walls(1.0) == left, "the two rows of houses have changed places, walls and all")
+	ok(v.thing("gate_home").center.x > 0.0, "his own gate is on the right now")
+	p.rotation.y = 0.0
+	await wait(90)
+	await hush()
+	ok(heard.has("CE_10") and v.rule and st.hint == "h_loop", "he says where he is; the hint does not give it away yet")
+	# the fourth on the left does not open
+	await go(-35.4, "z", 0.05)
 	await wait(60)
 	await hush()
-	await wait(60)
-	ok(v.looks == 3 and heard.has("CE_11") and not p.torch.visible, "third look: lights at the village gate, the torch is dead")
-	await turn(0.0)
-	await wait(5)
-	ok(not v.glow.visible or v.glow_far, "they are gone when he turns away")
-	await go(-22.0)
-	await turn(PI)
-	ok(v.looks == 4 and root.get_node("Snd").log.has("cough_kid"), "fourth look: a cough")
-	await turn(0.0)
+	for g in v.gates: if g.side == 1 and is_equal_approx(g.z, -35.6): st.used("x_g%d" % v.gates.find(g))
+	await wait(30)
+	await hush()
+	ok(heard.has("CE_12") and st.hint == "h_swap_r", "the fourth gate on the left is not his; now the hint says it plainly")
+	var looks_: int = v.looks                                             # his own gate is behind him now: to turn to it is no looking back
+	await turn(PI * 0.8)
+	await go(-32.4, "z", 0.05)
+	await wait(20)
+	ok(v.looks == looks_ and v.hand < 0.0, "he may go back to his own gate from there")
+	p.rotation.y = 0.0
+	await wait(10)
+	await go(-22.0, "z", 0.2)
+	for k in 3:
+		p.rotation.y = 0.0
+		await turn(PI)
+		ok(v.looks == 2 + k and p.global_position.z > -3.0 and v.hand == (1.0 if k % 2 == 0 else -1.0), "look %d: again" % (2 + k))
+		p.rotation.y = 0.0
+		await wait(90)
+		await hush()
+		for z in [-9.5, -16.0, -18.5, -24.0, -30.0]:
+			await go(z)
+			await wait(150)
+			await hush()
+	ok(heard.has("CE_11") and heard.has("CE_13") and heard.has("CE_15") and heard.has("CE_16"), "every voice has been heard once")
+	ok(walls(-1.0) == (left if v.hand > 0.0 else right), "the houses are where they have to be after four looks")
+	p.rotation.y = 0.0
 	await go(-50.0)
 	await wait(300)
 	await go(-93.0, "z", 0.12)

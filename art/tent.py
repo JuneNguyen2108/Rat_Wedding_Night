@@ -1,5 +1,5 @@
 """The wedding tent without people: Chapter 2 (docs/2027-01-01-chapter2-design.md).   blender -b -P art/tent.py
-He comes from y -9 (Godot z 9) to the gate at y -1.6; the tent is y 0 .. 21.2, x -4.5 .. 4.5; behind its back wall a way of cloth runs to y 48. Godot z = -y."""
+He comes from y -9 (Godot z 9) to the gate at y -1.6; the tent is y 0 .. 21.2, x -4.5 .. 4.5; behind its back wall the maze begins (maze.gd). Godot z = -y."""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit; from kit import *; reset()
 from parts import *
@@ -93,36 +93,11 @@ for s, m in ((-1, "p_id_bo"), (1, "p_id_me")): o = k_("tent_photo_l" if s < 0 el
 for x in (-1.22, 1.22): [lump_(T3("orange"), (0, 0, .045), (.045, .045, .042), "c_orange") for _ in ()]; o = T3("oranges"); [lump_(o, (.05*math.cos(a), .05*math.sin(a), .07), (.042, .042, .04), "c_orange", 7, 4) for a in (0, 2.1, 4.2)]; lump_(o, (0, 0, .13), (.042, .042, .04), "c_orange", 7, 4); o.put(at(x, LY, .82))
 bd = O("hy_board"); bd.box((0, L-.12, 1.05), (1.5, .02, 1.05), "red_cloth", {"front": ("p_hy", A)}); bd.put(shade=False)
 [T3("floor_scrap").face([(x, y, .012), (x+.05, y+.01, .012), (x+.045, y+.05, .013), (x-.005, y+.04, .013)], ("c_pink", "c_white", "paper" if False else "c_yellow", "c_red")[q % 4]).put(shade=False) for q in range(46) for x, y in ((u_(-1.0, 1.0), u_(.6, 18.8)),)]
-# ---------- the way out is only more cloth ----------
-zone("maze")
-P = [(3.15, 21.2), (3.15, 25.0), (.6, 27.6), (.6, 32.0), (-2.0, 34.6), (-2.0, 39.0), (0, 41.6), (0, 47.5)]; H = 1.25; mz = O("maze_cloth"); json_way = P
-def side(P, h):
-    out = []
-    for i, p in enumerate(P):
-        a = Vector(P[max(i-1, 0)]); b = Vector(P[min(i+1, len(P)-1)]); d1 = (Vector(p)-a).normalized() if i else (b-Vector(p)).normalized(); d2 = (b-Vector(p)).normalized() if i < len(P)-1 else d1; n = Vector((-d1.y-d2.y, d1.x+d2.x)).normalized(); out.append(Vector(p)+n*h/max(.5, n.dot(Vector((-d1.y, d1.x)))))
-    return out
-for h in (-H, H):
-    S = side(P, h)
-    for a, b in zip(S, S[1:]):
-        n = max(1, round((b-a).length/2.2)); [fold(mz, a+(b-a)*q/n-(b-a).normalized()*.16, a+(b-a)*(q+1)/n+(b-a).normalized()*.16, 0, 2.7, deep=.09) for q in range(n)]; c = (a+b)/2; d = b-a; ln = d.length; m = max(1, int(ln/.5)) if abs(d.x) > .1 and abs(d.y) > .1 else 1
-        for q in range(m): p = a+d*(q+.5)/m; e = (abs(d.x)/m+.12, abs(d.y)/m+.12); solid("maze", None, (p.x, p.y, 1.2), (max(e[0], .16), max(e[1], .16), 2.4))
-for h in (-H, H):                                                                       # what holds the cloth, and what the feast has left behind it
-    S = side(P, h*.965)
-    for e, (a, b) in enumerate(zip(S, S[1:])):
-        d = b-a; n = max(1, round(d.length/1.15)); g = d.normalized(); nn = Vector((-g.y, g.x))*(-1 if h > 0 else 1)
-        for q in range(n):
-            c = a+d*(q+.5)/n; T3("maze_pole").tube([(c.x, c.y, 0), (c.x, c.y, 2.62)], .034, "bamboo_stem", 6).put(); w = (q+e*2+(h > 0)) % 5
-            c2 = c+g*.45+nn*.10
-            if w == 0: o = T3("maze_hy"); o.box((0, 0, 0), (.42, .012, .42), "red_cloth", {"front": ("p_hy", A)}); o.put(at(c2.x, c2.y, 1.35, rz=math.degrees(math.atan2(nn.y, nn.x))+90), shade=False)
-            elif w == 1: storm(c.x+nn.x*.16, c.y+nn.y*.16, 1.95)
-            elif w == 2: chair(c2.x+nn.x*.06, c2.y+nn.y*.06, u_(0, 360), ("c_blue", "c_cream", "c_green")[(q+e) % 3])
-            elif w == 3: o = T3("maze_flag"); [o.face([(c.x+d.x*j/n/5, c.y+d.y*j/n/5, 2.36), (c.x+d.x*(j+.7)/n/5, c.y+d.y*(j+.7)/n/5, 2.36), (c.x+d.x*(j+.35)/n/5+nn.x*.05, c.y+d.y*(j+.35)/n/5+nn.y*.05, 2.12)], ("c_cream", "c_red", "c_blue", "c_green")[j % 4]) for j in range(5)]; o.put()
-A_, B_ = side(P, -H), side(P, H); [mz.sheet(lambda u, v, i=i: tuple((A_[i]+(A_[i+1]-A_[i])*v)*(1-u)+(B_[i]+(B_[i+1]-B_[i])*v)*u)+(2.66-.28*math.sin(u*pi),), 6, 6, "red_cloth") for i in range(len(P)-1)]; fold(mz, (-1.5, 47.55), (1.5, 47.55), 0, 2.7); mz.put()
-A_, B_ = side(P, -H-.35), side(P, H+.35); fl = O("earth_maze"); [fl.sheet(lambda u, v, i=i: tuple((A_[i]+(A_[i+1]-A_[i])*v)*(1-u)+(B_[i]+(B_[i+1]-B_[i])*v)*u)+(.004,), 4, 6, "swept_earth") for i in range(len(P)-1)]; fl.put()
-for k in range(6):                                                                      # curtains he runs through; each is one object, so it can fly open
-    i, t = ((0, .02), (1, .5), (2, .7), (3, .5), (4, .7), (5, .5))[k]; a, b = Vector(P[i]), Vector(P[i+1]); d = (b-a).normalized(); c = a+(b-a)*t; w = .62 if k == 0 else 1.2
-    for s, tag in ((-1, "a"), (1, "b")): o = k_(f"curtain_{k}{tag}"); o.sheet(lambda u, v: (s*(w-w*1.05*u), .05*math.sin(u*14)*(1.1-.5*v), 2.05*v+(.0 if k == 0 else .3*v)), 9, 3, "red_cloth"); o.put(at(c.x, c.y, 0, rz=math.degrees(math.atan2(d.y, d.x))-90))
+# ---------- the way out is only more cloth: two steps of it here, the rest is a place of its own (maze.gd) ----------
+zone("maze"); mz = O("maze_mouth"); X = 3.15
+for s in (-1, 1): fold(mz, (X+s*.72, L), (X+s*.95, L+3.4), 0, 2.7, deep=.07); solid("mouth", None, (X+s*.86, L+1.7, 1.2), (.16, 3.4, 2.4))
+mz.sheet(lambda u, v: (X-1+2*u, L+3.5*v, 2.5-.2*math.sin(u*pi)), 5, 4, "red_cloth"); mz.put(); O("mouth_floor").sheet(lambda u, v: (X-1.1+2.2*u, L-.05+3.5*v, .004), 4, 4, "swept_earth").put(); O("mouth_dark").box((X, L+3.3, 0), (2.2, .05, 2.7), "c_black").put(shade=False); solid("mouth_end", None, (X, L+3.3, 1.2), (2.2, .2, 2.4))
+for s, tag in ((-1, "a"), (1, "b")): o = k_(f"curtain_0{tag}"); o.sheet(lambda u, v: (s*(.62-.65*u), .05*math.sin(u*14)*(1.1-.5*v), 2.05*v), 9, 3, "red_cloth"); o.put(at(X, L+.05, 0))
 for s, tag in ((-1, "a"), (1, "b")): o = k_(f"entry_{tag}"); o.sheet(lambda u, v: (s*(1.0-1.03*u), .05*math.sin(u*14)*(1.1-.5*v), 2.0*v), 9, 3, "red_cloth"); o.put(at(0, .02, 0))
-d = O("own_door"); [d.box((s*.30, 47.3, .15), (.585, .05, 1.92), "door_board") for s in (-1, 1)]; [d.box((s*.30, 47.265, z), (.50, .03, .07), "post_wood") for s in (-1, 1) for z in (.4, 1.77)]; [d.box((s*.66, 47.3, 0), (.10, .24, 2.15), "door_old") for s in (-1, 1)]; d.box((0, 47.3, 2.07), (1.42, .24, .10), "door_old"); d.box((0, 47.2, 0), (1.42, .3, .14), "wood_dark"); d.put(); solid("own_door", None, (0, 47.45, 1.2), (3, .2, 2.4))
-json.dump({"guests": GUESTS, "family": FAMILY, "lamps": LAMPS, "rows": ROWS, "way": json_way, "long": LY, "table": [-2.25, 17.6]}, open(f"{ROOT}/godot/data/tent.json", "w"))
+json.dump({"guests": GUESTS, "family": FAMILY, "lamps": LAMPS, "rows": ROWS, "long": LY, "table": [-2.25, 17.6]}, open(f"{ROOT}/godot/data/tent.json", "w"))
 finish("tent", keep=KEEPERS)

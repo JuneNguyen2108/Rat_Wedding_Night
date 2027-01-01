@@ -7,7 +7,7 @@ Why: June found the second half of Chapter 1 and Chapter 2 boring, unclear and n
 |---|---|
 | Noise (they chew, grind their teeth, march, purr) | walk |
 | The noise slides down and breaks off | stand still; they listen and look |
-| A lamp in the hand | cover it (Q, right button, phone button) while they look his way |
+| A lamp in the hand | cover it (Q, on a telephone its own button) while they look his way |
 | Seen moving | the eye at the top opens; wide open = caught |
 | Caught | a short death of its own, then back to the last safe place, never farther than one crossing |
 | After 3 deaths in one place | longer warnings, slower eye, unseen |

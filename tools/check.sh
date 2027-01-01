@@ -17,6 +17,7 @@ pad pad_test"
 JOBS="$JOBS
 thread thread_test
 lane lane_test
+maze maze_test
 junction junction_test
 junction_fast junction_test fps=500
 ways ways_test
@@ -26,11 +27,11 @@ rush_rounds hunt_test odd=rush from=c1_rounds to=c1_rounds
 slow_voice hunt_test odd=slow from=c1_voice to=c1_voice
 rush_field hunt_test odd=rush from=c2_field to=c2_field
 rush_tent hunt_test odd=rush from=c2_tent to=c2_tent
-slow_eyes hunt_test odd=slow from=c2_eyes to=c2_eyes
+slow_maze hunt_test odd=slow from=c2_maze to=c2_maze
 rush_names hunt_test odd=rush from=c2_names to=c2_names"
-for q in dream wake school class letter night pack station bus c1_junction c1_road c1_tree c1_bridge c1_lane c1_home c1_altar c1_chores c1_rounds c1_voice c1_end c2_field c2_tent c2_eyes c2_held c2_letters c2_marks c2_names; do JOBS="$JOBS
+for q in dream wake school class letter night pack station bus c1_junction c1_road c1_tree c1_bridge c1_lane c1_home c1_altar c1_chores c1_rounds c1_voice c1_end c2_field c2_tent c2_eyes c2_maze c2_held c2_letters c2_marks c2_names; do JOBS="$JOBS
 human_$q human_test lang=vi explore=0 from=$q to=$q"; done
-for v in "vi 0" "en 1" "vi 2"; do set -- $v; for q in "dream dream" "wake wake" "school class" "letter night" "pack station" "bus end" "c1_junction c1_junction" "c1_road c1_road" "c1_tree c1_tree" "c1_bridge c1_lane" "c1_home c1_altar" "c1_chores c1_chores" "c1_rounds c1_rounds" "c1_voice c1_end" "c2_field c2_field" "c2_tent c2_eyes" "c2_held c2_held" "c2_letters c2_letters" "c2_marks c2_names"; do JOBS="$JOBS
+for v in "vi 0" "en 1" "vi 2"; do set -- $v; for q in "dream dream" "wake wake" "school class" "letter night" "pack station" "bus end" "c1_junction c1_junction" "c1_road c1_road" "c1_tree c1_tree" "c1_bridge c1_lane" "c1_home c1_altar" "c1_chores c1_chores" "c1_rounds c1_rounds" "c1_voice c1_end" "c2_field c2_field" "c2_tent c2_eyes" "c2_maze c2_maze" "c2_held c2_held" "c2_letters c2_letters" "c2_marks c2_names"; do JOBS="$JOBS
 $1$2_${q% *} play_test lang=$1 pick=$2 from=${q% *} to=${q#* }"; done; done
 rm -f shots/tmp/check_*.txt
 echo "$JOBS" | xargs -P "${CHECK_JOBS:-10}" -L 1 bash -c 't "$@"' _

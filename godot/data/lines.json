@@ -2596,16 +2596,56 @@
 "vi": "Dũng",
 "en": "Dũng"
 },
-"vi": "Dấu chân mình. Trong ấy có... nhiều dấu nữa.",
-"en": "My footprints. And inside them... more prints."
+"vi": "Ơ... cổng làng? Mình vừa từ đây đi vào mà.",
+"en": "What... the village gate? This is where I came in."
 },
 "CE_11": {
 "who": {
 "vi": "Dũng",
 "en": "Dũng"
 },
-"vi": "Đèn ở cổng làng. Thấp thế.",
-"en": "Lights at the village gate. So low."
+"vi": "Lại cổng làng. Cứ ngoái lại là...",
+"en": "The gate again. Every time I look back..."
+},
+"CE_12": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Thứ tư, bên trái. ... Không mở. Không phải cổng nhà mình.",
+"en": "Fourth, on the left. ... It won't open. This isn't our gate."
+},
+"CE_13": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Nhà bên trái... nãy ở bên phải.",
+"en": "That house on the left... it was on the right before."
+},
+"CE_14": {
+"who": {
+"vi": "Mẹ?",
+"en": "Mother?"
+},
+"vi": "Dũng ơi!",
+"en": "Dũng!"
+},
+"CE_15": {
+"who": {
+"vi": "Mẹ?",
+"en": "Mother?"
+},
+"vi": "Con đi quá nhà rồi. Nhà ở đằng này cơ mà.",
+"en": "You've walked past the house. It's back here."
+},
+"CE_16": {
+"who": {
+"vi": "Bà cụ?",
+"en": "An old woman?"
+},
+"vi": "Cháu ơi. Cho bà hỏi tí.",
+"en": "Child. Let me ask you something."
 },
 "CF_07": {
 "who": {
@@ -3303,6 +3343,14 @@
 "vi": "[Mùi gì ngòn ngọt]",
 "en": "[Something smells sweet]"
 },
+"CS_21": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Tiếng chân, trên đầu]",
+"en": "[Footsteps, overhead]"
+},
 "CS_20": {
 "who": {
 "vi": "",
@@ -3804,8 +3852,80 @@
 "vi": "Dũng",
 "en": "Dũng"
 },
-"vi": "Nó đi giữa các bàn. Nó đang đếm.",
-"en": "It's walking between the tables. It's counting."
+"vi": "Bóng mèo. Cả trăm cái bóng. Mà chẳng có con mèo nào.",
+"en": "Cat shadows. Hundreds of them. And not one cat."
+},
+"DY_01": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Có người đi... trên đầu mình.",
+"en": "People are walking... over my head."
+},
+"DY_02": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cái cột buộc vải đỏ. Mình đi qua nó rồi mà.",
+"en": "The pole with the red rag. I've already passed it."
+},
+"DY_03": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cột nào cũng buộc vải đỏ.",
+"en": "Every pole has a red rag now."
+},
+"DM_01": {
+"who": {
+"vi": "Tí",
+"en": "Tí"
+},
+"vi": "Lối ra đây này. Viết lại đi. Y như trên bảng.",
+"en": "This is the way out. Write it again. Just like on the blackboard."
+},
+"DM_02": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Chữ cô bắt viết ấy. Nét đầu: trên xuống, chếch sang trái.",
+"en": "The word Miss made me write. First stroke: down, leaning left."
+},
+"DM_03": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Xong một chữ. Còn một chữ.",
+"en": "One character done. One to go."
+},
+"DM_04": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Nghênh. Hôn. ... \"Đón dâu\". Mình vừa viết thiệp mời cho họ.",
+"en": "Welcome. Wedding. ... \"Fetch the bride.\" I've just written their invitation for them."
+},
+"DM_05": {
+"who": {
+"vi": "Tí",
+"en": "Tí"
+},
+"vi": "Sai nét rồi! Quay lại chỗ hết phấn. Tìm bàn tay trắng!",
+"en": "Wrong stroke! Back to where the chalk stops. Find the white hand!"
+},
+"DM_06": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Lại chỗ cũ. Mình đi sai nét.",
+"en": "The same place again. I took the wrong stroke."
 },
 "DN_08": {
 "who": {

@@ -99,7 +99,28 @@ func bend(yaw: float, tilt: float, quick := 1.0) -> float:
 func bend_left(c: Vector3) -> Vector2:
 	var d: Vector3 = c - p.cam.global_position
 	return Vector2(wrapf(atan2(-d.x, -d.z) - p.rotation.y, -PI, PI), atan2(d.y, Vector2(d.x, d.z).length()) - p.cam.rotation.x)
-func interrupted() -> bool: return over or main.hud.choosing or st.step in ["close", "hold", "work", "write", "wipe", "answer"] or p.frozen
+func interrupted() -> bool: return over or main.hud.choosing or st.step in ["close", "hold", "work", "write", "wipe", "answer"] or p.frozen or tempted()
+## Only for the films (falls=1): he looks back twice in the lane, and lets himself be caught once in the maze.
+var _caught := false
+func tempted() -> bool:
+	if not opt.has("falls") or p.frozen: return false
+	if st.scene == "c1_lane" and main.room and main.room.get("looks") != null and main.room.rule: return main.room.looks < 2 and p.global_position.z < [-15.2, -14.9][main.room.looks]
+	return st.scene == "c2_maze" and main.room and main.room.get("slate") != null and not _caught and (main.room.now == 2 or st.hunt.dying)
+func give_in() -> void:
+	let_go()
+	if st.scene == "c2_maze":
+		await step()
+		if st.hunt.dying: _caught = true
+		return
+	await rest(0.5)
+	var n: int = main.room.looks
+	var to: float = p.rotation.y + PI
+	var t := 0.0
+	while t < 4.0 and st.scene == "c1_lane" and main.room.looks == n:
+		await step()
+		t += DT
+		bend(to, -0.05, 0.9)
+	await rest(1.6)
 
 # ---------- feet ----------
 var _sign := ""
@@ -232,7 +253,7 @@ func choose() -> Dictionary:
 	var best := {}
 	var cost := INF
 	for e in main.room.things.duplicate():
-		if not allowed(e): continue
+		if not allowed(e) or opt.has("falls") and String(e.get("id", "")).begins_with("x_g"): continue
 		var q := stand_for(e)
 		if q == Vector3.INF: continue
 		var c := length(path(q)) + absf(q.y - p.global_position.y) * 2.0
@@ -311,6 +332,9 @@ func play() -> void:
 			for i in pick_n % main.hud.box.get_child_count(): main.hud.move_pick(1)
 			await rest(0.6)
 		if main.hud.choosing: tap()
+		return
+	if tempted():
+		await give_in()
 		return
 	if st.filming or st.hunt.dying:
 		let_go()

@@ -44,9 +44,10 @@ Run them in Git Bash. On another computer set `GODOT` (the console program) and,
 | `main.gd` | picture, input, menu, pause; `open(place)`, `play(scene)` |
 | `story.gd` | the whole prologue, one function per scene: dream, wake, school, class, letter, night, pack, station, bus, film, end |
 | `journey.gd`, `chapter1.gd` | Chapter 1: the way to the village; the night in the house |
-| `chapter2.gd` | Chapter 2: the field, the wedding tent, the locked house |
-| `hunt.gd`, `beast.gd`, `tent.gd` | the one rule of the night (below); rats and cat, boned and moved by code (`art/beasts.py`); tent and cloth maze |
-| `place.gd` | base of every place (lane, dorm, school, classroom, station, bus, film, junction, field, village, house, tent, earth_page) |
+| `chapter2.gd` | Chapter 2: the field, the wedding tent, the written maze, the locked house |
+| `omen.gd`, `maze.gd`, `slate.gd`, `shades.gd` | the surreal field; the maze whose right way is 迎婚 and its slate; hundreds of cat shadows (`docs/2027-01-01-loop-maze-design.md`) |
+| `hunt.gd`, `beast.gd`, `tent.gd` | the one rule of the night (below); rats and cat, boned and moved by code (`art/beasts.py`); the tent |
+| `place.gd` | base of every place (lane, dorm, school, classroom, station, bus, film, junction, field, village, house, tent, maze, earth_page) |
 | `person.gd`, `items.gd`, `phone.gd`, `mirror.gd`, `stroke_pad.gd`, `hud.gd`, `menu.gd` | people, held things, phone with snake, true mirrors, chalk writing, captions and tasks, menus |
 | `snd.gd` | all sound; `LEVEL` = loudness per scene |
 Extra start options: `--scene=bus`, `--bench`, `--profile=name` (own save file), `--idle` (tests: no menu, no pause when the window loses focus).
@@ -80,11 +81,16 @@ Rules learned from faults:
 - Never move the player per drawn frame (`tick`, `_process`) without `dt`: the laptop draws 500 pictures a second, the bots 60. It threw June through the bus and under the ground. To stop him use `Place.wall()` and a spoken line. Test with `FPS=500 tools/test1.sh junction_test`, `FPS=500 tools/human.sh c1_road`.
 - A property's setter does not run for its default value (the house was black because of it): set it once in `_ready`.
 - Labels of Chapter 1 and 2 are in `tools/ch1_ui.py`, `tools/ch2_ui.py`, lines in `ch1_lines.py`, `ch2_lines.py` (then `make_text.py`); run them with `python -X utf8` after a change. A label with the ending `_t` is for telephones, `_k` for arrow keys.
-- **From scene 16 on there is one rule** (`hunt.gd`, `docs/2027-01-01-hunt-design.md`): they make a noise: walk; silence: stand still and cover the lamp (Q, right button, phone button). Shutting his eyes is gone: June found it too hard. `hunt.begin(sound, where, beasts, options)`, `hunt.flip(silent)`, `hunt.end()`, `hunt.back` = where a caught player wakes (never far). No fright while he waits for the next noise. Never add a second rule.
+- **From scene 16 on there is one rule** (`hunt.gd`, `docs/2027-01-01-hunt-design.md`): they make a noise: walk; silence: stand still and cover the lamp (Q, on a telephone its own button). Shutting his eyes is gone: June found it too hard. `hunt.begin(sound, where, beasts, options)`, `hunt.flip(silent)`, `hunt.end()`, `hunt.back` = where a caught player wakes (never far). No fright while he waits for the next noise. Never add a second rule.
 - Every scare has its own sound (`s_*`, `tools/sound_hunt.py`) and is used once; creatures are seen clearly only at chosen moments. A rat that looks at somebody lifts its nose by `Beast.chin`, or one sees only the top of its head.
 - Films inside the game: `await cut([shots])` in `chapter1.gd`. Drawn as a print (`ink`) they need `_paper()` behind the figures. What must fill a wide telephone picture goes through `main.cover()`.
 - Pages he reads hang in a node scaled 0.4 right before the eye (`Story.inspect`), so no curtain can cover them.
 - The cat is seen black, as a shadow, or as eyes; whole in the light only in the films and in scene 23.
+- The lane (`c1_lane`) begins again when he looks back; `Village.mirror()` swaps the houses. Past his own gate he may turn (`_past`), or who tried the wrong fourth gate could never reach the right one. In the world a gate's side is `side * hand`. Mirrored models need the line with `determinant` in their shader, or they are dark on the lit side; bodies get a twin, they cannot be mirrored.
+- The maze is made by `art/maze_plan.py` from the strokes in `stroke_pad.gd`; change the strokes, then run it again. Lists that signals write into must be emptied, never replaced (who was caught once could not get out).
+- A new line or label: first look whether its number is free in both `ch*_lines.py`; a taken one silently shows the old text.
+- The filming bot looks back twice in the lane and is caught once in the maze (`falls=1`, `tests/walkthrough.gd`), so the videos show both. Tests may not name game classes (`is Village`): they load before the autoloads.
+- Tests that open a window set `root.unfocusable = true`, or June's keys reach the game.
 - The table fan is a Vinawind / Điện cơ Thống Nhất with a cage (his photo), not the "con cóc".
 
 - Plants and houses of Chapter 1 stand where they have a reason: rice only in plots, low grass where people walk, gardens behind fences, bamboo on boundaries, areca before and bananas behind a house. Kinds of house are in `art/viet.py` (`house`, `home`: rom, gachvo, cap4, go, ba, bep, chuong); the lane is `art/lane_v.py`; materials `art/textures_viet.py`. Yards are packed earth with broken brick, never tiles.
@@ -112,5 +118,5 @@ Speed: `--bench` (all places over 450 fps on an RTX 3070; weak laptop not measur
 ## Status
 2026-12-30: full prologue built, from the nightmare to the opening film and the Chapter One card. See `docs/audit.md`.
 2026-12-31: Chapter 1 built, from the junction to the white field; plot holes closed in `plot_v2.md`. Later that day Chapter 1 was rebuilt after his criticism (land, lane, house, sound, scares, fewer chores). 
-2027-01-01: scenes 16 to 27 made, disliked (boring, unclear, cheap scares) and made again the same day around one rule: `docs/2027-01-01-hunt-design.md`. The papers "chapter1-night-design" and "chapter2-design" are history.
+2027-01-01: scenes 16 to 27 made, disliked (boring, unclear, cheap scares) and made again the same day around one rule: `docs/2027-01-01-hunt-design.md`. The papers "chapter1-night-design" and "chapter2-design" are history. Later that day, after he liked it better: the lane as a time loop, the surreal field, cat shadows, the maze (`docs/2027-01-01-loop-maze-design.md`).
 Next: see `docs/HANDOVER.md`.

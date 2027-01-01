@@ -15,6 +15,10 @@
 "vi": "23. Tắt đèn",
 "en": "23. Lights out"
 },
+"s_c2_maze": {
+"vi": "23b. Viết lại",
+"en": "23b. Write it again"
+},
 "s_c2_held": {
 "vi": "24. Cài then",
 "en": "24. Bar the doors"
@@ -34,6 +38,22 @@
 "h_intent": {
 "vi": "Vén vải bước vào rạp",
 "en": "Walk in through the cloth"
+},
+"h_maze": {
+"vi": "Đi theo từng nét như trên bảng, đúng thứ tự. Hết nét thì chui qua rèm đen. Đừng dừng lại",
+"en": "Walk each stroke as on the blackboard, in order. At its end go through the black cloth. Do not stop"
+},
+"h_hand": {
+"vi": "Vệt phấn dưới đất là nét đã viết. Bàn tay trắng in trên đúng tấm rèm",
+"en": "The chalk on the ground is what you have written. A white hand marks the right curtain"
+},
+"d_swarm": {
+"vi": "Mắt sáng lên là đứng im. Bóng động lại thì đi",
+"en": "When the eyes light up, stand still. When the shadows move, go"
+},
+"d_maze": {
+"vi": "Viết lại từ nét đầu",
+"en": "Write it again, from the first stroke"
 },
 "h_far": {
 "vi": "Đi về cuối rạp",

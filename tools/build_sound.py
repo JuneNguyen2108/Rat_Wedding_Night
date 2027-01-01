@@ -430,6 +430,7 @@ import importlib.util as _u
 _s = _u.spec_from_file_location("score", R + "/tools/score.py"); score = _u.module_from_spec(_s); _s.loader.exec_module(score); score.register(sys.modules[__name__])
 _s = _u.spec_from_file_location("sound_ch1", R + "/tools/sound_ch1.py"); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.register(sys.modules[__name__])
 _s = _u.spec_from_file_location("sound_hunt", R + "/tools/sound_hunt.py"); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.register(sys.modules[__name__])
+_s = _u.spec_from_file_location("sound_maze", R + "/tools/sound_maze.py"); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.register(sys.modules[__name__])
 # ---------- write ----------
 def make(n):
     try: return _make(n)
