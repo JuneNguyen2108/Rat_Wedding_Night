@@ -752,7 +752,6 @@ const CAT_Z := -99.5
 var _row: Array = []
 var _head := 0.0                                             ## how far the first of them has come
 var _start := -46.0
-var _umbrella: Node3D
 ## Behind a film that is drawn as a print: bare paper, so that whoever stands before it is seen against it.
 func _paper(at_z: float, color := Color(1.0, 0.90, 0.66)) -> Node3D:
 	var q := MeshInstance3D.new()
@@ -793,7 +792,10 @@ func _wedding(at: float) -> Village:
 	_row[4][0].give(_item("carp_item"), "R", Vector3(0.10, 0.05, 0.05))
 	_row[5][0].give(_item("rooster_item"), "R", Vector3(0.10, 0.02, 0.05))
 	_row[6][0].give(_item("censer_item"), "R", Vector3(0.10, 0.02, 0.05))
-	_umbrella = _row[7][0].give(_item("parasolup_item"), "R")
+	var umbrella := _item("parasolup_item")                               # held straight up, whatever the arm does
+	_row[7][0].add_child(umbrella)
+	umbrella.position = Vector3(-0.20, 0.62, 0.16)
+	umbrella.rotation = Vector3(-0.10, 0, 0)
 	_line_up(0.0)
 	return v
 func _line_up(_dt: float) -> void:
@@ -801,9 +803,6 @@ func _line_up(_dt: float) -> void:
 		if not is_instance_valid(q[0]) or q[0].has_meta("free"): continue
 		q[0].global_position = Vector3(q[2] + 0.05 * sin(_head * 1.3 + q[1]), 0.02, _start - _head + q[1])
 		q[0].rotation.y = PI
-	if _umbrella and is_instance_valid(_umbrella) and _umbrella.is_inside_tree():            # held straight up, whatever the arm does
-		_umbrella.global_basis = Basis.from_euler(Vector3(0.10, 0, 0.06 * sin(_head * 1.3)))
-		_umbrella.global_position = _row[7][0].global_position + Vector3(0.20, 0.62, -0.16)
 func _c1_rounds() -> void:
 	hud.fade(1, 0)
 	var v := _wedding(0.0)
