@@ -116,7 +116,7 @@ func held_up() -> bool: return dying or main.story.held != null or main.story.jo
 ## "" he may walk, "stand".
 func advice() -> String:
 	if not on or held_up(): return ""
-	if sight > 0.0: return "stand" if beasts.any(func(b): return is_instance_valid(b) and sees(b, sight + 0.8)) or not calm.is_valid() or not calm.call() else ""
+	if sight > 0.0: return "stand" if beasts.any(func(b): return is_instance_valid(b) and sees(b, reach() + 0.8)) or not calm.is_valid() or not calm.call() else ""
 	if quiet or not manual and _left < 0.35: return "stand"
 	return ""
 func press() -> void: pass
@@ -151,6 +151,8 @@ func _wake(v: bool) -> void:
 		elif b.has_meta("was"):
 			b.pose = b.get_meta("was")
 			b.remove_meta("was")
+## Who is caught again and again is seen less far (scene 17 caught the filming bot eight times in a row).
+func reach() -> float: return sight * clampf(1.15 - 0.15 * deaths, 0.5, 1.0)
 ## Does this one see him? It looks forward, and things stand between them.
 func sees(b: Node3D, far := 7.0) -> bool:
 	var p: Player = main.player
@@ -184,7 +186,7 @@ func _process(dt: float) -> void:
 			if turning and _spin > 0.55: up = maxf(up, 1.0 / 0.8)
 		if sight > 0.0: for b in beasts: if is_instance_valid(b):
 			var gap: float = b.global_position.distance_to(p.global_position)
-			if sees(b, sight if fast > 0.25 else 1.3 if p._low else 2.3): up = maxf(up, 1.0 / lerpf(0.35, 1.0, clampf((gap - 1.5) / sight, 0.0, 1.0)))
+			if sees(b, reach() if fast > 0.25 else 1.3 if p._low else 2.3): up = maxf(up, 1.0 / lerpf(0.35, 1.0, clampf((gap - 1.5) / reach(), 0.0, 1.0)))
 			elif gap < 2.6 and fast > 2.2: up = maxf(up, 1.0 / 0.9)                        # it hears him run
 		if near > 0.0:
 			for b in beasts:

@@ -704,8 +704,10 @@ func _c1_altar() -> void:
 	hunt.sight = 5.0
 	hunt.back = func():
 		p.put(Vector3(0.3, 0.05, 7.9), 0.0)
-		rats[0].position = YARD_ROUND[0]
-		rats[0].patrol(YARD_ROUND, 0.75)
+		rats[0].position = YARD_ROUND[1]                                    # it starts with its back to his way: going behind it is the rule, and now he sees that it works
+		rats[0].patrol(YARD_ROUND.slice(2) + YARD_ROUND.slice(0, 2), 0.75)
+		rats[1].position = ROOM_ROUND[0]                                   # and this one is past the altar when he gets there
+		rats[1].patrol(ROOM_ROUND.slice(1) + ROOM_ROUND.slice(0, 1), 0.62)
 	hud.need("h_light")
 	get_tree().create_timer(16.0, false).timeout.connect(func(): if scene == "c1_altar": hud.met())
 	hud.add_task("CT_53")
@@ -728,6 +730,11 @@ func _c1_altar() -> void:
 	p.look_to(h.at("photo_1") + Vector3(0, 0.02, 0), 0.9)
 	p.zoom(26, 1.6)
 	await wait(1.9)
+	var past := func():                                                    # he stood still for the picture: it has gone by behind him, and the way to the door is free for who goes now
+		rats[1].position = Vector3(2.4, 0.15, -3.7)
+		rats[1].patrol(ROOM_ROUND.slice(3) + ROOM_ROUND.slice(0, 3), 0.32)
+		rats[0].position = YARD_ROUND[4]
+		rats[0].patrol(YARD_ROUND.slice(5) + YARD_ROUND.slice(0, 5), 0.75)
 	h.vis("photo_1", false)
 	h.vis("photo_1b", true)
 	Snd.sfx("s_eyes", h.at("photo_1"), 2)
@@ -735,13 +742,13 @@ func _c1_altar() -> void:
 	await wait(1.5)
 	p.zoom(62, 0.5)
 	await say("CN_14")
+	past.call()
 	Snd.sing(2.0)
 	p.frozen = false
 	busy = false
 	hunt.back = func():
 		p.put(Vector3(-0.3, 0.17, -4.3), PI)
-		rats[1].position = ROOM_ROUND[4]
-		rats[1].patrol(ROOM_ROUND, 0.62)
+		past.call()
 	hud.add_task("CT_54")
 	hint = "n_gate"
 	spot("gate", Place.box(0, 0.5, 8.95, 1.3, 1.2, 0.2), "open", 1.5)

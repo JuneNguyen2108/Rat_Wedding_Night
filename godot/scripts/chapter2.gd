@@ -372,6 +372,7 @@ func _c2_tent() -> void:
 	hunt.flip(false)
 	hunt.manual = false
 	hunt._left = 5.5
+	Snd.beds({"cloth_wind": 0.8, "under_floor": 1.0}, 2.5)                 # the silence has done its work; without this the long walk was as good as mute (-38 LUFS)
 	p.frozen = false
 	p.can_run = false
 	p.speed_scale = 0.85
