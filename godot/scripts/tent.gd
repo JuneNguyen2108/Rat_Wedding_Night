@@ -1,5 +1,5 @@
 class_name Tent extends Place
-## The wedding tent (art/tent.py): the yard z 9 to 0, the tent z 0 to -21.2, behind it a way of nothing but cloth to z -47.
+## The wedding tent (art/tent.py): the yard z 9 to 0, the tent z 0 to -21.2, behind its back wall the maze begins (maze.gd).
 const VIEWS := {"yard": [0, 1.6, 8.6, 0, 2], "gate": [0, 1.6, 3.6, 0, 4], "door": [0, 1.6, -0.6, 0, -4], "mid": [0, 1.6, -7.5, 0, -6], "table": [0.7, 1.6, -5.2, 75, -30], "left": [0, 1.6, -9, 90, -8], "right": [0, 1.6, -9, -90, 4], "family": [-0.6, 1.6, -16.4, 60, -22], "gifts": [0.8, 1.6, -16.2, -60, -16], "long": [0, 1.6, -17.4, 0, -10], "back": [0, 1.6, -18.4, 180, -4], "roof": [0, 1.6, -10, 0, 35], "maze": [3.15, 1.6, -22, 0, 0], "maze2": [0.6, 1.6, -28.5, 0, 0], "end": [0, 1.6, -43, 0, 0]}
 var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/tent.json"))
 var lamps: Array = []
@@ -15,6 +15,13 @@ var empty := -1                       ## whose chair is empty
 var power := 1.0: set = _set_power    ## how strongly the lamps burn
 var inside := 0.0
 var _parts := {}                      ## curtain -> how far open
+var shades: Shades                     ## the shadows of cats on everything
+var pack := Node3D.new()               ## the densest of them, which goes round between the tables
+var prowl := 0.0                       ## how dark they are, 0 to 1
+var woken := 1.0                       ## how many of them have their eyes open when they look, 0 to 1
+var rush := 0.0                        ## they all run at him
+var _round: Array = []
+var _way := 0
 var _t := 0.0
 var _turn: Array = []
 
@@ -32,7 +39,7 @@ func _ready() -> void:
 	for k in 13:
 		var at_ := Vector3([-2.30, 2.30][k % 2] + 0.02, 0.84, -(data.rows[k / 2]) + 0.13) if k < 12 else Vector3(-2.23, 0.84, -17.47)
 		smoke.append(steam(at_, 0.07, 4 if web else 6))
-	for k in 6: _parts["curtain_%d" % k] = 0.0
+	_parts["curtain_0"] = 0.0
 	_parts["entry"] = 0.0
 	for q in data.guests: seats.append({"at": Vector3(q[0], 0, -q[1]), "yaw": atan2(-cos(q[2]), sin(q[2]))})
 	for x in [-1, 1]: wall(box(x * 1.5, 0, 8.95, 3, 3, 0.2))
@@ -41,7 +48,7 @@ func _ready() -> void:
 func _set_power(v: float) -> void:
 	power = v
 	for i in lamps.size(): lamps[i].light_energy = 2.4 * v
-	env.ambient_light_energy = lerpf(0.06, 0.55, v)
+	env.ambient_light_energy = lerpf(0.13, 0.55, v)
 func shot(n: float) -> void: power = 1.0 - 0.8 * n
 
 ## Ninety-five who sit and eat. They live in the room of his shut eyes.
@@ -97,6 +104,67 @@ func seat_guests(to: Node3D, empty_ := -1) -> void:
 func empty_seat(k: int) -> void:
 	empty = k
 	for i in seats.size(): bodies.set_instance_transform(i, Transform3D(Basis(Vector3.UP, seats[i].yaw) * (0.0001 if i == empty else 0.92 + 0.13 * fmod(i * 0.37, 1.0)), seats[i].at))
+## Hundreds of shadows, and no cat. `round_`: where the pack goes.
+func haunt(round_: Array, n := 260) -> void:
+	if shades == null:
+		shades = Shades.open(self, n / 2 if web else n, AABB(Vector3(-7, -1, -24), Vector3(14, 6, 26)))
+		add_child(pack)
+		var g := RandomNumberGenerator.new()
+		g.seed = 11
+		for i in shades.multimesh.instance_count:
+			var where: String = ["l", "r", "l", "r", "roof", "roof", "floor", "pack"][i % 8]
+			shades.cats.append({"on": where, "z": -g.randf_range(0.8, 20.4), "h": g.randf(), "a": g.randf() * TAU, "r": 0.25 + 1.15 * sqrt(g.randf()), "size": g.randf_range(0.55, 1.7), "long": g.randf_range(1.0, 1.6), "dir": 1.0 if g.randf() < 0.5 else -1.0, "pace": g.randf_range(0.25, 0.9), "beat": g.randf(), "turn": g.randf(), "wake": g.randf()})
+	_round = round_
+	_way = 0
+	if not _round.is_empty(): pack.position = _round[0]
+func _prowl(dt: float) -> void:
+	var eye: Vector3 = (who as Player).cam.global_position
+	var still := mood == "look" or mood == "dark"
+	if not still and not _round.is_empty():
+		var d: Vector3 = _round[_way] - pack.position
+		if d.length() < 0.1: _way = (_way + 1) % _round.size()
+		else: pack.position += d.normalized() * minf(1.25 * dt, d.length())
+	for i in shades.cats.size():
+		var c: Dictionary = shades.cats[i]
+		if not still:
+			c.z += c.dir * c.pace * dt * (1.0 + 9.0 * rush)
+			c.a += c.dir * dt * (0.5 + c.pace)
+			if c.z < -20.6 or c.z > -0.6: c.dir = -c.dir
+			if rush > 0.0: c.dir = signf(eye.z - c.z)
+		var z: float = c.z
+		var go := Vector3(0, 0, c.dir)
+		var at_ := Vector3.ZERO
+		var up := Vector3.UP
+		match c.on:
+			"l", "r":
+				at_ = Vector3((W - 0.13) * (-1.0 if c.on == "l" else 1.0), 0.05 + c.h * 1.5, z)
+			"roof":
+				var x: float = (c.h - 0.5) * 2.0 * (W - 0.5)
+				up = Vector3(-signf(x) * (W), RI - EA, 0).normalized()
+				at_ = Vector3(x, EA + (RI - EA) * (1.0 - absf(x) / W) - 0.34, z)
+			"floor":
+				up = Vector3.RIGHT
+				at_ = Vector3((c.h - 0.5) * 2.4, 0.03, z)
+			_:
+				at_ = pack.position + Vector3(cos(c.a) * c.r, 0.035, sin(c.a) * c.r)
+				go = Vector3(-sin(c.a), 0, cos(c.a)) * c.dir
+				up = Vector3(cos(c.a), 0, sin(c.a))
+				if mood == "dark" and i % 8 == 6 + (i / 8) % 2:                    # in the dark he stares at the back wall: some open their eyes there, right before him
+					up = Vector3.UP
+					go = Vector3(c.dir, 0, 0)
+					at_ = Vector3((fmod(c.a * 7.0, 1.0) - 0.5) * 2.0 * (W - 0.6), 0.5 + 1.7 * c.h, -21.02)
+				elif i % 24 == 7:                                   # some of the pack stand up
+					up = Vector3.UP
+					go = ((eye - at_) * Vector3(1, 0, 1)).normalized().cross(Vector3.UP)
+		var size: float = c.size * (1.0 + 0.25 * rush)
+		var looks: bool = still and c.turn < 0.75 and c.on != "floor"
+		shades.lay(i, at_, go, up, size, c.long if not looks else 1.0)
+		var open_ := 0.0 if c.wake > woken else 1.0
+		if still and fmod(_t * 0.31 + c.beat * 7.0, 1.0) < 0.03: open_ = 0.0        # they blink, one here, one there
+		shades.be(i, Shades.LOOK if looks and i % 3 else Shades.SIT if looks else Shades.RUN if rush > 0.0 or c.pace > 0.75 else Shades.WALK, c.beat, open_ if still or rush > 0.0 else 0.12 if c.on == "pack" else 0.0, prowl)
+const W := 4.5
+const EA := 2.35
+const RI := 3.55
 func vis_(n: String, on: bool) -> void: if find(n): find(n).visible = on
 func add_item(n: String, at_: Vector3, turned: Vector3) -> MeshInstance3D:
 	var m := Items.make(n)
@@ -125,6 +193,7 @@ func _process(dt: float) -> void:
 	_t += dt
 	for i in lamps.size(): lamps[i].light_energy = 2.4 * power * (0.93 + 0.07 * sin(_t * (7.0 + i) + i * 2.0) * sin(_t * 3.1 + i))
 	if crowd and is_instance_valid(crowd) and crowd.is_visible_in_tree(): _heads(dt)
+	if shades and prowl + woken > 0.0: _prowl(dt)
 	var at_: Vector3 = who.global_position
 	for n: String in _parts:
 		var a := find(n + ("a" if n != "entry" else "_a"))
@@ -138,26 +207,3 @@ func _process(dt: float) -> void:
 	if absf(c - inside) > 0.001:
 		inside = c
 		find("feast_front").visible = c < 0.95
-## The clean way behind the tent: a point `s` metres along it.
-func way(s: float) -> Vector3:
-	var d := s
-	for i in data.way.size() - 1:
-		var a := Vector3(data.way[i][0], 0, -data.way[i][1])
-		var b := Vector3(data.way[i + 1][0], 0, -data.way[i + 1][1])
-		if d <= a.distance_to(b): return a.lerp(b, d / a.distance_to(b))
-		d -= a.distance_to(b)
-	return Vector3(data.way[-1][0], 0, -data.way[-1][1])
-func along(at_: Vector3) -> float:
-	var best := INF
-	var out := 0.0
-	var s := 0.0
-	for i in data.way.size() - 1:
-		var a := Vector3(data.way[i][0], 0, -data.way[i][1])
-		var b := Vector3(data.way[i + 1][0], 0, -data.way[i + 1][1])
-		var q := Geometry3D.get_closest_point_to_segment(Vector3(at_.x, 0, at_.z), a, b)
-		var d := q.distance_to(Vector3(at_.x, 0, at_.z))
-		if d < best:
-			best = d
-			out = s + a.distance_to(q)
-		s += a.distance_to(b)
-	return out

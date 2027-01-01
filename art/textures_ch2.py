@@ -77,7 +77,20 @@ def tent():
     a = fill(128, 128, "c8a040"); a = tint(a, fbm(128, 128, 9, 4), "8a5c1c", .8); a = tint(a, fbm(128, 128, 30, 2)-.5, "e8cc78", 1.3); save("chicken_skin", grain(a, 6))
     a = fill(64, 64, "d8c8a8"); a = tint(a, fbm(64, 64, 16, 2)-.42, "a83a20", 1.8); save("xoi", grain(a, 8))
     a = fill(128, 128, "18100e"); a = tint(a, fbm(128, 128, 20, 3), "2c2320", 1); save("cat_black", grain(a, 4))
-letters(); backs(); marks(); tent(); print(len(T.DONE), "textures of Chapter 2")
+def chalk():                                                                          # the maze: a line of chalk on trodden earth, and a hand full of chalk on red cloth
+    yy, xx = np.mgrid[:32, :128]; n = fbm(128, 32, 24, 2); e = np.exp(-((yy-15.5-2.2*np.sin(xx*.09))/7.5)**2); save("p_chalkline", tint(fill(128, 32, "e8e6da"), fbm(128, 32, 20, 2)-.4, "a8a698", 1.2), (e*(.55+n) > .52).astype(float))
+    m = Image.new("L", (64, 64), 0); d = ImageDraw.Draw(m); d.ellipse((20, 30, 44, 56), fill=255); [d.line((x0, 36, x1, y1), fill=255, width=6) for x0, x1, y1 in ((23, 15, 16), (29, 26, 7), (35, 37, 6), (41, 48, 13))]; d.line((22, 48, 8, 36), fill=255, width=6)
+    for k in range(4): d.line((24+6*k, 52, 24+6*k+int(rng.integers(-3, 3)), 63), fill=200, width=2)
+    save("p_chalkhand", fill(64, 64, "ece9dc"), (np.asarray(m, float)/255*(.35+fbm(64, 64, 16, 2)) > .42).astype(float))
+def shade():                                                                          # the lane: two long shadows on the ground, feet at the bottom edge. One is his
+    for name, ears in (("p_shade_man", 0), ("p_shade_rat", 1)):
+        m = Image.new("L", (128, 256), 0); d = ImageDraw.Draw(m)
+        # seen along the ground everything far off is squeezed: so the head is drawn three times as long as it is
+        d.polygon((44, 255, 56, 255, 61, 190, 67, 190, 72, 255, 84, 255, 90, 128, 38, 128), fill=255); d.polygon((38, 128, 90, 128, 76, 104, 52, 104), fill=255); d.ellipse((48, 30 if not ears else 44, 80, 112), fill=255)
+        d.line((41, 130, 32, 196), fill=255, width=9); d.line((87, 130, 96, 196), fill=255, width=9)
+        if ears: [d.ellipse((64+e*21-13, 2, 64+e*21+13, 66), fill=255) for e in (-1, 1)]; d.polygon((66, 58, 86, 70, 120, 104, 84, 108), fill=255); d.line((96, 196, 120, 120), fill=255, width=8); d.line((82, 214, 104, 236, 122, 230), fill=255, width=4)
+        a = np.asarray(m.filter(ImageFilter.GaussianBlur(1.6)), float)/255; yy = np.mgrid[:256, :128][0]; save(name, fill(128, 256, "000000"), a*(.35+.65*yy/255))
+letters(); backs(); marks(); tent(); chalk(); shade(); print(len(T.DONE), "textures of Chapter 2")
 if A:
     S = Image.new("RGB", (6*200, (len(T.DONE)+5)//6*250), (90, 90, 90))
     for k, n in enumerate(T.DONE): q = Image.open(f"{OUT}/{n}.png").convert("RGBA"); q.thumbnail((196, 246)); S.paste(q, (k % 6*200, k//6*250), q)

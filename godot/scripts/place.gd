@@ -1,7 +1,7 @@
 class_name Place extends Node3D
 ## Base of every place: model, retro surfaces, lamps, things to look at or use, doors, particles, people.
 const SURFACE := preload("res://shaders/psx.gdshader")
-const CUT := ["net", "leaves", "vent", "flame_leaves", "flame_flowers", "pine", "grass", "p_torn", "flame", "claw_wide", "p_nghenh", "rice_card", "karst", "p_step", "banana", "road_dirt", "bank", "scratch", "back_cateye"]
+const CUT := ["net", "leaves", "vent", "flame_leaves", "flame_flowers", "pine", "grass", "p_torn", "flame", "claw_wide", "p_nghenh", "rice_card", "karst", "p_step", "p_chalkline", "p_chalkhand", "banana", "road_dirt", "bank", "scratch", "back_cateye"]
 const FOLIAGE := ["canopy", "bamboo_leaf", "bamboo_far", "tuft", "fern", "reed", "bush", "tree_far", "rice_card", "grass_low", "corn", "cassava", "greens", "co_palm", "areca_far"]      ## cards that sway and must not thin out far away
 static var _mats := {}
 var things: Array = []           ## entries that can be looked at or used: {name, text, id, verb, center ...}

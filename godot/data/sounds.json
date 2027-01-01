@@ -67,6 +67,14 @@
 "loop": false,
 "kind": "sfx"
 },
+"body_fall": {
+"files": [
+"sfx/body_fall"
+],
+"db": -1,
+"loop": false,
+"kind": "sfx"
+},
 "boil": {
 "files": [
 "src/boil"
@@ -941,6 +949,30 @@
 "loop": false,
 "kind": "sfx"
 },
+"maze_cry": {
+"files": [
+"music/maze_cry"
+],
+"db": -8,
+"loop": true,
+"kind": "music"
+},
+"maze_drum": {
+"files": [
+"music/maze_drum"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"maze_horn": {
+"files": [
+"music/maze_horn"
+],
+"db": -9,
+"loop": true,
+"kind": "music"
+},
 "menu": {
 "files": [
 "music/menu"
@@ -974,6 +1006,14 @@
 "sfx/mouse_3"
 ],
 "db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"name_call": {
+"files": [
+"sfx/name_call"
+],
+"db": -3,
 "loop": false,
 "kind": "sfx"
 },
@@ -1217,6 +1257,16 @@
 "loop": false,
 "kind": "sfx"
 },
+"pole_bow": {
+"files": [
+"sfx/pole_bow_0",
+"sfx/pole_bow_1",
+"sfx/pole_bow_2"
+],
+"db": -3,
+"loop": false,
+"kind": "sfx"
+},
 "power_trip": {
 "files": [
 "sfx/power_trip"
@@ -1369,6 +1419,14 @@
 "loop": false,
 "kind": "sfx"
 },
+"run_up": {
+"files": [
+"sfx/run_up"
+],
+"db": -4,
+"loop": false,
+"kind": "sfx"
+},
 "s_bowl": {
 "files": [
 "sfx/s_bowl"
@@ -1393,11 +1451,27 @@
 "loop": false,
 "kind": "sfx"
 },
+"s_drag": {
+"files": [
+"sfx/s_drag"
+],
+"db": -2,
+"loop": false,
+"kind": "sfx"
+},
 "s_eyes": {
 "files": [
 "sfx/s_eyes"
 ],
 "db": 0,
+"loop": false,
+"kind": "sfx"
+},
+"s_eyes_open": {
+"files": [
+"sfx/s_eyes_open"
+],
+"db": -4,
 "loop": false,
 "kind": "sfx"
 },
@@ -1412,6 +1486,24 @@
 "s_last": {
 "files": [
 "sfx/s_last"
+],
+"db": -3,
+"loop": false,
+"kind": "sfx"
+},
+"s_lift": {
+"files": [
+"sfx/s_lift_0",
+"sfx/s_lift_1",
+"sfx/s_lift_2"
+],
+"db": -5,
+"loop": false,
+"kind": "sfx"
+},
+"s_loop": {
+"files": [
+"sfx/s_loop"
 ],
 "db": -3,
 "loop": false,
@@ -1441,6 +1533,14 @@
 "loop": false,
 "kind": "sfx"
 },
+"s_swarm": {
+"files": [
+"sfx/s_swarm"
+],
+"db": -3,
+"loop": false,
+"kind": "sfx"
+},
 "s_take": {
 "files": [
 "sfx/s_take"
@@ -1449,11 +1549,27 @@
 "loop": false,
 "kind": "sfx"
 },
+"s_trip": {
+"files": [
+"sfx/s_trip"
+],
+"db": -2,
+"loop": false,
+"kind": "sfx"
+},
 "s_under": {
 "files": [
 "sfx/s_under"
 ],
 "db": -2,
+"loop": false,
+"kind": "sfx"
+},
+"s_written": {
+"files": [
+"sfx/s_written"
+],
+"db": -3,
 "loop": false,
 "kind": "sfx"
 },
@@ -1538,6 +1654,14 @@
 "db": -10,
 "loop": false,
 "kind": "sfx"
+},
+"sky_march": {
+"files": [
+"src/sky_march"
+],
+"db": -6,
+"loop": true,
+"kind": "src"
 },
 "slide_change": {
 "files": [
@@ -1737,6 +1861,22 @@
 "db": -10,
 "loop": true,
 "kind": "bed"
+},
+"swarm_run": {
+"files": [
+"src/swarm_run"
+],
+"db": -3,
+"loop": true,
+"kind": "src"
+},
+"swarm_walk": {
+"files": [
+"src/swarm_walk"
+],
+"db": -6,
+"loop": true,
+"kind": "src"
 },
 "sweep": {
 "files": [

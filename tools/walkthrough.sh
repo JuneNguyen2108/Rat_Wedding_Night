@@ -7,7 +7,7 @@ G="${GODOT:-C:/Users/LucyS/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-
 JOBS="${JOBS:-3}"; LIMIT="${LIMIT:-900}"
 rec() { local s=$1 from=$1 to=$1 log="shots/tmp/rec_$1.txt" t0=$SECONDS
   [ "$s" = busend ] && { from=bus; to=end; }
-  "$G" --path godot --resolution 960x720 --windowed --fixed-fps 60 --write-movie "$R/shots/tmp/rec_$s.avi" --script "$R/tests/walkthrough.gd" -- --profile=rec_$s --idle from=$from to=$to lang=vi explore=$([ "$s" = wake ] && echo 0 || echo 1) > "$log" 2>&1 &
+  "$G" --path godot --resolution 960x720 --windowed --fixed-fps 60 --write-movie "$R/shots/tmp/rec_$s.avi" --script "$R/tests/walkthrough.gd" -- --profile=rec_$s --idle from=$from to=$to lang=vi falls=1 explore=$([ "$s" = wake ] || [ "$s" = c1_lane ] && echo 0 || echo 1) > "$log" 2>&1 &
   local pid=$! win; sleep 1; win=$(cat /proc/$pid/winpid 2>/dev/null); echo "START $s winpid=$win"
   while kill -0 $pid 2>/dev/null; do
     if [ $((SECONDS - t0)) -gt "$LIMIT" ]; then echo "HUNG $s: stopping $win after $LIMIT s"; [ -n "$win" ] && taskkill //T //F //PID "$win"; break; fi

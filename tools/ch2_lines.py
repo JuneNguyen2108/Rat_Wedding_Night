@@ -64,7 +64,16 @@ DN_03 | {OK} | Làng mình gọi thế là THỜ. Bốn con mèo, bốn góc là
 DN_04 | {D} | Mình đang mơ. Mình biết là mình đang mơ. | I'm dreaming. I know I'm dreaming.
 DN_05 | {D} | Có con gì đi trong lúa. To bằng con bò. | Something is walking in the rice. As big as a cow.
 DN_06 | {D} | Cả làng. Cả làng quay lại nhìn mình. | The whole village. The whole village is looking at me.
-DN_07 | {D} | Nó đi giữa các bàn. Nó đang đếm. | It's walking between the tables. It's counting.
+DN_07 | {D} | Bóng mèo. Cả trăm cái bóng. Mà chẳng có con mèo nào. | Cat shadows. Hundreds of them. And not one cat.
+DY_01 | {D} | Có người đi... trên đầu mình. | People are walking... over my head.
+DY_02 | {D} | Cái cột buộc vải đỏ. Mình đi qua nó rồi mà. | The pole with the red rag. I've already passed it.
+DY_03 | {D} | Cột nào cũng buộc vải đỏ. | Every pole has a red rag now.
+DM_01 | {TI} | Lối ra đây này. Viết lại đi. Y như trên bảng. | This is the way out. Write it again. Just like on the blackboard.
+DM_02 | {D} | Chữ cô bắt viết ấy. Nét đầu: trên xuống, chếch sang trái. | The word Miss made me write. First stroke: down, leaning left.
+DM_03 | {D} | Xong một chữ. Còn một chữ. | One character done. One to go.
+DM_04 | {D} | Nghênh. Hôn. ... "Đón dâu". Mình vừa viết thiệp mời cho họ. | Welcome. Wedding. ... "Fetch the bride." I've just written their invitation for them.
+DM_05 | {TI} | Sai nét rồi! Quay lại chỗ hết phấn. Tìm bàn tay trắng! | Wrong stroke! Back to where the chalk stops. Find the white hand!
+DM_06 | {D} | Lại chỗ cũ. Mình đi sai nét. | The same place again. I took the wrong stroke.
 DN_08 | {D} | Ảnh thờ. ... Bố. Mẹ. | Pictures for the dead. ... Dad. Mum.
 DN_09 | {D} | Đặt giữa mâm lễ. Như một món. | Set out among the gifts. Like one of them.
 DN_10 | {D} | Nó theo mình ra khỏi giấc mơ. | It followed me out of the dream.

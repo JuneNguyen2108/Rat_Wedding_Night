@@ -71,8 +71,13 @@ CE_06,Dũng,"Nhà người ta, tối rồi ai lại vào.",You don't walk into p
 CE_07,Dũng,Vết mình khắc. Bố đánh cho một trận.,I carved that. Dad gave me a beating for it.,CE_07.mp3
 CE_08,Dũng,Tắt rồi à?,They've put it out?,CE_08.mp3
 CE_09,Dũng,... Chẳng có ai.,... Nobody there.,CE_09.mp3
-CE_10,Dũng,Dấu chân mình. Trong ấy có... nhiều dấu nữa.,My footprints. And inside them... more prints.,CE_10.mp3
-CE_11,Dũng,Đèn ở cổng làng. Thấp thế.,Lights at the village gate. So low.,CE_11.mp3
+CE_10,Dũng,Ơ... cổng làng? Mình vừa từ đây đi vào mà.,What... the village gate? This is where I came in.,CE_10.mp3
+CE_11,Dũng,Lại cổng làng. Cứ ngoái lại là...,The gate again. Every time I look back...,CE_11.mp3
+CE_12,Dũng,"Thứ tư, bên trái. ... Không mở. Không phải cổng nhà mình.","Fourth, on the left. ... It won't open. This isn't our gate.",CE_12.mp3
+CE_13,Dũng,Nhà bên trái... nãy ở bên phải.,That house on the left... it was on the right before.,CE_13.mp3
+CE_14,Mẹ? / Mother?,Dũng ơi!,Dũng!,CE_14.mp3
+CE_15,Mẹ? / Mother?,Con đi quá nhà rồi. Nhà ở đằng này cơ mà.,You've walked past the house. It's back here.,CE_15.mp3
+CE_16,Bà cụ? / An old woman?,Cháu ơi. Cho bà hỏi tí.,Child. Let me ask you something.,CE_16.mp3
 CF_07,Dũng,Đồ của mẹ. Không phải việc của mình.,Mum's things. Not my business.,CF_07.mp3
 CF_15,Dũng,Có con gì nằm trong tro. Lông trắng.,Something has been sleeping in the ash. White hairs.,CF_15.mp3
 CF_16,Dũng,"Lịch dừng ở thứ Bảy, mồng năm tháng Tám. Một tháng rồi.","The calendar stopped at Saturday, the fifth of August. A month ago.",CF_16.mp3
@@ -160,4 +165,5 @@ CS_04,[tiếng / sound],[Mùi thuốc lào],[A smell of pipe tobacco],
 CS_05,[tiếng / sound],"[Kèn, trống đám cưới, phía trước]","[A wedding band, ahead]",
 CS_06,[tiếng / sound],"[Đám cưới, sau lưng]","[The band, behind you]",
 CS_07,[tiếng / sound],[Mùi gì ngòn ngọt],[Something smells sweet],
+CS_21,[tiếng / sound],"[Tiếng chân, trên đầu]","[Footsteps, overhead]",
 CS_20,[tiếng / sound],"[Ai đó ho khẽ, sau gáy]","[A small cough, right behind you]",

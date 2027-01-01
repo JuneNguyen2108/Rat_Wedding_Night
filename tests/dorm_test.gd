@@ -69,7 +69,7 @@ func _look() -> void:
 	for f in DirAccess.get_files_at("res://art/tex"):
 		if f.ends_with(".png"):
 			var t: Texture2D = load("res://art/tex/" + f)
-			var wall: bool = f.begins_with("wall_") or f.begins_with("scene_") or f.begins_with("bus_side") or f.begins_with("back_") or f.begins_with("p_l") or f.begins_with("p_back_") or f.get_basename() in ["facade", "gallery", "wash_wall", "class_wall", "school_wall", "school_board", "banner", "depart_board", "p_letter", "p_torn", "print", "print_stare", "print_empty", "face_scare", "guest_l", "guest_r", "p_crowd", "b_gate", "karst"]
+			var wall: bool = f.begins_with("wall_") or f.begins_with("scene_") or f.begins_with("bus_side") or f.begins_with("back_") or f.begins_with("p_l") or f.begins_with("p_back_") or f.get_basename() in ["p_cats", "facade", "gallery", "wash_wall", "class_wall", "school_wall", "school_board", "banner", "depart_board", "p_letter", "p_torn", "print", "print_stare", "print_empty", "face_scare", "guest_l", "guest_r", "p_crowd", "b_gate", "karst"]
 			if maxi(t.get_width(), t.get_height()) > (960 if f.begins_with("plate_") else 512 if wall else 256): big.append(f)
 	ok(big.is_empty(), "textures 256 px or smaller, walls, scenery and things seen close 512, the plates of the film 960 %s" % [big])
 	var empty := []

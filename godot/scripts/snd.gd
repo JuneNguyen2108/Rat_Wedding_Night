@@ -14,8 +14,8 @@ var _duck := 0.0
 var bend := 0.0                       ## extra dB for a moment: a scare
 var level := 0.0                      ## dB for the whole scene, measured so that days are not whispers and the nightmare is not a wall
 const LEVEL := {"dream": -3.0, "wake": 3.0, "school": 6.5, "class": 13.0, "letter": 4.5, "night": 3.0, "pack": 5.0, "station": 5.5, "bus": 6.0, "film": 3.0,
-	"c1_junction": 3.0, "c1_road": 6.5, "c1_tree": 10.5, "c1_bridge": 3.5, "c1_lane": 0.5, "c1_home": 1.5, "c1_altar": 3.5, "c1_chores": 5.0, "c1_rounds": 1.0, "c1_voice": 0.5, "c1_end": 3.5,
-	"c2_field": 4.0, "c2_tent": 2.0, "c2_eyes": 0.0, "c2_held": 0.5, "c2_letters": 1.5, "c2_marks": 4.0, "c2_names": 1.5}
+	"c1_junction": 3.0, "c1_road": 6.5, "c1_tree": 10.5, "c1_bridge": 3.5, "c1_lane": -3.5, "c1_home": 1.5, "c1_altar": 3.5, "c1_chores": 5.0, "c1_rounds": 1.0, "c1_voice": 0.5, "c1_end": -1.0,
+	"c2_field": 2.0, "c2_tent": 2.0, "c2_eyes": -4.5, "c2_maze": 0.0, "c2_held": 0.5, "c2_letters": 1.5, "c2_marks": 4.0, "c2_names": 1.5}
 var _echo: AudioEffectReverb
 var _muffle: AudioEffectLowPassFilter
 var world: Node3D                     ## where sounds with a place are put (inside the picture's world)

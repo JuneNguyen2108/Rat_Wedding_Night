@@ -190,6 +190,12 @@ func cut(shots: Array) -> void:
 # ---------- caught ----------
 ## Short, close, and each in its own way; then hunt.gd puts him back.
 func _death(kind: String) -> void:
+	if kind == "swarm":
+		var back_ := p.global_basis.z
+		var here := p.global_position
+		await call("_dragged", func(d: float) -> Array: return [here + back_ * minf(d, 1.6) * 0.6, -back_], room.shades, "d_swarm")
+		hud.fade(0, 0.5)
+		return
 	var was := [p.frozen, p.still]
 	p.frozen = true
 	p.still = true
