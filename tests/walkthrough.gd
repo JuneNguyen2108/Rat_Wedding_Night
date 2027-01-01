@@ -76,7 +76,6 @@ func tap() -> void:
 	if main.hud.choosing: main.hud.take(main.hud._pick)
 	elif st.held: st.close_item()
 	else: main.use()
-func blink() -> void: st.lids.press()
 func closer(_e: Dictionary) -> void: pass
 func lift(to: Vector3) -> void: p.put(to, p.rotation.y, p.cam.rotation.x)
 func hand_job(rel: Vector2, grip: bool) -> void: st.job.move(rel, grip)
@@ -182,6 +181,9 @@ func go(to: Vector3, near := 0.16) -> bool:
 		if interrupted():
 			let_go()
 			return false
+		if heed() != "":                                     # they listen: not a step
+			let_go()
+			continue
 		var here: Vector3 = p.global_position
 		while i < w.size() - 1 and Vector2(w[i].x - here.x, w[i].z - here.z).length() < 0.42: i += 1
 		var flat := Vector2(w[i].x - here.x, w[i].z - here.z)
@@ -310,6 +312,10 @@ func play() -> void:
 			await rest(0.6)
 		if main.hud.choosing: tap()
 		return
+	if st.filming or st.hunt.dying:
+		let_go()
+		await step()
+		return
 	match s:
 		"close":
 			let_go()
@@ -328,11 +334,9 @@ func play() -> void:
 			if st.step == "answer": tap()
 			await rest(0.3)
 			return
-		"shut", "open":
-			let_go()
-			await rest(1.0 if s == "shut" else 1.4)
-			if st.step == s and st.lids.shut == (s == "open"): await blink()
-			await rest(0.4)
+		"rail":
+			await step()
+			press("fwd", heed() == "")
 			return
 		"rise":
 			await rest(1.3)
@@ -376,7 +380,7 @@ func play() -> void:
 			return
 		"thread", "down":
 			await step()
-			if p.frozen or st.route.is_empty():
+			if p.frozen or st.route.is_empty() or heed() != "":
 				let_go()
 				return
 			if s == "thread" and st._on.has("guestbook") and st.route.size() < 2 : pass
@@ -394,6 +398,10 @@ func play() -> void:
 			await _lane()
 			return
 	press("use", false)
+	if st.hunt.on and heed() == "stand":
+		let_go()
+		await step()
+		return
 	if st.scene == "c2_names" and not main.playing:
 		await rest(4.0)
 		over = true

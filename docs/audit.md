@@ -139,3 +139,18 @@ Built: scenes 16 to 20 anew (one night, "Five bowls"), scenes 21 to 27 (Chapter 
 | Loudness of three scenes -15 to -18 LUFS | -21 to -23; scares about 8 dB over the scene |
 
 Open: bots and pictures cannot tell whether it is frightening. Nobody but June can.
+
+## Scenes 16 to 27 made again, 2027-01-01
+June: boring, no challenge, hard to use, cheap and repeated scares, rats and cat not frightening. Plan and reasons: `docs/2027-01-01-hunt-design.md`.
+| Found and mended while testing | |
+|---|---|
+| The cat was a thin toy dog, the rats dolls | Near black, heavy shoulders, short whiskers; long yellow teeth, torn ears, dark patchy fur |
+| Under the bed only fur was seen | The snout is lifted: mouth and two teeth |
+| Films drawn as a print were speckled, figures were lost in the walls | The small dots are left out, bare paper stands behind the figures |
+| The red cloth covered a third of the picture, the umbrella the bride | Cloth in the top quarter; umbrella held upright |
+| Two written pages were cut off at the edge, one letter was hidden by a curtain | Letters fit the page; pages hang right before the eye |
+| Telephone: black sides, small letters | The picture fills the screen; letters a quarter larger, pages nearer |
+| Two scenes could not be finished with touches | The lamp button stays while somebody speaks |
+| 134 lines nobody says any more stood in the recording sheets | Removed |
+
+Open: bots and pictures cannot tell whether it is frightening. Nobody but June can.

@@ -161,6 +161,15 @@ def night():                                                                    
     d.text((24, 2), "Phạt chép 20 lần", font=pf(12), fill=(170, 40, 40))
     for k in range(5): x = 24+int(rng.integers(-1, 2)); d.text((x, 26+k*46), "Nó gọi bằng tiếng mẹ" if k < 4 else "Nó gọi bằng", font=pf(13), fill=B); (d.text((x, 48+k*46), "thì con không thưa.", font=pf(13), fill=B) if k < 4 else d.line((112, 226, 134, 233, 186, 252), fill=B, width=2))
     save("p_chep", aged(arr(i), .3))
+    i, d = page(192, 256, "ece6d2"); [d.line((0, 14+k*8, 192, 14+k*8), fill=(196, 206, 222) if k % 3 else (150, 168, 206)) for k in range(31)]; [d.line((k*8, 0, k*8, 256), fill=(212, 218, 226)) for k in range(24)]; d.line((20, 0, 20, 256), fill=(206, 90, 90))      # the rule of the game, as Tí wrote it down
+    d.text((27, 5), "LUẬT TRỐN TÌM", font=pf(11), fill=(170, 40, 40))
+    for k, t in enumerate(("Nó nhai   thì đi.", "Nó im     thì đứng.", "Nó gọi bằng tiếng mẹ", "thì đừng thưa.")): d.text((26, 31+k*26), t, font=pf(12), fill=B)
+    d.ellipse((40, 152, 78, 186), outline=B, width=2); d.ellipse((44, 138, 56, 154), outline=B, width=2); d.ellipse((64, 138, 76, 154), outline=B, width=2); d.line((60, 186, 56, 222), fill=B, width=2); d.line((60, 196, 40, 208), fill=B, width=2); d.line((60, 196, 82, 206), fill=B, width=2); d.line((56, 222, 46, 244), fill=B, width=2); d.line((56, 222, 70, 244), fill=B, width=2); d.arc((56, 210, 120, 250), 20, 180, fill=B, width=2); [d.ellipse((x, 164, x+5, 169), fill=(170, 40, 40)) for x in (49, 64)]; d.line((54, 178, 66, 178), fill=B, width=2)
+    d.ellipse((134, 184, 152, 202), outline=B, width=2); d.line((143, 202, 143, 226), fill=B, width=2); d.line((143, 210, 132, 218), fill=B, width=2); d.line((143, 210, 154, 218), fill=B, width=2); d.line((143, 226, 136, 244), fill=B, width=2); d.line((143, 226, 150, 244), fill=B, width=2); d.text((128, 164), "em", font=pf(12), fill=B)
+    save("p_rule", aged(arr(i), .3))
+    i, d = page(160, 200, "e6dcc0")                                                   # Mum's note, in haste, on the back of a calendar leaf
+    for k, t in enumerate(("Dũng,", "con về đến cổng thì", "QUAY ĐI NGAY.", "Khóa sau ảnh ông.", "Đừng ăn.", "Đừng thưa.", "       Mẹ")): d.text((10+int(rng.integers(-2, 3)), 10+k*26), t, font=pf(next(z for z in range(16 if k != 2 else 18, 6, -1) if d.textlength(t, font=pf(z)) < 138)), fill=(38, 40, 92) if k != 2 else (150, 30, 30))
+    save("p_mumnote", aged(arr(i), .5))
 if __name__ == "__main__":
     if A == ["night"]: night(); sys.exit()
     house(); pictures(); outside(); land(); lane(); junction(); night(); print("TEXTURES ch1", len(T.DONE))

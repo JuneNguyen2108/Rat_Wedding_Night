@@ -21,23 +21,23 @@ Where the built game and the plot differ, the game wins (the hero is Dũng, not 
 | `c1_junction` | `junction.gd`, `art/junction.py` | Take the bag, drink tea, one phone message, find the right road |
 | `c1_road`, `c1_tree`, `c1_bridge` | `field.gd`, `art/field.py` | Landslide, rice, scarecrows that come nearer, birds, plank, kapok tree, smashed shrine, village gate |
 | `c1_lane` | `village.gd`, `art/lane_v.py`, `art/village.py` | The wedding band behind him; looking back has a price; eyes behind a gate; the torch dies and the lane is blocked |
-| `c1_home`, `c1_altar`, `c1_chores`, `c1_rounds`, `c1_voice` | `house.gd`, `art/ta_house.py` | One night without sleep, "Five bowls": three knocks lead him round the house; a guest eats under Grandmother's eyes; under the bed he counts feet; the gate leads back into the house (never turn round); the family at the table. Design: `docs/2027-01-01-chapter1-night-design.md` |
-| `c1_end` | `field.gd` | Led along the field at night under the red veil; goes straight on into Chapter 2 |
+| `c1_home`, `c1_altar`, `c1_chores`, `c1_rounds`, `c1_voice` | `house.gd`, `village.gd`, `hunt.gd`, `beast.gd` | The rats' wedding, one night: a guest at the tray; Mum's note and the key; under the bed while they count bowls; in the row itself, under a red cloth; the cat takes its gifts |
+| `c1_end` | `field.gd` | Led along the field at night under the cloth; goes straight on into Chapter 2 |
 
-## Chapter 2: what is built
-Design, reasons and the rules against the old faults: `docs/2027-01-01-chapter2-design.md`. Lines: `docs/chapter2_script.csv` (made by `tools/ch2_lines.py`); labels: `tools/ch2_ui.py`. Story code: `chapter2.gd`.
-**The one new thing he can do is shut his eyes** (`lids.gd`; E with nothing in reach, Q, right mouse button, eye button on a telephone). Open: the empty place. Shut: red, and in black whoever is really there. It costs time: after some seconds they fly open.
+## Scenes 16 to 27: one rule
+**They make a noise: walk. Silence: stand still and cover the lamp** (`hunt.gd`; Q, right mouse button, phone button). Caught: a short death and back to the last safe place. Design and reasons: `docs/2027-01-01-hunt-design.md` (it replaces `chapter1-night-design` and `chapter2-design`, kept as history).
+Lines: `docs/chapter2_script.csv` (made by `tools/ch2_lines.py`); labels: `tools/ch2_ui.py`. Story code: `chapter2.gd`.
 | Scene | Place | Main thing to do |
 |---|---|---|
-| `c2_field` | `field.gd` | The red light only comes nearer while he walks with shut eyes; six scarecrows across the road let him through only when he does not look |
-| `c2_tent` | `tent.gd`, `art/tent.py` | Empty tables, and 99 guests when he shuts his eyes; one empty chair; a paper with his name |
-| `c2_eyes` | tent and cloth maze | Count to ten with shut eyes, or turn round; the cat (`cat.gd`) stands up; run |
-| `c2_held` | `house.gd` | The door is held from outside; he hacks a hole in the shutter; an eye |
-| `c2_letters` | house and loft | Four letters of Mum's lead to four places: the wall, the loft, the cradle, the table |
-| `c2_marks` | house | One letter over the other; the lamp held high shows the claw marks, all towards the altar |
-| `c2_names` | altar | Backs of the photographs, the ID pictures, four names said while a second shadow grows; he is dragged out; card "Chương Ba" |
+| `c2_field` | `field.gd` | Something as big as a cow in the rice; film 1: what the wedding was for |
+| `c2_tent` | `tent.gd`, `art/tent.py` | 95 guests with their backs turned; between the tables while they eat |
+| `c2_eyes` | tent and cloth maze | Lights out; it stands behind him; he runs |
+| `c2_held` | `house.gd` | Bar window, window and side door before it has gone round the house |
+| `c2_letters` | house | Three letters while it walks on the roof; films 2 to 4 |
+| `c2_marks` | house | The lamp held high shows the claw marks; film 5: the changed word |
+| `c2_names` | altar | It is in the room. Four corners, a name at each; he is dragged out; card "Chương Ba" |
 
-Answers kept: `c2_turned` (looked round while counting), `c2_names` (wrong names). People who do not do what they are told: `tests/eyes_test.gd`.
+Answers kept: `c2_names` (wrong names). Players who rush, never cover the lamp or are slow: `tests/hunt_test.gd`.
 
 Story code of Chapter 1: `journey.gd` (the way there), `chapter1.gd` (the house). Lines: `docs/chapter1_script.csv`; labels: `tools/ch1_ui.py`.
 Answers kept for later chapters: `looked_back`, `chien`, `turned_back`, `called_dad`, `turned` (times he looked behind him in the yard), `opened_door`.

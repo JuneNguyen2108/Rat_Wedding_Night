@@ -30,6 +30,7 @@ var slide := -1                        ## the picture shown now; -1: none, a sce
 var slides_t := 0.0
 var eye: Camera3D
 var _dark := ColorRect.new()
+var side: TextureRect
 var _dim: Tween
 var _shown: Place
 
@@ -39,7 +40,7 @@ func _ready() -> void:
 	_dark.set_anchors_preset(PRESET_FULL_RECT)
 	_dark.mouse_filter = MOUSE_FILTER_IGNORE
 	_dark.color = Color(0.012, 0.010, 0.010, 0.0)
-	var side := TextureRect.new()                # darker on the left, where the words are, also over a bright yard
+	side = TextureRect.new()                # darker on the left, where the words are, also over a bright yard
 	var g := GradientTexture2D.new()
 	g.gradient = Gradient.new()
 	g.gradient.offsets = PackedFloat32Array([0.0, 0.30, 0.72])

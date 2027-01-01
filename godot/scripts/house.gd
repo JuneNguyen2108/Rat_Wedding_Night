@@ -13,6 +13,7 @@ var held: OmniLight3D                ## the lamp or the match in his hand
 var glow := 0.0                      ## how strongly the red leaks in now
 var muffled := true                  ## the doors are shut: the band is heard through wood and earth
 var red := OmniLight3D.new()
+var leak := Color(1.0, 0.16, 0.05)   ## the colour that comes in at the cracks
 var band: Array[AudioStreamPlayer3D] = []
 var band_loud := -80.0
 var band_place := Vector3(0, 1.2, 14)
@@ -162,7 +163,7 @@ func _process(dt: float) -> void:
 		var v := glow * near * beat * (0.5 if n == "slit_eaves" else 1.0)
 		if n == "slit_door" and leaf.front.open: v = 0.0
 		vis(n, v > 0.01)
-		_slit[n].albedo_color = Color(1.0, 0.16, 0.05) * v
+		_slit[n].albedo_color = Color(leak * v, 1.0)
 	for a in band:
 		if not is_instance_valid(a): continue
 		a.global_position = band_place + Vector3(0, 0.7, 0)

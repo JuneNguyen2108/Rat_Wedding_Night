@@ -2,6 +2,7 @@
 #include "web.gdshaderinc"
 #include "body.gdshaderinc"
 uniform float alive = 0.0;
+uniform float black = 0.0;
 uniform sampler2DArray tex : source_color, filter_nearest_mipmap_anisotropic, repeat_enable;
 varying flat vec2 sheet;
 void vertex() {
@@ -14,6 +15,6 @@ void fragment() {
 #ifdef HOLES
 	if (c.a < sheet.y) discard;
 #endif
-	ALBEDO = c.rgb * COLOR.rgb;
+	ALBEDO = c.rgb * COLOR.rgb * (1.0 - black);
 	ROUGHNESS = 1.0;
 }
