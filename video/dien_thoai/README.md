@@ -1,6 +1,6 @@
 # Xem game trên điện thoại
 
-Bản app Godot, do người chơi máy tự đi từ đầu đến cuối (quay 2027-01-01). Bấm tên cảnh để tải video rồi mở xem.
+Bản app Godot, do người chơi máy tự đi từ đầu đến cuối (quay 2027-01-02). Bấm tên cảnh để tải video rồi mở xem.
 Khi góp ý, ghi **số cảnh và phút:giây**, ví dụ: "12, 1:35, cây chuối bay trên không".
 
 | Cảnh | Dài | Nặng |
@@ -19,17 +19,23 @@ Khi góp ý, ghi **số cảnh và phút:giây**, ví dụ: "12, 1:35, cây chu�
 | [13. Cây gạo](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/13_cay_gao.mp4) | 0:58 | 6 MB |
 | [14. Cầu đá, cổng làng](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/14_cau_da.mp4) | 1:21 | 11 MB |
 | [15. Con đường làng](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/15_duong_lang.mp4) | 0:45 | 6 MB |
-| [16. Năm cái bát](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/16_nam_cai_bat.mp4) | 0:42 | 5 MB |
-| [17. Hai tấm ảnh](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/17_hai_tam_anh.mp4) | 3:11 | 24 MB |
-| [18. Dưới gầm giường](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/18_duoi_gam_giuong.mp4) | 0:45 | 5 MB |
+| [16. Năm cái bát](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/16_nam_cai_bat.mp4) | 0:53 | 6 MB |
+| [17. Hai tấm ảnh](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/17_hai_tam_anh.mp4) | 3:10 | 24 MB |
+| [18. Dưới gầm giường](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/18_duoi_gam_giuong.mp4) | 0:57 | 6 MB |
 | [19. Đám cưới chuột](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/19_dam_cuoi_chuot.mp4) | 1:31 | 13 MB |
 | [20. Mèo nhận lễ](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/20_meo_nhan_le.mp4) | 1:48 | 13 MB |
 | [20b. Hết Chương Một](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/20b_het_chuong_mot.mp4) | 0:16 | 2 MB |
-| [21. Chương Hai: Con gì đi trong lúa](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/21_con_gi_trong_lua.mp4) | 1:27 | 12 MB |
-| [22. Rạp cưới](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/22_rap_cuoi.mp4) | 0:52 | 6 MB |
-| [23. Tắt đèn](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/23_tat_den.mp4) | 0:20 | 2 MB |
-| [23b. Viết lại (mê cung)](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/23b_me_cung.mp4) | 1:43 | 14 MB |
-| [24. Cài then](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/24_cai_then.mp4) | 0:55 | 6 MB |
-| [25. Mười bốn lá thư](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/25_muoi_bon_la_thu.mp4) | 1:55 | 13 MB |
-| [26. Đèn soi chéo](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/26_den_soi_cheo.mp4) | 1:06 | 8 MB |
-| [27. Bốn cái tên](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/27_bon_cai_ten.mp4) | 4:16 | 29 MB |
+| [21. Chương Hai: Đếm người](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/21_dem_nguoi.mp4) | 1:53 | 16 MB |
+| [22. Rạp cưới không người](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/22_rap_cuoi.mp4) | 1:27 | 10 MB |
+| [23. Tắt đèn](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/23_tat_den.mp4) | 0:18 | 2 MB |
+| [23b. Viết lại (mê cung)](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/23b_me_cung.mp4) | 2:01 | 17 MB |
+| [24. Cài then](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/24_cai_then.mp4) | 0:56 | 6 MB |
+| [25. Mười bốn lá thư](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/25_muoi_bon_la_thu.mp4) | 1:45 | 12 MB |
+| [26. Dấu cào](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/26_dau_cao.mp4) | 1:10 | 8 MB |
+| [27. Ai đứng ra?](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/27_ai_dung_ra.mp4) | 1:47 | 12 MB |
+| [28. Chương Ba: Bát cơm nguội](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/28_bat_com_nguoi.mp4) | 1:32 | 7 MB |
+| [29. Làng dưới sàn đình](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/29_lang_chuot.mp4) | 2:34 | 16 MB |
+| [30. Hai nén hương, bàn tay mèo](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/30_hai_nen_huong.mp4) | 1:03 | 7 MB |
+| [31. Mang thư qua cống](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/31_duong_cong.mp4) | 1:26 | 10 MB |
+| [32. Trên mái đình](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/32_mai_dinh.mp4) | 1:01 | 6 MB |
+| [33. Đêm rằm](https://github.com/JuneNguyen2108/Rat_Wedding_Night/raw/game-reboot/video/dien_thoai/33_dem_ram.mp4) | 1:44 | 10 MB |
