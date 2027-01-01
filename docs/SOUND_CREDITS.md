@@ -432,7 +432,7 @@ Real recordings, all released as CC0 on Freesound and taken from the FSD50K data
 | night_frogs | [Frogs.wav](https://freesound.org/s/98453/) | williew705 |
 | night_frogs | [Down by the lake](https://freesound.org/s/363112/) | FractalStudios |
 | night_frogs | [frog crocking (Floey)_1-2.aif](https://freesound.org/s/86123/) | acrober |
-| night_frogs | [sapos.wav](https://freesound.org/s/430176/) | jvidalmc90 |
+| night_frogs | [sapos.wav](https://freesound.org/s/430176/) | jvidalmc90@gmail.com |
 | owl | [SCOPS OWL - 1](https://freesound.org/s/429185/) | SamuelGremaud |
 | owl | [Owl Hooting with far away dog barking](https://freesound.org/s/159726/) | gfrog |
 | owl | [01-ChouetteCosto-19_08_13.WAV](https://freesound.org/s/203520/) | DandyManchot |
@@ -441,3 +441,42 @@ Real recordings, all released as CC0 on Freesound and taken from the FSD50K data
 | far_howl | [Dog Disonant Howl](https://freesound.org/s/155310/) | Jace |
 | crows | [crows squawking](https://freesound.org/s/391841/) | LimitSnap_Creations |
 | tu_hu | [TuHú2.wav](https://freesound.org/s/398080/) | SieuAmThanh |
+| cat_fury | [Very angry cat](https://freesound.org/s/395917/) | locontrario23 |
+| cat_fury | [catfight.WAV](https://freesound.org/s/45199/) | stomachache |
+| cat_fury | [angry cat.wav](https://freesound.org/s/49784/) | urmumsacow |
+| cat_fury | [Large Angry Cats.wav](https://freesound.org/s/389708/) | suspensiondigital |
+| cat_fury | [Angry Cat Meow](https://freesound.org/s/350411/) | benjaminharveydesign |
+| cat_fury | [Cat Meowing_Yowl_far_mono.wav](https://freesound.org/s/406613/) | _stubb |
+| big_beast | [lion_growls.wav](https://freesound.org/s/270383/) | stratcat322 |
+| big_beast | [Deep Roar Burp.wav](https://freesound.org/s/345731/) | noahpardo |
+| big_beast | [Beast Roar from raw to finish.wav](https://freesound.org/s/326743/) | cylon8472 |
+| big_beast | [rujido 3.wav](https://freesound.org/s/53759/) | pepingrillin |
+| big_beast | [rujido dos.wav](https://freesound.org/s/53760/) | pepingrillin |
+| big_beast | [Roar.wav](https://freesound.org/s/410343/) | waxsocks |
+| pig_scream | [Pig - Scream 1 - 96kHz.wav](https://freesound.org/s/233155/) | JarredGibb |
+| pig_chew | [Pig - Chewing 2 - 96kHz.wav](https://freesound.org/s/233168/) | JarredGibb |
+| pig_snort | [Pig - Multiple Snorts 2 (2 pigs) - 96kHz.wav](https://freesound.org/s/233183/) | JarredGibb |
+| pig_snort | [Pig - Snort 1 - 96kHz.wav](https://freesound.org/s/233147/) | JarredGibb |
+| chewing | [Chewing02.wav](https://freesound.org/s/390801/) | nickyg11p |
+| chewing | [Chewing03.wav](https://freesound.org/s/390800/) | nickyg11p |
+| mouse_vn | [Chuột07.wav](https://freesound.org/s/397651/) | SieuAmThanh |
+| dog_sniff | [sniffing_dog.wav](https://freesound.org/s/260248/) | ivolipa |
+| dog_sniff | [Sniffing Dog.wav](https://freesound.org/s/353107/) | ritaclare |
+| cutlery | [Cutlery-003.wav](https://freesound.org/s/406428/) | kretopi |
+| cutlery | [Cutlery-004.wav](https://freesound.org/s/406427/) | kretopi |
+| cutlery | [Cutlery-002.wav](https://freesound.org/s/406429/) | kretopi |
+| cutlery | [Cutlery-019.wav](https://freesound.org/s/406438/) | kretopi |
+| cutlery | [Cutlery-008.wav](https://freesound.org/s/406431/) | kretopi |
+| gong_scrape | [Gong (gong_scrape_2.wav)](https://freesound.org/s/375551/) | Samulis |
+| gong_scrape | [Gong (gong_roll_medium_f.wav)](https://freesound.org/s/375548/) | Samulis |
+| gong_scrape | [Gong (gong_hit_ff_hard.wav)](https://freesound.org/s/375531/) | Samulis |
+| branches | [Seven branches are breaking (short), close up, H6.wav](https://freesound.org/s/354095/) | Bini_trns |
+| branches | [destruction of tree branch.wav](https://freesound.org/s/378292/) | 13GPanska_Langerova_Lucie |
+| wood_burst | [wood breaking.aiff](https://freesound.org/s/109359/) | SoundCollectah |
+| wood_burst | [Wood_Metal_Chain_Smash_Hall.aif](https://freesound.org/s/104003/) | RutgerMuller |
+| whispers | [ewspr_18.wav](https://freesound.org/s/120671/) | artfwo |
+| whispers | [ewspr_19.wav](https://freesound.org/s/120672/) | artfwo |
+| whispers | [54-murmullos.wav](https://freesound.org/s/429331/) | Tomycatts |
+| cat_eats | [CatEatBiscuit.wav](https://freesound.org/s/415060/) | steffcaffrey |
+| cello_shiver | [Cello Section - tremolo - E#3 (trem_F2_v2_1.wav)](https://freesound.org/s/372862/) | Samulis |
+| cello_shiver | [Cello Section - tremolo - E#5 (trem_F4_v1_1.wav)](https://freesound.org/s/372850/) | Samulis |

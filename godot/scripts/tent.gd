@@ -10,6 +10,7 @@ var ears: MultiMesh
 var seats: Array = []                 ## {at, yaw}
 var mood := "eat"                     ## eat, still, look
 var crowd: Node3D
+var shine: MultiMesh
 var empty := -1                       ## whose chair is empty
 var power := 1.0: set = _set_power    ## how strongly the lamps burn
 var inside := 0.0
@@ -68,6 +69,25 @@ func seat_guests(to: Node3D, empty_ := -1) -> void:
 	bodies = all[0]
 	heads = all[1]
 	ears = all[2]
+	# two dots of light in every head, for as long as they look at him
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var hb: AABB = heads.mesh.get_aabb()
+	for x in [-0.042, 0.042]:
+		for c in [[-1, -0.7], [1, -0.7], [1, 0.7], [-1, -0.7], [1, 0.7], [-1, 0.7]]: st.add_vertex(Vector3(x + 0.013 * c[0], hb.position.y + hb.size.y * 0.56 + 0.013 * c[1], hb.end.z + 0.012))
+	shine = MultiMesh.new()
+	shine.transform_format = MultiMesh.TRANSFORM_3D
+	shine.mesh = st.commit()
+	shine.instance_count = seats.size()
+	var gold := ink.duplicate() as StandardMaterial3D
+	gold.albedo_color = Color(1.0, 0.80, 0.34)
+	gold.disable_fog = true
+	var e_ := MultiMeshInstance3D.new()
+	e_.multimesh = shine
+	e_.material_override = gold
+	e_.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	e_.custom_aabb = AABB(Vector3(-6, -1, -22), Vector3(12, 5, 24))
+	crowd.add_child(e_)
 	_turn.clear()
 	for k in seats.size():
 		_turn.append(0.0)
@@ -99,6 +119,7 @@ func _heads(dt: float) -> void:
 		_turn[k] = lerpf(_turn[k], want, minf(1.0, dt * (9.0 if mood == "look" else 4.0)))
 		var b := Basis(Vector3.UP, q.yaw + _turn[k]) * Basis(Vector3.RIGHT, nod) * (0.0001 if k == empty else s)
 		heads.set_instance_transform(k, Transform3D(b, at_))
+		shine.set_instance_transform(k, Transform3D(b if mood == "look" and absf(want - _turn[k]) < 0.5 else b * 0.0001, at_))
 		ears.set_instance_transform(k, Transform3D(b if k % 7 == 3 or mood == "look" else b * 0.0001, at_))
 func _process(dt: float) -> void:
 	_t += dt

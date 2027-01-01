@@ -27,17 +27,97 @@
 "vi": "17. Hai tấm ảnh",
 "en": "17. Two photographs"
 },
+"h_rule": {
+"vi": "Nó im: ĐỨNG YÊN. Nó nhai: đi",
+"en": "It is silent: STAND STILL. It chews: walk"
+},
+"h_rule2": {
+"vi": "Im tiếng: ĐỨNG YÊN. Có tiếng: đi",
+"en": "Silence: STAND STILL. Noise: walk"
+},
+"h_hood": {
+"vi": "Chuột phải hoặc Q: che đèn khi chúng nhìn sang",
+"en": "Right button or Q: cover the lamp when they look your way"
+},
+"h_hood_t": {
+"vi": "Chạm nút ngọn đèn: che đèn khi chúng nhìn sang",
+"en": "Touch the lamp button: cover the lamp when they look your way"
+},
+"h_hood_k": {
+"vi": "Phím Q: che đèn khi chúng nhìn sang",
+"en": "Q: cover the lamp when they look your way"
+},
+"h_rail": {
+"vi": "Giữ phím tới để bò. Trống ngừng thì nằm im",
+"en": "Hold forward to crawl. Lie still when the drum stops"
+},
+"h_rail_t": {
+"vi": "Đẩy cần lên để bò. Trống ngừng thì nằm im",
+"en": "Push the stick up to crawl. Lie still when the drum stops"
+},
+"h_row": {
+"vi": "Giữ phím tới, đi trong hàng. Trống ngừng thì đứng",
+"en": "Hold forward, keep in the row. Stand when the drum stops"
+},
+"h_row_t": {
+"vi": "Đẩy cần lên, đi trong hàng. Trống ngừng thì đứng",
+"en": "Push the stick up, keep in the row. Stand when the drum stops"
+},
+"h_flee": {
+"vi": "CHẠY. Đừng dừng",
+"en": "RUN. Do not stop"
+},
+"h_flee_t": {
+"vi": "CHẠY: đẩy cần hết cỡ",
+"en": "RUN: push the stick to the rim"
+},
+"h_hide": {
+"vi": "Ngồi thấp cạnh bàn (Ctrl) thì nó không thấy",
+"en": "Crouch beside a table (Ctrl) and it cannot see you"
+},
+"h_hide_t": {
+"vi": "Chạm nút ngồi, nấp cạnh bàn thì nó không thấy",
+"en": "Touch the crouch button beside a table and it cannot see you"
+},
+"d_rats": {
+"vi": "Nó im thì đứng. Nhúc nhích là nó nghe",
+"en": "Stand when it is silent. It hears every move"
+},
+"d_cat": {
+"vi": "Nó nhìn thì đứng im. Nó quay đi thì đi",
+"en": "Stand while it looks. Go when it turns away"
+},
+"d_mum": {
+"vi": "Nó gọi bằng tiếng mẹ thì đừng thưa",
+"en": "When it calls in Mum's voice, do not answer"
+},
+"n_note": {
+"vi": "mảnh giấy",
+"en": "scrap of paper"
+},
+"n_key": {
+"vi": "sau ảnh ông",
+"en": "behind Grandfather's picture"
+},
+"n_mum": {
+"vi": "tiếng mẹ",
+"en": "Mum's voice"
+},
+"answer_": {
+"vi": "Thưa",
+"en": "Answer"
+},
 "s_c1_chores": {
 "vi": "18. Dưới gầm giường",
 "en": "18. Under the bed"
 },
 "s_c1_rounds": {
-"vi": "19. Đừng quay đầu",
-"en": "19. Do not turn round"
+"vi": "19. Đám cưới chuột",
+"en": "19. The rats' wedding"
 },
 "s_c1_voice": {
-"vi": "20. Bát thứ năm",
-"en": "20. The fifth bowl"
+"vi": "20. Mèo nhận lễ",
+"en": "20. The cat takes its gifts"
 },
 "scenes1": {
 "vi": "Chương Một: Thư Về",

@@ -181,9 +181,9 @@ func bend(yaw: float, tilt: float, quick := 1.0) -> float:
 	turn = turn.lerp((e * 4.2 * quick).limit_length(2.6 * quick), 0.25)
 	if e.length() > 0.012 and ui and ui.mode == "walk": swipe(-turn * DT / (0.0022 * root.get_node("Save").settings.mouse * p.cam.fov / 62.0) / ui._scale())
 	return e.length()
-func blink() -> void:
+func hood() -> void:
 	off()
-	if not await button("eyes"): ok(false, "%s: no button for his eyes" % st.scene)
+	if not await button("hood"): ok(false, "%s: no button to cover the lamp" % st.scene)
 func tap() -> void:
 	taps += 1
 	off()

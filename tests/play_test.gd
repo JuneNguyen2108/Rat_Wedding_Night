@@ -1,6 +1,6 @@
 extends SceneTree
 ## A player who never sleeps: goes through the whole prologue, finds a place to stand for every thing, uses it, answers, writes, walks.
-## -- from=<scene> to=<scene> lang=vi|en pick=0|1|2 [shots=<folder>] [lazy=1] [gait=walk|run|back]
+## -- from=<scene> to=<scene> lang=vi|en pick=0|1|2 [shots=<folder>] [lazy=1] [gait=walk|run|back] [beat=<frames between pictures>]
 ## lazy: a player who does nothing until the game tells him what it wants. gait: how he goes down the lane of the dream.
 var main
 var st
@@ -34,7 +34,7 @@ func _initialize() -> void: _run.call_deferred()
 var _was := 0
 func _process(_dt: float) -> bool:
 	var now := Time.get_ticks_msec()
-	if OS.has_feature("web") and _was > 0 and now - _was > 250 and st: print("LONG %d ms in %s, step '%s', shut %s, line %s, last heard '%s'" % [now - _was, st.scene, st.step, st.lids.shut, st._line, main.hud.note.text.left(40)])
+	if OS.has_feature("web") and _was > 0 and now - _was > 250 and st: print("LONG %d ms in %s, step '%s', shut %s, line %s, last heard '%s'" % [now - _was, st.scene, st.step, st.hunt.quiet, st._line, main.hud.note.text.left(40)])
 	_was = now
 	return false
 func _run() -> void:
@@ -137,6 +137,7 @@ func _frame() -> void:
 	clock += dt
 	scene_t += dt
 	idle += dt
+	if opt.has("beat") and int(clock * 60) % int(opt.beat) == 0: await _shot("beat")      # a picture every so many frames, whatever happens
 	var up: bool = p.cam.get_children().any(func(c): return c is Hands)
 	if up and not _held_up: _sheets += 1
 	_held_up = up
@@ -158,6 +159,16 @@ func _frame() -> void:
 	press("use", st.step == "hold" or st.job.on and st.job.guide()[1] or st.pad != null and st.pad.strict and _grip)      # he really holds the button, the game looks at it too
 	press("fwd", false)
 	press("run", false)
+	if st.filming:
+		idle = 0
+		if opt.shots != "" and int(scene_t * 60) % 40 == 0: await _shot("film")
+		if opt.shots == "" or not st.speaking and int(scene_t * 60) % 150 == 0: st.skip()
+		return
+	if st.hunt.dying: idle = 0
+	if st.hunt.on and st.hunt.deaths > 3 and not last_use.has("dead"):
+		last_use["dead"] = 1.0
+		ok(false, "%s: he keeps being caught at %s" % [st.scene, p.global_position.snapped(Vector3.ONE * 0.01)])
+	if st.hunt.on and st.step not in ["rail", "thread"] and heed() != "": return
 	if main.hud.choosing:
 		idle = 0
 		hold_line += dt
@@ -201,11 +212,10 @@ func _frame() -> void:
 			if opt.shots != "" and int(scene_t * 60) % 40 == 0: await _shot("work")
 			return
 		"answer": return main.use()
-		"shut", "open":
-			hold_line += dt
-			if hold_line > (0.5 if st.step == "shut" else 0.9) and st.lids.shut == (st.step == "open"):
-				hold_line = 0
-				st.lids.press()
+		"rail":
+			idle = minf(idle, 20.0)
+			if opt.shots != "" and int(scene_t * 60) % 90 == 0: await _shot("rail")
+			press("fwd", heed() == "")
 			return
 		"rise": return press("fwd", true)
 		"write":
@@ -255,6 +265,7 @@ func _frame() -> void:
 			return
 		"thread", "down":
 			if opt.shots != "" and int(scene_t * 60) % 100 == 0: await _shot("walk")
+			if heed() != "": return
 			if p.frozen or st.route.is_empty(): pass
 			else:
 				var to: Vector3 = st.route[0]
@@ -318,6 +329,15 @@ func _frame() -> void:
 	last_use[best.id] = scene_t
 	await _use(best)
 
+## What the rule asks of him now; the lamp he covers at once.
+var _hood := 0.0
+func heed() -> String:
+	var a: String = st.hunt.advice()
+	if a in ["cover", "uncover"] and clock - _hood > 0.4:
+		_hood = clock
+		hood()
+	return "stand" if a in ["stand", "cover"] else ""
+func hood() -> void: st.hunt.press()
 func _use(e: Dictionary) -> void:
 	var c: Vector3 = e.center
 	if p.seat != Vector3.INF and p.can_rise and p.cam.global_position.distance_to(c) > 2.0:

@@ -2,7 +2,7 @@ extends SceneTree
 ## Only for the browser: a wall, a yard or a person is made of up to 60 surfaces, one for every texture, and a telephone chokes on so many calls.
 ## Here the textures go into two stacks (128 and 256 points) and every model gets one surface for all solid ones and one for all with holes. It looks the same.
 ## Works on a copy of the project (tools/web_lean.sh); steps: "pack" writes lean/*.png, then an import, then "join" writes lean/*.scn.
-const MODELS := ["dorm", "lane", "lane_v0", "lane_v1", "village", "kitchen", "school", "classroom", "station", "bus", "junction", "field", "ta_house", "people", "items", "tent"]
+const MODELS := ["dorm", "lane", "lane_v0", "lane_v1", "village", "kitchen", "school", "classroom", "station", "bus", "junction", "field", "ta_house", "people", "items", "tent", "beasts"]
 const DYNAMIC := ["mud", "stream", "cloth_dieu", "lantern", "print", "print_stare", "ember", "flame", "tube", "glass"]      ## surfaces the game changes while it runs
 const ALIVE := ["village_wall", "laterite", "roof_tile", "thatch", "door_old", "couplet", "red_cloth", "clay", "wood_dark", "brick_lane", "da_ong", "wall_old"]     ## lane.gd, village.gd
 const ALIVE_IN := ["lane", "lane_v0", "lane_v1", "village", "kitchen"]
@@ -156,6 +156,8 @@ func joined(m: MeshInstance3D, lane: bool) -> Mesh:
 		var uv := PackedVector2Array()
 		var u2 := PackedVector2Array()
 		var ix := PackedInt32Array()
+		var bo := PackedInt32Array()                          # rats and the cat have bones
+		var we := PackedFloat32Array()
 		for q in groups[k]:
 			var a: Array = m.mesh.surface_get_arrays(q[0])
 			var from := v.size()
@@ -163,6 +165,9 @@ func joined(m: MeshInstance3D, lane: bool) -> Mesh:
 			v.append_array(a[Mesh.ARRAY_VERTEX])
 			no.append_array(a[Mesh.ARRAY_NORMAL])
 			uv.append_array(a[Mesh.ARRAY_TEX_UV])
+			if a[Mesh.ARRAY_BONES]:
+				bo.append_array(a[Mesh.ARRAY_BONES])
+				we.append_array(a[Mesh.ARRAY_WEIGHTS])
 			if a[Mesh.ARRAY_COLOR]: co.append_array(a[Mesh.ARRAY_COLOR])
 			else:
 				var w := PackedColorArray()
@@ -183,6 +188,9 @@ func joined(m: MeshInstance3D, lane: bool) -> Mesh:
 		arr[Mesh.ARRAY_TEX_UV] = uv
 		arr[Mesh.ARRAY_TEX_UV2] = u2
 		arr[Mesh.ARRAY_INDEX] = ix
+		if not bo.is_empty():
+			arr[Mesh.ARRAY_BONES] = bo
+			arr[Mesh.ARRAY_WEIGHTS] = we
 		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
 		var mat := StandardMaterial3D.new()
 		mat.resource_name = k

@@ -88,10 +88,12 @@ func _ready() -> void:
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	Lang.changed.connect(_draw_tasks)
 
+## How large the letters are: his setting, and on a telephone a quarter more.
+func _zoom() -> float: return Save.settings.text * (1.25 if Save.touch else 1.0)
 func _label(l: Label, px: int, a: Vector2, b: Vector2, f := "BeVietnamPro-Medium") -> void:
 	l.add_theme_font_override("font", font(f))
 	l.set_meta("px", px)
-	l.add_theme_font_size_override("font_size", int(px * Save.settings.text))
+	l.add_theme_font_size_override("font_size", int(px * _zoom()))
 	l.add_theme_color_override("font_color", CREAM)
 	l.add_theme_color_override("font_outline_color", Color(0.05, 0.04, 0.03, 0.92))
 	l.add_theme_constant_override("outline_size", 9)
@@ -136,7 +138,7 @@ func place_at(top: bool) -> void:                ## place names stand at the top
 	card.anchor_bottom = 0.18 if top else 0.94
 	card.vertical_alignment = VERTICAL_ALIGNMENT_TOP if top else VERTICAL_ALIGNMENT_BOTTOM
 
-func sizes() -> void: for l in [who, caption, note, prompt, card, tip]: l.add_theme_font_size_override("font_size", int(l.get_meta("px") * Save.settings.text))
+func sizes() -> void: for l in [who, caption, note, prompt, card, tip]: l.add_theme_font_size_override("font_size", int(l.get_meta("px") * _zoom()))
 
 func _page() -> void:
 	var s := StyleBoxFlat.new()
@@ -249,7 +251,7 @@ func choose(texts: Array) -> int:
 	for i in texts.size():
 		var l := Label.new()
 		l.add_theme_font_override("font", font("BeVietnamPro-Medium"))
-		l.add_theme_font_size_override("font_size", int(25 * Save.settings.text))
+		l.add_theme_font_size_override("font_size", int(25 * _zoom()))
 		l.add_theme_color_override("font_outline_color", Color(0.05, 0.04, 0.03, 0.92))
 		l.add_theme_constant_override("outline_size", 9)
 		l.text = "%d.  %s" % [i + 1, texts[i]]

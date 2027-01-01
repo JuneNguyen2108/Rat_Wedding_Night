@@ -117,3 +117,19 @@ night_wings: 415019 240476
 far_howl: 155310
 crows: 391841
 tu_hu: 398080
+# the night rebuilt around one rule: while it makes a noise, go; when it falls silent, stand (tools/sound_hunt.py)
+cat_fury: 395917 45199 49784 389708 350411 406613
+big_beast: 270383 345731 326743 53759 53760 410343
+pig_scream: 233155
+pig_chew: 233168
+pig_snort: 233183 233147
+chewing: 390801 390800
+mouse_vn: 397651
+dog_sniff: 260248 353107
+cutlery: 406428 406427 406429 406438 406431
+gong_scrape: 375551 375548 375531
+branches: 354095 378292
+wood_burst: 109359 104003
+whispers: 120671 120672 429331
+cat_eats: 415060
+cello_shiver: 372862 372850

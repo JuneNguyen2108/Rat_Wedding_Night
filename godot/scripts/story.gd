@@ -9,7 +9,8 @@ var busy := false                  ## something is being shown; E does nothing e
 var speaking := false
 var held: Node3D                   ## the thing he turns in his hands
 var job := Handwork.new()          ## the small job his hands are doing, drawn over the picture
-var lids := Lids.new()             ## Chapter 2: shutting his eyes
+var hunt := Hunt.new()             ## the rule of the second half of Chapter 1 and of Chapter 2
+var filming := false               ## a small film is running (chapter1.gd, cut)
 var pad: StrokePad                 ## the blackboard while he writes on it
 var step := ""                     ## what the story waits for, for the tests
 var _on := {}
@@ -32,8 +33,10 @@ func _room() -> Place: return main.room
 
 func _ready() -> void:
 	main.hud.add_child(job)
-	lids.main = main
-	add_child(lids)
+	hunt.main = main
+	hunt.process_mode = Node.PROCESS_MODE_PAUSABLE                       # the page over the picture goes on in a pause; they must not
+	job.process_mode = Node.PROCESS_MODE_PAUSABLE
+	main.hud.add_child(hunt)
 	Lang.changed.connect(func(): if speaking: _show_line())
 func _process(dt: float) -> void:
 	if held:
@@ -44,8 +47,7 @@ func _process(dt: float) -> void:
 
 # ---------- nobody is left standing about ----------
 const LATER := ["notice", "marble", "tea", "candy", "calendar", "charger", "reread", "coach1", "coach2"]      ## extras, never hinted at while there is something to do
-const STEPS := {"rise": "down", "home": "help_home", "reach": "help_out", "walk": "help_go", "thread": "help_thread", "down": "help_down", "mirror": "to_mirror", "book": "help_book", "search": "help_search", "write": "write", "work": "work", "hold": "hold", "close": "turn", "shut": "h_eyes", "open": "h_open"}
-var blind := false                     ## he walks with shut eyes now (for the bots)
+const STEPS := {"rise": "down", "home": "help_home", "reach": "help_out", "walk": "help_go", "thread": "help_thread", "down": "help_down", "mirror": "to_mirror", "book": "help_book", "search": "help_search", "write": "write", "work": "work", "hold": "hold", "close": "turn", "rail": "h_rail"}
 var fleeing := false                   ## he runs for his life (for the bots)
 var hint := ""                         ## a UI text that says what to do now, when the things themselves do not
 var calm_for := 0.0                    ## seconds without anything new while the story waits for him
@@ -81,7 +83,7 @@ func run(from: String) -> void:
 		speaking = false
 		step = ""
 		hint = ""
-		blind = false
+		filming = false
 		fleeing = false
 		for t in _glides: if t.is_valid(): t.kill()
 		_glides.clear()
@@ -115,7 +117,7 @@ func off(id: String) -> void:
 	if room: room.cool(id)
 func wants(id: String) -> bool: return _on.has(id)
 func used(id: String) -> void:
-	if busy or speaking or not _on.has(id): return
+	if busy or speaking or hunt.dying or not _on.has(id): return
 	busy = true
 	await _on[id].call()
 	busy = false
@@ -198,16 +200,19 @@ func inspect(n: String, ids: Array = [], flip_at := -1, sound := "pick_up") -> v
 	var size: float = (m.basis * b.size).abs()[(m.basis * b.size).abs().max_axis_index()]
 	pivot.scale = Vector3.ONE * (0.30 / size)
 	_turn = Vector2(-0.12, 0.06)
-	_near = 0.47
+	_near = 0.34 if Save.touch else 0.47
 	pivot.position = Vector3(0, -0.02, -0.9)
-	p.cam.add_child(pivot)
+	var small := Node3D.new()                                            # everything smaller and nearer: it looks the same, and no curtain or wall comes between
+	small.scale = Vector3.ONE * 0.4
+	p.cam.add_child(small)
+	small.add_child(pivot)
 	_lamp = OmniLight3D.new()
 	_lamp.light_cull_mask = 1 << 13
-	_lamp.light_energy = lerpf(0.75, 0.55, Mood.night)
+	_lamp.light_energy = lerpf(0.75, 0.55, Mood.night) * 0.4
 	_lamp.light_color = Color(1.0, 0.95, 0.84)
-	_lamp.omni_range = 1.6
+	_lamp.omni_range = 0.64
 	_lamp.position = Vector3(-0.22, 0.25, 0.02)
-	p.cam.add_child(_lamp)
+	small.add_child(_lamp)
 	held = pivot
 	_closed = false
 	hud.need("turn")
@@ -227,8 +232,7 @@ func inspect(n: String, ids: Array = [], flip_at := -1, sound := "pick_up") -> v
 	t.tween_property(pivot, "position:y", -0.6, 0.22)
 	Snd.sfx("put_down", Vector3.INF, -5)
 	await wait(0.24)
-	pivot.queue_free()
-	_lamp.queue_free()
+	small.queue_free()
 	p.still = false
 	p.frozen = was
 func turn_item(rel: Vector2) -> void: _turn = Vector2(_turn.x + rel.x * 0.008, clampf(_turn.y + rel.y * 0.008, -1.4, 1.4))

@@ -44,8 +44,8 @@ Run them in Git Bash. On another computer set `GODOT` (the console program) and,
 | `main.gd` | picture, input, menu, pause; `open(place)`, `play(scene)` |
 | `story.gd` | the whole prologue, one function per scene: dream, wake, school, class, letter, night, pack, station, bus, film, end |
 | `journey.gd`, `chapter1.gd` | Chapter 1: the way to the village; the night in the house |
-| `chapter2.gd` | Chapter 2: the dream in the wedding tent, the locked house (`docs/2027-01-01-chapter2-design.md`) |
-| `lids.gd`, `cat.gd`, `tent.gd` | shut eyes and who is seen then; the cat; tent and cloth maze |
+| `chapter2.gd` | Chapter 2: the field, the wedding tent, the locked house |
+| `hunt.gd`, `beast.gd`, `tent.gd` | the one rule of the night (below); rats and cat, boned and moved by code (`art/beasts.py`); tent and cloth maze |
 | `place.gd` | base of every place (lane, dorm, school, classroom, station, bus, film, junction, field, village, house, tent, earth_page) |
 | `person.gd`, `items.gd`, `phone.gd`, `mirror.gd`, `stroke_pad.gd`, `hud.gd`, `menu.gd` | people, held things, phone with snake, true mirrors, chalk writing, captions and tasks, menus |
 | `snd.gd` | all sound; `LEVEL` = loudness per scene |
@@ -67,7 +67,7 @@ Rules learned from faults:
 - No "hold E": hand work goes through `Story.work()` and `handwork.gd` (turn, drag, pull, rub, aim). The blackboard is judged (`stroke_pad.gd` strict), two rejections at most.
 - Everything must also work without a mouse (Settings, Arrow keys: `Player.stick`; `main._arrows`; UI texts have a twin `<name>_k`). `tests/arrow_test.gd` presses real keys. Never put an `if` behind another `if` on one line before an `elif`: it swallows the `elif`.
 - The browser version is only a quick demo for Albert and friends (his choice, 2026-12-30); the real game is Godot and the exe. Never lower the exe for it: web-only code sits behind `Place.web`, `OS.has_feature("web")` (`web_demo.gd`) or `CURRENT_RENDERER` (`web.gdshaderinc`). `.github/workflows/web-demo.yml` puts it on GitHub Pages from `game-reboot`.
-- Telephones (browser demo only): `fingers.gd` is the stick on the left, the swipe on the right and the buttons beside the picture; `data/phone.js.txt` asks for a phone lying on its side and the full screen before play. Everything hangs on `Save.touch` (start option `--touch`); without it the game is the same as before. A new kind of screen or task needs its mode in `Fingers`, its text in `Lang.TOUCH`, and `tools/touch.sh`.
+- Telephones (browser demo only): the picture fills the whole screen (`main._widen`, up to 2.34:1; the exe stays 4:3); `fingers.gd` is the stick on the left, the swipe on the right and the buttons over the picture; `data/phone.js.txt` asks for a phone lying on its side and the full screen before play. Everything hangs on `Save.touch` (start option `--touch`); without it the game is the same as before. A new kind of screen or task needs its mode in `Fingers`, its text in `Lang.TOUCH`, and `tools/touch.sh`.
 - While `tools/walkthrough*.sh` records, start nothing else that draws: twelve games at once restarted the graphics driver and killed six recordings (2026-12-31).
 - A telephone is slow at orders to the graphics card, not at dots: aim under 3500 WebGL calls a picture (`tools/web_test.sh cost`). `tools/web.sh` therefore builds from a copy whose models `tools/web_lean.gd` has joined (textures in stacks, a person in one piece; shaders `lean_*`); `Place.scene()` takes the twin from `res://lean/`. `godot/` and the exe never contain them. Load every model through `Place.scene()`.
 - `fingers.gd`: small push walks, at the rim for 0.3 s runs. It redraws only when something changes; never draw there every frame.
@@ -80,14 +80,17 @@ Rules learned from faults:
 - Never move the player per drawn frame (`tick`, `_process`) without `dt`: the laptop draws 500 pictures a second, the bots 60. It threw June through the bus and under the ground. To stop him use `Place.wall()` and a spoken line. Test with `FPS=500 tools/test1.sh junction_test`, `FPS=500 tools/human.sh c1_road`.
 - A property's setter does not run for its default value (the house was black because of it): set it once in `_ready`.
 - Labels of Chapter 1 and 2 are in `tools/ch1_ui.py`, `tools/ch2_ui.py`, lines in `ch1_lines.py`, `ch2_lines.py` (then `make_text.py`); run them with `python -X utf8` after a change. A label with the ending `_t` is for telephones, `_k` for arrow keys.
-- Shutting his eyes (Chapter 2): `lids.begin(room)` gives the room of the ghosts; `await eyes_shut()`, `await eyes_open(seconds)`; `lids.threat` says what comes nearer, `lids.pace` how long he can. Shut eyes always answer a question he has just asked. The bots know the steps "shut" and "open" and the flags `blind`, `fleeing`.
-- The cat is seen black, as a shadow, or as eyes; never whole in full light. It has only one near fright per scene.
+- **From scene 16 on there is one rule** (`hunt.gd`, `docs/2027-01-01-hunt-design.md`): they make a noise: walk; silence: stand still and cover the lamp (Q, right button, phone button). Shutting his eyes is gone: June found it too hard. `hunt.begin(sound, where, beasts, options)`, `hunt.flip(silent)`, `hunt.end()`, `hunt.back` = where a caught player wakes (never far). No fright while he waits for the next noise. Never add a second rule.
+- Every scare has its own sound (`s_*`, `tools/sound_hunt.py`) and is used once; creatures are seen clearly only at chosen moments. A rat that looks at somebody lifts its nose by `Beast.chin`, or one sees only the top of its head.
+- Films inside the game: `await cut([shots])` in `chapter1.gd`. Drawn as a print (`ink`) they need `_paper()` behind the figures. What must fill a wide telephone picture goes through `main.cover()`.
+- Pages he reads hang in a node scaled 0.4 right before the eye (`Story.inspect`), so no curtain can cover them.
+- The cat is seen black, as a shadow, or as eyes; whole in the light only in the films and in scene 23.
 - The table fan is a Vinawind / Điện cơ Thống Nhất with a cage (his photo), not the "con cóc".
 
 - Plants and houses of Chapter 1 stand where they have a reason: rice only in plots, low grass where people walk, gardens behind fences, bamboo on boundaries, areca before and bananas behind a house. Kinds of house are in `art/viet.py` (`house`, `home`: rom, gachvo, cap4, go, ba, bep, chuong); the lane is `art/lane_v.py`; materials `art/textures_viet.py`. Yards are packed earth with broken brick, never tiles.
 - Animals (`wildlife.gd`): a few, only what a valley without people has in early September; none after the bridge. No kites, smoke, herds or sparrows.
 - Outdoor and night sound is `Snd.air(beds, calls)`. When something is near, the insects stop: `Snd.hold_breath()`, then `Snd.sing()`. Never his own breathing as a loop.
-- `eyes.gd`: before the house, pairs of eyes at knee height are all that is shown of them; they shut when looked at. In the house he sees them for moments only: masked at the table, feet under the bed, one mask upside down; never a whole one in full light. A jump scare is at most about 8 dB over the scene (measure with `tools/mix.sh`).
+- `eyes.gd`: before the house, pairs of eyes at knee height are all that is shown of them; they shut when looked at. A jump scare is at most about 8 dB over the scene (measure with `tools/mix.sh`).
 - Before the village gate only the story's own actions need E; anything else he does while walking.
 
 ## Sub agents (Albert's plan has few tokens: spend as little as possible)
@@ -109,5 +112,5 @@ Speed: `--bench` (all places over 450 fps on an RTX 3070; weak laptop not measur
 ## Status
 2026-12-30: full prologue built, from the nightmare to the opening film and the Chapter One card. See `docs/audit.md`.
 2026-12-31: Chapter 1 built, from the junction to the white field; plot holes closed in `plot_v2.md`. Later that day Chapter 1 was rebuilt after his criticism (land, lane, house, sound, scares, fewer chores). 
-2027-01-01: scenes 16 to 20 and the end rebuilt as one night, "Five bowls": no chores, no sleeping, one bowl emptied per scene (`docs/2027-01-01-chapter1-night-design.md`). 
-2027-01-01, later: Chapter 2 built, scenes 21 to 27. Next: see `docs/HANDOVER.md`.
+2027-01-01: scenes 16 to 27 made, disliked (boring, unclear, cheap scares) and made again the same day around one rule: `docs/2027-01-01-hunt-design.md`. The papers "chapter1-night-design" and "chapter2-design" are history.
+Next: see `docs/HANDOVER.md`.

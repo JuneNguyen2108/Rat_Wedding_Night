@@ -507,6 +507,7 @@ func _memory() -> void:
 	var e := EarthPage.new()
 	hud.add_child(e)
 	hud.move_child(e, 0)
+	for q in [e._sheet, e._edge]: main.cover(q)
 	p.still = true
 	Snd.beds({"cicadas": 0.35}, 0.6)
 	hud.hear("CS_04", 4.0)
@@ -1018,15 +1019,11 @@ func _c1_end() -> void:
 	var led := [light_]
 	var pages: Array = []
 	for i in 2:                                                          # two small backs before him
-		var q := Person.make(["vil3", "groom"][i])
+		var q := Beast.make(["ratred", "ratserv"][i])
 		f.add_child(q)
-		q.scale = Vector3.ONE * 0.62
 		q.pose = "walk"
+		q.afoot = true
 		q.speed = 0.7
-		var tail := _item("tail_item")
-		q.add_child(tail)
-		tail.scale = Vector3.ONE * 1.35
-		tail.position = Vector3(0, 0.01, 0.07)
 		pages.append(q)
 	quick(0.0, 1.0, 14.0, func(k: float):
 		if led.is_empty(): return

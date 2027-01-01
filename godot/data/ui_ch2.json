@@ -4,20 +4,20 @@
 "en": "Chapter Two: The Wedding Tent With No One In It"
 },
 "s_c2_field": {
-"vi": "21. Mơ mở mắt",
-"en": "21. A dream with open eyes"
+"vi": "21. Con gì đi trong lúa",
+"en": "21. Something in the rice"
 },
 "s_c2_tent": {
-"vi": "22. Rạp không người",
-"en": "22. The empty tent"
+"vi": "22. Rạp cưới",
+"en": "22. The wedding tent"
 },
 "s_c2_eyes": {
-"vi": "23. Đếm đến mười",
-"en": "23. Count to ten"
+"vi": "23. Tắt đèn",
+"en": "23. Lights out"
 },
 "s_c2_held": {
-"vi": "24. Cửa bị giữ",
-"en": "24. The door is held"
+"vi": "24. Cài then",
+"en": "24. Bar the doors"
 },
 "s_c2_letters": {
 "vi": "25. Mười bốn lá thư",
@@ -31,34 +31,6 @@
 "vi": "27. Bốn cái tên",
 "en": "27. Four names"
 },
-"h_eyes": {
-"vi": "E hoặc Q: nhắm mắt",
-"en": "E or Q: shut your eyes"
-},
-"h_eyes_t": {
-"vi": "Chạm nút con mắt để nhắm mắt",
-"en": "Touch the eye button to shut your eyes"
-},
-"h_blind": {
-"vi": "Nhắm mắt (E hoặc Q) và cứ đi thẳng",
-"en": "Shut your eyes (E or Q) and keep walking"
-},
-"h_blind_t": {
-"vi": "Chạm nút con mắt, rồi cứ đi thẳng",
-"en": "Touch the eye button, then keep walking"
-},
-"h_open": {
-"vi": "E hoặc Q: mở mắt",
-"en": "E or Q: open your eyes"
-},
-"h_open_t": {
-"vi": "Chạm nút con mắt để mở mắt",
-"en": "Touch the eye button to open your eyes"
-},
-"h_row": {
-"vi": "Nhắm mắt trước khi tới gần, đi xuyên qua hàng",
-"en": "Shut your eyes before you reach them, and walk through"
-},
 "h_intent": {
 "vi": "Vén vải bước vào rạp",
 "en": "Walk in through the cloth"
@@ -71,30 +43,6 @@
 "vi": "Lại gần cái bàn dài",
 "en": "Go up to the long table"
 },
-"h_aside": {
-"vi": "Bước sang một bên để hết lóa",
-"en": "Step to one side, out of the glare"
-},
-"h_count": {
-"vi": "E: nhắm mắt. Hoặc quay lại nhìn",
-"en": "E: shut your eyes. Or turn round"
-},
-"h_count_t": {
-"vi": "Chạm nút con mắt. Hoặc quay lại nhìn",
-"en": "Touch the eye button. Or turn round"
-},
-"h_dont": {
-"vi": "Đừng mở mắt cho đến khi đếm xong",
-"en": "Keep them shut until the count is done"
-},
-"h_run2": {
-"vi": "CHẠY! Vòng qua bên phải bàn dài",
-"en": "RUN! Past the right end of the long table"
-},
-"h_door": {
-"vi": "Thử mở cửa trước",
-"en": "Try the front door"
-},
 "h_table": {
 "vi": "Lại gần cái bàn giữa nhà",
 "en": "Go to the table in the middle room"
@@ -102,22 +50,6 @@
 "h_marks": {
 "vi": "Đi theo tiếng cào",
 "en": "Follow the sound of the claws"
-},
-"w_tug": {
-"vi": "Giữ chuột trái và kéo mạnh theo mũi tên",
-"en": "Hold the left button and pull hard along the arrow"
-},
-"w_tug_k": {
-"vi": "Giữ E và nhấn phím theo hướng mũi tên để kéo",
-"en": "Hold E and press the arrow key shown to pull"
-},
-"w_chop": {
-"vi": "Giữ chuột trái và chém theo mũi tên",
-"en": "Hold the left button and swing along the arrow"
-},
-"w_chop_k": {
-"vi": "Giữ E và nhấn phím theo hướng mũi tên để chém",
-"en": "Hold E and press the arrow key shown to swing"
 },
 "w_over": {
 "vi": "Giữ chuột trái và kéo lá thư chồng lên lá kia",
@@ -135,29 +67,41 @@
 "vi": "Giữ E và mũi tên lên để nâng đèn",
 "en": "Hold E and the up arrow to lift the lamp"
 },
-"n_myname": {
-"vi": "tờ giấy có tên mình",
-"en": "the paper with my name"
+"h_brace": {
+"vi": "Nghe xem nó cào chỗ nào. Chạy tới cài then",
+"en": "Listen where it scratches. Run there and push the bar in"
 },
-"n_door2": {
-"vi": "cửa trước",
-"en": "front door"
+"h_names": {
+"vi": "Ra chỗ sáng xanh ở mỗi góc, gọi đúng tên. Nó im thì đứng",
+"en": "Go to the pale light in each corner and say the right name. Silence: stand"
 },
-"n_x_seal": {
-"vi": "mảnh giấy điều",
-"en": "slip of red paper"
+"n_brace": {
+"vi": "then cửa",
+"en": "bar"
 },
-"n_knife2": {
-"vi": "con dao rựa",
-"en": "big knife"
+"n_frames": {
+"vi": "hai tấm ảnh",
+"en": "the two pictures"
 },
-"n_win": {
-"vi": "cửa sổ",
-"en": "window"
+"n_corner": {
+"vi": "góc nhà",
+"en": "corner"
 },
-"n_hole": {
-"vi": "cái lỗ",
-"en": "the hole"
+"n_corner_0": {
+"vi": "góc Đông",
+"en": "east corner"
+},
+"n_corner_1": {
+"vi": "góc Nam",
+"en": "south corner"
+},
+"n_corner_2": {
+"vi": "góc Tây",
+"en": "west corner"
+},
+"n_corner_3": {
+"vi": "góc Bắc",
+"en": "north corner"
 },
 "n_lamp2": {
 "vi": "đèn dầu",
@@ -190,10 +134,6 @@
 "n_back_r": {
 "vi": "ảnh bà nội",
 "en": "Grandmother's photograph"
-},
-"chop": {
-"vi": "Chém",
-"en": "Hack"
 },
 "light_": {
 "vi": "Thắp",

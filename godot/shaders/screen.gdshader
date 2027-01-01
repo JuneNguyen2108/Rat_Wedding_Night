@@ -10,6 +10,7 @@ uniform float shut = 0.0;         // light through closed lids: 1, and up to 2 w
 uniform float faded = 0.0;        // an old photograph in which only the red has stayed
 uniform float lids = 0.0;         // eyes that close by themselves
 uniform float ink = 0.0;          // the picture as a print on shell paper: 1 red, 2 red and yellow, 3 with green, 4 with the black lines, 5 paper only
+uniform float calm = 0.0;         // 1: the small dots of the textures do not reach the print (the films of Chapter 1 and 2)
 uniform float stamp = 1.0;        // how much of the ink has taken
 uniform float sweep = -1.0;       // a lamp carried over bare paper
 uniform float wood = 0.0;         // the back of the block, on its way down
@@ -47,16 +48,30 @@ float claws(vec2 p) {             // three long and one short
 	}
 	return m;
 }
+vec3 seen(vec2 uv) {                 // the picture, or with `calm` the middle of what lies around each dot
+	vec3 a = texture(view, uv).rgb;
+	if (calm < 0.5) return a;
+	vec2 s = 1.0 / size;
+	float w = 1.0;
+	for (int i = 0; i < 8; i++) {
+		float r = float(i) * 0.7854;
+		vec3 b = texture(view, uv + vec2(cos(r), sin(r)) * (i % 2 == 0 ? 1.5 : 3.0) * s).rgb;
+		float k = exp(-9.0 * length(b - a));         // not across the edge of a figure
+		a += b * k;
+		w += k;
+	}
+	return a / w;
+}
 vec3 print_of(vec2 uv, vec2 px) {
 	vec2 s = 1.0 / size;
-	vec3 a = texture(view, uv).rgb;
+	vec3 a = seen(uv);
 	float y = pow(dot(a, vec3(0.34, 0.50, 0.16)), 0.62);
 	float take = smoothstep(0.0, 0.16, stamp * 1.25 - 0.9 * n2(px * 0.022) - 0.12 * n2(px * 0.4));
 	float cut = 0.055 * (n2(px * vec2(0.05, 0.9)) - 0.5) + 0.03 * (n2(px * 0.6) - 0.5);      // the grain of the block eats at every edge
 	float dry = step(0.93, n2(px * vec2(0.018, 0.75) + 7.0)) * step(0.35, n2(px * 0.03));
 	vec3 paper = shell(px), c = paper;
 	float t = y + cut;
-	float y2 = pow(dot(texture(view, uv + s * vec2(2.0, 1.0)).rgb, vec3(0.34, 0.50, 0.16)), 0.62) + cut;      // each colour is a little out of its place
+	float y2 = pow(dot(seen(uv + s * vec2(2.0, 1.0)), vec3(0.34, 0.50, 0.16)), 0.62) + cut;      // each colour is a little out of its place
 	vec3 red = c_red, yellow = c_yellow, green = c_green, dark = c_dark;
 	float hot = step(0.06, a.r - max(a.g, a.b)), full = 1.0 - dry;
 	if (ink > 4.5) return paper;
@@ -76,7 +91,7 @@ vec3 print_of(vec2 uv, vec2 px) {
 	if (ink > 3.5) {
 		float e = 0.0;
 		for (int i = 0; i < 4; i++) { vec2 q = vec2(i < 2 ? (i == 0 ? 1.0 : -1.0) : 0.0, i > 1 ? (i == 2 ? 1.0 : -1.0) : 0.0) * 1.5 * s; e += abs(pow(dot(texture(view, uv + q).rgb, vec3(0.34, 0.50, 0.16)), 0.62) - y); }
-		c = mix(c, dark, smoothstep(0.16, 0.26, e + cut) * take);
+		c = mix(c, dark, smoothstep(0.16 + 0.14 * calm, 0.26 + 0.16 * calm, e + cut) * take);
 	}
 	if (silk > 0.0) c = mix(c, vec3(0.80, 0.07, 0.05), smoothstep(0.30, 0.42, a.r - max(a.g, a.b)) * step(max(a.g, a.b), 0.16) * take * silk);
 	if (panels > 0) {

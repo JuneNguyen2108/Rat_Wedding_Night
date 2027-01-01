@@ -8,9 +8,29 @@ s_c1_bridge: 14. Cầu đá, cổng làng | 14. The bridge and the gate
 s_c1_lane: 15. Con đường làng | 15. The village lane
 s_c1_home: 16. Năm cái bát | 16. Five bowls
 s_c1_altar: 17. Hai tấm ảnh | 17. Two photographs
+h_rule: Nó im: ĐỨNG YÊN. Nó nhai: đi | It is silent: STAND STILL. It chews: walk
+h_rule2: Im tiếng: ĐỨNG YÊN. Có tiếng: đi | Silence: STAND STILL. Noise: walk
+h_hood: Chuột phải hoặc Q: che đèn khi chúng nhìn sang | Right button or Q: cover the lamp when they look your way
+h_hood_t: Chạm nút ngọn đèn: che đèn khi chúng nhìn sang | Touch the lamp button: cover the lamp when they look your way
+h_hood_k: Phím Q: che đèn khi chúng nhìn sang | Q: cover the lamp when they look your way
+h_rail: Giữ phím tới để bò. Trống ngừng thì nằm im | Hold forward to crawl. Lie still when the drum stops
+h_rail_t: Đẩy cần lên để bò. Trống ngừng thì nằm im | Push the stick up to crawl. Lie still when the drum stops
+h_row: Giữ phím tới, đi trong hàng. Trống ngừng thì đứng | Hold forward, keep in the row. Stand when the drum stops
+h_row_t: Đẩy cần lên, đi trong hàng. Trống ngừng thì đứng | Push the stick up, keep in the row. Stand when the drum stops
+h_flee: CHẠY. Đừng dừng | RUN. Do not stop
+h_flee_t: CHẠY: đẩy cần hết cỡ | RUN: push the stick to the rim
+h_hide: Ngồi thấp cạnh bàn (Ctrl) thì nó không thấy | Crouch beside a table (Ctrl) and it cannot see you
+h_hide_t: Chạm nút ngồi, nấp cạnh bàn thì nó không thấy | Touch the crouch button beside a table and it cannot see you
+d_rats: Nó im thì đứng. Nhúc nhích là nó nghe | Stand when it is silent. It hears every move
+d_cat: Nó nhìn thì đứng im. Nó quay đi thì đi | Stand while it looks. Go when it turns away
+d_mum: Nó gọi bằng tiếng mẹ thì đừng thưa | When it calls in Mum's voice, do not answer
+n_note: mảnh giấy | scrap of paper
+n_key: sau ảnh ông | behind Grandfather's picture
+n_mum: tiếng mẹ | Mum's voice
+answer_: Thưa | Answer
 s_c1_chores: 18. Dưới gầm giường | 18. Under the bed
-s_c1_rounds: 19. Đừng quay đầu | 19. Do not turn round
-s_c1_voice: 20. Bát thứ năm | 20. The fifth bowl
+s_c1_rounds: 19. Đám cưới chuột | 19. The rats' wedding
+s_c1_voice: 20. Mèo nhận lễ | 20. The cat takes its gifts
 scenes1: Chương Một: Thư Về | Chapter One: The Letter Home
 s_c1_end: Hết chương một | End of chapter one
 c_junction: Ngã ba Mường Khoang\\n15 giờ 50, thứ Ba, 5 tháng 9 năm 2006 | Mường Khoang junction\\n3:50 pm, Tuesday, 5 September 2006
