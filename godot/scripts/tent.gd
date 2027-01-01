@@ -101,6 +101,26 @@ func seat_guests(to: Node3D, empty_ := -1) -> void:
 		var s := 0.92 + 0.13 * fmod(k * 0.37, 1.0)
 		bodies.set_instance_transform(k, Transform3D(Basis(Vector3.UP, seats[k].yaw) * (0.0001 if k == empty else s), seats[k].at))
 	_heads(0.0)
+## Those who sit here get up and stand round somebody who lies on the ground (chapter2.gd, _dragged).
+class Ring:
+	var t: Tent
+	var multimesh: MultiMesh
+	func _init(t_: Tent) -> void:
+		t = t_
+		multimesh = t.bodies
+		t.mood = "drag"
+	func lay(i: int, at: Vector3, go: Vector3, _up: Vector3, size: float, _long := 1.0) -> void:
+		if i > 30: return hide_(i)
+		var to := Vector3.UP.cross(go)
+		var s := 1.15 + 0.35 * size
+		var b := Basis(Vector3.UP, atan2(to.x, to.z))
+		t.bodies.set_instance_transform(i, Transform3D(b * Basis.from_scale(Vector3(0.8, 1.45, 0.8) * s), at))
+		var h := Transform3D(b * Basis(Vector3.RIGHT, 0.45) * s, at + Vector3(0, 1.46 * s, 0))
+		t.heads.set_instance_transform(i, h)
+		t.shine.set_instance_transform(i, h)
+	func be(_i: int, _a: Variant, _b: Variant, _c: Variant, _d: Variant) -> void: pass
+	func hide_(i: int) -> void:
+		for m in [t.bodies, t.heads, t.shine, t.ears]: m.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), Vector3(0, -5, 0)))
 func empty_seat(k: int) -> void:
 	empty = k
 	for i in seats.size(): bodies.set_instance_transform(i, Transform3D(Basis(Vector3.UP, seats[i].yaw) * (0.0001 if i == empty else 0.92 + 0.13 * fmod(i * 0.37, 1.0)), seats[i].at))
@@ -192,7 +212,7 @@ func _heads(dt: float) -> void:
 func _process(dt: float) -> void:
 	_t += dt
 	for i in lamps.size(): lamps[i].light_energy = 2.4 * power * (0.93 + 0.07 * sin(_t * (7.0 + i) + i * 2.0) * sin(_t * 3.1 + i))
-	if crowd and is_instance_valid(crowd) and crowd.is_visible_in_tree(): _heads(dt)
+	if crowd and is_instance_valid(crowd) and crowd.is_visible_in_tree() and mood != "drag": _heads(dt)
 	if shades and prowl + woken > 0.0: _prowl(dt)
 	var at_: Vector3 = who.global_position
 	for n: String in _parts:

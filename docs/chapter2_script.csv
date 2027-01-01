@@ -83,6 +83,43 @@ DN_17,Dũng,Mèo mướp. Ba chân. ... Nó viết bằng nét chữ của mẹ.
 DN_18,Mẹ / Mother,"""Dũng ơi, về với mẹ. Mang theo cái gì của ông nội.""","""Dũng, come home to Mum. Bring something of Grandfather's.""",DN_18.mp3
 DN_19,Ông nội / Grandfather,Năm ấy mất mùa. Họ bảo tao: mèo ăn mất lộc.,That year the harvest failed. They told me: the cats have eaten our luck.,DN_19.mp3
 DN_20,Ông nội / Grandfather,Tao chỉ thêm mấy nét. THỜ thành TRẤN.,I only added a few strokes. HONOUR became BURY.,DN_20.mp3
+DN_30,Dũng,Then cài thì nó không vào được. Nó đi vòng tìm chỗ khác.,"With the bar in, it can't get through. It's going round to find another way.",DN_30.mp3
+DN_31,Dũng,Con này có vằn.,This one has stripes.,DN_31.mp3
+DN_32,Dũng,Con này đen như mực.,This one is black as ink.,DN_32.mp3
+DN_33,Dũng,Con này xám như tro bếp.,This one is grey as ash.,DN_33.mp3
+DN_34,Dũng,"Lông con này mượt, óng như nhung.",This one's coat shines like velvet.,DN_34.mp3
+DN_35,Dũng,Không có ai. ... Không. Phải nhắm mắt mới biết.,Nobody there. ... No. I have to shut my eyes to know.,DN_35.mp3
+DN_36,Con mèo / The cat,Bốn đứa nó về được rồi.,The four of them can go home now.,DN_36.mp3
+DN_37,Con mèo / The cat,Còn tao. Chín mươi chín món rồi. Thiếu một. Ai đứng ra?,But not me. I have ninety-nine gifts. One is missing. Who stands up for it?,DN_37.mp3
+DN_38,Con mèo / The cat,Tên?,Name?,DN_38.mp3
+DN_39,Dũng,Tạ Văn Dũng.,Tạ Văn Dũng.,DN_39.mp3
+DN_40,Con mèo / The cat,Tự mày nói đấy nhé.,You said it yourself.,DN_40.mp3
+DN_41,Chuột cụt đuôi / The rat with half a tail,Nó tưởng mẹ nó gọi nó về.,He thinks his mother called him home.,DN_41.mp3
+DN_42,Chuột cụt đuôi / The rat with half a tail,Thư ấy là tao đưa.,I carried that letter.,DN_42.mp3
+DT_27,[việc / task],Xong trước khi nó tới nơi,Be done before it reaches you,
+DN_22,Dũng,"Ai viết phấn lên cột. ""Tới năm. Lùi hai. Tới bốn. Đếm người.""","Chalk on the pole. ""Forward five. Back two. Forward four. Count the people.""",DN_22.mp3
+DN_23,Dũng,Đường này làm gì có ai mà đếm.,There's nobody on this road to count.,DN_23.mp3
+DN_24,Dũng,... Có. Họ đứng cạnh cột.,... There is. They stand by the poles.,DN_24.mp3
+DN_25,Dũng,Lùi hai người. Đi giật lùi. Người ấy đang đi theo mình.,Back two. Walking backwards. That one is coming after me.,DN_25.mp3
+DN_26,Dũng,Tới bốn. ... Có đứa không phải người.,Forward four. ... One of them isn't a person.,DN_26.mp3
+DN_27,Dũng,Đếm sai rồi.,I counted wrong.,DN_27.mp3
+DN_28,Dũng,Mình quay lưng lại với họ. Không được quay lưng.,I turned my back on them. I mustn't.,DN_28.mp3
+DN_29,Dũng,Cổng. Lúc nãy chỗ này làm gì có cổng.,A gate. There was no gate here before.,DN_29.mp3
+DB_03,Dũng,... Không có ai. Canh còn bốc khói.,... There's nobody. The soup is still steaming.,DB_03.mp3
+DB_04,Mẹ / Mother,Dũng ơi. Nhà mình ngồi cuối rạp.,"Dũng, love. We're sitting at the far end.",DB_04.mp3
+DB_07,Dũng,Họ ở đây. Đông kín. Mở mắt thì không thấy.,They're here. Every seat. With my eyes open I can't see them.,DB_07.mp3
+DB_08,Dũng,Họ nhìn mình. Đừng nhúc nhích.,They're looking at me. Don't move.,DB_08.mp3
+DB_10,Dũng,Bàn này năm cái bát. ... Có tên mình.,Five bowls at this table. ... And my name.,DB_10.mp3
+DB_13,Mẹ / Mother,Ngồi xuống đi con. Thiếu mỗi con thôi.,"Sit down, love. You're the only one missing.",DB_13.mp3
+DB_15,Tí,Anh đừng ngồi.,Don't sit down.,DB_15.mp3
+DB_16,Dũng,Chín mươi chín người. Và một cái ghế.,Ninety-nine people. And one chair.,DB_16.mp3
+DB_17,Dũng,Nến cưới. Tắt đi thì không cưới xin gì nữa.,"The wedding candles. Put them out, and there's no wedding.",DB_17.mp3
+DC_12,Dũng,Im hết rồi. Cái gì ở sau lưng mình?,It's all gone quiet. What is behind me?,DC_12.mp3
+DT_22,[việc / task],"Tới người thứ 5, chạm vào cột","Forward to the 5th person, touch the pole",
+DT_23,[việc / task],"Đi giật lùi 2 người, chạm vào cột","Walk backwards past 2 people, touch the pole",
+DT_24,[việc / task],Tới người thứ 4. Chuột không tính,Forward to the 4th person. Rats do not count,
+DT_25,[việc / task],Tìm bàn có tên mình,Find the table with your name,
+DT_26,[việc / task],Thổi tắt hai cây nến trên bàn thờ,Blow out the two candles on the altar,
 DN_21,Dũng,Nó vào rồi. Gọi tên. Ông bảo nó cần cái tên.,It's inside. The names. Grandfather said it wants the names.,DN_21.mp3
 DT_20,[việc / task],Cài then chỗ nó đang cào,Bar the place where it scratches,
 DT_21,[việc / task],Gọi tên bốn con mèo ở bốn góc nhà,Name the four cats at the four corners of the room,

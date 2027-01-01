@@ -3,7 +3,7 @@ extends Node
 signal changed
 var code := "vi"
 var lines: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/lines.json"))
-var UI := BASE.merged(JSON.parse_string(FileAccess.get_file_as_string("res://data/ui_ch1.json"))).merged(JSON.parse_string(FileAccess.get_file_as_string("res://data/ui_ch2.json")))      ## tools/ch1_ui.py writes the texts of Chapter 1
+var UI := BASE.merged(JSON.parse_string(FileAccess.get_file_as_string("res://data/ui_ch1.json"))).merged(JSON.parse_string(FileAccess.get_file_as_string("res://data/ui_ch2.json"))).merged(JSON.parse_string(FileAccess.get_file_as_string("res://data/ui_ch3.json")))      ## tools/ch1_ui.py writes the texts of Chapter 1
 const BASE := {
 	"arrows": {"vi": "Phím mũi tên", "en": "Arrow keys"}, "arrows_on": {"vi": "Xoay góc nhìn", "en": "Look round"}, "arrows_off": {"vi": "Đi lại", "en": "Walk"},
 	"help_move_k": {"vi": "WASD để đi, phím mũi tên để nhìn", "en": "WASD to walk, arrow keys to look"},

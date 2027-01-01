@@ -47,10 +47,10 @@ func _phone() -> void:
 	ok(not main.phone.mine and not p.frozen and not paused, "Esc puts it away")
 	_asking = false
 
-func hood() -> void:
-	press("hood", true)
+func eyes() -> void:
+	press("eyes", true)
 	for i in 3: await physics_frame
-	press("hood", false)
+	press("eyes", false)
 func press(a: String, on: bool) -> void: _event(p.KEYS[a][0], on)
 ## A click of the left button, in the middle of the window.
 func tap() -> void:

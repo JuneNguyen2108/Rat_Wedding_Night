@@ -78,6 +78,29 @@ def register(m):
         for n, p in ((57, -.3), (64, .3), (58, 0)): y = np.tile(m.pitch(L, 2**((n-base)/12)), 40)[:int(MBAR*SR)]; m.put(o, m.fade(m.rms(y, -27), .4, .4), 0, 1, p, True)
         return mring(o, -19, .25)
     S("music", -7, True, "maze_drum")(maze_drum); S("music", -9, True, "maze_horn")(maze_horn); S("music", -8, True, "maze_cry")(maze_cry)
+    # ---------- running for his life: three layers at 184, each louder the nearer it is ----------
+    RB = 184; RBAR = 32*60/RB
+    def rring(o, t, wet=.14): return m.rms(m.ring(m.room(o, .8, wet, 4600), int(RBAR*SR)), t)
+    def chase_drum():                                      # two big drums that fall over each other, a low string that saws
+        o = m.blank(RBAR); g = np.random.default_rng(41); b = 60/RB; A = [drum(False, r, .7) for r in (.86, .92, 1.0)]; T = [drum(False, r, .5) for r in (1.35, 1.5)]
+        for k in range(8):
+            for t, v in ((0, 1), (1, -3), (1.5, -6), (2, 0), (3, -2), (3.5, -4)): m.put(o, A[g.integers(3)], (k*4+t)*b+abs(g.normal(0, .003)), m.db(v), -.1, True)
+            for t in ((.5, .75, 2.5, 2.75) if k % 2 else (.5, 1.25, 2.5, 3.25, 3.75)): m.put(o, T[g.integers(2)], (k*4+t)*b, m.db(-5), .35, True)
+            for q in range(8): m.put(o, snare(q), (k*4+q*.5)*b, m.db(-9-4*(q % 2)), .4, True)
+            for q in range(8): n = (33, 33, 34, 33, 33, 36, 34, 33)[q] - (2 if k in (3, 7) else 0); m.put(o, m.lp(m.fade(play(CELLO, n+12, .5*b*.9, 0, .04), .004, .05), 1500), (k*4+q*.5)*b, m.db(0 if q % 4 == 0 else -4), -.3, True)
+        for t in (0, RBAR/2): m.put(o, gong(375533, .8, 4), t, m.db(-3), 0, True); m.put(o, cym(0, 2), t, m.db(-4), .3, True)
+        return rring(o, -19)
+    def chase_horn():                                      # the wedding tune, twice too fast, and the second shawm half a tone off
+        T = [(81,.5),(79,.5),(81,1),(84,.5),(81,.5),(79,.5),(76,.5),(81,.5),(79,.5),(76,.5),(74,.5),(76,2), (81,.5),(79,.5),(81,1),(84,.5),(86,.5),(88,1),(87,.5),(86,.5),(84,.5),(81,.5),(82,2)]
+        T = T+[(88,.5),(86,.5),(88,1),(91,.5),(88,.5),(86,.5),(84,.5),(88,.5),(86,.5),(84,.5),(81,.5),(84,2), (81,.5),(80,.5),(81,.5),(80,.5),(81,1),(84,1),(82,.5),(81,.5),(79,.5),(76,.5),(75,2)]
+        o = m.blank(RBAR); m.put(o, horn(T, 0, RB, 2.2, 43), 0, 1, -.35, True); m.put(o, horn(T, 1, RB, 3.2, 44), .02, .6, .4, True); return rring(o, -20, .2)
+    def chase_cry():                                       # it is at his neck: bows that climb and climb, a voice, iron
+        o = m.blank(RBAR); s = m.loop(m.hp(m.load(372862, .6), 150), 4, 1.0); n = int(RBAR/2*SR)
+        for h in range(2):
+            for r0, r1, p in ((.8, 1.35, -.6), (.85, 1.44, .6), (1.2, 2.0, 0)): ph = np.cumsum(np.linspace(r0, r1, n)) % (len(s)-2); x = np.interp(ph, np.arange(len(s)), s); m.put(o, m.fade(m.rms(x, -23), .25, .02), h*RBAR/2, 1, p, True)
+        for k in range(16): m.put(o, m.lev(m.fade(m.hp(m.load(375551), 500)[:int(.25*SR)], .002, .12), -22), k*2*60/RB, 1, (-.5, .5)[k % 2], True)
+        x, base = hum_note(); L = m.loop(x, .7, .18); y = np.tile(m.pitch(L, 2**((69-base)/12)), 60)[:int(RBAR*SR)]; m.put(o, m.fade(m.rms(y, -26), .2, .2), 0, 1, 0, True); return rring(o, -19, .22)
+    S("music", -5, True, "chase_drum")(chase_drum); S("music", -8, True, "chase_horn")(chase_horn); S("music", -8, True, "chase_cry")(chase_cry)
     # ---------- pieces ----------
     def pad(o, note, t, d, g=0.0, pan=0.0, cut=2500, wrap=True, a=2.5):
         b = min(CELLO, key=lambda q: abs(q-note)); x = m.loop(smp(CELLO[b])[int(.8*SR):int(6.2*SR)], 4.0, 1.2); x = m.pitch(np.tile(x, int(d/4*2**((note-b)/12))+2), 2**((note-b)/12))[:int(d*SR)]; m.put(o, m.lp(m.fade(x, a, a), cut), t, m.db(g), pan, wrap)
@@ -101,6 +124,43 @@ def register(m):
         o = m.lp(o, 3800); q = int(.03*SR); o[:, :q] = o[:, :q]; return m.rms(o, -23)
     S("music", -8, True, "riser")(riser)
     def pizz(o, n, t, g=0, pan=0, wrap=True): m.put(o, play(PIZZ, n, 1.6, 0, .5), t, m.db(g), pan, wrap)
+    # ---------- the small films, and the people under the floor ----------
+    def soft_oboe(tune, tr, bpm, seed=5):                  # the same player, when nobody has told him to be a shawm
+        g = np.random.default_rng(seed); o = np.zeros(int((sum(d for _, d in tune)*60/bpm+2)*SR)); t = 0
+        for q, d in tune:
+            s = d*60/bpm
+            if q: m.put(o, m.fade(play(OBOE, q+tr, s*.96, g.uniform(.05, .25), .16), .05, .12), t, g.uniform(.8, 1))
+            t += s
+        return m.lp(m.hp(o, 200), 4200)
+    def dig():                                             # four holes at night: a spade-slow drum, two cellos a hair apart, and a cry that is not finished
+        D = 32.0; o = m.blank(D)
+        for t, n, d, v in ((0, 33, 16, -6), (0, 34.2, 16, -10), (15, 31, 17, -6), (15, 37.1, 17, -11), (8, 45.3, 10, -16), (22, 46, 9, -16)): pad(o, n, t, d, v, -.3 if n < 36 else .4, 1100, True, 2)
+        for k in range(8): m.put(o, m.room(drum(True, .8, 1.5), 1.5, .3, 1200), k*4+.02, m.db(-4 if k % 2 == 0 else -9), 0, True)
+        m.put(o, m.lev(m.far(m.load(375550), 1500, 2.5, .5), -27), 14, 1, -.5, True); m.put(o, m.lev(m.load(375552), -27), 27, 1, .6, True); return m.rms(o, -23)
+    S("music", -7, True, "dig")(dig)
+    def elegy():                                           # what his mother hummed, and who hums it now
+        T = [(69,2),(72,1),(74,1),(76,3),(74,1),(72,1),(74,1),(69,2),(0,2), (67,1),(69,1),(72,2),(74,1),(72,1),(69,2),(67,1),(64,1),(69,3),(0,3)]; b = 66; D = sum(d for _, d in T)*60/b; o = m.blank(D); h = soft_oboe(T, -12, b); m.put(o, m.lev(m.room(h, 1.8, .3, 3000), -22), 0, 1, .1, True)
+        for k, n in enumerate((45, 52, 57, 60, 43, 50, 55, 59, 41, 48, 53, 57, 40, 47, 52, 56)): play_ = k*D/16; pizz(o, n, play_, -7, -.25); pizz(o, n+12, play_+D/32, -15, .3)
+        for k, n in enumerate((33, 31, 29, 28)): pad(o, n, k*D/4, D/4+1, -13, 0, 800)
+        return m.rms(o, -26)
+    S("music", -7, True, "elegy")(elegy)
+    def rat_home():                                        # a village that lives on what falls: plucked strings, two sticks, somebody small and proud
+        b = 60/96; D = 32*b; o = m.blank(D); W = [m.lev(x, -25) for x in m.events(m.load(402465), n=3, longest=.12)]; g = np.random.default_rng(51)
+        L = (45, 0, 52, 57, 43, 0, 50, 55, 41, 0, 48, 53, 40, 47, 52, 0)
+        for k, n in enumerate(L):
+            if n: pizz(o, n, k*2*b, -4, -.25); pizz(o, n+12, (k*2+1.5)*b, -11, .2)
+        for q, d, t in ((69, .4, 0), (72, .4, .5), (74, .4, 1), (69, .4, 2), (67, .4, 2.5), (69, .6, 3), (64, .4, 5), (67, .4, 5.5), (69, .8, 6), (76, .4, 8), (74, .4, 8.5), (72, .4, 9), (74, .4, 10), (69, .6, 10.5), (67, .4, 12), (64, .4, 12.5), (67, .4, 13), (69, .9, 14)):
+            for r in (0, 16): m.put(o, m.lp(play(PIZZ, q-12, d, 0, .3), 2600), (t+r)*b, m.db(-3), .35, True)
+        for k in range(64): m.put(o, W[k % len(W)], k*.5*b+abs(g.normal(0, .01)), m.db(-4 if k % 4 == 0 else -11), (.5, -.5)[k % 2], True)
+        pad(o, 33, 0, D*.6, -17, 0, 500); return m.rms(m.ring(m.room(o, 1.0, .25, 2600), int(D*SR)), -28)
+    S("music", -7, True, "rat_home")(rat_home)
+    def lua():                                             # two of them on the beam
+        T = [(0,2),(69,1),(72,1),(76,2),(74,1),(72,1),(74,3),(0,1),(72,1),(69,1),(67,2),(69,4),(0,2),(76,1),(79,1),(81,2),(79,1),(76,1),(74,2),(76,1),(72,1),(69,4),(0,2)]; b = 72; D = sum(d for _, d in T)*60/b; o = m.blank(D); m.put(o, m.lev(m.room(soft_oboe(T, 0, b, 9), 2.0, .35, 3200), -23), 0, 1, .15, True)
+        N = int(D/(60/b)/2)
+        for k in range(N): n = (45, 52, 57, 60, 43, 50, 55, 59)[k//2 % 8]; pizz(o, n, k*2*60/b, -8, -.3); pizz(o, n+12, (k*2+1)*60/b, -14, .35)
+        for k, n in enumerate((45, 43, 41, 45)): pad(o, n, k*D/4, D/4+1, -17, 0, 1000)
+        return m.rms(o, -28)
+    S("music", -7, True, "lua")(lua)
     def menu():                                            # one ken far down the valley, a few plucked notes, a great deal of air
         D = 72.0; o = m.blank(D); b = 60/58
         for k, n in enumerate((45, 52, 57, 52, 43, 50, 55, 50, 41, 48, 53, 48, 40, 47, 52, 55)): pizz(o, n, k*4.5, -5, -.2); pizz(o, n+12, k*4.5+2.25, -13, .3)

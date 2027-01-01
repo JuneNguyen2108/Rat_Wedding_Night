@@ -28,24 +28,44 @@
 "en": "17. Two photographs"
 },
 "h_rule": {
-"vi": "Nó im: ĐỨNG YÊN. Nó nhai: đi",
-"en": "It is silent: STAND STILL. It chews: walk"
+"vi": "Nó nhai: đi. Nó im: ĐỨNG YÊN, đừng quay đầu",
+"en": "It chews: walk. It is silent: STAND STILL, do not turn your head"
 },
 "h_rule2": {
 "vi": "Im tiếng: ĐỨNG YÊN. Có tiếng: đi",
 "en": "Silence: STAND STILL. Noise: walk"
 },
-"h_hood": {
-"vi": "Phím Q: che đèn khi chúng nhìn sang",
-"en": "Q: cover the lamp when they look your way"
+"h_eyes": {
+"vi": "Phím Q: nhắm mắt",
+"en": "Q: shut your eyes"
 },
-"h_hood_t": {
-"vi": "Chạm nút ngọn đèn: che đèn khi chúng nhìn sang",
-"en": "Touch the lamp button: cover the lamp when they look your way"
+"h_eyes_t": {
+"vi": "Chạm nút con mắt: nhắm mắt",
+"en": "Touch the eye button: shut your eyes"
 },
-"h_hood_k": {
-"vi": "Phím Q: che đèn khi chúng nhìn sang",
-"en": "Q: cover the lamp when they look your way"
+"h_light": {
+"vi": "Tránh ánh đèn, đi SAU LƯNG chúng. Q: nhắm mắt xem chúng ở đâu",
+"en": "Keep out of the light, go BEHIND them. Q: shut your eyes to see where they are"
+},
+"h_light_t": {
+"vi": "Tránh ánh đèn, đi SAU LƯNG chúng. Nút mắt: xem chúng ở đâu",
+"en": "Keep out of the light, go BEHIND them. Eye button: where are they"
+},
+"h_follow": {
+"vi": "Nó đi SAU LƯNG bạn. Quay lại, nhắm mắt (Q) nhìn: nó đứng im",
+"en": "It walks BEHIND you. Turn, look with shut eyes (Q): it stands still"
+},
+"h_follow_t": {
+"vi": "Nó đi SAU LƯNG bạn. Quay lại, nhắm mắt nhìn: nó đứng im",
+"en": "It walks BEHIND you. Turn, look with shut eyes: it stands still"
+},
+"h_open": {
+"vi": "Phím Q: mở mắt ra",
+"en": "Q: open your eyes"
+},
+"h_open_t": {
+"vi": "Chạm nút con mắt: mở mắt ra",
+"en": "Touch the eye button: open your eyes"
 },
 "h_rail": {
 "vi": "Giữ phím tới để bò. Trống ngừng thì nằm im",
@@ -82,6 +102,10 @@
 "d_rats": {
 "vi": "Nó im thì đứng. Nhúc nhích là nó nghe",
 "en": "Stand when it is silent. It hears every move"
+},
+"d_seen": {
+"vi": "Nó nhìn thấy bạn. Đừng đi trước mặt đèn lồng, hãy đi sau lưng",
+"en": "It saw you. Never walk before a lantern, go behind it"
 },
 "d_cat": {
 "vi": "Nó nhìn thì đứng im. Nó quay đi thì đi",

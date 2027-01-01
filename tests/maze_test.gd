@@ -22,6 +22,7 @@ func snap(k: String) -> void:
 func key(a: String, on: bool) -> void:
 	if on: Input.action_press(a)
 	else: Input.action_release(a)
+var easy := false                       ## nobody comes nearer: for what has nothing to do with them
 func run_to(q: Vector3, most := 600) -> bool:
 	for i in most:
 		var d := Vector2(q.x - p.global_position.x, q.z - p.global_position.z)
@@ -29,6 +30,7 @@ func run_to(q: Vector3, most := 600) -> bool:
 		if not p.frozen: p.rotation.y = atan2(-d.x, -d.y)
 		key("fwd", true)
 		key("run", true)
+		if easy: m.behind = m.gap
 		await physics_frame
 		if st.hunt.dying or not m.running and p.frozen: break
 	return false
@@ -52,7 +54,7 @@ func _run() -> void:
 	m = main.room
 	var same: bool = m.strokes.size() == S.size()
 	for k in S.size(): for i in S[k].size():
-		var w := Vector3((S[k][i][0] - 128) * 0.23, 0, (S[k][i][1] - 52) * 0.23)
+		var w := Vector3((S[k][i][0] - 128) * 0.30, 0, (S[k][i][1] - 52) * 0.30)
 		if m.strokes[k].pts[i].distance_to(w) > 0.01: same = false
 	ok(same, "the right way is the 18 strokes of the blackboard, point for point")
 	for i in 1500:
@@ -84,7 +86,9 @@ func _run() -> void:
 	ok(m.now == 0 and m.far < 1.0 and p.global_position.distance_to(m.spot(0, 0.3)) < 0.6 and p.cam.is_current(), "and begins with the first stroke")
 	m.behind = m.gap
 	# 2. astray: the chalk waits where he left it
+	easy = true
 	await run_to(m.spot(0, 3.0))
+	m.behind = m.gap
 	await run_to(m.spot(1, 2.0))
 	var was: float = m.far
 	var side: Array = []
@@ -94,13 +98,17 @@ func _run() -> void:
 			if m.beside(1, Vector3(q[0], 0, q[1])).d < 0.3 and m.beside(1, Vector3(q[2], 0, q[3])).d > 2.0: side = q
 	ok(not side.is_empty(), "there is a false way off the second stroke")
 	var b: Dictionary = m.beside(1, Vector3(side[0], 0, side[1]))
+	m.behind = m.gap
 	await run_to(m.spot(1, b.s))
+	m.behind = m.gap
 	await run_to(Vector3(side[2], 0, side[3]))
+	print("    side %s, he is at %s, dying %s, running %s, lost %.1f" % [side, p.global_position, st.hunt.dying, m.running, m.lost])
 	await wait(30)
 	was = m.far
 	await snap("astray")
 	for i in 420:
 		if st.hunt.dying or m.lost > 2.2: break
+		m.behind = m.gap                                        # this is about the chalk, not about who comes
 		await physics_frame
 	ok(m.lost > 1.0 and absf(m.far - was) < 0.2, "beside the way the chalk does not go on (%.1f s)" % m.lost)
 	m.behind = m.gap
@@ -117,6 +125,7 @@ func _run() -> void:
 	if m.now != 1: print("    he is at stroke %d, %s, frozen %s, cloth %d at %s, shut %.1f running %s" % [m.now, p.global_position, p.frozen, k, m.strokes[k].pts[-1], m._shut, m.running])
 	ok(m.now == 1 and p.global_position.distance_to(m.spot(1, 0.3)) < 1.2, "a wrong black cloth leads back to the beginning of his own stroke")
 	# 4. and now all of it
+	easy = false
 	m.turn_to(0)
 	p.put(m.spot(0, 0.3) + Vector3.UP * 0.05, m.yaw_of(0, 0.0))
 	m.begin_again()

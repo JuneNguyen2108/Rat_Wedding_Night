@@ -17,6 +17,7 @@ uniform float wood = 0.0;         // the back of the block, on its way down
 uniform sampler2D plate : source_color, filter_linear, repeat_disable;
 uniform float plate_on = 0.0;
 uniform float tear = 0.0;         // four claws
+uniform float flee = 0.0;          // he runs for his life: the world streams past the edges, and they go red when it is near
 uniform float through = 0.0;      // and through the longest cut
 uniform vec3 c_paper = vec3(0.90, 0.82, 0.64);       // the inks of this picture
 uniform vec3 c_red = vec3(0.66, 0.11, 0.07);
@@ -141,6 +142,16 @@ void fragment() {
 		c = mix(c, c * sick, 0.75 * mad + 0.18 * gone);
 	}
 	c.r = mix(c.r, texture(view, uv - s * 2.0).r, 0.35 * wear);
+	if (flee > 0.001) {
+		vec2 o = UV - 0.5;
+		float edge = smoothstep(0.12, 0.62, length(o * vec2(1.0, 0.9)));
+		vec3 a = vec3(0.0);
+		for (int i = 1; i <= 6; i++) a += texture(view, uv - o * (0.018 * float(i)) * (0.5 + flee) * edge).rgb;
+		c = mix(c, a / 6.0 * 1.12, min(1.0, edge * 1.3) * (0.5 + 0.5 * flee));
+		float blood = 0.5 + 0.5 * sin(TIME * (7.0 + 7.0 * flee));
+		c = mix(c, vec3(dot(c, vec3(0.5)) * 0.9 + 0.05, 0.0, 0.0), edge * flee * flee * (0.35 + 0.35 * blood));
+		c.r = mix(c.r, texture(view, uv + o * 0.02 * flee).r, 0.6 * flee);
+	}
 	c += (h(px + t * 7.0) - 0.5) * 0.085 * wear;               // tape noise belongs to the night: by day it made plain walls flicker
 	c *= 1.0 - 0.16 * wear * mod(px.y, 2.0);
 	c *= 1.0 - (0.18 + 0.35 * wear) * pow(length(UV - 0.5) * 1.35, 3.0);

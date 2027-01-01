@@ -33,6 +33,7 @@ var _walls: Array = []
 var _roof: MeshInstance3D
 var _trail: Array = []                   ## [place, metres]
 var _t := 0.0
+var hang := 5.0                          ## running well he keeps them so far off, and no farther
 var _slow := 0.0
 var _shut := 0.0                         ## a black cloth has just been gone through
 
@@ -53,7 +54,7 @@ func _ready() -> void:
 	_chalk()
 	mine = lamp(Vector3(0, 2, 0), Color(1.0, 0.50, 0.30), 1.5, 7.0, false)
 	for i in (1 if web else 3): _lamps.append(lamp(Vector3(0, -9, 0), Color(1.0, 0.60, 0.26), 1.7, 5.5, false))
-	shades = Shades.open(self, 120 if web else 260, AABB(Vector3(-40, -1, -30), Vector3(80, 6, 60)))
+	shades = Shades.open(self, 120 if web else 260, _whole())
 	var g := RandomNumberGenerator.new()
 	g.seed = 7
 	for i in shades.multimesh.instance_count:
@@ -63,6 +64,8 @@ func _ready() -> void:
 	Mood.night = 0.72
 	turn_to(0)
 func _exit_tree() -> void: if is_instance_valid(slate) and slate.get_parent(): slate.queue_free()
+
+func _whole() -> AABB: return AABB(Vector3(data.box[0] - 2.0, -1, data.box[1] - 2.0), Vector3(data.box[2] - data.box[0] + 4.0, 6, data.box[3] - data.box[1] + 4.0))
 
 # ---------- the strokes ----------
 func spot(k: int, d: float) -> Vector3:
@@ -235,7 +238,7 @@ func _many(mesh: Mesh, n: int) -> MultiMesh:
 	var i := MultiMeshInstance3D.new()
 	i.multimesh = mm
 	i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	i.custom_aabb = AABB(Vector3(-40, -1, -30), Vector3(80, 6, 60))
+	i.custom_aabb = _whole()
 	add_child(i)
 	return mm
 func _curtains() -> void:
@@ -244,11 +247,12 @@ func _curtains() -> void:
 	_open.resize(n)
 	for i in n:
 		var c: Array = data.curtains[i]
-		_hang(i, 0.0)
-		for k in 2: _cur.set_instance_color(i * 2 + k, Color(0.62, 0.56, 0.60) if c[3] else Color(1.12, 1.0, 1.0))
+		_hang(i, 0.0 if c[3] else PARTED)
+		for k in 2: _cur.set_instance_color(i * 2 + k, Color(0.26, 0.20, 0.24) if c[3] else Color(1.9, 1.35, 1.1))
 		if c[3]:                                       # sewn up: it gives a hand's breadth and no more
 			var b := wall(box(0, 0, 0, half * 2, 2.4, 0.16))
 			b.transform = Transform3D(Basis(Vector3.UP, c[2]), Vector3(c[0], 1.2, c[1]))
+	_signs()
 	var q := QuadMesh.new()
 	q.size = Vector2(0.34, 0.34)
 	_hand.mesh = q
@@ -263,6 +267,48 @@ func _curtains() -> void:
 		m.material_override.set_shader_parameter("black", 0.93)
 		add_child(m)
 		_black.append(m)
+const PARTED := 0.42                     ## so far an open curtain always stands apart: one sees at once that there is a way
+## Seen from afar: a white cross of boards says no, a light in the gap says yes.
+func _signs() -> void:
+	var no: Array = data.curtains.filter(func(c): return c[3] == 1)
+	var yes: Array = data.curtains.filter(func(c): return c[3] == 0)
+	var plank := BoxMesh.new()
+	plank.size = Vector3(half * 2.25, 0.17, 0.05)
+	plank.material = surface("c_white").duplicate()
+	plank.material.set_shader_parameter("glow", 0.16)
+	var boards := _many(plank, no.size() * 4)
+	for i in no.size():
+		var c: Array = no[i]
+		var b := Basis(Vector3.UP, c[2])
+		for k in 4: boards.set_instance_transform(i * 4 + k, Transform3D(b * Basis(Vector3.BACK, 0.72 if k % 2 else -0.72), Vector3(c[0], 1.22, c[1]) + b * Vector3(0, 0, 0.13 if k < 2 else -0.13)))
+		for k in 4: boards.set_instance_color(i * 4 + k, Color.WHITE)
+	var beam := QuadMesh.new()
+	beam.size = Vector2(half * 0.72, H - 0.25)
+	var light := StandardMaterial3D.new()
+	light.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	light.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	light.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	light.cull_mode = BaseMaterial3D.CULL_DISABLED
+	light.disable_fog = true
+	light.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA             # gone before he runs through it, or it fills the picture
+	light.distance_fade_min_distance = 1.0
+	light.distance_fade_max_distance = 3.2
+	light.albedo_color = Color(1.0, 0.55, 0.20, 0.26)
+	var t := GradientTexture2D.new()
+	t.width = 32
+	t.height = 32
+	t.fill = GradientTexture2D.FILL_RADIAL
+	t.fill_from = Vector2(0.5, 0.35)
+	t.fill_to = Vector2(0.5, 1.0)
+	t.gradient = Gradient.new()
+	t.gradient.set_color(0, Color.WHITE)
+	t.gradient.set_color(1, Color(1, 1, 1, 0))
+	light.albedo_texture = t
+	beam.material = light
+	var gaps := _many(beam, yes.size())
+	for i in yes.size(): gaps.set_instance_transform(i, Transform3D(Basis(Vector3.UP, yes[i][2]), Vector3(yes[i][0], 1.25, yes[i][1])))
+	_gaps = gaps
+var _gaps: MultiMesh
 func _hang(i: int, v: float) -> void:
 	_open[i] = v
 	var c: Array = data.curtains[i]
@@ -284,7 +330,11 @@ func _things() -> void:
 	var l := Items.make("storm_item")
 	var mesh := l.mesh.duplicate() as ArrayMesh
 	for s in mesh.get_surface_count(): mesh.surface_set_material(s, l.get_surface_override_material(s))
-	_lan = _many(mesh, data.lanterns.size())
+	var doors: Array = data.curtains.filter(func(c): return c[3] == 0)
+	_lan = _many(mesh, data.lanterns.size() + doors.size())
+	for i in doors.size():
+		_lan.set_instance_transform(data.lanterns.size() + i, Transform3D(Basis(Vector3.UP, i * 1.3), Vector3(doors[i][0], 1.98, doors[i][1])))
+		_lan.set_instance_color(data.lanterns.size() + i, Color(3.0, 1.9, 0.9))
 	for i in data.lanterns.size():
 		_lan.set_instance_transform(i, Transform3D(Basis(Vector3.UP, i * 1.3), Vector3(data.lanterns[i][0], 1.86, data.lanterns[i][1])))
 		_lan.set_instance_color(i, Color(2.2, 1.7, 1.0))
@@ -387,15 +437,16 @@ func _part(here: Vector3, dt: float) -> void:
 	for i in data.curtains.size():
 		var c: Array = data.curtains[i]
 		var d := absf(c[0] - here.x) + absf(c[1] - here.z)
-		if d > 4.5 and _open[i] <= 0.0: continue
-		var want := (0.10 if c[3] else 1.0) if Vector2(c[0] - here.x, c[1] - here.z).length() < (1.05 if c[3] else 1.15) else 0.0
+		var base := 0.0 if c[3] else PARTED
+		if d > 4.5 and _open[i] <= base: continue
+		var want := (0.10 if c[3] else 1.0) if Vector2(c[0] - here.x, c[1] - here.z).length() < (1.05 if c[3] else 1.15) else base
 		if want == _open[i]: continue
-		if want > 0.0 and _open[i] < 0.01: Snd.sfx("cloth" if not c[3] else "block", Vector3(c[0], 1.3, c[1]), -3)
-		_hang(i, move_toward(_open[i], want, dt * (5.5 if want > 0.0 else 1.6)))
+		if want > base and _open[i] < base + 0.01: Snd.sfx("cloth" if not c[3] else "block", Vector3(c[0], 1.3, c[1]), -3)
+		_hang(i, move_toward(_open[i], want, dt * (5.5 if want > base else 1.6)))
 	var s: Dictionary = strokes[now]
 	var next := -1
 	for q in s.curtains: if next < 0 and q[0] > far + 0.25: next = q[1]
-	_hand.visible = next >= 0 and _open[next] < 0.25
+	_hand.visible = next >= 0 and _open[next] < 0.75
 	if next >= 0:
 		var c: Array = data.curtains[next]
 		var side := signf(sin(c[2]) * (here.x - c[0]) + cos(c[2]) * (here.z - c[1]))
@@ -457,7 +508,7 @@ func _follow(here: Vector3, dt: float) -> void:
 	var fast := Vector2(p.velocity.x, p.velocity.z).length()
 	_slow = _slow + dt if fast < 2.4 else minf(_slow, 0.0)
 	if _slow < 0.0: _slow = minf(0.0, _slow + dt)
-	var rate := 0.55 if fast > 2.4 and lost < 0.6 else -0.85 * ease_ if fast > 2.4 else 0.0 if _slow < 0.5 else (-1.3 if fast > 0.8 else -2.4) * ease_
+	var rate := (0.55 if behind < hang else -0.8) if fast > 2.4 and lost < 0.6 else -0.85 * ease_ if fast > 2.4 else 0.0 if _slow < 0.5 else (-1.3 if fast > 0.8 else -2.4) * ease_
 	behind = clampf(behind + rate * dt, 0.0, gap)
 	slate.help = clampf((lost - 4.0) / 5.0, 0.0, 1.0)
 func trail_at(back: float) -> Array:                          ## [place, which way they run]
@@ -511,6 +562,7 @@ func from_above(on := true) -> void:
 	_roof.visible = not on
 	for m in _walls: m.visibility_range_end = 0.0 if on else 34.0
 	env.fog_enabled = not on
+	if on: _gaps.visible_instance_count = 0
 	mine.visible = not on
 	for o in _lamps: o.visible = not on
 	for i in _line.instance_count:                                          # over the walls, or they hide half of it

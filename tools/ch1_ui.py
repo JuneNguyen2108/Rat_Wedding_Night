@@ -8,11 +8,16 @@ s_c1_bridge: 14. Cầu đá, cổng làng | 14. The bridge and the gate
 s_c1_lane: 15. Con đường làng | 15. The village lane
 s_c1_home: 16. Năm cái bát | 16. Five bowls
 s_c1_altar: 17. Hai tấm ảnh | 17. Two photographs
-h_rule: Nó im: ĐỨNG YÊN. Nó nhai: đi | It is silent: STAND STILL. It chews: walk
+h_rule: Nó nhai: đi. Nó im: ĐỨNG YÊN, đừng quay đầu | It chews: walk. It is silent: STAND STILL, do not turn your head
 h_rule2: Im tiếng: ĐỨNG YÊN. Có tiếng: đi | Silence: STAND STILL. Noise: walk
-h_hood: Phím Q: che đèn khi chúng nhìn sang | Q: cover the lamp when they look your way
-h_hood_t: Chạm nút ngọn đèn: che đèn khi chúng nhìn sang | Touch the lamp button: cover the lamp when they look your way
-h_hood_k: Phím Q: che đèn khi chúng nhìn sang | Q: cover the lamp when they look your way
+h_eyes: Phím Q: nhắm mắt | Q: shut your eyes
+h_eyes_t: Chạm nút con mắt: nhắm mắt | Touch the eye button: shut your eyes
+h_light: Tránh ánh đèn, đi SAU LƯNG chúng. Q: nhắm mắt xem chúng ở đâu | Keep out of the light, go BEHIND them. Q: shut your eyes to see where they are
+h_light_t: Tránh ánh đèn, đi SAU LƯNG chúng. Nút mắt: xem chúng ở đâu | Keep out of the light, go BEHIND them. Eye button: where are they
+h_follow: Nó đi SAU LƯNG bạn. Quay lại, nhắm mắt (Q) nhìn: nó đứng im | It walks BEHIND you. Turn, look with shut eyes (Q): it stands still
+h_follow_t: Nó đi SAU LƯNG bạn. Quay lại, nhắm mắt nhìn: nó đứng im | It walks BEHIND you. Turn, look with shut eyes: it stands still
+h_open: Phím Q: mở mắt ra | Q: open your eyes
+h_open_t: Chạm nút con mắt: mở mắt ra | Touch the eye button: open your eyes
 h_rail: Giữ phím tới để bò. Trống ngừng thì nằm im | Hold forward to crawl. Lie still when the drum stops
 h_rail_t: Đẩy cần lên để bò. Trống ngừng thì nằm im | Push the stick up to crawl. Lie still when the drum stops
 h_row: Giữ phím tới, đi trong hàng. Trống ngừng thì đứng | Hold forward, keep in the row. Stand when the drum stops
@@ -22,6 +27,7 @@ h_flee_t: CHẠY: đẩy cần hết cỡ | RUN: push the stick to the rim
 h_hide: Ngồi thấp cạnh bàn (Ctrl) thì nó không thấy | Crouch beside a table (Ctrl) and it cannot see you
 h_hide_t: Chạm nút ngồi, nấp cạnh bàn thì nó không thấy | Touch the crouch button beside a table and it cannot see you
 d_rats: Nó im thì đứng. Nhúc nhích là nó nghe | Stand when it is silent. It hears every move
+d_seen: Nó nhìn thấy bạn. Đừng đi trước mặt đèn lồng, hãy đi sau lưng | It saw you. Never walk before a lantern, go behind it
 d_cat: Nó nhìn thì đứng im. Nó quay đi thì đi | Stand while it looks. Go when it turns away
 d_mum: Nó gọi bằng tiếng mẹ thì đừng thưa | When it calls in Mum's voice, do not answer
 n_note: mảnh giấy | scrap of paper

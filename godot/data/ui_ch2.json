@@ -4,12 +4,12 @@
 "en": "Chapter Two: The Wedding Tent With No One In It"
 },
 "s_c2_field": {
-"vi": "21. Con gì đi trong lúa",
-"en": "21. Something in the rice"
+"vi": "21. Đếm người",
+"en": "21. Count the people"
 },
 "s_c2_tent": {
-"vi": "22. Rạp cưới",
-"en": "22. The wedding tent"
+"vi": "22. Rạp cưới không người",
+"en": "22. The tent with no one in it"
 },
 "s_c2_eyes": {
 "vi": "23. Tắt đèn",
@@ -28,20 +28,132 @@
 "en": "25. Fourteen letters"
 },
 "s_c2_marks": {
-"vi": "26. Đèn soi chéo",
-"en": "26. The lamp held high"
+"vi": "26. Dấu cào",
+"en": "26. Claw marks"
 },
 "s_c2_names": {
-"vi": "27. Bốn cái tên",
-"en": "27. Four names"
+"vi": "27. Ai đứng ra?",
+"en": "27. Who stands up for it?"
+},
+"h_far2": {
+"vi": "Lại gần cái cột có chữ",
+"en": "Go up to the pole with the writing"
+},
+"t_count": {
+"vi": "TỚI 5 / LÙI 2 / TỚI 4 / đếm người / chuột không tính",
+"en": "FORWARD 5 / BACK 2 / FORWARD 4 / count people / rats don't count"
+},
+"h_count": {
+"vi": "Nhắm mắt (Q) mới thấy người để đếm. Tới đúng người thì chạm vào cột (E)",
+"en": "Shut your eyes (Q) to see whom to count. At the right one touch the pole (E)"
+},
+"h_count_t": {
+"vi": "Nhắm mắt mới thấy người để đếm. Tới đúng người thì chạm vào cột",
+"en": "Shut your eyes to see whom to count. At the right one touch the pole"
+},
+"h_count2": {
+"vi": "Mỗi bóng người đứng cạnh cột là một. Cột trống không tính. Chuột không tính",
+"en": "Each figure at a pole is one. An empty pole does not count. A rat does not count"
+},
+"h_backward": {
+"vi": "Giữ S: đi giật lùi. Đừng quay lưng lại",
+"en": "Hold S: walk backwards. Do not turn round"
+},
+"h_backward_k": {
+"vi": "Giữ mũi tên xuống: đi giật lùi. Đừng quay lưng lại",
+"en": "Hold the down arrow: walk backwards. Do not turn round"
+},
+"h_backward_t": {
+"vi": "Kéo cần xuống: đi giật lùi. Đừng quay lưng lại",
+"en": "Pull the stick down: walk backwards. Do not turn round"
+},
+"n_seat_card": {
+"vi": "tấm thẻ đỏ ghi tên",
+"en": "the red card with a name"
+},
+"n_pole": {
+"vi": "cột điện",
+"en": "pole"
+},
+"touch_": {
+"vi": "Chạm vào",
+"en": "Touch"
+},
+"n_candles": {
+"vi": "nến cưới",
+"en": "wedding candles"
+},
+"h_feast": {
+"vi": "Nhắm mắt mà đi. Mắt họ sáng lên: ĐỨNG YÊN, đừng quay đầu",
+"en": "Walk with your eyes shut. When their eyes light up: STAND STILL, do not turn your head"
+},
+"h_card": {
+"vi": "Thẻ tên chỉ đọc được khi mở mắt. Bàn nhà mình ở cuối rạp",
+"en": "Name cards can only be read with open eyes. Your family sits at the far end"
+},
+"h_turn": {
+"vi": "Quay đầu lại nhìn",
+"en": "Turn round and look"
+},
+"d_feast": {
+"vi": "Nhắm mắt mới biết lúc nào họ nhìn. Họ nhìn thì đứng yên",
+"en": "Only shut eyes tell you when they look. When they look, stand still"
+},
+"t_card_0": {
+"vi": "Nhà ông Dậu",
+"en": "Mr Dậu"
+},
+"t_card_1": {
+"vi": "Nhà bà Lượt",
+"en": "Mrs Lượt"
+},
+"t_card_2": {
+"vi": "Nhà cô Thơm",
+"en": "Miss Thơm"
+},
+"t_card_3": {
+"vi": "Nhà ông Khoái",
+"en": "Mr Khoái"
+},
+"t_card_4": {
+"vi": "Nhà bà Cả Mít",
+"en": "Old Mrs Mít"
+},
+"t_card_5": {
+"vi": "Nhà chú Tưởng",
+"en": "Uncle Tưởng"
+},
+"t_card_6": {
+"vi": "Nhà bác Nghị",
+"en": "Uncle Nghị"
+},
+"t_card_7": {
+"vi": "Nhà anh Quyết",
+"en": "Mr Quyết"
+},
+"t_card_8": {
+"vi": "Nhà bà Tép",
+"en": "Mrs Tép"
+},
+"t_card_9": {
+"vi": "Nhà ông Sửu",
+"en": "Mr Sửu"
+},
+"t_card_10": {
+"vi": "Nhà chị Mận",
+"en": "Miss Mận"
+},
+"t_card_11": {
+"vi": "Nhà cụ Đồ",
+"en": "The old teacher"
 },
 "h_intent": {
 "vi": "Vén vải bước vào rạp",
 "en": "Walk in through the cloth"
 },
 "h_maze": {
-"vi": "Đi theo từng nét như trên bảng, đúng thứ tự. Hết nét thì chui qua rèm đen. Đừng dừng lại",
-"en": "Walk each stroke as on the blackboard, in order. At its end go through the black cloth. Do not stop"
+"vi": "CHẠY theo nét chữ trên bảng, qua rèm có ánh đèn",
+"en": "RUN along the strokes, through the lit curtains"
 },
 "h_hand": {
 "vi": "Vệt phấn dưới đất là nét đã viết. Bàn tay trắng in trên đúng tấm rèm",
@@ -88,12 +200,24 @@
 "en": "Hold E and the up arrow to lift the lamp"
 },
 "h_brace": {
-"vi": "Nghe xem nó cào chỗ nào. Chạy tới cài then",
-"en": "Listen where it scratches. Run there and push the bar in"
+"vi": "Nó cào ở đâu? Nghe, hoặc nhắm mắt nhìn. Chạy tới cài then (E)",
+"en": "Where does it scratch? Listen, or shut your eyes. Run there, push the bar (E)"
+},
+"h_brace_t": {
+"vi": "Nó cào ở đâu? Nghe, hoặc nhắm mắt nhìn. Chạy tới cài then",
+"en": "Where does it scratch? Listen, or shut your eyes. Run there, push the bar"
 },
 "h_names": {
-"vi": "Ra chỗ sáng xanh ở mỗi góc, gọi đúng tên. Nó im thì đứng",
-"en": "Go to the pale light in each corner and say the right name. Silence: stand"
+"vi": "Nhắm mắt xem con nào ngồi ở góc nào, tới gần, gọi đúng tên (E)",
+"en": "Shut your eyes to see which cat sits in which corner, go close, say its name (E)"
+},
+"h_names_t": {
+"vi": "Nhắm mắt xem con nào ngồi ở góc nào, tới gần, gọi đúng tên",
+"en": "Shut your eyes to see which cat sits in which corner, go close, say its name"
+},
+"h_names2": {
+"vi": "Vằn: có sọc. Mực: đen. Tro: xám. Nhung: lông óng",
+"en": "Vằn: stripes. Mực: black. Tro: grey. Nhung: shining coat"
 },
 "n_brace": {
 "vi": "then cửa",

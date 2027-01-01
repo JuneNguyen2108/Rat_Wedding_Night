@@ -1,0 +1,182 @@
+{
+"scenes3": {
+"vi": "Chương Ba: Con Chuột Đuôi Cụt",
+"en": "Chapter Three: The Rat With Half a Tail"
+},
+"s_c3_bowl": {
+"vi": "28. Bát cơm nguội",
+"en": "28. The bowl of cold rice"
+},
+"s_c3_village": {
+"vi": "29. Ba trăm cái đuôi",
+"en": "29. Three hundred tails"
+},
+"s_c3_paw": {
+"vi": "30. Hai nén hương",
+"en": "30. Two sticks of incense"
+},
+"s_c3_letter": {
+"vi": "31. Bảy cái cống",
+"en": "31. Seven drains"
+},
+"s_c3_roof": {
+"vi": "32. Thiếu một",
+"en": "32. One short"
+},
+"s_c3_moon": {
+"vi": "33. Đêm rằm",
+"en": "33. The night of the full moon"
+},
+"h_smell": {
+"vi": "Phím Q: nhắm mắt lại mà ngửi",
+"en": "Q: shut your eyes and smell"
+},
+"h_smell_t": {
+"vi": "Chạm nút con mắt: nhắm lại mà ngửi",
+"en": "Touch the eye button: shut them and smell"
+},
+"h_trail": {
+"vi": "Đi theo vệt mùi. Nhắm mắt mới thấy",
+"en": "Follow the trail. Only shut eyes can see it"
+},
+"h_memory": {
+"vi": "Mùi còn nhớ người. Nhắm mắt lại gần",
+"en": "Smells remember people. Go close with shut eyes"
+},
+"h_rail3": {
+"vi": "Giữ W để trèo",
+"en": "Hold W to climb"
+},
+"h_rail3_t": {
+"vi": "Đẩy cần lên để trèo",
+"en": "Push the stick up to climb"
+},
+"h_rail3_k": {
+"vi": "Giữ mũi tên lên để trèo",
+"en": "Hold the up arrow to climb"
+},
+"h_tail": {
+"vi": "Phím E: đập đuôi cùng cả làng",
+"en": "E: beat your tail with the village"
+},
+"h_tail_t": {
+"vi": "Chạm nút tay: đập đuôi cùng cả làng",
+"en": "Touch the hand button: beat your tail with the village"
+},
+"h_drop": {
+"vi": "Về hốc dưới bàn thờ!",
+"en": "Back to the hollow under the altar!"
+},
+"h_paw": {
+"vi": "Lỗ nào tối đi, tay nó vào lỗ ấy. Nép sang phía xa nhất",
+"en": "The hole that goes dark is where the paw comes in. Get as far from it as you can"
+},
+"h_paw2": {
+"vi": "Tối cả ba lỗ. Nhắm mắt mà ngửi mùi mèo",
+"en": "All three are dark. Shut your eyes and smell the cat"
+},
+"h_drain": {
+"vi": "CHẠY. Nhắm mắt: gió xanh thổi ra từ cống thông",
+"en": "RUN. Shut your eyes: green wind blows from the open pipe"
+},
+"h_drain2": {
+"vi": "Nhắm mắt: gió xanh thổi ra từ cống thông",
+"en": "Shut your eyes: green wind blows from the open pipe"
+},
+"h_gap": {
+"vi": "Lại chỗ ngói hở mà nghe",
+"en": "Go to the gap in the tiles and listen"
+},
+"h_catch": {
+"vi": "Đuổi theo! Cắn lấy dải vải đỏ",
+"en": "After it! Bite the red cloth"
+},
+"n_spring": {
+"vi": "Cái lò xo bẫy",
+"en": "The spring of a trap"
+},
+"n_button": {
+"vi": "Cái cúc áo của bà",
+"en": "Grandmother's button"
+},
+"n_bed": {
+"vi": "Ổ nằm",
+"en": "The nest"
+},
+"n_bowl3": {
+"vi": "Bát cơm của bà",
+"en": "Grandmother's bowl"
+},
+"n_incense3": {
+"vi": "Hai nén hương chưa thắp",
+"en": "Two unlit sticks"
+},
+"n_mot": {
+"vi": "Lão Mót",
+"en": "Old Mót"
+},
+"n_lua": {
+"vi": "Lụa",
+"en": "Lụa"
+},
+"n_grains": {
+"vi": "Bảy hạt gạo",
+"en": "Seven grains of rice"
+},
+"n_letter3": {
+"vi": "Lá thư",
+"en": "The letter"
+},
+"n_slot": {
+"vi": "Khe hộp thư",
+"en": "The slot of the box"
+},
+"n_gap3": {
+"vi": "Chỗ ngói hở",
+"en": "The gap in the tiles"
+},
+"n_cloth3": {
+"vi": "Dải vải đỏ",
+"en": "The red cloth"
+},
+"bite": {
+"vi": "Cắn",
+"en": "Bite"
+},
+"listen": {
+"vi": "Nghe",
+"en": "Listen"
+},
+"post": {
+"vi": "Nhét vào",
+"en": "Push it in"
+},
+"smell_it": {
+"vi": "Ngửi",
+"en": "Smell"
+},
+"d_paw": {
+"vi": "Nó lôi mày ra như lôi một cái rễ.",
+"en": "It pulls you out like a root."
+},
+"d_flood": {
+"vi": "Nước cuốn. Thư ướt thì không ai đọc được.",
+"en": "The water has you. Nobody can read a wet letter."
+},
+"d_late": {
+"vi": "Nó tha người đi mất rồi.",
+"en": "It has carried him off."
+},
+"t_week": {
+"vi": "Bảy đêm trước",
+"en": "Seven nights earlier"
+},
+"t_ten": {
+"vi": "Mười đêm trước nữa",
+"en": "Ten nights before that"
+},
+"t_moon": {
+"vi": "Đêm rằm",
+"en": "The night of the full moon"
+}
+}

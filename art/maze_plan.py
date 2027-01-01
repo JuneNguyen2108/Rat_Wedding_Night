@@ -2,7 +2,7 @@
 The right way is, metre for metre, the 18 strokes of the two characters he copied on the blackboard (stroke_pad.gd S), in the order of writing. Where the chalk leaves the board
 a black cloth hangs: he goes in there and comes out where the next stroke begins. Only when that way is whole are the false ones added: dead ends, sewn-up curtains, rings, and some that come back."""
 import re, json, math, random, os, sys
-R = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); K = .23; HW = .95; G = random.Random(20270101)
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); K = .30; HW = 1.08; G = random.Random(20270101)
 src = open(R + "/godot/scripts/stroke_pad.gd", encoding="utf-8").read(); S = json.loads(re.search(r"const S := (\[.*?\]\])\n", src, re.S).group(1))
 S = [[((x-128)*K, (y-52)*K) for x, y in s] for s in S]; assert len(S) == 18
 sub = lambda a, b: (a[0]-b[0], a[1]-b[1]); add = lambda a, b, k=1: (a[0]+b[0]*k, a[1]+b[1]*k); ln = lambda a: math.hypot(*a); dot = lambda a, b: a[0]*b[0]+a[1]*b[1]; dist = lambda a, b: ln(sub(a, b))
@@ -45,7 +45,7 @@ def grow(p, d, L, kind):
 def point(m, r): a, b, _ = segs[m]; L = dist(a, b); return add(a, unit(sub(b, a)), r*L)
 n_true = len(segs)
 for a in range(50000):                                    # first many ways off the strokes, then ways off the false ways
-    m = G.randrange(n_true) if a < 9000 or G.random() < .2 else G.randrange(len(segs)); r = G.choice((0, 1, G.random(), G.random(), G.random())); grow(point(m, r), G.choice(DIR), G.choice((2.7, 3.4, 4.2, 5.2, 6.6)) if a < 30000 else G.choice((2.5, 3.2)), "false")
+    m = G.randrange(n_true) if a < 9000 or G.random() < .2 else G.randrange(len(segs)); r = G.choice((0, 1, G.random(), G.random(), G.random())); grow(point(m, r), G.choice(DIR), G.choice((4.2, 5.4, 6.8, 8.4)) if a < 30000 else G.choice((3.8, 5.0)), "false")
 def dead(p, but): return not any(near(p, a, b)[0] < .2 for m, (a, b, _) in enumerate(segs) if m != but)
 rings = back = 0
 for m in range(len(segs)-1, n_true-1, -1):                # some dead ends break through into another way: rings, and roads back to the right one
@@ -85,8 +85,9 @@ for i, A in AD.items():
         t = [math.acos(max(-1, min(1, dot(d, e)))) for e in D if e != d]; r = max([HW/math.tan(q/2) for q in t]+[.3])+.12
         if r > 2.9 or dist(N[i], N[j]) < r+.55: continue
         p = add(N[i], d, r)
-        if any(dist(p, (c[0], c[1])) < 1.1 for c in C): continue
-        sewn = len(AD[j]) == 1 and E[(min(i, j), max(i, j))] != "true" and G.random() < .5; C.append([round(p[0], 3), round(p[1], 3), round(math.atan2(d[0], d[1]), 4), int(sewn)])
+        far = 7.0 if E[(min(i, j), max(i, j))] == "true" else 1.3             # few curtains on the right way, long runs between them
+        if any(dist(p, (c[0], c[1])) < (far if c[4] else 1.3) for c in C): continue
+        sewn = len(AD[j]) == 1 and E[(min(i, j), max(i, j))] != "true" and G.random() < .55; C.append([round(p[0], 3), round(p[1], 3), round(math.atan2(d[0], d[1]), 4), int(sewn), int(far > 2)])
 out = []
 for s in S:                                               # for every stroke: its points, its length, the curtains on it, and whether its end is a dead end
     L = sum(dist(a, b) for a, b in zip(s, s[1:])); cu = []

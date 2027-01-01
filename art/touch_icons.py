@@ -32,8 +32,8 @@ knob = f'<circle cx="64" cy="64" r="58" fill="{C}" fill-opacity=".30"/><circle c
 CELLS = [disc, lit, ring, knob, glyph(fill(HAND), .86), crouch, stand, torch, notes, phone, nxt, pause, line("M5 5l14 14M19 5L5 19", 3.2)(.82), near, far, glyph(fill(WALK), .92) ]
 RUNNER = glyph(fill(RUN), .92)
 CELLS += [RUNNER]
-CELLS += [line("M3.2 14.5C3.2 7.6 7 3.6 12 3.6s8.8 4 8.8 10.9M3.2 14.5h17.6", 2.3)(.92) + glyph('<path d="M12 9.4c2.6 2.6 3.2 4 3.2 5.1H8.8c0-1.1.6-2.5 3.2-5.1z" @/>', .92) + line("M6.2 18.6h11.6", 2.3)(.92)]      # cover the lamp (Chapter 1 and 2)
-CELLS += [glyph('<path d="M12 3.4c4.4 4.6 6 7.4 6 10.4a6 6 0 0 1-12 0c0-3 1.6-5.8 6-10.4z" @/>', .92) + line("M7.4 21.4h9.2", 2.3)(.92)]      # show it again
+CELLS += [line("M1.8 9.2C5 14.6 8.4 16 12 16s7-1.4 10.2-6.8M4.6 13L2.6 16M8.6 15.4L7.6 19M15.4 15.4L16.4 19M19.4 13L21.4 16", 2.3)(.92)]      # shut your eyes (Chapter 2)
+CELLS += [line("M1.8 12C5 6.8 8.4 5.4 12 5.4s7 1.4 10.2 6.6C19 17.2 15.6 18.6 12 18.6S5 17.2 1.8 12z", 2.2)(.92) + glyph('<circle cx="12" cy="12" r="3.3" @/>', .92)]      # open them again
 out = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="512" viewBox="0 0 640 512">'      # 5 across, 4 down
 for i, c in enumerate(CELLS): out += f'<g transform="translate({i%5*128} {i//5*128})">{c}</g>'
 import os

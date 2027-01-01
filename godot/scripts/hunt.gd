@@ -1,6 +1,6 @@
 class_name Hunt extends Control
-## The one rule of the second half of Chapter 1 and of Chapter 2: while they make their noise he may walk; when it breaks off they listen, and he must stand.
-## Whoever moves then, or shows a light to one who looks his way, opens the eye at the top of the picture; wide open he is caught. (docs/2027-01-01-hunt-design.md)
+## Being noticed. Either: while they make their noise he may walk; when it breaks off they listen, and he must stand (and not turn his head, `turning`). Or (`sight`) they look for him.
+## What they notice opens the eye at the top of the picture; wide open he is caught. Who they are he only sees with shut eyes (lids.gd, docs/2027-01-02-eyes-design.md).
 ## The story gives the noise, who listens, and a safe place to begin again (`back`); everything else happens here.
 signal turned(quiet: bool)
 signal died(kind: String)
@@ -19,11 +19,13 @@ var unseen := Callable()               ## true: nobody can see him now (under a 
 var eyes := true                       ## they see light and movement, not only hear it
 var deaths := 0
 var dying := false
-var lamp := false                      ## he carries one
-var covered := false
+var turning := false                   ## in the silence he may not even turn his head
+var full := Callable()                 ## what happens when they have noticed him, instead of his death
+var sight := 0.0                       ## more than 0: they make no pauses, they look for him; so far they see somebody who walks
+var calm := Callable()                 ## for the bots: is this a good moment to go?
 var level := 0.0                       ## dB of the noise
 var extra := 0.0                       ## danger that comes from elsewhere, per second
-var above := false                     ## it looks down on him: no wall hides a light
+var blind := false                     ## no eye at the top when they fall silent: he must find out for himself
 var manual := false                    ## the story itself says when they are silent (flip())
 var _loop: AudioStreamPlayer3D
 var _from := Callable()
@@ -36,6 +38,8 @@ var _told := 0
 var _low: AudioStreamPlayer
 var _high: AudioStreamPlayer
 var _run := 0                    ## which hunt this is
+var _looked := Vector2.ZERO
+var _spin := 0.0                 ## how fast he turns his head, radians a second
 
 func _ready() -> void:
 	set_anchors_preset(PRESET_FULL_RECT)
@@ -58,14 +62,20 @@ func begin(loop: String, from: Variant, who: Array, o := {}) -> void:
 	eyes = o.get("eyes", true)
 	level = o.get("db", 0.0)
 	manual = o.get("manual", false)
-	above = o.get("above", false)
+	blind = o.get("blind", false)
+	turning = o.get("turning", false)
+	full = o.get("full", Callable())
+	sight = o.get("sight", 0.0)
+	calm = o.get("calm", func(): return true)
+	_looked = Vector2(main.player.rotation.y, main.player.cam.rotation.x)
 	unseen = o.get("unseen", Callable())
 	deaths = 0
 	_left = o.get("first", noise.y)
 	_since = 0.0
 	_from = from if from is Callable else func(): return (from as Node3D).global_position + Vector3.UP * 0.7
-	_loop = Snd.src(loop, main.room, _from.call(), level, 2.6)
-	_loop.max_distance = 60
+	if loop != "":
+		_loop = Snd.src(loop, main.room, _from.call(), level, 2.6)
+		_loop.max_distance = 60
 	_low = _layer("hunt_low")
 	_high = _layer("hunt_high")
 	_wake(false)
@@ -98,35 +108,18 @@ func end() -> void:
 	_mark()
 func stop() -> void:
 	end()
-	lamp = false
-	covered = false
 	dying = false
 	_told = 0
 func held_up() -> bool: return dying or main.story.held != null or main.story.job.on or main.hud.choosing or main.story.filming or main.story.busy
 
 # ---------- what the bots and the hints ask ----------
-## "" he may walk, "stand", "cover" the lamp, "uncover" it again.
+## "" he may walk, "stand".
 func advice() -> String:
 	if not on or held_up(): return ""
-	if lamp and not covered and (quiet or not manual and _left < 0.7) and eyes: return "cover"
+	if sight > 0.0: return "stand" if beasts.any(func(b): return is_instance_valid(b) and sees(b, sight + 0.8)) or not calm.is_valid() or not calm.call() else ""
 	if quiet or not manual and _left < 0.35: return "stand"
-	if lamp and covered: return "uncover"
 	return ""
-
-# ---------- the lamp ----------
-func can_cover() -> bool: return lamp and not main.hud.choosing and main.story.held == null and not main.story.job.on and not dying
-func press() -> void: if can_cover(): cover(not covered)
-func cover(v: bool) -> void:
-	covered = v
-	Snd.sfx("lamp_hood", Vector3.INF, -4, 0.9 if v else 1.1)
-	var h: OmniLight3D = main.room.held if "held" in main.room else null
-	if h and is_instance_valid(h):
-		if not h.has_meta("bright"): h.set_meta("bright", h.get_meta("e"))
-		h.set_meta("e", 0.10 if v else h.get_meta("bright"))
-		h.light_color = Color(1.0, 0.30, 0.12) if v else Color(1.0, 0.68, 0.34)        # blood in the fingers
-	var c: Node3D = main.story._carry
-	if c and is_instance_valid(c): create_tween().tween_property(c, "position:y", -0.16 if v else -0.05, 0.16)
-	if c and is_instance_valid(c): for m in c.get_children(): if m is MeshInstance3D and m.get_meta("flame", false): m.visible = not v
+func press() -> void: pass
 
 # ---------- the rule ----------
 func flip(v: bool) -> void:
@@ -138,10 +131,11 @@ func flip(v: bool) -> void:
 		_loop.stream_paused = v
 		_loop.pitch_scale = 1.0
 	if v:
-		Snd.sfx("hush", _from.call(), -3)
-		Snd.hold_breath(0.0, 0.08)
+		if not blind:
+			Snd.sfx("hush", _from.call(), -3)
+			Snd.hold_breath(0.0, 0.08)
 	else:
-		Snd.sfx("may_go", _from.call(), -2)
+		if not blind: Snd.sfx("may_go", _from.call(), -2)
 		Snd.sing(2.5)
 	_wake(v)
 	turned.emit(v)
@@ -164,7 +158,7 @@ func sees(b: Node3D, far := 7.0) -> bool:
 	var eye: Vector3 = b.head_at() if b is Beast else b.global_position + Vector3.UP
 	var d: Vector3 = p.cam.global_position - eye
 	if d.length() > far: return false
-	if b is Beast and d.length() > 0.9 and (d * Vector3(1, 0, 1)).normalized().dot(b.global_basis.z.normalized()) < -0.1: return false
+	if b is Beast and d.length() > 0.9 and (d * Vector3(1, 0, 1)).normalized().dot(b.global_basis.z.normalized()) < (0.30 if sight > 0.0 else -0.1): return false
 	return main.player.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(eye, p.cam.global_position + Vector3.DOWN * 0.12, 1, [p.get_rid()])).is_empty()
 
 func _process(dt: float) -> void:
@@ -182,10 +176,16 @@ func _process(dt: float) -> void:
 		var ease_ := 1.0 + 0.35 * maxi(0, deaths - 2)
 		var up := 0.0
 		var fast := Vector2(p.velocity.x, p.velocity.z).length()
+		var now_ := Vector2(p.rotation.y, p.cam.rotation.x)
+		_spin = lerpf(_spin, Vector2(wrapf(now_.x - _looked.x, -PI, PI), now_.y - _looked.y).length() / maxf(dt, 0.001), minf(1.0, dt * 14.0))
+		_looked = now_
 		if quiet and _since > grace * ease_:
 			if fast > 0.25 and not (unseen.is_valid() and unseen.call() and p._low): up = (1.0 / 1.0 if fast > 1.3 else (1.0 / 1.35 if not p._low else 1.0 / 2.4))
-			if eyes and lamp and not covered and above: up = maxf(up, 1.0 / 1.3)
-			if eyes and lamp and not covered: for b in beasts: if is_instance_valid(b) and sees(b): up = maxf(up, 1.0 / 1.3)
+			if turning and _spin > 0.55: up = maxf(up, 1.0 / 0.8)
+		if sight > 0.0: for b in beasts: if is_instance_valid(b):
+			var gap: float = b.global_position.distance_to(p.global_position)
+			if sees(b, sight if fast > 0.25 else 1.3 if p._low else 2.3): up = maxf(up, 1.0 / lerpf(0.35, 1.0, clampf((gap - 1.5) / sight, 0.0, 1.0)))
+			elif gap < 2.6 and fast > 2.2: up = maxf(up, 1.0 / 0.9)                        # it hears him run
 		if near > 0.0:
 			for b in beasts:
 				if not is_instance_valid(b) or not (b as Node3D).is_visible_in_tree(): continue
@@ -205,6 +205,11 @@ func _process(dt: float) -> void:
 	if danger >= 1.0: _die()
 
 func _die() -> void:
+	if full.is_valid():
+		var f := full
+		danger = 0.0
+		f.call()
+		return
 	dying = true
 	deaths += 1
 	danger = 0.0
@@ -226,7 +231,7 @@ func _die() -> void:
 
 # ---------- the eye at the top of the picture ----------
 func _mark() -> void:
-	visible = on and not dying and (quiet or danger > 0.02)
+	visible = on and not dying and (quiet and not blind or danger > 0.02)
 	var k := roundi(danger * 14.0) * 2 + int(quiet)
 	if k == _shown: return
 	_shown = k

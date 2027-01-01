@@ -9,7 +9,8 @@ var busy := false                  ## something is being shown; E does nothing e
 var speaking := false
 var held: Node3D                   ## the thing he turns in his hands
 var job := Handwork.new()          ## the small job his hands are doing, drawn over the picture
-var hunt := Hunt.new()             ## the rule of the second half of Chapter 1 and of Chapter 2
+var hunt := Hunt.new()             ## being noticed (Chapters 1 to 3)
+var lids := Lids.new()             ## his eyes, which he can shut
 var filming := false               ## a small film is running (chapter1.gd, cut)
 var pad: StrokePad                 ## the blackboard while he writes on it
 var step := ""                     ## what the story waits for, for the tests
@@ -37,6 +38,9 @@ func _ready() -> void:
 	hunt.process_mode = Node.PROCESS_MODE_PAUSABLE                       # the page over the picture goes on in a pause; they must not
 	job.process_mode = Node.PROCESS_MODE_PAUSABLE
 	main.hud.add_child(hunt)
+	lids.main = main
+	lids.process_mode = Node.PROCESS_MODE_PAUSABLE
+	add_child(lids)
 	Lang.changed.connect(func(): if speaking: _show_line())
 func _process(dt: float) -> void:
 	if held:
@@ -47,8 +51,10 @@ func _process(dt: float) -> void:
 
 # ---------- nobody is left standing about ----------
 const LATER := ["notice", "marble", "tea", "candy", "calendar", "charger", "reread", "coach1", "coach2"]      ## extras, never hinted at while there is something to do
-const STEPS := {"rise": "down", "home": "help_home", "reach": "help_out", "walk": "help_go", "thread": "help_thread", "down": "help_down", "mirror": "to_mirror", "book": "help_book", "search": "help_search", "write": "write", "work": "work", "hold": "hold", "close": "turn", "rail": "h_rail"}
+const STEPS := {"rise": "down", "home": "help_home", "reach": "help_out", "walk": "help_go", "thread": "help_thread", "down": "help_down", "mirror": "to_mirror", "book": "help_book", "search": "help_search", "write": "write", "work": "work", "hold": "hold", "close": "turn", "rail": "h_rail", "shut": "h_eyes", "open": "h_open"}
 var fleeing := false                   ## he runs for his life (for the bots)
+var answer_at := -1                     ## of the answers now shown, the right one (for the bots)
+var backward := false                  ## he goes with his face to where he came from (for the bots)
 var hint := ""                         ## a UI text that says what to do now, when the things themselves do not
 var calm_for := 0.0                    ## seconds without anything new while the story waits for him
 var _state := ""
@@ -85,6 +91,7 @@ func run(from: String) -> void:
 		hint = ""
 		filming = false
 		fleeing = false
+		backward = false
 		for t in _glides: if t.is_valid(): t.kill()
 		_glides.clear()
 		job.end()
@@ -238,6 +245,21 @@ func inspect(n: String, ids: Array = [], flip_at := -1, sound := "pick_up") -> v
 func turn_item(rel: Vector2) -> void: _turn = Vector2(_turn.x + rel.x * 0.008, clampf(_turn.y + rel.y * 0.008, -1.4, 1.4))
 func near_item(d: int) -> void: _near = clampf(_near - d * 0.05, 0.24, 0.62)
 func close_item() -> void: _closed = true
+## He is asked to shut his eyes, or to open them again. After `patience` seconds they do it by themselves.
+func shut_eyes(tip := "h_eyes", patience := INF) -> void: await _eyes(true, tip, patience)
+func open_eyes(tip := "h_open", patience := INF) -> void: await _eyes(false, tip, patience)
+func _eyes(v: bool, tip: String, patience: float) -> void:
+	if lids.shut != v:
+		hud.need(tip)
+		step = "shut" if v else "open"
+		var t := 0.0
+		while lids.shut != v:
+			t += await tick
+			if t > patience: lids.put(v)
+		step = ""
+		hud.met()
+	await wait(0.35)
+
 
 ## Work that takes a moment: keep E (or the left button) down.
 func hold(seconds: float, sound: String, every := 0.55) -> void:
