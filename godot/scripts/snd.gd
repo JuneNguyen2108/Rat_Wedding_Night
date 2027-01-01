@@ -13,11 +13,19 @@ var _music_name := ""
 var _duck := 0.0
 var bend := 0.0                       ## extra dB for a moment: a scare
 var level := 0.0                      ## dB for the whole scene, measured so that days are not whispers and the nightmare is not a wall
-const LEVEL := {"dream": -3.0, "wake": 3.0, "school": 6.5, "class": 13.0, "letter": 4.5, "night": 3.0, "pack": 5.0, "station": 5.5, "bus": 6.0, "film": 3.0}
+const LEVEL := {"dream": -3.0, "wake": 3.0, "school": 6.5, "class": 13.0, "letter": 4.5, "night": 3.0, "pack": 5.0, "station": 5.5, "bus": 6.0, "film": 3.0,
+	"c1_junction": 3.0, "c1_road": 6.5, "c1_tree": 10.5, "c1_bridge": 3.5, "c1_lane": 0.5, "c1_home": 6.0, "c1_altar": 3.5, "c1_chores": 5.0, "c1_rounds": 1.0, "c1_voice": 0.5, "c1_end": 3.5,
+	"c2_field": 6.0, "c2_tent": 2.0, "c2_eyes": 2.0, "c2_held": 4.0, "c2_letters": 4.0, "c2_marks": 4.0, "c2_names": 4.0}
 var _echo: AudioEffectReverb
 var _muffle: AudioEffectLowPassFilter
 var world: Node3D                     ## where sounds with a place are put (inside the picture's world)
 var log: Array = []                   ## names played, for the tests
+var _air := {}                        ## the night or the evening under the whole scene: name -> [player, weight]
+var _calls := {}                      ## what is heard now and then from far off: name -> seconds between two
+var _next := {}
+var _held := 1.0                      ## 1 the night sings, 0 it holds its breath
+var _hold: Tween
+const FAR_CALLS := {"far_dog": 24.0, "far_howl": 30.0, "owl": 26.0, "crows": 26.0, "tu_hu": 26.0, "bamboo_groan": 9.0, "wings": 9.0, "rat_run": 5.0}
 var quiet := false                    ## places shown behind the menu make no sound of their own
 
 func _ready() -> void:
@@ -74,6 +82,10 @@ func sfx(n: String, at := Vector3.INF, db := 0.0, pitch := 1.0) -> Node:
 	log.append(n)
 	var s := stream(n)
 	if s == null: return null
+	if s.loop:                             # a loop played once must end: the breathing of one push used to go on for the whole scene
+		s = s.duplicate()
+		s.loop = false
+	if n in BREATHS: db -= level * 0.75    # his own breath does not grow with the loudness of the scene
 	var p := pitch * (randf_range(0.96, 1.04) if _list[n].files.size() > 1 else 1.0)
 	if at != Vector3.INF and is_instance_valid(world):
 		var a := AudioStreamPlayer3D.new()
@@ -99,6 +111,64 @@ func sfx(n: String, at := Vector3.INF, db := 0.0, pitch := 1.0) -> Node:
 		a.play()
 		return a
 	return null
+
+const BREATHS := ["breath_low", "breath_ear", "in_breath", "wake_gasp"]
+## The air of a scene: beds that lie under everything until the scene ends, and far calls that come by themselves.
+## Beds of a place (beds()) come and go above it. Silence is a scare: hold_breath() stops the night for a moment.
+func air(w: Dictionary, calls := {}, seconds := 2.5) -> void:
+	if quiet: return
+	for n in w:
+		if _air.has(n): continue
+		var a := AudioStreamPlayer.new()
+		a.stream = stream(n)
+		a.stream.loop = true
+		a.bus = "World"
+		a.volume_db = -70
+		add_child(a)
+		a.play(randf() * a.stream.get_length() * 0.8)
+		_air[n] = [a, 0.0]
+	for n in _air.keys():
+		var t := create_tween()
+		var entry: Array = _air[n]
+		t.tween_method(func(v: float): entry[1] = v, entry[1], float(w.get(n, 0.0)), seconds)
+		if not w.has(n):
+			_air.erase(n)
+			var a: AudioStreamPlayer = entry[0]
+			create_tween().tween_property(a, "volume_db", -70.0, seconds)
+			t.tween_callback(a.queue_free)
+	_calls = calls
+	_next.clear()
+	for n in calls: _next[n] = calls[n] * randf_range(0.25, 0.8)
+## Every insect stops at once; after `seconds` they begin again, one by one. 0 = until sing().
+func hold_breath(seconds := 0.0, stop := 0.12, back := 5.0) -> void:
+	if _hold and _hold.is_valid(): _hold.kill()
+	_hold = create_tween()
+	_hold.tween_property(self, "_held", 0.0, stop)
+	if seconds > 0.0:
+		_hold.tween_interval(seconds)
+		_hold.tween_property(self, "_held", 1.0, back).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+func sing(back := 4.0, to := 1.0) -> void:
+	if _hold and _hold.is_valid(): _hold.kill()
+	_hold = create_tween()
+	_hold.tween_property(self, "_held", to, back)
+func airs() -> Array: return _air.keys()
+func _breathe(dt: float) -> void:
+	for n in _air:
+		var a: AudioStreamPlayer = _air[n][0]
+		a.volume_db = _list[n].db + linear_to_db(maxf(0.0001, _air[n][1] * _held))
+	if _held < 0.6 or not is_instance_valid(world) or get_tree().paused: return
+	var c := world.get_viewport().get_camera_3d()
+	if c == null: return
+	for n in _calls:
+		_next[n] -= dt
+		if _next[n] > 0.0: continue
+		_next[n] = _calls[n] * randf_range(0.6, 1.5)
+		var q := randf() * TAU
+		var r: float = FAR_CALLS.get(n, 20.0)
+		var a = sfx(n, c.global_position + Vector3(cos(q) * r, 2.0, sin(q) * r), 0.0)
+		if a:
+			a.unit_size = r * 0.7
+			a.max_distance = r * 4.0
 
 ## A foot on the ground: soft, never twice alike, and not lifted by the loudness of the scene.
 var _foot := 1.0
@@ -137,6 +207,8 @@ func clear() -> void:
 	_duck = 0.0
 	bend = 0.0
 	beds({}, 0.8)
+	air({}, {}, 0.8)
+	sing(0.1)
 	music("", 0.8)
 	room(0.08, 0.5)
 	for a in _flat.slice(0, -1): if a.playing:
@@ -206,12 +278,14 @@ func hush() -> void: _flat[-1].stop()
 
 func silence(seconds := 0.0) -> void:              ## everything stops at once, as in the film
 	beds({}, maxf(0.02, seconds))
+	hold_breath(2.5, maxf(0.02, seconds))
 	music("", seconds)
 	for a in _flat: a.stop()
 
 func volume(bus: String, v: float) -> void: AudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus), linear_to_db(maxf(v, 0.0001)))
 
 func _process(dt: float) -> void:
+	_breathe(dt)
 	for b in ["Music", "World"]:
 		var i := AudioServer.get_bus_index(b)
 		var base: float = Save.settings.get(b.to_lower(), 1.0)

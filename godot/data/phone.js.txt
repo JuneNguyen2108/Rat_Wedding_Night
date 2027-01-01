@@ -1,0 +1,41 @@
+// Only in the browser on a telephone or tablet: the game is played lying down and on the whole screen, so no notification bar covers it. web_demo.gd runs this once and reads window.__phone.
+(() => {
+  if (window.__phone) return;
+  const d = document, root = d.documentElement, en = !/^vi/i.test(navigator.language || 'vi');
+  const P = window.__phone = { touch: matchMedia('(pointer:coarse)').matches || /[?&]touch/.test(location.search), gate: false, refused: false };
+  if (!P.touch) return;
+  for (const [n, c] of [['apple-mobile-web-app-capable', 'yes'], ['mobile-web-app-capable', 'yes'], ['apple-mobile-web-app-status-bar-style', 'black-translucent']]) {
+    const m = d.createElement('meta'); m.name = n; m.content = c; d.head.appendChild(m);
+  }
+  root.style.overscrollBehavior = d.body.style.overscrollBehavior = 'none';
+  d.body.style.userSelect = d.body.style.webkitUserSelect = 'none';
+  d.addEventListener('contextmenu', e => e.preventDefault());
+  const ask = root.requestFullscreen || root.webkitRequestFullscreen;
+  const full = () => !!(d.fullscreenElement || d.webkitFullscreenElement || navigator.standalone || matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: standalone)').matches);
+  const can = () => !!ask && d.fullscreenEnabled !== false && d.webkitFullscreenEnabled !== false && !P.refused;
+  const box = d.createElement('div');
+  box.style.cssText = 'position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:#120c08;color:#ecd9b0;font:600 20px/1.45 sans-serif;text-align:center;touch-action:none';
+  box.innerHTML = '<svg width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#ffcf72" stroke-width="4"><rect x="34" y="8" width="28" height="48" rx="5" opacity=".4"/><rect x="24" y="60" width="48" height="28" rx="5"/><path d="M72 26c8 4 12 12 11 22m-6-6l6 7 6-7"/></svg><div></div><small style="font-weight:400;font-size:14px;opacity:.75"></small>';
+  d.body.appendChild(box);
+  const [, big, small] = box.children;
+  const look = () => {
+    const up = innerHeight > innerWidth, need = up || (can() && !full());
+    big.textContent = can() ? (en ? 'Tap to play on the full screen, lying down' : 'Chạm để chơi toàn màn hình, xoay ngang') : (en ? 'Turn your phone on its side' : 'Hãy xoay ngang điện thoại');
+    small.textContent = !ask ? (en ? 'iPhone: Share > Add to Home Screen, then open it there: no browser bars.' : 'iPhone: bấm Chia sẻ > Thêm vào MH chính rồi mở từ đó để không còn thanh trình duyệt.') : (up ? (en ? 'If it stays upright, turn the phone yourself.' : 'Nếu máy không tự xoay, hãy xoay ngang máy và tắt khóa xoay.') : '');
+    box.style.display = need ? 'flex' : 'none';
+    P.gate = need;
+  };
+  const lie = () => { try { const p = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); if (p && p.catch) p.catch(() => {}); } catch (e) {} try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {} };
+  const go = e => {
+    e.preventDefault(); e.stopPropagation();
+    if (full() || !can()) { lie(); return look(); }
+    let p; try { p = ask.call(root, { navigationUI: 'hide' }); } catch (x) { P.refused = true; }
+    // a browser inside another app may refuse, or never answer: then lying down is enough, nobody is locked out
+    setTimeout(() => { if (!full()) P.refused = true; look(); }, 1500);
+    if (p && p.then) p.then(() => { lie(); look(); }, () => { P.refused = true; look(); }); else lie();
+  };
+  box.addEventListener('click', go);
+  for (const n of ['resize', 'orientationchange', 'fullscreenchange', 'webkitfullscreenchange']) addEventListener(n, () => setTimeout(look, 60)), d.addEventListener(n, () => setTimeout(look, 60));
+  setInterval(look, 700);
+  look();
+})();

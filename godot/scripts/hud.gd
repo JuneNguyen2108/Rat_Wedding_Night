@@ -277,7 +277,7 @@ func move_pick(d: int) -> void:
 func _process(dt: float) -> void:
 	_page_t = maxf(0.0, _page_t - dt)
 	var out := (_page_t > 0.0 or Input.is_action_pressed("notes")) and not _order.is_empty() and big.text == ""
-	page.position.x = lerpf(page.position.x, 34.0 if out else -460.0, minf(1.0, dt * 7))
+	page.position.x = lerpf(page.position.x, 34.0 if out else -460.0 - global_position.x, minf(1.0, dt * 7))
 	page.position.y = lerpf(page.position.y, 150.0 if card.text != "" and card.modulate.a > 0.02 and card.anchor_top < 0.5 else 40.0, minf(1.0, dt * 5))
 	_stack()
 	_note_t -= dt

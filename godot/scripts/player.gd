@@ -10,7 +10,7 @@ const EYE := 1.60
 const EYE_LOW := 0.72
 const KEYS := {"fwd": [KEY_W], "back": [KEY_S], "left": [KEY_A], "right": [KEY_D], "run": [KEY_SHIFT],
 	"look_up": [KEY_UP], "look_down": [KEY_DOWN], "look_left": [KEY_LEFT], "look_right": [KEY_RIGHT],
-	"crouch": [KEY_CTRL, KEY_C], "use": [KEY_E], "torch": [KEY_F], "phone": [KEY_P], "notes": [KEY_TAB], "skip": [KEY_SPACE, KEY_ENTER]}
+	"crouch": [KEY_CTRL, KEY_C], "use": [KEY_E], "eyes": [KEY_Q], "torch": [KEY_F], "phone": [KEY_P], "notes": [KEY_TAB], "skip": [KEY_SPACE, KEY_ENTER]}
 var target: Dictionary = {}      ## the entry looked at, empty when nothing
 var frozen := false              ## may not walk
 var still := false               ## may not look round either
@@ -154,6 +154,9 @@ func reset() -> void:
 	velocity = Vector3.ZERO
 	set_physics_process(true)
 	torch.visible = false
+	torch.spot_range = 6.0
+	torch.spot_angle = 24.0
+	torch.light_energy = 1.6
 	target = {}
 func shake(v: float) -> void: _shake = maxf(_shake, v if Save.settings.shake else v * 0.15)
 

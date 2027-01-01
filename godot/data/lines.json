@@ -2014,5 +2014,2397 @@
 },
 "vi": "Đấy, thấy chưa! Quay lên đi, đồ ngốc.",
 "en": "See? Eyes on the board, silly."
+},
+"CA_01": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bác cho cháu vào tận cầu đá được không? Cháu trả thêm.",
+"en": "Could you take me as far as the stone bridge? I'll pay extra."
+},
+"CA_02": {
+"who": {
+"vi": "Tài xế",
+"en": "Driver"
+},
+"vi": "Làng nào?",
+"en": "Which village?"
+},
+"CA_03": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bồ Hóng ạ.",
+"en": "Bồ Hóng."
+},
+"CA_04": {
+"who": {
+"vi": "Tài xế",
+"en": "Driver"
+},
+"vi": "Tôi đến ngã ba.",
+"en": "I go to the junction."
+},
+"CA_05": {
+"who": {
+"vi": "Bà Lượt",
+"en": "Mrs Lượt"
+},
+"vi": "Về đâu hả cháu?",
+"en": "Where are you headed, child?"
+},
+"CA_06": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cháu về Bồ Hóng ạ.",
+"en": "Home. To Bồ Hóng."
+},
+"CA_07": {
+"who": {
+"vi": "Bà Lượt",
+"en": "Mrs Lượt"
+},
+"vi": "... Uống đi cho nóng.",
+"en": "... Drink while it's hot."
+},
+"CA_08": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bà ơi, tràn rồi.",
+"en": "It's running over."
+},
+"CA_09": {
+"who": {
+"vi": "Bà Lượt",
+"en": "Mrs Lượt"
+},
+"vi": "Cháu ơi. Ngồi uống chén nước đã.",
+"en": "Child. Sit and have a glass first."
+},
+"CA_10": {
+"who": {
+"vi": "Hải",
+"en": "Hải"
+},
+"vi": "Den noi chua? 3h sang nay may lai nhan tin. Van 2 chu: DUNG VE.",
+"en": "There yet? You texted again at 3 am. Same two words: DONT GO."
+},
+"CA_11": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mình có nhắn đâu.",
+"en": "I never sent that."
+},
+"CA_12": {
+"who": {
+"vi": "Bà Lượt",
+"en": "Mrs Lượt"
+},
+"vi": "Mấy hôm nay nó cứ kêu.",
+"en": "It keeps ringing, these last few days."
+},
+"CA_13": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Sao không ai nhấc hả bà?",
+"en": "Why does nobody pick it up?"
+},
+"CA_14": {
+"who": {
+"vi": "Bà Lượt",
+"en": "Mrs Lượt"
+},
+"vi": "Nhấc thì phải có đứa chạy vào gọi. Giờ không đứa nào chạy nữa.",
+"en": "Pick it up, and some child has to run in and fetch them. No child will run now."
+},
+"CA_15": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Hai cuộc hôm nọ. Là mình gọi.",
+"en": "... Those two calls. That was me."
+},
+"CA_16": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Trong ấy vắng lắm à?",
+"en": "Is it empty in there?"
+},
+"CA_17": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Em gõ nhịp gì đấy?",
+"en": "What beat is that?"
+},
+"CA_18": {
+"who": {
+"vi": "Chiến",
+"en": "Chiến"
+},
+"vi": "Không. Đông lắm.",
+"en": "No. It's very crowded."
+},
+"CA_19": {
+"who": {
+"vi": "Chiến",
+"en": "Chiến"
+},
+"vi": "Nhịp cưới.",
+"en": "The wedding beat."
+},
+"CA_20": {
+"who": {
+"vi": "Bà Lượt",
+"en": "Mrs Lượt"
+},
+"vi": "Hôm nọ nó chạy vào gọi người. Nó ra được, vì nó ra trước khi tối.",
+"en": "The other day he ran in to fetch someone. He got out because he got out before dark."
+},
+"CA_21": {
+"who": {
+"vi": "Bà Lượt",
+"en": "Mrs Lượt"
+},
+"vi": "Thấy tối thì quay ra. Đừng tiếc.",
+"en": "If it gets dark, turn round. Don't be sorry."
+},
+"CA_22": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Đường ấy ra huyện.",
+"en": "That way goes to the district town."
+},
+"CA_23": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bồ Hóng, 6 cây. Hồi trước chỗ này có người đón.",
+"en": "Bồ Hóng, 6 kilometres. Somebody used to meet you here."
+},
+"CA_24": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Trang cuối toàn một dòng: \"Bồ Hóng, không nhấc.\"",
+"en": "The last page says the same thing all the way down: \"Bồ Hóng, did not pick up.\""
+},
+"CA_25": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Ba vạch một bên, một vạch một bên. Gỉ thôi.",
+"en": "Three marks on one side, one on the other. Rust."
+},
+"CA_27": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Quên túi rồi.",
+"en": "My bag. I left it."
+},
+"CT_41": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tìm thằng Tí: đi theo tiếng gõ",
+"en": "Find Tí: follow the knocking"
+},
+"CA_26": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cả năm ngoái dán giấy phòng cúm gà. Chưa ai bóc.",
+"en": "Bird flu posters from last year. Nobody has taken them down."
+},
+"CB_01": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Dịch cúm gà thôi mà.",
+"en": "It's only bird flu."
+},
+"CB_02": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Sạt từ bao giờ mà không ai xúc?",
+"en": "How long has this been down? Nobody's cleared it?"
+},
+"CB_03": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bằng kéo dấu ở đây là hết. Xe vào mà không thấy ra.",
+"en": "The tyre marks stop here. They go in, and don't come out."
+},
+"CB_04": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mới đầu tháng Chín mà đã chín rạp? ... Sao chưa ai gặt?",
+"en": "Flat with ripeness, and it's only the start of September? ... Why has no one cut it?"
+},
+"CB_05": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Một... hai... Sáu con. Quấn y như nhau.",
+"en": "One... two... Six. All wrapped the same."
+},
+"CB_06": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Vải điều. Vải này để phủ đồ quý mà.",
+"en": "Good red cloth. You cover precious things with it."
+},
+"CB_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cái liềm của mẹ cong y như chữ D mẹ viết.",
+"en": "Mum's sickle, curved just like the D she writes."
+},
+"CB_08": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Đặt xuống, chứ không phải đánh rơi.",
+"en": "Set down. Not dropped."
+},
+"CB_09": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Chuột gặm.",
+"en": "Mice."
+},
+"CB_10": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Ai gạch cọc thành từng nhóm thế này? ... Tám nhóm.",
+"en": "Who cuts a post in groups like this? ... Eight groups."
+},
+"CB_11": {
+"who": {
+"vi": "Tí",
+"en": "Tí"
+},
+"vi": "Cá đám cưới! Con nào cũng mặc áo đỏ!",
+"en": "Wedding fish! They're all in red!"
+},
+"CB_12": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mực đỏ trên phong bì. Rửa mãi không ra.",
+"en": "The red ink from the envelope. It never washes off."
+},
+"CB_13": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Lội xuống ruộng làm gì. Hỏng lúa người ta.",
+"en": "No walking in the rice. It's somebody's crop."
+},
+"CB_14": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cỏ chỗ này xanh khác hẳn.",
+"en": "The grass here is a different green."
+},
+"CB_15": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cột điện còn đây. Dây đâu hết rồi?",
+"en": "The poles are still here. Where did the wires go?"
+},
+"CC_01": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "E hèm. ... Ba năm rồi vẫn thế.",
+"en": "Ahem. ... Three years, and I still do it."
+},
+"CC_02": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Nghênh hôn. Đón dâu. Hai chữ hôm qua mình chép trên bảng.",
+"en": "Welcome the bride. The two characters I copied on the board yesterday."
+},
+"CC_03": {
+"who": {
+"vi": "Ông nội",
+"en": "Grandfather"
+},
+"vi": "Chữ này là NHÂN. Người.",
+"en": "This one is NHÂN. A person."
+},
+"CC_04": {
+"who": {
+"vi": "Ông nội",
+"en": "Grandfather"
+},
+"vi": "Hai nét thôi. Nét này đỡ nét kia.",
+"en": "Only two strokes. One holds the other up."
+},
+"CC_05": {
+"who": {
+"vi": "Dũng 7 tuổi",
+"en": "Dũng, aged 7"
+},
+"vi": "Nhà mình có dán chữ nghênh hôn không ông?",
+"en": "Do we put up \"welcome the bride\" too, Grandpa?"
+},
+"CC_06": {
+"who": {
+"vi": "Ông nội",
+"en": "Grandfather"
+},
+"vi": "... Nhà mình thì dán chữ khác.",
+"en": "... Our house puts up a different word."
+},
+"CC_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Nhanh lên. Trước khi tối.",
+"en": "Quick. Before dark."
+},
+"CC_08": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Miếu đâu rồi?",
+"en": "Where's the shrine?"
+},
+"CC_09": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "\"Bài trừ hủ tục, xây dựng làng văn hóa.\" Bác Hợi ký.",
+"en": "\"Away with backward customs, build a cultural village.\" Signed by Mr Hợi."
+},
+"CC_10": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bốn cái khe để trống. Cái này còn cháy dở nửa nét chữ.",
+"en": "Four empty slots. And here, burnt, half of one carved stroke."
+},
+"CC_11": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Đĩa sạch bong. Ai liếm.",
+"en": "The saucer is spotless. Something licked it."
+},
+"CD_01": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Giờ này phải thấy đèn chứ.",
+"en": "You should see lamps by now."
+},
+"CD_02": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Kèn.",
+"en": "... A horn."
+},
+"CD_03": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Nhịp đôi. Nhịp cưới. ... Có đám cưới! Thảo nào chẳng ai ở đồng.",
+"en": "Double beat. Wedding beat. ... It's a wedding! No wonder the fields are empty."
+},
+"CD_04": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đừng vào làng sau khi trời tối.",
+"en": "Do not enter the village after dark."
+},
+"CD_05": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mẹ lo hão. Cả làng đang ăn cỗ kia kìa.",
+"en": "Mum worries over nothing. The whole village is at the feast."
+},
+"CD_06": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bốn chữ, mòn mất hai. Hồi bé mình đọc được cả.",
+"en": "Four characters, two worn away. I could read them all when I was small."
+},
+"CD_10": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Dũng đi bộ sáu cây số trong đêm. Không ai gọi cậu lại.",
+"en": "Dũng walked six kilometres in the dark. Nobody called him back."
+},
+"CD_11": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Làng thiếu một.",
+"en": "The village is one short."
+},
+"CD_12": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Mình vẫn đứng trên cầu.",
+"en": "... I'm still standing on the bridge."
+},
+"CE_01": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Sao... đứa nào cũng thấp thế?",
+"en": "Why... are they all so short?"
+},
+"CE_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Nếu lỡ vào rồi: cứ đi. Đừng quay đầu lại.",
+"en": "If you have already come in: keep walking. Do not look back."
+},
+"CE_03": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Nhà thứ tư, bên trái.",
+"en": "Fourth house, on the left."
+},
+"CE_04": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Chắc nhà này nấu cỗ.",
+"en": "They must be cooking for the feast."
+},
+"CE_05": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Không phải. Thứ tư cơ.",
+"en": "Not this one. The fourth."
+},
+"CE_06": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Nhà người ta, tối rồi ai lại vào.",
+"en": "You don't walk into people's houses at night."
+},
+"CE_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Vết mình khắc. Bố đánh cho một trận.",
+"en": "I carved that. Dad gave me a beating for it."
+},
+"CE_08": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Tắt rồi à?",
+"en": "They've put it out?"
+},
+"CE_09": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Chẳng có ai.",
+"en": "... Nobody there."
+},
+"CE_10": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Dấu chân mình. Trong ấy có... nhiều dấu nữa.",
+"en": "My footprints. And inside them... more prints."
+},
+"CE_11": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Đèn ở cổng làng. Thấp thế.",
+"en": "Lights at the village gate. So low."
+},
+"CF_01": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mẹ ơi! Con về rồi!",
+"en": "Mum! I'm home!"
+},
+"CF_02": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Mùa này mà thở ra khói.",
+"en": "... September, and I can see my breath."
+},
+"CF_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Đồ của mẹ. Không phải việc của mình.",
+"en": "Mum's things. Not my business."
+},
+"CF_09": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Tã? ... Chị Thắm đẻ rồi à?",
+"en": "Nappies? ... Thắm had the baby?"
+},
+"CF_10": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Sao không ai viết cho mình?",
+"en": "Why did nobody write to me?"
+},
+"CF_15": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Có con gì nằm trong tro. Lông trắng.",
+"en": "Something has been sleeping in the ash. White hairs."
+},
+"CF_16": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Lịch dừng ở thứ Bảy, mồng năm tháng Tám. Một tháng rồi.",
+"en": "The calendar stopped at Saturday, the fifth of August. A month ago."
+},
+"CF_17": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Giấy khen của mình. Có người lau bụi. Một lần.",
+"en": "My school certificates. Somebody dusted them. Once."
+},
+"CF_18": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "\"Bạn em.\" Con mèo trắng.",
+"en": "\"My friend.\" A white cat."
+},
+"CF_19": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Khoanh một ngày. Không ghi tên.",
+"en": "One day circled. No name written."
+},
+"CF_20": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bên cạnh có cái gì vừa bị gỡ xuống.",
+"en": "Something next to it has been taken down."
+},
+"CF_21": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bi xanh của thằng Tí.",
+"en": "Tí's blue marble."
+},
+"CG_04": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Hai.",
+"en": "Two."
+},
+"CI_06": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Trả mày này. Hai viên.",
+"en": "Here you are. Two of them."
+},
+"CK_01": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Dũng. Dũng ơi.",
+"en": "Dũng. Dũng, love."
+},
+"CK_02": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Mở cửa cho mẹ.",
+"en": "Open the door for me."
+},
+"CK_03": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Đừng mở cửa.",
+"en": "Don't open the door."
+},
+"CK_04": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mẹ...",
+"en": "Mum..."
+},
+"CL_01": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "CHƯƠNG HAI",
+"en": "CHAPTER TWO"
+},
+"CL_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Rạp Cưới Không Người",
+"en": "The Wedding Tent With No One In It"
+},
+"CM_01": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Ấm. Có gì dưới này còn ấm.",
+"en": "Warm. Something under here is still warm."
+},
+"CM_02": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bốn bát cơm khô như đá. Cả tháng rồi.",
+"en": "Four bowls of rice, hard as stone. A month old."
+},
+"CM_03": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Bát thứ năm còn bốc khói.",
+"en": "... The fifth one is steaming."
+},
+"CM_04": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bát của mình. Có người vừa xới cho mình.",
+"en": "That's my bowl. Somebody has just filled it for me."
+},
+"CM_05": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Ba tiếng. Trốn tìm, thằng Tí trốn xong là gõ ba tiếng.",
+"en": "Three knocks. That's how Tí plays hide and seek: three knocks when he's hidden."
+},
+"CM_06": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Tí! Anh nghe thấy rồi nhé!",
+"en": "Tí! I can hear you!"
+},
+"CM_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "\"Nó gọi bằng tiếng mẹ thì con không thưa.\"",
+"en": "\"If it calls in Mum's voice, I do not answer.\""
+},
+"CM_08": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Chép đến dòng thứ chín thì bỏ dở. ... \"Nó\" là ai?",
+"en": "He stopped halfway through line nine. ... Who is \"it\"?"
+},
+"CM_09": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Ra đi. Anh tìm thấy em rồi.",
+"en": "Come out. I've found you."
+},
+"CM_10": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Không có ai. Một chỗ lõm, vừa một đứa bé nằm. ... Còn ấm.",
+"en": "Nobody. A hollow, the size of a child curled up. ... Still warm."
+},
+"CM_11": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bát của bố. Vét sạch. Vừa xong.",
+"en": "Dad's bowl. Scraped clean. Just now."
+},
+"CM_12": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Ba nén hương cháy đỏ. Mình có thắp đâu.",
+"en": "Three sticks burning. I didn't light those."
+},
+"CM_13": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Khung thứ ba. Chưa có ảnh.",
+"en": "A third frame. No picture in it yet."
+},
+"CM_14": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Kính lau sạch bong. Soi thấy cả mặt mình.",
+"en": "The glass has been polished. I can see my own face in it."
+},
+"CM_15": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Bà. Bà đang nhìn đi đâu?",
+"en": "... Grandma. What are you looking at?"
+},
+"CM_16": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Hai bát rồi.",
+"en": "That's two bowls."
+},
+"CM_17": {
+"who": {
+"vi": "Bà nội",
+"en": "Grandmother"
+},
+"vi": "Nghe kèn thì tắt đèn, chui xuống gầm giường. Đếm chân. Đừng nhìn mặt.",
+"en": "When you hear the horn, put out the lamp and get under the bed. Count the feet. Don't look at the faces."
+},
+"CM_18": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Sáu đôi chân nhỏ. ... Một đôi dép. Dép của bố.",
+"en": "Six pairs of little feet. ... One pair of sandals. Dad's."
+},
+"CM_19": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Bố?",
+"en": "... Dad?"
+},
+"CM_20": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Hai... ba... bốn... năm. Và bố.",
+"en": "Two... three... four... five. And Dad."
+},
+"CM_21": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Vào bảy. Ra sáu.",
+"en": "Seven came in. Six went out."
+},
+"CM_22": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Ra khỏi nhà. Ngay.",
+"en": "Out of this house. Now."
+},
+"CM_23": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Ơ... Mình vừa ra khỏi cổng mà.",
+"en": "But... I just walked out of the gate."
+},
+"CM_24": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Dũng. Quay lại mẹ bảo.",
+"en": "Dũng. Turn round, I want to tell you something."
+},
+"CM_25": {
+"who": {
+"vi": "Tí",
+"en": "Tí"
+},
+"vi": "Anh Dũng ơi, đợi em với.",
+"en": "Dũng, wait for me."
+},
+"CM_26": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Lại là nhà mình.",
+"en": "It's our house again."
+},
+"CM_27": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mẹ... Bố... Chị Thắm... Tí.",
+"en": "Mum... Dad... Thắm... Tí."
+},
+"CM_28": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Ngồi xuống ăn cơm, con. Cả nhà đợi mãi.",
+"en": "Sit down and eat, love. We've waited so long."
+},
+"CM_29": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Đũa cắm đứng. ... Thế này là cơm cúng.",
+"en": "Chopsticks standing up. ... That's how you serve the dead."
+},
+"CM_30": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Khung thứ ba. ... Ảnh mình.",
+"en": "The third frame. ... It's me."
+},
+"CM_31": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Mẹ?",
+"en": "... Mum?"
+},
+"CM_32": {
+"who": {
+"vi": "Rất nhiều giọng",
+"en": "Many voices"
+},
+"vi": "Đủ năm.",
+"en": "That makes five."
+},
+"CT_01": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Hỏi bác tài chở vào làng",
+"en": "Ask the driver to go further"
+},
+"CT_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Ghé quán nước",
+"en": "Stop at the tea stall"
+},
+"CT_03": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Gọi nhà văn hóa xã",
+"en": "Ring the commune hall"
+},
+"CT_04": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đi theo biển Bồ Hóng 6 km",
+"en": "Take the road marked Bồ Hóng 6 km"
+},
+"CT_05": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Chui qua chỗ sạt",
+"en": "Get past the landslide"
+},
+"CT_06": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Nhìn xuống thung lũng",
+"en": "Look down over the valley"
+},
+"CT_07": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đi theo bờ ruộng",
+"en": "Follow the field bank"
+},
+"CT_08": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Rửa tay ở mương",
+"en": "Wash your hands in the ditch"
+},
+"CT_09": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đến cây gạo đầu làng",
+"en": "Go to the old cotton tree"
+},
+"CT_10": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Vào làng trước khi trời tối",
+"en": "Reach the village before dark"
+},
+"CT_11": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Về nhà",
+"en": "Go home"
+},
+"CT_12": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Nhà thứ tư, bên trái",
+"en": "Fourth house, on the left"
+},
+"CT_13": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Vào nhà",
+"en": "Go in"
+},
+"CT_14": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tìm diêm ở hốc tường cạnh cửa",
+"en": "Find the matches in the niche by the door"
+},
+"CT_15": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Xem mâm cơm",
+"en": "Look at the supper tray"
+},
+"CT_16": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Thắp đèn dầu trên bàn",
+"en": "Light the oil lamp on the table"
+},
+"CT_22": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Xem bàn thờ",
+"en": "Look at the altar"
+},
+"CT_33": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Lấy túi của mình",
+"en": "Take your bag"
+},
+"CT_34": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tiếng gõ ở dưới bếp (cửa bên)",
+"en": "The knocking is in the kitchen (side door)"
+},
+"CT_35": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Lên nhà trên, xem ai đang ăn",
+"en": "Go back up and see who is eating"
+},
+"CT_36": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Thổi tắt đèn",
+"en": "Blow out the lamp"
+},
+"CT_37": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Chui xuống gầm giường của mình",
+"en": "Get under your own bed"
+},
+"CT_38": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Ra cổng, ra khỏi nhà",
+"en": "Out through the gate, away from here"
+},
+"CT_39": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Mẹ gọi ngoài cửa",
+"en": "Mum is calling at the door"
+},
+"CT_40": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Ngồi vào mâm",
+"en": "Sit down with them"
+},
+"CS_01": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Chuông điện thoại, trong nhà văn hóa khóa cửa]",
+"en": "[An old phone, inside the locked hall]"
+},
+"CS_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Tiếng thìa trong cốc]",
+"en": "[A spoon in a glass]"
+},
+"CS_03": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Tiếng vọng, chậm một nhịp, trầm hơn]",
+"en": "[The echo: one beat late, a little lower]"
+},
+"CS_04": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Mùi thuốc lào]",
+"en": "[A smell of pipe tobacco]"
+},
+"CS_05": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Kèn, trống đám cưới, phía trước]",
+"en": "[A wedding band, ahead]"
+},
+"CS_06": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Đám cưới, sau lưng]",
+"en": "[The band, behind you]"
+},
+"CS_07": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Mùi gì ngòn ngọt]",
+"en": "[Something smells sweet]"
+},
+"CS_21": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Gõ ba tiếng]",
+"en": "[Three knocks]"
+},
+"CS_22": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Gõ ba tiếng, ngay sau gáy]",
+"en": "[Three knocks, right behind your head]"
+},
+"CS_23": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Tiếng đũa vét bát, trên nhà]",
+"en": "[Chopsticks scraping a bowl, up in the house]"
+},
+"CS_24": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Tiếng đũa vét bát, sau lưng]",
+"en": "[Chopsticks scraping a bowl, behind you]"
+},
+"CS_25": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Kèn trống đám cưới, ngoài cổng]",
+"en": "[A wedding band, at the gate]"
+},
+"CS_26": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Then cửa tự trượt ra]",
+"en": "[The bar slides back by itself]"
+},
+"CS_27": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Bố ho]",
+"en": "[Dad's cough]"
+},
+"CS_28": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Giường kẽo kẹt, ngay trên mặt]",
+"en": "[The bed creaks, right above your face]"
+},
+"CS_29": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Một bước chân nữa, sau mình một nhịp]",
+"en": "[One more footstep, a beat after yours]"
+},
+"CS_30": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Cánh cửa sập sau lưng]",
+"en": "[The door slams behind you]"
+},
+"CS_20": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Ai đó ho khẽ, sau gáy]",
+"en": "[A small cough, right behind you]"
+},
+"DA_01": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mình đang mơ. Mình biết là mình đang mơ.",
+"en": "I'm dreaming. I know that I'm dreaming."
+},
+"DA_02": {
+"who": {
+"vi": "Bà nội",
+"en": "Grandmother"
+},
+"vi": "Mơ mở mắt là đứng ở cửa, một chân bên này, một chân bên kia. Cẩn thận câu mình nói.",
+"en": "A dream with open eyes is standing in a doorway, one foot on each side. Mind what you say there."
+},
+"DA_03": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Con chào ông bà.",
+"en": "Good evening, Grandpa. Grandma."
+},
+"DA_04": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Không có tiếng vang. Như nói vào trong chum.",
+"en": "... No echo. Like talking into a jar."
+},
+"DA_05": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Đi mãi mà nó không gần lại.",
+"en": "I keep walking and it never gets closer."
+},
+"DA_06": {
+"who": {
+"vi": "Bà nội",
+"en": "Grandmother"
+},
+"vi": "Mắt mở thì nó chạy. Nhắm lại mà đi, con.",
+"en": "It runs from open eyes. Shut them and walk, child."
+},
+"DA_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Gần hơn rồi.",
+"en": "... It's closer."
+},
+"DA_08": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Con bù nhìn này lúc nãy đứng ngoài ruộng.",
+"en": "That scarecrow was out in the paddy a moment ago."
+},
+"DA_09": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Có tiếng chân đi cùng mình. Mở mắt thì hết.",
+"en": "Feet, walking with me. When I look, they stop."
+},
+"DA_10": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Sáu con. Đứng chắn ngang đường.",
+"en": "Six of them. Right across the road."
+},
+"DA_11": {
+"who": {
+"vi": "Bà nội",
+"en": "Grandmother"
+},
+"vi": "Con nhìn thì chúng nó đứng chắn. Con không nhìn thì chúng nó tránh.",
+"en": "Look, and they block your way. Do not look, and they step aside."
+},
+"DA_12": {
+"who": {
+"vi": "Tí",
+"en": "Tí"
+},
+"vi": "Đừng mở mắt.",
+"en": "Don't open your eyes."
+},
+"DB_01": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Có người. Cả làng đang ở đây.",
+"en": "People. The whole village is here."
+},
+"DB_02": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mẹ ơi! Con...",
+"en": "Mum! I'm..."
+},
+"DB_03": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Không có ai. Canh còn bốc khói.",
+"en": "... There's nobody. The soup is still steaming."
+},
+"DB_04": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Dũng ơi. Vào đây con.",
+"en": "Dũng, love. Over here."
+},
+"DB_05": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mẹ? Mẹ ở đâu?",
+"en": "Mum? Where are you?"
+},
+"DB_06": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Nhà mình ngồi cuối rạp.",
+"en": "We're sitting at the far end."
+},
+"DB_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Họ ở đây. Đông kín. Chỉ là mở mắt thì mình không thấy.",
+"en": "They're here. Every seat. I just can't see them with my eyes open."
+},
+"DB_08": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Sao im thế?",
+"en": "Why did it go quiet?"
+},
+"DB_09": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Một cái ghế trống. ... Người ấy đâu?",
+"en": "One chair was empty. ... Where did that one go?"
+},
+"DB_10": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bàn này năm cái bát. ... Có tên mình.",
+"en": "Five bowls at this table. ... And my name."
+},
+"DB_11": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Mẹ gõ cửa mãi mà con không mở.",
+"en": "I knocked and knocked, and you wouldn't open."
+},
+"DB_12": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Con mở cửa cho mẹ rồi mà. Vào đây.",
+"en": "You did open the door for me. Come in."
+},
+"DB_13": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Ngồi xuống đi con. Thiếu mỗi con thôi.",
+"en": "Sit down, love. You're the only one missing."
+},
+"DB_14": {
+"who": {
+"vi": "Tí",
+"en": "Tí"
+},
+"vi": "Lúc nãy anh quay đầu. Nó biết mặt anh rồi.",
+"en": "You turned round before. It knows your face now."
+},
+"DB_15": {
+"who": {
+"vi": "Tí",
+"en": "Tí"
+},
+"vi": "Anh đừng ngồi.",
+"en": "Don't sit down."
+},
+"DB_16": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Chín mươi chín người. Và một cái ghế.",
+"en": "Ninety-nine people. And one chair."
+},
+"DC_01": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Hai tấm ảnh thờ. Kính lóa, không thấy mặt.",
+"en": "Two funeral photographs. The glass throws the light back. I can't see the faces."
+},
+"DC_02": {
+"who": {
+"vi": "Tí",
+"en": "Tí"
+},
+"vi": "Đừng có quay đầu lại.",
+"en": "Don't turn round."
+},
+"DC_03": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Ai đấy?",
+"en": "Who's there?"
+},
+"DC_04": {
+"who": {
+"vi": "Tí",
+"en": "Tí"
+},
+"vi": "Đừng nói. Nó nghe tiếng.",
+"en": "Don't talk. It can hear."
+},
+"DC_05": {
+"who": {
+"vi": "Tí",
+"en": "Tí"
+},
+"vi": "Nhắm mắt. Đếm đến mười. Rồi dậy đi.",
+"en": "Shut your eyes. Count to ten. Then wake up."
+},
+"DC_06": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Một. ... Hai. ... Ba.",
+"en": "One. ... Two. ... Three."
+},
+"DC_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bốn. ... Năm. ... Sáu.",
+"en": "Four. ... Five. ... Six."
+},
+"DC_08": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Mở mắt ra con. Mẹ đứng ngay đây này.",
+"en": "Open your eyes, love. I'm standing right here."
+},
+"DC_09": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bảy. ... Tám. ... Chín.",
+"en": "Seven. ... Eight. ... Nine."
+},
+"DC_10": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mười.",
+"en": "Ten."
+},
+"DC_11": {
+"who": {
+"vi": "Tí",
+"en": "Tí"
+},
+"vi": "CHẠY!",
+"en": "RUN!"
+},
+"DC_12": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Lại vải! Đâu cũng là vải!",
+"en": "More cloth! It's all cloth!"
+},
+"DD_01": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Mình vừa hét à?",
+"en": "... Was that me screaming?"
+},
+"DD_02": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Gần sáng rồi. Mình phải ra khỏi làng này. Ngay bây giờ.",
+"en": "It's almost morning. I have to get out of this village. Right now."
+},
+"DD_03": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Then rút ra rồi. Dựng vào vách, ngay ngắn. Mình có rút đâu.",
+"en": "The bar is out. Leaning on the wall, nice and neat. I never took it out."
+},
+"DD_04": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Không nhích.",
+"en": "It won't budge."
+},
+"DD_05": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Không phải khóa. Mình kéo thì nó kéo lại.",
+"en": "That's not a lock. When I pull, it pulls back."
+},
+"DD_06": {
+"who": {
+"vi": "Bà nội",
+"en": "Grandmother"
+},
+"vi": "Mở mắt không thấy thì nhắm lại.",
+"en": "What open eyes can't see, shut ones can."
+},
+"DD_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Nó to bằng cả cái cửa.",
+"en": "... It's as big as the door."
+},
+"DD_08": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cửa sổ. Lấy con dao rựa.",
+"en": "The window. I need the big knife."
+},
+"DD_09": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Được một lỗ rồi.",
+"en": "That's a hole."
+},
+"DD_10": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Sân vẫn là sân. Có gì chắn cửa đâu.",
+"en": "Just the yard. There's nothing against the door."
+},
+"DD_11": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Giấy điều. Mực còn ướt. Cạy như cạy vào đá.",
+"en": "Red paper. The ink is wet. It's like scratching at stone."
+},
+"DD_12": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Không ra được bằng sức. ... Mẹ viết thư cho mình. Mẹ viết ở đâu?",
+"en": "I can't force my way out. ... Mum wrote to me. Where did she write?"
+},
+"DE_01": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Hộp bánh dưới gầm giường. Mẹ cất giấy tờ ở đây.",
+"en": "The biscuit tin under the bed. She keeps her papers in it."
+},
+"DE_02": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mười bốn lá. Đều đề tên mình. Không lá nào gửi.",
+"en": "Fourteen letters. All to me. None of them sent."
+},
+"DE_03": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Làng mình có chuyện. Cái Thắm nó sắp sinh mà mẹ không dám cho nó ra khỏi cửa.",
+"en": "Something is wrong in the village. Thắm is due soon and I daren't let her out of the door."
+},
+"DE_04": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đêm trước mèo ngồi kín bờ tường, không con nào kêu.",
+"en": "The night before, cats sat all along the wall. Not one made a sound."
+},
+"DE_05": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Mẹ hỏi thì bố con bảo: \"Chúng nó đòi.\"",
+"en": "I asked your father, and he said: \"They want what they're owed.\""
+},
+"DE_06": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bờ tường. ... Nhìn qua cái lỗ xem.",
+"en": "The wall. ... Let me look through the hole."
+},
+"DE_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mở mắt thì sân trống.",
+"en": "With my eyes open the yard is empty."
+},
+"DE_08": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Kín bờ tường. Con nào cũng nhìn vào nhà mình.",
+"en": "All along the wall. Every one of them staring at our house."
+},
+"DE_09": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Mẹ lên gác xép lấy cái hòm của ông nội. Bố con đánh mẹ. Bố con chưa bao giờ đánh mẹ.",
+"en": "I went up to the loft for your grandfather's chest. Your father hit me. He has never hit me."
+},
+"DE_10": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Bố con vừa đánh vừa khóc: \"Bà để nó yên, nó đi rồi.\"",
+"en": "He hit me and he wept: \"Leave it be, woman. It's gone.\""
+},
+"DE_11": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Trên gác xép. Ngay trên đầu mình.",
+"en": "In the loft. Right above my head."
+},
+"DE_12": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bố... Bố đang khóc.",
+"en": "Dad... He's crying."
+},
+"DE_13": {
+"who": {
+"vi": "Ông nội",
+"en": "Grandfather"
+},
+"vi": "Khảm bất hiếu. Khảm đã đổi chữ. Khảm xin đứng ra, nhưng Khảm chết trước mất rồi.",
+"en": "Khảm has failed his fathers. Khảm changed the word. Khảm would stand up for it, but Khảm will be dead by then."
+},
+"DE_14": {
+"who": {
+"vi": "Ông nội",
+"en": "Grandfather"
+},
+"vi": "Sổ thiếu một tên thì lễ hụt. Thừa một tên thì lễ hỏng.",
+"en": "One name too few and the rite falls short. One too many and it is spoiled."
+},
+"DE_15": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Cái Thắm sinh rồi. Con trai. Mẹ chưa dám đặt tên.",
+"en": "Thắm has had the baby. A boy. I daren't name him yet."
+},
+"DE_16": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Trẻ con chưa có tên thì chưa tính nhân khẩu. Mẹ để thế là có ý của mẹ.",
+"en": "A child with no name is not counted. I have my reasons for leaving it so."
+},
+"DE_17": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cái nôi ở buồng chị Thắm.",
+"en": "The cradle in Thắm's room."
+},
+"DE_18": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Có con mèo đứng canh cái nôi. ... Đuôi nó cụt một nửa.",
+"en": "A cat, watching over the cradle. ... Half its tail is gone."
+},
+"DE_19": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Ai qua cầu đá rồi cũng thấy mình lại đứng ở cổng.",
+"en": "Whoever crosses the stone bridge finds himself back at the gate."
+},
+"DE_20": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Nhà mình chỉ còn mẹ với",
+"en": "There is only me left in the house and"
+},
+"DE_21": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Với ai? ... Mẹ ngồi viết ở bàn này.",
+"en": "And who? ... She sat at this table to write."
+},
+"DE_22": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Đừng đọc nữa con. Nó đọc cùng con đấy.",
+"en": "Stop reading, love. It is reading with you."
+},
+"DF_01": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Lá thứ mười bốn. Giống hệt lá mình nhận ở Hà Nội.",
+"en": "Letter fourteen. It's the one I got in Hanoi."
+},
+"DF_02": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Khớp từng nét. Có người đã đồ lại.",
+"en": "Every stroke fits. Somebody traced it."
+},
+"DF_03": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Lá này ký \"Mẹ\". Lá của mình thêm một dòng, mực khác: \"Mang theo cái gì của ông nội.\"",
+"en": "Mum signed this one. Mine has an extra line in different ink: \"Bring something of Grandfather's.\""
+},
+"DF_04": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mẹ có gửi đâu. ... Vậy ai gọi mình về?",
+"en": "Mum never sent it. ... Then who called me home?"
+},
+"DF_05": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Trên vách...",
+"en": "On the wall..."
+},
+"DF_06": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Vết cào. Bốn vệt một bộ. Phải giơ đèn chiếu chéo mới thấy.",
+"en": "Claw marks, in fours. You only see them with the lamp held high."
+},
+"DF_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Chỗ nào cũng có. Mà đều chạy về một phía.",
+"en": "They're everywhere. And they all run one way."
+},
+"DF_08": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Về bàn thờ.",
+"en": "To the altar."
+},
+"DG_01": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Ông ơi. Bà ơi. Con là Dũng.",
+"en": "Grandpa. Grandma. It's Dũng."
+},
+"DG_02": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Con không biết gì cả. Ông bà bảo con phải làm gì?",
+"en": "I don't know anything. Tell me what to do."
+},
+"DG_03": {
+"who": {
+"vi": "Ông nội",
+"en": "Grandfather"
+},
+"vi": "Mướp ơi tao sai. Cá chép không phải mày ăn. Cá chép là tao bán, lấy thuốc cho con tao.",
+"en": "Mướp, I did you wrong. You never ate the carp. I sold them, for my boy's medicine."
+},
+"DG_04": {
+"who": {
+"vi": "Ông nội",
+"en": "Grandfather"
+},
+"vi": "Tao chặt chân mày để làng tin là có kẻ ăn.",
+"en": "I cut off your paw so the village would believe there was a thief."
+},
+"DG_05": {
+"who": {
+"vi": "Ông nội",
+"en": "Grandfather"
+},
+"vi": "Bốn con kia tao chôn ở bốn góc. Đông là Vằn. Tây là Tro. Nam là Mực. Bắc là Nhung.",
+"en": "The other four I buried at the corners. East is Vằn. West is Tro. South is Mực. North is Nhung."
+},
+"DG_06": {
+"who": {
+"vi": "Ông nội",
+"en": "Grandfather"
+},
+"vi": "Nó cần cái tên, không cần cái mạng. Tao không dám.",
+"en": "It needs the name, not a life. I never dared."
+},
+"DG_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Sau ảnh bà không có chữ. Có gì kẹp vào đây.",
+"en": "Nothing written behind Grandma. But something is tucked in."
+},
+"DG_08": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bố.",
+"en": "Dad."
+},
+"DG_09": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Mẹ. Hai tấm ảnh trong rạp cưới.",
+"en": "... Mum. The two photographs in the tent."
+},
+"DG_10": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Chữ này là CỐNG. Chữ viết trên mâm lễ đem nộp.",
+"en": "This character is CỐNG. Tribute. It's what they write on an offering."
+},
+"DG_11": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Không ai gọi mình về để cứu mình cả.",
+"en": "Nobody called me home to save me."
+},
+"DG_12": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Có cái bóng thứ hai trên vách. ... Đừng nhìn. Gọi tên.",
+"en": "There's a second shadow on the wall. ... Don't look. Say the names."
+},
+"DG_13": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Góc Đông là...",
+"en": "East is..."
+},
+"DG_14": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Góc Tây là...",
+"en": "West is..."
+},
+"DG_15": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Góc Nam là...",
+"en": "South is..."
+},
+"DG_16": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Góc Bắc là...",
+"en": "North is..."
+},
+"DG_V": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Vằn.",
+"en": "Vằn."
+},
+"DG_T": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Tro.",
+"en": "Tro."
+},
+"DG_M": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mực.",
+"en": "Mực."
+},
+"DG_N": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Nhung.",
+"en": "Nhung."
+},
+"DG_20": {
+"who": {
+"vi": "Ông nội",
+"en": "Grandfather"
+},
+"vi": "Đông Vằn. Tây Tro. Nam Mực. Bắc Nhung.",
+"en": "East Vằn. West Tro. South Mực. North Nhung."
+},
+"DG_21": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Tôi là cháu nội cụ Tạ Khảm. Người đổi chữ là ông tôi.",
+"en": "I am the grandson of Tạ Khảm. The man who changed the word was my grandfather."
+},
+"DG_22": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Người đứng ra là tôi.",
+"en": "The one who stands up for it is me."
+},
+"DT_01": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đi về phía ánh đỏ",
+"en": "Walk towards the red light"
+},
+"DT_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Vào rạp",
+"en": "Go into the tent"
+},
+"DT_03": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tìm mẹ. Nhắm mắt để thấy họ",
+"en": "Find Mum. Shut your eyes to see them"
+},
+"DT_04": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Xem hai tấm ảnh trên bàn dài",
+"en": "Look at the two photographs on the long table"
+},
+"DT_05": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Mở cửa, ra khỏi nhà",
+"en": "Open the door and get out"
+},
+"DT_06": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Lấy dao rựa cạnh chạn, phá cửa sổ bên phải",
+"en": "Take the big knife by the cupboard, break the right window"
+},
+"DT_07": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tìm chỗ mẹ viết thư: buồng bố mẹ",
+"en": "Find where Mum wrote: the parents' room"
+},
+"DT_08": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Nhìn ra bờ tường qua lỗ cửa sổ",
+"en": "Look at the yard wall through the hole"
+},
+"DT_09": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Trèo thang lên gác xép",
+"en": "Climb the ladder to the loft"
+},
+"DT_10": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Xem cái nôi ở buồng chị Thắm",
+"en": "Look at the cradle in Thắm's room"
+},
+"DT_11": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Ra bàn, chỗ mẹ ngồi viết",
+"en": "Go to the table where she wrote"
+},
+"DT_12": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "So hai lá thư",
+"en": "Compare the two letters"
+},
+"DT_13": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đi theo vết cào",
+"en": "Follow the claw marks"
+},
+"DT_14": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Hỏi ông bà",
+"en": "Ask your grandparents"
+},
+"DS_01": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Nhạc cưới, xa, trong vùng đỏ]",
+"en": "[Wedding music, far off, in the red]"
+},
+"DS_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Tiếng cả làng ăn cỗ]",
+"en": "[A whole village at a feast]"
+},
+"DS_03": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Im bặt]",
+"en": "[Dead silence]"
+},
+"DS_04": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Có tiếng kéo ghế, ngay sau lưng]",
+"en": "[A chair scrapes, right behind you]"
+},
+"DS_05": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Bước chân mềm và nặng, giữa hai hàng bàn]",
+"en": "[Soft, heavy steps between the tables]"
+},
+"DS_06": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Tiếng hét]",
+"en": "[A scream]"
+},
+"DS_07": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Có cái gì rất to thở ngoài cửa]",
+"en": "[Something very large breathes behind the door]"
+},
+"DS_08": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Tiếng cào chạy trong vách]",
+"en": "[Claws running inside the wall]"
+},
+"DS_09": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Một con gì nhỏ chạy theo, kéo cái đuôi quá ngắn]",
+"en": "[Something small runs after you, dragging a tail too short]"
+},
+"DL_01": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "CHƯƠNG BA",
+"en": "CHAPTER THREE"
+},
+"DL_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Con Chuột Đuôi Cụt",
+"en": "The Rat With Half a Tail"
 }
 }

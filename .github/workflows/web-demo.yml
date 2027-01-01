@@ -1,0 +1,39 @@
+# Builds the browser demo and puts it on GitHub Pages at every push to game-reboot that changes the game.
+# Once, in the repo settings:  Pages > Source: "GitHub Actions";  Environments > github-pages > allow the branch game-reboot.
+# The old game stays on main. A push to main would put the old game back on the page until this runs again.
+name: Web demo to GitHub Pages
+on:
+  push:
+    branches: [game-reboot]
+    paths: ["godot/**", "tools/web.sh", "tools/web_lean.*", "tools/web_templates.py", ".github/workflows/web-demo.yml"]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      RELEASE: https://github.com/godotengine/godot/releases/download/4.7.2-stable
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot and its web templates
+        run: |
+          curl -fsSL "$RELEASE/Godot_v4.7.2-stable_linux.x86_64.zip" -o "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          python3 tools/web_templates.py "$RELEASE/Godot_v4.7.2-stable_export_templates.tpz" "$HOME/.local/share/godot/export_templates/4.7.2.stable"
+      - name: Build
+        run: GODOT="$RUNNER_TEMP/godot/Godot_v4.7.2-stable_linux.x86_64" bash tools/web.sh
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - run: sleep 20      # GitHub sometimes does not see the upload at once (failed so on 2026-12-31)
+      - id: deployment
+        uses: actions/deploy-pages@v4

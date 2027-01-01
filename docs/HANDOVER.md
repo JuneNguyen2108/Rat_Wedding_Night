@@ -1,6 +1,6 @@
-# Handover (2026-12-30): start here on a new computer
+# Handover (2027-01-01): start here on a new computer
 
-**The game:** Vietnamese retro horror, first person, Godot 4.7.2 + Blender 5.2. Dũng, a Hanoi student in September 2006, gets a letter from home and goes back to a village that has emptied. The prologue is finished and playable. Chapter 1 is designed and decided, not built.
+**The game:** Vietnamese retro horror, first person, Godot 4.7.2 + Blender 5.2. Dũng, a Hanoi student in September 2006, gets a letter from home and goes back to a village that has emptied. The prologue, Chapter 1 ("Thư Về / The Letter Home") and Chapter 2 ("Rạp Cưới Không Người / The Wedding Tent With No One In It") are built and playable from start to end. Chapter 3 is not started.
 
 ## Read in this order
 | | File | What it is |
@@ -8,17 +8,44 @@
 | 1 | `README.md` | Install and play |
 | 2 | `CLAUDE.md` | Rules, commands, how the code fits together, faults to avoid |
 | 3 | `.claude/skills/viet-retro-horror-style/SKILL.md` | The look: day, night, colours, triangles, textures |
-| 4 | `docs/plot/plot_draft.md` | The whole story, 6 chapters (original: `plot_draft.docx`) |
+| 4 | `docs/plot/plot_v2.md` | The whole story, 6 chapters, with the holes closed (94 changes, listed at its end). Made by `docs/plot/make_v2.py` from the untouched draft `plot_draft.md` / `.docx` |
 | 5 | `docs/2026-12-29-prologue-design.md`, `docs/2026-12-30-nightmares-and-film-design.md` | What the prologue is and why |
 | 6 | `docs/audit.md` | What was wrong, what was fixed, what was never checked |
-| 7 | The Chapter 1 papers below | Only when Chapter 1 starts |
+| 7 | The Chapter 1 papers below | When something in Chapter 1 is changed |
 
-Where the finished prologue and the plot draft differ, the prologue wins (the hero is Dũng, not Lãm).
+Where the built game and the plot differ, the game wins (the hero is Dũng, not Lãm).
 
-## Chapter 1: where it stopped
+## Chapter 1: what is built
+| Scene | Place | Main thing to do |
+|---|---|---|
+| `c1_junction` | `junction.gd`, `art/junction.py` | Take the bag, drink tea, one phone message, find the right road |
+| `c1_road`, `c1_tree`, `c1_bridge` | `field.gd`, `art/field.py` | Landslide, rice, scarecrows that come nearer, birds, plank, kapok tree, smashed shrine, village gate |
+| `c1_lane` | `village.gd`, `art/lane_v.py`, `art/village.py` | The wedding band behind him; looking back has a price; eyes behind a gate; the torch dies and the lane is blocked |
+| `c1_home`, `c1_altar`, `c1_chores`, `c1_rounds`, `c1_voice` | `house.gd`, `art/ta_house.py` | One night without sleep, "Five bowls": three knocks lead him round the house; a guest eats under Grandmother's eyes; under the bed he counts feet; the gate leads back into the house (never turn round); the family at the table. Design: `docs/2027-01-01-chapter1-night-design.md` |
+| `c1_end` | `field.gd` | Led along the field at night under the red veil; goes straight on into Chapter 2 |
+
+## Chapter 2: what is built
+Design, reasons and the rules against the old faults: `docs/2027-01-01-chapter2-design.md`. Lines: `docs/chapter2_script.csv` (made by `tools/ch2_lines.py`); labels: `tools/ch2_ui.py`. Story code: `chapter2.gd`.
+**The one new thing he can do is shut his eyes** (`lids.gd`; E with nothing in reach, Q, right mouse button, eye button on a telephone). Open: the empty place. Shut: red, and in black whoever is really there. It costs time: after some seconds they fly open.
+| Scene | Place | Main thing to do |
+|---|---|---|
+| `c2_field` | `field.gd` | The red light only comes nearer while he walks with shut eyes; six scarecrows across the road let him through only when he does not look |
+| `c2_tent` | `tent.gd`, `art/tent.py` | Empty tables, and 99 guests when he shuts his eyes; one empty chair; a paper with his name |
+| `c2_eyes` | tent and cloth maze | Count to ten with shut eyes, or turn round; the cat (`cat.gd`) stands up; run |
+| `c2_held` | `house.gd` | The door is held from outside; he hacks a hole in the shutter; an eye |
+| `c2_letters` | house and loft | Four letters of Mum's lead to four places: the wall, the loft, the cradle, the table |
+| `c2_marks` | house | One letter over the other; the lamp held high shows the claw marks, all towards the altar |
+| `c2_names` | altar | Backs of the photographs, the ID pictures, four names said while a second shadow grows; he is dragged out; card "Chương Ba" |
+
+Answers kept: `c2_turned` (looked round while counting), `c2_names` (wrong names). People who do not do what they are told: `tests/eyes_test.gd`.
+
+Story code of Chapter 1: `journey.gd` (the way there), `chapter1.gd` (the house). Lines: `docs/chapter1_script.csv`; labels: `tools/ch1_ui.py`.
+Answers kept for later chapters: `looked_back`, `chien`, `turned_back`, `called_dad`, `turned` (times he looked behind him in the yard), `opened_door`.
+
+The papers behind it:
 | Paper | State |
 |---|---|
-| `docs/2026-12-30-chapter1-design-draft.md` | **Start here.** Second version, matched to the three papers below. Section 12: the 21 decisions, all final |
+| `docs/2026-12-30-chapter1-design-draft.md` | Second version, matched to the three papers below. Section 12: the 21 decisions, all final |
 | `docs/2026-12-30-chapter1-method.md` | How the research was done, how Chapter 1 is built, prologue faults to avoid |
 | `docs/2026-12-30-plot-check.md` | Done. Faults in the plot and how to repair them |
 | `docs/2026-12-30-village-research.md` | Reviewed. Houses, objects, rituals, people, build list. Section 9: what is not proved |
@@ -26,7 +53,7 @@ Where the finished prologue and the plot draft differ, the prologue wins (the he
 | `docs/reference/terrain/` | Drawings to scale and the scripts that make them |
 | `docs/reference/village/` | 30 photographs to look at, with sources and licences. Not for use as textures |
 
-**Next steps:** The author has accepted all picks (2026-12-30), so building may start. 1. Write the repairs of the plot check into the plot. 2. Build step 0 of section 10: one grey room at night. 3. Then the rest in that order, with a check after each big step.
+**Next steps:** 1. The author plays Chapter 1 and says what is wrong. 2. Record the voices of Chapter 1 (`docs/chapter1_script.csv`). 3. Chapter 3, from `plot_v2.md`. 4. Voices of Chapter 2 (`docs/chapter2_script.csv`).
 
 ## Small leftovers in the prologue
 - Class: the character 婚 on the board is slightly cut at its right edge when seen from the seat.
@@ -47,7 +74,7 @@ Where the finished prologue and the plot draft differ, the prologue wins (the he
 | What | Where |
 |---|---|
 | Original recordings | `sound_src/` (needed only to change sounds; the finished ones are in `godot/audio`). The catalogue is packed in `tools/sound_catalogue.zip` |
-| Videos | `video/`. The walkthrough is in five parts because GitHub refuses files over 100 MB |
+| Videos | `video/`. The walkthrough is in five parts because GitHub refuses files over 100 MB. One small file per scene, for a telephone: `video/dien_thoai/` (`tools/walkthrough_phone.sh`). The long films of Chapter 1 and 2 (`tools/walkthrough_video.sh ch1`, `ch2`) stay on the computer: 700 and 490 MB |
 | First drafts of the prologue | `docs/archive/early_prologue/`, history only |
 | Test pictures (`shots/tmp`) | Not stored; the tools make them again |
 | The older games | Branches `main` (web) and `godot-3d` (first Godot version). Reference only |

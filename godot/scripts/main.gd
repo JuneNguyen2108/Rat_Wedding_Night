@@ -18,11 +18,13 @@ var looked: Dictionary = {}
 var _left := 0.0
 var step_lag := 0.0                    ## in the nightmare his steps are heard after his feet
 var trail := SubViewport.new()         ## the last pictures, slowly fading: only while his head is gone
+var fingers: Fingers
 var playing := false                   ## false while a menu page covers everything
 
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
 	set_anchors_preset(PRESET_FULL_RECT)
+	mouse_filter = MOUSE_FILTER_IGNORE              # or it keeps every click for itself, and only E works
 	var black := ColorRect.new()
 	black.color = Color.BLACK
 	black.set_anchors_preset(PRESET_FULL_RECT)
@@ -67,7 +69,7 @@ func _ready() -> void:
 	picture.add_child(hud)
 	phone.player = player
 	player.cam.add_child(phone)
-	story = Story.new()
+	story = Chapter2.new()                      # the prologue, Chapter 1 and Chapter 2, one after the other
 	story.main = self
 	story.process_mode = PROCESS_MODE_PAUSABLE
 	add_child(story)
@@ -75,8 +77,14 @@ func _ready() -> void:
 	menu.main = self
 	frame.add_child(menu)
 	Lang.changed.connect(_texts)
+	if OS.has_feature("web"):
+		var demo := WebDemo.new()
+		demo.name = "WebDemo"
+		demo.main = self
+		add_child(demo)
 	var shots := ""
 	var scene := ""
+	if "--touch" in OS.get_cmdline_user_args(): with_fingers()
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="): shots = a.trim_prefix("--shots=")
 		if a.begins_with("--scene="): scene = a.trim_prefix("--scene=")
@@ -102,13 +110,14 @@ func clean() -> void:
 	player.reset()
 	phone.reset()
 	hud.reset()
+	story.lids.stop()
 	Mood.stop()
 	Mood.trip = 0.0
 	step_lag = 0.0
 	Snd.clear()
 	for t in _flashes.values(): t.kill()
 	_flashes.clear()
-	for k in ["drops", "warmth", "beat", "lids", "ink"]: screen.set_shader_parameter(k, 0.0)
+	for k in ["drops", "warmth", "beat", "lids", "ink", "shut", "faded"]: screen.set_shader_parameter(k, 0.0)
 	for k in ["plate_on", "tear", "through", "wood"]: screen.set_shader_parameter(k, 0.0)
 	screen.set_shader_parameter("stamp", 1.0)
 	screen.set_shader_parameter("sweep", -1.0)
@@ -118,8 +127,40 @@ func clean() -> void:
 	if body: body.visible = true
 ## The film is printed on finer paper than the game.
 func fine(on: bool) -> void:
-	view.size = RES * 2 if on else RES
+	_fine = on
+	view.size = Vector2i(Vector2(RES) * ((1.0 if _scale < 1.0 else 2.0) if on else _scale))
 	screen.set_shader_parameter("size", Vector2(view.size))
+	if _print: _print.size = view.size
+var _fine := false
+var _scale := 1.0
+## Only the browser asks for this (web_demo.gd): a smaller picture for a weak computer.
+func scale_picture(v: float) -> void:
+	_scale = v
+	fine(_fine)
+## Also for the browser: the work of the screen shader is done once for every point of the small picture, not for every point of the window. It looks the same, for every value in it belongs to a point of the small picture.
+var _print: SubViewport
+func print_small() -> void:
+	if _print: return
+	_print = SubViewport.new()
+	_print.disable_3d = true
+	_print.size = view.size
+	_print.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	var sheet := ColorRect.new()
+	sheet.set_anchors_preset(PRESET_FULL_RECT)
+	sheet.material = screen
+	_print.add_child(sheet)
+	add_child(_print)
+	picture.material = null
+	picture.color = Color.BLACK
+	var big := TextureRect.new()
+	big.texture = _print.get_texture()
+	big.texture_filter = TEXTURE_FILTER_NEAREST
+	big.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	big.stretch_mode = TextureRect.STRETCH_SCALE
+	big.set_anchors_preset(PRESET_FULL_RECT)
+	big.mouse_filter = MOUSE_FILTER_IGNORE
+	picture.add_child(big)
+	picture.move_child(big, 0)
 var _flashes := {}
 
 func open(n: String) -> Place:
@@ -127,7 +168,7 @@ func open(n: String) -> Place:
 		view.remove_child(room)
 		room.queue_free()
 	player.target = {}
-	room = PLACES[n].new()
+	room = (PLACES[n] if PLACES.has(n) else load("res://scripts/%s.gd" % n)).new()           # Chapter 1 places are found by their file name
 	room.who = player
 	Snd.world = room
 	view.add_child(room)
@@ -137,7 +178,17 @@ func open(n: String) -> Place:
 	player.put(room.start.origin, room.start.basis.get_euler().y)
 	looked = {}
 	hud.caption.text = ""
+	if OS.has_feature("web"): _speck()
 	return room
+## The browser stands still for 2 s when it draws a person for the first time in a new light. Better now, while it is dark, than in the middle of a fright: one person, a dot high, for a few pictures.
+func _speck() -> void:
+	var q := Person.make("mum")
+	q.process_mode = Node.PROCESS_MODE_DISABLED
+	q.scale = Vector3.ONE * 0.001
+	q.position = Vector3(0, 0, -0.35)
+	player.cam.add_child(q)
+	for i in 4: await get_tree().process_frame
+	q.queue_free()
 
 func play(scene: String) -> void:
 	menu.still()
@@ -148,6 +199,7 @@ func play(scene: String) -> void:
 	story.run(scene)
 
 func mouse(caught: bool) -> void:
+	if Save.touch: return
 	if DisplayServer.get_name() != "headless": Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if caught else Input.MOUSE_MODE_VISIBLE
 
 func pause(on: bool) -> void:
@@ -165,13 +217,26 @@ func _texts() -> void:
 
 func _input(e: InputEvent) -> void:
 	if not playing or get_tree().paused: return
-	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		var rel: Vector2 = e.relative
-		if story.held: story.turn_item(rel)
-		elif story.job.on: story.job.move(rel, _grip())
-		elif story.pad: story.pad.move(rel, _grip())
-		else: player.look(rel)
+	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED: hand(e.relative)
 	if e is InputEventMouseButton and e.pressed and story.held and e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]: story.near_item(1 if e.button_index == MOUSE_BUTTON_WHEEL_UP else -1)
+
+## The mouse, or a finger, has moved so far.
+func hand(rel: Vector2) -> void:
+	if story.held: story.turn_item(rel)
+	elif story.job.on: story.job.move(rel, _grip())
+	elif story.pad: story.pad.move(rel, _grip())
+	else: player.look(rel)
+## A telephone: no mouse to catch, bigger letters and menus, buttons for the fingers.
+func with_fingers() -> void:
+	if fingers: return
+	Save.touch = true
+	Engine.max_fps = 60                                       # a screen of 120 pictures a second only makes a telephone hot, and then slow
+	get_window().content_scale_factor = 1.25
+	fingers = Fingers.new()
+	fingers.main = self
+	add_child(fingers)
+	Lang.changed.emit()
+	if menu.visible: menu.show_page(menu.page)
 
 ## The hand is closed: left button, or E.
 func _grip() -> bool: return Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_action_pressed("use")
@@ -212,6 +277,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		if ok or e.is_action_pressed("skip"): story.close_item()
 		elif e is InputEventKey and e.pressed and e.physical_keycode in [KEY_W, KEY_S]: story.near_item(1 if e.physical_keycode == KEY_W else -1)
 	elif story.job.on or story.pad: return                     # E is his hand now
+	elif e.is_action_pressed("eyes") or e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT: story.lids.press()
 	elif ok: use()
 	elif e.is_action_pressed("torch"):
 		player.torch.visible = not player.torch.visible
@@ -223,6 +289,10 @@ func use() -> void:
 		story.used("answer")
 		return
 	var e := player.target
+	if story.lids.can() and (story.lids.shut or e.is_empty()):
+		story.lids.press()
+		return
+	if story.lids.shut: return
 	if e.is_empty():
 		_left = 0.0
 		return
@@ -264,7 +334,30 @@ func say(e: Dictionary) -> void:           ## the short text of a thing he looks
 	hud.caption.text = Lang.pick(e.text)
 	_left = 2.2 + hud.caption.text.length() * 0.055
 
+## Settings, "Show frame rate": pictures a second, the slowest of them, and in the browser the picture level.
+var _count: Label
+var _ticks := [0, 0.0, 0.0]
+func _speed(dt: float) -> void:
+	if not Save.settings.fps:
+		if _count: _count.visible = false
+		return
+	if _count == null:
+		_count = Label.new()
+		_count.z_index = 5
+		_count.position = Vector2(10, 6)
+		_count.mouse_filter = MOUSE_FILTER_IGNORE
+		_count.add_theme_font_size_override("font_size", 19)
+		_count.add_theme_constant_override("outline_size", 6)
+		_count.add_theme_color_override("font_outline_color", Color.BLACK)
+		add_child(_count)
+	_count.visible = true
+	_ticks = [_ticks[0] + 1, _ticks[1] + dt, maxf(_ticks[2], dt)]
+	if _ticks[1] < 0.5: return
+	var demo := get_node_or_null("WebDemo") as WebDemo
+	_count.text = "%d FPS  (%d ms)%s" % [roundi(_ticks[0] / _ticks[1]), roundi(_ticks[2] * 1000.0), "  L%d" % demo.less if demo else ""]
+	_ticks = [0, 0.0, 0.0]
 func _process(dt: float) -> void:
+	_speed(dt)
 	trail.render_target_update_mode = SubViewport.UPDATE_ALWAYS if Mood.trip > 0.12 else SubViewport.UPDATE_DISABLED
 	if body:
 		body.global_position = player.global_position
@@ -282,8 +375,8 @@ func _process(dt: float) -> void:
 		if not story.speaking: hud.caption.text = ""
 	if story.speaking: looked = {}
 	var t := player.target
-	var quiet: bool = story.speaking or story.busy or hud.choosing or story.held != null or phone.up or not looked.is_empty() or player.still
-	hud.prompt.text = Lang.ui("answer" if phone.lcd.mode == "ring" else "dial") if story.wants("answer") else ("" if t.is_empty() or quiet else "[E]  %s: %s" % [Lang.ui(_verb(t)), Lang.pick(t.name)])
+	var quiet: bool = story.speaking or story.busy or hud.choosing or story.held != null or phone.up or not looked.is_empty() or player.still or story.lids.shut
+	hud.prompt.text = Lang.ui("answer" if phone.lcd.mode == "ring" else "dial") if story.wants("answer") else ("" if t.is_empty() or quiet else ("" if Save.touch else "[E]  ") + "%s: %s" % [Lang.ui(_verb(t)), Lang.pick(t.name)])
 	hud.dot.visible = not quiet and hud.shade.color.a < 0.5 and player.cam.current
 	if hud.prompt.text == "" and not quiet and player.seat != Vector3.INF and player.can_rise and not player.frozen: hud.prompt.text = Lang.ui("down")
 	_sparks()
@@ -292,11 +385,11 @@ func _process(dt: float) -> void:
 func _sparks() -> void:
 	var c := hud.sparks
 	var want := []
-	if room and not story.busy and not story.speaking and player.cam.current:
+	if room and not story.lids.shut and not story.busy and not story.speaking and player.cam.current:
 		for e in room.things:
 			if not e.has("id"): continue
 			var d: float = e.center.distance_to(player.cam.global_position)
-			if d < 3.4 and not player.cam.is_position_behind(e.center): want.append([player.cam.unproject_position(e.center) / Vector2(RES) * c.size, d])
+			if d < 3.4 and not player.cam.is_position_behind(e.center): want.append([player.cam.unproject_position(e.center) / Vector2(view.size) * c.size, d])
 	while c.get_child_count() < want.size():
 		var r := ColorRect.new()
 		r.mouse_filter = MOUSE_FILTER_IGNORE
@@ -342,14 +435,16 @@ func _shots(arg: String) -> void:
 			room.march.visible = true
 			room.march.position.z = -15.5
 	player.set_physics_process(false)
+	var spots: Dictionary = VIEWS[p[1]] if VIEWS.has(p[1]) else room.views() if room.has_method("views") else room.get_script().get_script_constant_map().VIEWS
 	for n in p[3].split("+"):
 		Mood.night = float(n)
 		if p.size() > 4: Mood.trip = float(p[4])
+		if room.has_method("shot"): room.shot(float(n))
 		if p[1] == "lane":
 			room.tide = 0.5 * Mood.trip
 			room.dusk = 1.0 - Mood.night
-		for k in (p[2].split("+") if p[2] != "all" else VIEWS[p[1]].keys()):
-			var c: Array = VIEWS[p[1]][k]
+		for k in (p[2].split("+") if p[2] != "all" else spots.keys()):
+			var c: Array = spots[k]
 			player.position = Vector3(c[0], c[1] - 1.6, c[2])
 			player.cam.position.y = 1.6
 			player.rotation.y = deg_to_rad(c[3])
@@ -392,7 +487,7 @@ func _bench() -> void:
 	hud.fade(0, 0)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	player.set_physics_process(false)
-	for q in [["dorm", Vector3(0, 0, 2.6), 0.0], ["dorm", Vector3(9.5, -3.7, 14.5), 0.42], ["lane", Vector3(0, 0, -20), 1.0], ["school", Vector3(0, 0, -4), 0.0], ["classroom", Vector3(0, 0, -1), 0.0], ["station", Vector3(0, 0, 0), 0.1], ["bus", Vector3(0, 0, -1), 0.5]]:
+	for q in [["dorm", Vector3(0, 0, 2.6), 0.0], ["dorm", Vector3(9.5, -3.7, 14.5), 0.42], ["lane", Vector3(0, 0, -20), 1.0], ["school", Vector3(0, 0, -4), 0.0], ["classroom", Vector3(0, 0, -1), 0.0], ["station", Vector3(0, 0, 0), 0.1], ["bus", Vector3(0, 0, -1), 0.5], ["junction", Vector3(-1, 0, -5), 0.05], ["field", Vector3(20, 1, 0), 0.5], ["village", Vector3(0, 0, -20), 0.9], ["house", Vector3(0, 0.15, -2), 0.95], ["tent", Vector3(0, 0, -6), 0.9], ["tent", Vector3(0, 0, -19), 0.9]]:
 		open(q[0])
 		if q[0] == "bus": room.hang_mirror(player.cam)
 		player.position = q[1]

@@ -1,11 +1,13 @@
 extends Node
 ## Settings and the scene he has reached. Kept in user://.
 var file := "user://prologue.json"
-var settings := {"lang": "", "master": 0.9, "music": 0.8, "world": 1.0, "voice": 1.0, "mouse": 1.0, "invert": false, "arrows": false, "full": true, "shake": true, "calm": false, "text": 1.0}
+var touch := false                      ## played with the fingers (fingers.gd): set at the start, never saved
+var settings := {"lang": "", "master": 0.9, "music": 0.8, "world": 1.0, "voice": 1.0, "mouse": 1.0, "invert": false, "arrows": false, "full": true, "shake": true, "calm": false, "text": 1.0, "fps": false, "gfx": 0.0}      # gfx, browser only: 0 by itself, 1 light, 2 medium, 3 best
 var story := {"scene": "", "film_seen": false, "bag": [], "answers": {}}
 
 func _enter_tree() -> void:
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--profile="): file = "user://%s.json" % a.trim_prefix("--profile=")
+	if OS.has_feature("web"): settings.full = false          # a browser fills the screen only when he asks for it
 	if not FileAccess.file_exists(file): return
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(file))
 	if d is Dictionary:

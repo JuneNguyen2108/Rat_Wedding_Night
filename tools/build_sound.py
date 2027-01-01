@@ -147,9 +147,9 @@ def engine_out(): return rms(loop(even(lp(hp(load(332850), 45), 4500)), 13.0), -
 @sound("src", -14, True)
 def flies(): return rms(loop(even(hp(load(188708), 200)), min(9.0, len(load(188708))/SR*.8)), -30)
 @sound("src", -13, True)
-def breath_run(): return rms(loop(hp(load(202271), 120), 7.6, .5), -24)
+def breath_run(): return rms(loop(hp(load(202271), 120), 7.6, .5), -30)
 @sound("src", -13, True)
-def breath_low(): return rms(loop(hp(load(434549), 120), 3.4, .4), -26)
+def breath_low(): return rms(loop(hp(load(434549), 120), 3.4, .4), -33)
 # ---------- steps ----------
 # A step is a soft thing: hits cut exactly at the foot, the slap taken down, dark above 3 kHz, no hiss after it, all takes equally loud to the ear.
 def aw(x):                                                 # what the ear hears of it (A curve, near enough)
@@ -331,7 +331,7 @@ def sandal_drop(): return lev(np.concatenate([events(hp(load(354061), 130), n=2)
 @sound(db=-3)
 def boom(): return [lev(lp(fade(load(431390), .02, .8), 220) if k else room(np.pad(load(332661), (0, 9000)), 2.4, .5, 500), -12) for k in (0, 1)]
 @sound(db=-6)
-def breath_ear(): return lev(fade(hp(load(422342), 80), .05, .3), -20)
+def breath_ear(): return lev(fade(hp(load(422342), 80), .05, .3), -25)
 @sound(db=-8)
 def thunder(): return [lev(fade(lp(load(394071, 1, 14), 1500), .2, 3), -16), lev(fade(lp(load(394070), 1500), .1, 1), -16)]
 @sound("src", -12, True)
@@ -425,9 +425,10 @@ def ink(): x = lp(hp(load(387927, 0, 6), 200), 3200); return [lev(x_, -26) for x
 @sound(db=-3)
 def thud(): return [lev(lp(pitch(h, .62), 700), -11) for h in events(load(400188), n=2, longest=.5)]
 @sound(db=-5)
-def in_breath(): return lev(fade(hp(cut(load(394732)), 90), .01, .1), -17)
+def in_breath(): return lev(fade(hp(cut(load(394732)), 90), .01, .1), -22)
 import importlib.util as _u
 _s = _u.spec_from_file_location("score", R + "/tools/score.py"); score = _u.module_from_spec(_s); _s.loader.exec_module(score); score.register(sys.modules[__name__])
+_s = _u.spec_from_file_location("sound_ch1", R + "/tools/sound_ch1.py"); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.register(sys.modules[__name__])
 # ---------- write ----------
 def make(n):
     try: return _make(n)

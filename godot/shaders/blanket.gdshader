@@ -1,6 +1,7 @@
 shader_type spatial;
 // A blanket over someone lying down, pressed in by four small feet that nobody can see.
 render_mode cull_disabled, diffuse_lambert, specular_disabled;
+#include "web.gdshaderinc"
 uniform sampler2D tex : source_color, filter_nearest_mipmap, repeat_enable;
 uniform vec2 foot[4];             // where they stand, in metres on the blanket
 uniform float deep[4];            // how far each one is down

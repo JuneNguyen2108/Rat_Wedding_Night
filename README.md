@@ -41,5 +41,5 @@ tools/check.sh
 | `docs/` | Designs, research, sound credits |
 | `.claude/skills/` | The visual style guide and tool notes |
 
-Videos: `video/intro_vi.mp4`, `video/intro_en.mp4`, and the whole walkthrough in five parts in `video/walkthrough_full/`.
+Videos: `video/intro_vi.mp4`, `video/intro_en.mp4`, and the whole walkthrough in five parts in `video/walkthrough_full/`. To watch on a telephone, one small file per scene: `video/dien_thoai/README.md`.
 Not stored here: test pictures (`shots/tmp`).

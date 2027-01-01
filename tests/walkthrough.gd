@@ -26,7 +26,7 @@ func _run() -> void:
 	root.get_node("Save").settings.lang = opt.lang
 	root.get_node("Save").story.film_seen = false
 	load("res://scripts/film.gd").follow = false
-	order = load("res://scripts/story.gd").ORDER
+	order = main.story.order()
 	_on_cam = p.cam.get_child_count()
 	if opt.from == "dream": await _menu()
 	st.entered.connect(func(s):
@@ -71,6 +71,16 @@ func _menu() -> void:
 	await rest(1.0)
 
 # ---------- hands and eyes ----------
+## The four things that are not done with keys and buttons here; tests/human_test.gd does them for real.
+func tap() -> void:
+	if main.hud.choosing: main.hud.take(main.hud._pick)
+	elif st.held: st.close_item()
+	else: main.use()
+func blink() -> void: st.lids.press()
+func closer(_e: Dictionary) -> void: pass
+func lift(to: Vector3) -> void: p.put(to, p.rotation.y, p.cam.rotation.x)
+func hand_job(rel: Vector2, grip: bool) -> void: st.job.move(rel, grip)
+func hand_pad(pad, rel: Vector2) -> void: pad.move(rel, true, false)
 ## Turn the head towards a point like a wrist does it: quick when far, slow at the end. Returns what is left in radians.
 func gaze(c: Vector3, quick := 1.0) -> float:
 	if p.still or (p._pull and p._pull.is_running()):
@@ -87,6 +97,9 @@ func bend(yaw: float, tilt: float, quick := 1.0) -> float:
 	p.cam.rotation.x += turn.y * DT
 	return e.length()
 
+func bend_left(c: Vector3) -> Vector2:
+	var d: Vector3 = c - p.cam.global_position
+	return Vector2(wrapf(atan2(-d.x, -d.z) - p.rotation.y, -PI, PI), atan2(d.y, Vector2(d.x, d.z).length()) - p.cam.rotation.x)
 func interrupted() -> bool: return over or main.hud.choosing or st.step in ["close", "hold", "work", "write", "wipe", "answer"] or p.frozen
 
 # ---------- feet ----------
@@ -94,7 +107,7 @@ var _sign := ""
 var _spots := {}
 ## The map in his head holds until something opens or shuts.
 func ways(again := false) -> void:
-	var sg := "%s %s" % [main.room.get_instance_id(), main.room.has_node("stairs_shut")]
+	var sg := "%s %s %s" % [main.room.get_instance_id(), main.room.has_node("stairs_shut"), main.room.get_meta("ways", 0)]
 	for e in main.room.things: if e.has("open"): sg += str(int(e.open))
 	for k in _spots.keys(): if _spots[k] == Vector3.INF: _spots.erase(k)           # what was hidden may not be any more
 	if sg == _sign and not again: return
@@ -195,7 +208,7 @@ func go(to: Vector3, near := 0.16) -> bool:
 			let_go()
 			tries["caught"] = tries.get("caught", 0) + 1
 			if tries["caught"] % 3 == 0:
-				p.put(w[mini(i + 1, w.size() - 1)] + Vector3.UP * 0.03, p.rotation.y, p.cam.rotation.x)
+				lift(w[mini(i + 1, w.size() - 1)] + Vector3.UP * 0.03)
 				note.append("   lifted over it")
 			still_ = 0.0
 	return false
@@ -240,18 +253,20 @@ func study(e: Dictionary, q: Vector3) -> void:
 		if interrupted(): return
 		var left := gaze(c)
 		if p.target.get("body", null) == e.get("body", 1) and left < 0.06 and t > 0.4: break
+	if p.target.get("body", null) != e.get("body", 1): await closer(e)
 	if p.target.get("body", null) != e.get("body", 1):
 		tries[key(e)] = tries.get(key(e), 0) + 1
-		p.put(q, p.rotation.y, p.cam.rotation.x)               # a hand's width, no more
+		if q != Vector3.INF: lift(q)                           # a hand's width, no more
 		for i in 40:
 			await step()
 			gaze(c, 2.0)
 	if p.target.get("body", null) != e.get("body", 1):
 		note.append("%s: '%s' is hard to look at from %s" % [st.scene, key(e), q.snapped(Vector3.ONE * 0.01)])
+		if opt.has("trace"): print("trace ", note[-1], " he stands at ", p.global_position, " looks at ", p.target.get("name", {}), " off by ", bend_left(c))
 		if e.has("id"): used_ids[e.id] = scene_t
 		return
 	await rest(0.45)
-	main.use()
+	tap()
 	if e.has("id"):
 		used_ids[e.id] = scene_t
 		await rest(0.5)
@@ -266,7 +281,7 @@ func study(e: Dictionary, q: Vector3) -> void:
 var _page := -1
 var _page_t := 0.0
 func idle_eyes() -> void:                                      # nothing to do: he looks about a little
-	if p.still or p._pull and p._pull.is_running() or st.scene in ["film", "end"]: return
+	if p.still or p._pull and p._pull.is_running() or st.scene in ["film", "end", "c1_end"]: return
 	if st.scene == "class" and p.seat != Vector3.INF and not st.busy:      # a little in the book, and then rather long at the girl beside him
 		var r = main.room
 		if r.page != _page:
@@ -293,7 +308,7 @@ func play() -> void:
 			pick_n += 1
 			for i in pick_n % main.hud.box.get_child_count(): main.hud.move_pick(1)
 			await rest(0.6)
-		if main.hud.choosing: main.hud.take(main.hud._pick)
+		if main.hud.choosing: tap()
 		return
 	match s:
 		"close":
@@ -301,7 +316,7 @@ func play() -> void:
 			for i in 110:
 				await step()
 				if st.held: st.turn_item(Vector2(sin(i * 0.057) * 3.2, cos(i * 0.057) * 0.7))
-			st.close_item()
+			tap()
 			await rest(0.5)
 			return
 		"hold":
@@ -310,8 +325,14 @@ func play() -> void:
 			return
 		"answer":
 			await rest(2.6)
-			if st.step == "answer": main.use()
+			if st.step == "answer": tap()
 			await rest(0.3)
+			return
+		"shut", "open":
+			let_go()
+			await rest(1.0 if s == "shut" else 1.4)
+			if st.step == s and st.lids.shut == (s == "open"): await blink()
+			await rest(0.4)
 			return
 		"rise":
 			await rest(1.3)
@@ -324,7 +345,7 @@ func play() -> void:
 			if st.job.on:
 				var g: Array = st.job.guide()
 				press("use", g[1])
-				st.job.move(g[0], g[1])
+				hand_job(g[0], g[1])
 			return
 		"write":
 			await step()
@@ -332,16 +353,16 @@ func play() -> void:
 			if pad and pad.on and pad.strict:
 				_grip = pad._draw_on or pad.hand.distance_to(pad.spot(pad.now, 0)) <= 1.0
 				press("use", _grip)
-				if _grip: pad.move((pad.spot(pad.now, pad._way + 5.0) - pad.hand) / 0.22 * 0.4, true)
+				if _grip: hand_pad(pad, (pad.spot(pad.now, pad._way + 5.0) - pad.hand) / 0.22 * 0.4)
 			elif pad and pad.on:
 				var ahead: Vector2 = pad.spot(pad.now, pad._way + 5.0) - pad.spot(pad.now, pad._way)
 				var off: Vector2 = pad.spot(pad.now, pad._way) - pad.hand
-				pad.move(off * 0.9 if off.length() > 3.0 else ahead.normalized() * 6.0, true)
+				hand_pad(pad, off * 0.9 if off.length() > 3.0 else ahead.normalized() * 6.0)
 			return
 		"wipe":
 			await step()
 			var rag = st.pad
-			if rag and rag.on: rag.move((rag.dirty() + Vector2(sin(clock * 20.0) * 22.0, 0) - rag.hand).limit_length(20.0), true, false)
+			if rag and rag.on: hand_pad(rag, (rag.dirty() + Vector2(sin(clock * 20.0) * 22.0, 0) - rag.hand).limit_length(20.0))
 			return
 		"search":                                                  # an empty kitchen: he looks slowly all round
 			await step()
@@ -367,15 +388,20 @@ func play() -> void:
 			var yaw := atan2(-way.x, -way.y)
 			bend(yaw, -0.16 + 0.05 * sin(clock * 0.7))
 			press("fwd", absf(wrapf(yaw - p.rotation.y, -PI, PI)) < 0.6)
+			press("run", st.fleeing)
 			return
 		"walk": if st.scene == "dream":
 			await _lane()
 			return
 	press("use", false)
-	if p.frozen or st.scene in ["film", "end"] or (st.busy and not (st.scene == "night" and not p.still)):
+	if st.scene == "c2_names" and not main.playing:
+		await rest(4.0)
+		over = true
+		return
+	if p.frozen or st.scene in ["film", "end", "c1_end"] or (st.busy and not (st.scene == "night" and not p.still)):
 		let_go()
 		await step()
-		if st.scene == "end" and not main.playing:
+		if st.scene in ["end", "c1_end"] and not main.playing:
 			await rest(4.0)
 			over = true
 		return
@@ -412,6 +438,7 @@ func play() -> void:
 				await rest(0.2)
 				let_go()
 				return
+			if p.cam.global_position.distance_to(e.center) > 2.4: continue          # out of reach from a stool: later
 			await study(e, Vector3.INF)
 			return
 		await step()

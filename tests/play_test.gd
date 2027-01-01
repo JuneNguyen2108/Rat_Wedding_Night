@@ -30,6 +30,13 @@ func ok(c: bool, m: String) -> void:
 	if not c: bad += 1
 	print(("PASS  " if c else "FAIL  ") + m)
 func _initialize() -> void: _run.call_deferred()
+## In the browser: what was going on when the picture stood still for more than a quarter of a second.
+var _was := 0
+func _process(_dt: float) -> bool:
+	var now := Time.get_ticks_msec()
+	if OS.has_feature("web") and _was > 0 and now - _was > 250 and st: print("LONG %d ms in %s, step '%s', shut %s, line %s, last heard '%s'" % [now - _was, st.scene, st.step, st.lids.shut, st._line, main.hud.note.text.left(40)])
+	_was = now
+	return false
 func _run() -> void:
 	for a in OS.get_cmdline_user_args(): if "=" in a and not a.begins_with("--"): opt[a.get_slice("=", 0)] = a.get_slice("=", 1)
 	main = load("res://scenes/main.tscn").instantiate()
@@ -40,7 +47,7 @@ func _run() -> void:
 	root.get_node("Lang").set_code(opt.lang)
 	root.get_node("Save").story.film_seen = opt.shots == "" and opt.get("film", "") == ""
 	load("res://scripts/film.gd").follow = false
-	order = load("res://scripts/story.gd").ORDER
+	order = main.story.order()
 	_on_cam = p.cam.get_child_count()
 	st.entered.connect(_entered)
 	main.play(opt.from)
@@ -76,7 +83,7 @@ var _slow := 0.0
 var _rang := false
 ## Lazy player: true while he still waits to be told.
 func _lazy(dt: float) -> bool:
-	if not opt.has("lazy") or st.speaking or main.hud.choosing or st.scene in ["film", "end"]: return false
+	if not opt.has("lazy") or not main.playing or st.speaking or main.hud.choosing or st.scene in ["film", "end", "c1_end"]: return false
 	var key := "%s/%s/%s" % [st.scene, st.step, st._on.keys()]
 	if key != _key:
 		_key = key
@@ -194,6 +201,12 @@ func _frame() -> void:
 			if opt.shots != "" and int(scene_t * 60) % 40 == 0: await _shot("work")
 			return
 		"answer": return main.use()
+		"shut", "open":
+			hold_line += dt
+			if hold_line > (0.5 if st.step == "shut" else 0.9) and st.lids.shut == (st.step == "open"):
+				hold_line = 0
+				st.lids.press()
+			return
 		"rise": return press("fwd", true)
 		"write":
 			var pad = st.pad
@@ -234,7 +247,7 @@ func _frame() -> void:
 			hold_line += dt
 			if hold_line > 0.4:
 				hold_line = 0
-				if not _can_walk(st.goal): ok(false, "no way on foot to %s in %s" % [st.goal, st.scene])
+				if not OS.has_feature("web") and not _can_walk(st.goal): ok(false, "no way on foot to %s in %s" % [st.goal, st.scene])
 				p.put(st.goal + Vector3.UP * 0.05, p.rotation.y)
 			return
 		"search":                                  # he turns on the spot
@@ -253,6 +266,7 @@ func _frame() -> void:
 				p.rotation.y = atan2(-way.x, -way.y)
 				p.cam.rotation.x = lerpf(p.cam.rotation.x, -0.12, 0.1)
 				press("fwd", true)
+				press("run", st.fleeing)
 				return
 		"home":
 			p.put(Vector3(0, 0.05, 1.0), 0.0)
@@ -284,13 +298,16 @@ func _frame() -> void:
 	if st.scene == "night" and opt.shots != "" and st.busy and int(scene_t * 60) % 40 == 0: await _shot("b")
 	if st.scene == "dream" and opt.shots != "" and st.busy and int(scene_t * 60) % 12 == 0: await _shot("scare")
 	if st.scene == "bus" and opt.shots != "" and (main.room.guest.visible or said.has("P8_05")) and int(scene_t * 60) % 36 == 0: await _shot("scare")
-	if st.scene in ["film", "end"]:
+	if st.scene in ["film", "end", "c1_end"]:
 		idle = minf(idle, 1)
 		if opt.shots != "" and int(scene_t * 60) % 180 == 0: await _shot("t%d" % scene_t)
 		press("skip", opt.shots == "" and st.scene == "film" and opt.get("film", "") == "")
-		if st.scene == "end" and not main.playing: over = true
+		if st.scene in ["end", "c1_end"] and not main.playing: over = true
 		return
-	if st.busy or main.phone.mine or p.frozen and p.seat == Vector3.INF: return
+	if st.scene == "c2_names" and not main.playing:
+		over = true
+		return
+	if main.room == null or st.busy or main.phone.mine or p.frozen and p.seat == Vector3.INF: return
 	if int(scene_t * 60) % 20 != 0: return
 	# choose the thing used longest ago
 	var best := {}
@@ -328,7 +345,7 @@ func _use(e: Dictionary) -> void:
 	if p.target.get("id", "") == e.id:
 		idle = 0
 		main.use()
-	elif p.seat != Vector3.INF and not never.has(e.id):
+	elif p.seat != Vector3.INF and not never.has(e.id) and st.wants(e.id):      # else the story went on by itself meanwhile
 		never.append(e.id)
 		ok(false, "%s: from the seat '%s' is not in reach (%.1f m)" % [st.scene, e.id, eye.distance_to(c)])
 		st.used(e.id)
@@ -350,12 +367,12 @@ func _free(v: Vector3, tall := 1.6) -> bool:
 
 ## Every spot on foot from where he stands now, in 20 cm steps.
 func _walkable() -> Dictionary:
-	if flood_place == main.room and flood.size() > 40 and flood.get("n") == main.room.get_child_count() / 400: return flood
+	if flood_place == main.room and flood.size() > 40 and flood.get("n") == main.room.get_child_count() / 400 and flood.get("w") == main.room.get_meta("ways", 0): return flood
 	flood_place = main.room
-	flood = {"n": main.room.get_child_count() / 400}
+	flood = {"n": main.room.get_child_count() / 400, "w": main.room.get_meta("ways", 0)}         # a door that opened or shut is another map
 	var s: Vector3 = p.global_position
 	var todo: Array = [Vector3(snappedf(s.x, 0.2), s.y, snappedf(s.z, 0.2))]
-	while not todo.is_empty() and flood.size() < 26000:
+	while not todo.is_empty() and flood.size() < (60000 if main.room.has_method("allowed") else 26000):
 		var v: Vector3 = todo.pop_back()
 		var k := Vector3i(roundi(v.x * 5), roundi(v.y / 1.2), roundi(v.z * 5))
 		if flood.has(k): continue
@@ -364,6 +381,7 @@ func _walkable() -> Dictionary:
 			var y: float = _ground(v.x + d.x, v.y, v.z + d.y)
 			if y < -50 or absf(y - v.y) > 0.32: continue
 			var w := Vector3(v.x + d.x, y, v.z + d.y)
+			if main.room.has_method("allowed") and not main.room.allowed(w): continue
 			if not flood.has(Vector3i(roundi(w.x * 5), roundi(w.y / 1.2), roundi(w.z * 5))) and _free(w + Vector3.UP * 0.12, 1.5): todo.append(w)
 	return flood
 func _can_walk(g: Vector3) -> bool:

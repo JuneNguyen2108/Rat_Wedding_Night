@@ -1,11 +1,13 @@
 class_name Place extends Node3D
 ## Base of every place: model, retro surfaces, lamps, things to look at or use, doors, particles, people.
 const SURFACE := preload("res://shaders/psx.gdshader")
-const CUT := ["net", "leaves", "vent", "flame_leaves", "flame_flowers", "pine", "grass", "p_torn", "flame"]
+const CUT := ["net", "leaves", "vent", "flame_leaves", "flame_flowers", "pine", "grass", "p_torn", "flame", "claw_wide", "p_nghenh", "rice_card", "karst", "p_step", "banana", "road_dirt", "bank", "scratch", "back_cateye"]
+const FOLIAGE := ["canopy", "bamboo_leaf", "bamboo_far", "tuft", "fern", "reed", "bush", "tree_far", "rice_card", "grass_low", "corn", "cassava", "greens", "co_palm", "areca_far"]      ## cards that sway and must not thin out far away
 static var _mats := {}
 var things: Array = []           ## entries that can be looked at or used: {name, text, id, verb, center ...}
 var people := {}                 ## who -> Person
 var env := Environment.new()
+static var web := RenderingServer.get_current_rendering_method() == "gl_compatibility"   ## the demo in the browser: another renderer, see shaders/web.gdshaderinc
 var sun := DirectionalLight3D.new()
 var who: Node3D                  ## the player
 var model: Node3D
@@ -16,25 +18,41 @@ var room_echo := 0.12            ## how much the place rings
 var beds := {}                   ## background sounds and their weight
 
 static func surface(n: String) -> ShaderMaterial:
+	if not _mats.has(n) and n.begins_with("lean_"):            # only in the browser: many textures in one stack (tools/web_lean.gd)
+		var j := ShaderMaterial.new()
+		j.shader = load("res://shaders/lean_%s.gdshader" % n.get_slice("_", 2))
+		j.set_shader_parameter("tex", load("res://lean/%s.png" % n.get_slice("_", 1)))
+		j.set_shader_parameter("alive", 1.0 if n.ends_with("_alive") else 0.0)
+		_mats[n] = j
 	if not _mats.has(n):
 		var m := ShaderMaterial.new()
 		m.shader = SURFACE
 		m.set_shader_parameter("tex", load("res://art/tex/%s.png" % n))
 		if n in CUT or n.begins_with("stain"): m.set_shader_parameter("cut", 1.0)
+		if n in FOLIAGE: m.set_shader_parameter("cut", 2.0)
 		if n.begins_with("back_") or n.begins_with("scene_") or n in ["flame", "ember"]: m.set_shader_parameter("glow", 1.0)
 		_mats[n] = m
 	return _mats[n]
 
 static func dress(root: Node) -> void:
 	for m: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		if m.mesh == null: continue
 		for s in m.mesh.get_surface_count():
 			var q := m.mesh.surface_get_material(s)
 			if q: m.set_surface_override_material(s, surface(q.resource_name))
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+		if web and not String(m.name).split("_")[0] in ["zone", "backdrop", "stain", "scenery", "gate"]:      # a cup in the distance is less than a dot, and costs as much as a house
+			var big := m.get_aabb().size.length()
+			if big < 4.0: m.visibility_range_end = maxf(8.0, big * 32.0)
+			if big < 0.45: m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if m.name.begins_with("backdrop") or m.name.begins_with("stain") or m.name.begins_with("scenery"): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
+## A model; in the browser its lighter twin, when there is one.
+static func scene(path: String) -> PackedScene:
+	var twin := "res://lean/%s.scn" % path.get_file().get_basename()
+	return load(twin if web and ResourceLoader.exists(twin) else path)
 func load_model(path: String) -> void:
-	model = (load(path) as PackedScene).instantiate()
+	model = scene(path).instantiate()
 	add_child(model)
 	dress(model)
 
@@ -61,6 +79,7 @@ func air(sky: Color, ambient: Color, energy: float, fog: Color, begin: float, en
 	env.glow_bloom = 0.04
 	env.glow_hdr_threshold = 1.1
 	var w := WorldEnvironment.new()
+	if web: env.tonemap_exposure = 1.25 if name in ["classroom", "lane"] else 1.05
 	w.environment = env
 	add_child(w)
 

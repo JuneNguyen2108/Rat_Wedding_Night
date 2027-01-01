@@ -260,18 +260,32 @@ func _process(dt: float) -> void:
 	elif on and _way == 0.0: hand = hand.move_toward(spot(now, 0), 160.0 * dt)   # the hand lifts and finds the next stroke by itself
 	queue_redraw()
 
+## In the browser every circle is a polygon of its own, and a board full of chalk came down to 15 pictures a second. There the dots are cut from one small picture and go to the card together.
+static var _round: ImageTexture
+func _dot(q: Vector2, r: float, c: Color) -> void:
+	if not Place.web:
+		draw_circle(q, r, c)
+		return
+	if not _round:
+		var im := Image.create(32, 32, false, Image.FORMAT_RGBA8)
+		for y in 32: for x in 32: im.set_pixel(x, y, Color(1, 1, 1, clampf(15.5 - Vector2(x - 15.5, y - 15.5).length(), 0.0, 1.0)))
+		_round = ImageTexture.create_from_image(im)
+	draw_texture_rect(_round, Rect2(q - Vector2(r, r) * 1.03, Vector2(r, r) * 2.06), false, c)
+func _gap(at: Rect2, c: Color) -> void:
+	if Place.web and _round: draw_texture_rect_region(_round, at, Rect2(12, 12, 8, 8), c)
+	else: draw_rect(at, c)
 func _line(k: int, upto: float, c: Color, w: float) -> void:
 	var d := 0.0
 	var total := _len(k)
 	while d < minf(upto, total):
 		var q := spot(k, d)
 		var r := w * (0.75 + 0.25 * sin(d * 0.7 + k * 3.0)) * (1.0 if total - d > 8 else 0.55 + (total - d) / 18.0)
-		draw_circle(q + Vector2(sin(d * 5.1 + k), cos(d * 4.3)) * 0.35, r, c)
+		_dot(q + Vector2(sin(d * 5.1 + k), cos(d * 4.3)) * 0.35, r, c)
 		d += 1.1
 	if chalk and c.a > 0.8:                               # chalk leaves gaps
 		d = 0.0
 		while d < minf(upto, total):
-			if fmod(d * 7.31 + k * 1.7, 5.0) < 1.0: draw_rect(Rect2(spot(k, d) + Vector2(sin(d * 9.0), cos(d * 7.0)) * w * 0.6, Vector2.ONE), Color(0.17, 0.26, 0.22))
+			if fmod(d * 7.31 + k * 1.7, 5.0) < 1.0: _gap(Rect2(spot(k, d) + Vector2(sin(d * 9.0), cos(d * 7.0)) * w * 0.6, Vector2.ONE), Color(0.17, 0.26, 0.22))
 			d += 1.3
 ## Chalk where the hand really went.
 func _chalk_line(k: int) -> void:
@@ -280,8 +294,8 @@ func _chalk_line(k: int) -> void:
 	for q in ink[k]:
 		i += 1
 		if q[2] <= 0.0: continue
-		draw_circle(q[0] + Vector2(sin(i * 5.6 + k), cos(i * 4.7)) * 0.35, thick * q[1] * (0.86 + 0.14 * sin(i * 0.77 + k * 3.0)), Color(colour, minf(1.0, q[2] * 1.1) * colour.a))
-		if q[2] > 0.8 and (i * 37 + k * 11) % 23 < 4: draw_rect(Rect2(q[0] + Vector2(sin(i * 9.0), cos(i * 7.0)) * thick * 0.6, Vector2.ONE), c)
+		_dot(q[0] + Vector2(sin(i * 5.6 + k), cos(i * 4.7)) * 0.35, thick * q[1] * (0.86 + 0.14 * sin(i * 0.77 + k * 3.0)), Color(colour, minf(1.0, q[2] * 1.1) * colour.a))
+		if q[2] > 0.8 and (i * 37 + k * 11) % 23 < 4: _gap(Rect2(q[0] + Vector2(sin(i * 9.0), cos(i * 7.0)) * thick * 0.6, Vector2.ONE), c)
 func _draw_strict() -> void:
 	for g in ghosts: draw_line(g[0] - g[3] * g[1] * 2.0, g[0] + g[3] * g[1] * 2.0, Color(colour, g[2]), g[1])
 	for k in ink: _chalk_line(k)
@@ -297,10 +311,10 @@ func _draw_strict() -> void:
 	_line(now, 999, Color(colour, 0.20 + 0.05 * sin(_t * 4.0)), thick - 0.1)
 	var l := _len(now)
 	if not _draw_on:                                                      # a spark runs ahead: from here to there
-		draw_circle(spot(now, 0), 3.2 + sin(_t * 6.0) * 0.8, Color(1.0, 0.8, 0.4, 0.85))
-		draw_circle(spot(now, fmod(_t * 45.0, l + 22.0)), 2.0, Color(1.0, 0.8, 0.4, 0.75))
-	else: draw_circle(spot(now, l), 2.4 + sin(_t * 6.0) * 0.6, Color(1.0, 0.8, 0.4, 0.75))
-	draw_circle(hand, 2.2, colour)
+		_dot(spot(now, 0), 3.2 + sin(_t * 6.0) * 0.8, Color(1.0, 0.8, 0.4, 0.85))
+		_dot(spot(now, fmod(_t * 45.0, l + 22.0)), 2.0, Color(1.0, 0.8, 0.4, 0.75))
+	else: _dot(spot(now, l), 2.4 + sin(_t * 6.0) * 0.6, Color(1.0, 0.8, 0.4, 0.75))
+	_dot(hand, 2.2, colour)
 	draw_arc(hand, 4.6, 0, TAU, 12, Color(colour, 0.55), 1.0)
 func _draw() -> void:
 	if strict:
@@ -310,6 +324,6 @@ func _draw() -> void:
 	if not on: return
 	_line(now, 999, Color(colour, (0.12 if chalk else 0.22) + 0.05 * sin(_t * 4.0)), thick - 0.1)
 	_line(now, _way, colour, thick)
-	draw_circle(spot(now, _way), 3.0 + sin(_t * 6.0), Color(1.0, 0.8, 0.4, 0.8) if chalk else Color(0.7, 0.1, 0.05, 0.8))
-	draw_circle(hand, 2.2, colour)
+	_dot(spot(now, _way), 3.0 + sin(_t * 6.0), Color(1.0, 0.8, 0.4, 0.8) if chalk else Color(0.7, 0.1, 0.05, 0.8))
+	_dot(hand, 2.2, colour)
 	draw_arc(hand, 4.6, 0, TAU, 12, Color(colour, 0.55), 1.0)

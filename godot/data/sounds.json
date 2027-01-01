@@ -9,6 +9,35 @@
 "loop": false,
 "kind": "sfx"
 },
+"bamboo_groan": {
+"files": [
+"sfx/bamboo_groan_0",
+"sfx/bamboo_groan_1",
+"sfx/bamboo_groan_2"
+],
+"db": -5,
+"loop": false,
+"kind": "sfx"
+},
+"bar_in": {
+"files": [
+"sfx/bar_in_0",
+"sfx/bar_in_1",
+"sfx/bar_in_2"
+],
+"db": -5,
+"loop": false,
+"kind": "sfx"
+},
+"bar_out": {
+"files": [
+"sfx/bar_out_0",
+"sfx/bar_out_1"
+],
+"db": -6,
+"loop": false,
+"kind": "sfx"
+},
 "bed_creak": {
 "files": [
 "sfx/bed_creak_0",
@@ -27,6 +56,14 @@
 "sfx/block_3"
 ],
 "db": -3,
+"loop": false,
+"kind": "sfx"
+},
+"blow": {
+"files": [
+"sfx/blow"
+],
+"db": -6,
 "loop": false,
 "kind": "sfx"
 },
@@ -51,6 +88,16 @@
 "files": [
 "sfx/bowl_break_0",
 "sfx/bowl_break_1"
+],
+"db": -5,
+"loop": false,
+"kind": "sfx"
+},
+"bowl_eat": {
+"files": [
+"sfx/bowl_eat_0",
+"sfx/bowl_eat_1",
+"sfx/bowl_eat_2"
 ],
 "db": -5,
 "loop": false,
@@ -249,6 +296,17 @@
 "loop": true,
 "kind": "bed"
 },
+"claw": {
+"files": [
+"sfx/claw_0",
+"sfx/claw_1",
+"sfx/claw_2",
+"sfx/claw_3"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
 "cloth": {
 "files": [
 "sfx/cloth_0",
@@ -257,6 +315,15 @@
 "sfx/cloth_3"
 ],
 "db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"cloth_wind": {
+"files": [
+"sfx/cloth_wind_0",
+"sfx/cloth_wind_1"
+],
+"db": -8,
 "loop": false,
 "kind": "sfx"
 },
@@ -287,6 +354,23 @@
 "loop": false,
 "kind": "sfx"
 },
+"cough_kid": {
+"files": [
+"sfx/cough_kid"
+],
+"db": -13,
+"loop": false,
+"kind": "sfx"
+},
+"cough_old": {
+"files": [
+"sfx/cough_old_0",
+"sfx/cough_old_1"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
 "crockery": {
 "files": [
 "sfx/crockery_0",
@@ -309,6 +393,16 @@
 "crowd_panic": {
 "files": [
 "sfx/crowd_panic"
+],
+"db": -6,
+"loop": false,
+"kind": "sfx"
+},
+"crows": {
+"files": [
+"sfx/crows_0",
+"sfx/crows_1",
+"sfx/crows_2"
 ],
 "db": -6,
 "loop": false,
@@ -389,6 +483,25 @@
 "loop": false,
 "kind": "sfx"
 },
+"dusk_field": {
+"files": [
+"bed/dusk_field"
+],
+"db": -4,
+"loop": true,
+"kind": "bed"
+},
+"earth": {
+"files": [
+"sfx/earth_0",
+"sfx/earth_1",
+"sfx/earth_2",
+"sfx/earth_3"
+],
+"db": -6,
+"loop": false,
+"kind": "sfx"
+},
 "engine_out": {
 "files": [
 "src/engine_out"
@@ -437,6 +550,16 @@
 "loop": true,
 "kind": "src"
 },
+"far_dog": {
+"files": [
+"sfx/far_dog_0",
+"sfx/far_dog_1",
+"sfx/far_dog_2"
+],
+"db": -4,
+"loop": false,
+"kind": "sfx"
+},
 "far_drum": {
 "files": [
 "sfx/far_drum"
@@ -444,6 +567,38 @@
 "db": -4,
 "loop": false,
 "kind": "sfx"
+},
+"far_howl": {
+"files": [
+"sfx/far_howl"
+],
+"db": -5,
+"loop": false,
+"kind": "sfx"
+},
+"feet_yard": {
+"files": [
+"sfx/feet_yard"
+],
+"db": -5,
+"loop": false,
+"kind": "sfx"
+},
+"field": {
+"files": [
+"bed/field"
+],
+"db": -9,
+"loop": true,
+"kind": "bed"
+},
+"field_far": {
+"files": [
+"bed/field_far"
+],
+"db": -10,
+"loop": true,
+"kind": "bed"
 },
 "flies": {
 "files": [
@@ -453,6 +608,14 @@
 "loop": true,
 "kind": "src"
 },
+"frogs": {
+"files": [
+"bed/frogs"
+],
+"db": -10,
+"loop": true,
+"kind": "bed"
+},
 "gasp": {
 "files": [
 "sfx/gasp_0",
@@ -461,6 +624,14 @@
 "db": -9,
 "loop": false,
 "kind": "sfx"
+},
+"hall_phone": {
+"files": [
+"src/hall_phone"
+],
+"db": -9,
+"loop": true,
+"kind": "src"
 },
 "heart": {
 "files": [
@@ -514,6 +685,22 @@
 "loop": false,
 "kind": "music"
 },
+"junction": {
+"files": [
+"bed/junction"
+],
+"db": -9,
+"loop": true,
+"kind": "bed"
+},
+"kettle": {
+"files": [
+"src/kettle"
+],
+"db": -11,
+"loop": true,
+"kind": "src"
+},
 "kids": {
 "files": [
 "sfx/kids"
@@ -530,6 +717,23 @@
 "db": -9,
 "loop": false,
 "kind": "sfx"
+},
+"knock3": {
+"files": [
+"sfx/knock3_0",
+"sfx/knock3_1"
+],
+"db": -4,
+"loop": false,
+"kind": "sfx"
+},
+"lamp_flame": {
+"files": [
+"src/lamp_flame"
+],
+"db": -20,
+"loop": true,
+"kind": "src"
 },
 "lane_dead": {
 "files": [
@@ -571,6 +775,14 @@
 "db": -8,
 "loop": true,
 "kind": "music"
+},
+"many_feet": {
+"files": [
+"src/many_feet"
+],
+"db": -6,
+"loop": true,
+"kind": "src"
 },
 "match": {
 "files": [
@@ -636,6 +848,38 @@
 "loop": false,
 "kind": "sfx"
 },
+"night_frogs": {
+"files": [
+"bed/night_frogs"
+],
+"db": -4,
+"loop": true,
+"kind": "bed"
+},
+"night_house": {
+"files": [
+"bed/night_house"
+],
+"db": -4,
+"loop": true,
+"kind": "bed"
+},
+"night_insects": {
+"files": [
+"bed/night_insects"
+],
+"db": -4,
+"loop": true,
+"kind": "bed"
+},
+"night_wind": {
+"files": [
+"bed/night_wind"
+],
+"db": -4,
+"loop": true,
+"kind": "bed"
+},
 "nightmare_bed": {
 "files": [
 "music/nightmare_bed"
@@ -649,6 +893,26 @@
 "sfx/notebook"
 ],
 "db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"oc": {
+"files": [
+"sfx/oc_0",
+"sfx/oc_1",
+"sfx/oc_2"
+],
+"db": -7,
+"loop": false,
+"kind": "sfx"
+},
+"owl": {
+"files": [
+"sfx/owl_0",
+"sfx/owl_1",
+"sfx/owl_2"
+],
+"db": -5,
 "loop": false,
 "kind": "sfx"
 },
@@ -846,6 +1110,16 @@
 "loop": true,
 "kind": "src"
 },
+"rat_run": {
+"files": [
+"sfx/rat_run_0",
+"sfx/rat_run_1",
+"sfx/rat_run_2"
+],
+"db": -5,
+"loop": false,
+"kind": "sfx"
+},
 "riser": {
 "files": [
 "music/riser"
@@ -853,6 +1127,15 @@
 "db": -8,
 "loop": true,
 "kind": "music"
+},
+"rock": {
+"files": [
+"sfx/rock_0",
+"sfx/rock_1"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
 },
 "rooster": {
 "files": [
@@ -976,6 +1259,16 @@
 "sfx/snake_over"
 ],
 "db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"sniff": {
+"files": [
+"sfx/sniff_0",
+"sfx/sniff_1",
+"sfx/sniff_2"
+],
+"db": -4,
 "loop": false,
 "kind": "sfx"
 },
@@ -1117,6 +1410,33 @@
 "loop": false,
 "kind": "sfx"
 },
+"stick_tap": {
+"files": [
+"sfx/stick_tap_0",
+"sfx/stick_tap_1",
+"sfx/stick_tap_2",
+"sfx/stick_tap_3"
+],
+"db": -10,
+"loop": false,
+"kind": "sfx"
+},
+"straw_fire": {
+"files": [
+"src/straw_fire"
+],
+"db": -8,
+"loop": true,
+"kind": "src"
+},
+"stream": {
+"files": [
+"bed/stream"
+],
+"db": -10,
+"loop": true,
+"kind": "bed"
+},
 "sweep": {
 "files": [
 "sfx/sweep_0",
@@ -1137,6 +1457,16 @@
 "sfx/switch_3"
 ],
 "db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"tail_drag": {
+"files": [
+"sfx/tail_drag_0",
+"sfx/tail_drag_1",
+"sfx/tail_drag_2"
+],
+"db": -6,
 "loop": false,
 "kind": "sfx"
 },
@@ -1225,6 +1555,17 @@
 "loop": false,
 "kind": "sfx"
 },
+"tile_step": {
+"files": [
+"sfx/tile_step_0",
+"sfx/tile_step_1",
+"sfx/tile_step_2",
+"sfx/tile_step_3"
+],
+"db": -4,
+"loop": false,
+"kind": "sfx"
+},
 "trunk_close": {
 "files": [
 "sfx/trunk_close"
@@ -1238,6 +1579,14 @@
 "sfx/trunk_open"
 ],
 "db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"tu_hu": {
+"files": [
+"sfx/tu_hu"
+],
+"db": -6,
 "loop": false,
 "kind": "sfx"
 },
@@ -1352,9 +1701,10 @@
 },
 "wings": {
 "files": [
-"sfx/wings"
+"sfx/wings_0",
+"sfx/wings_1"
 ],
-"db": -9,
+"db": -5,
 "loop": false,
 "kind": "sfx"
 },

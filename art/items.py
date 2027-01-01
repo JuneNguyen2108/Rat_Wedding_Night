@@ -49,4 +49,37 @@ b = it("broom_item"); b.tube([(0, 0, .55), (0, 0, -.42)], .012, "wood", 6); b.la
 b = it("guest_item"); [b.sheet(lambda u, v, s=s: (s*(.205*u), -.140+.28*v, .012+.012*math.sin(u*pi)**.6), 6, 1, f"guest_{'lr'[s > 0]}", ((1, 0, 0, 1) if s < 0 else (0, 0, 1, 1))) for s in (-1, 1)]; b.box((0, 0, 0), (.43, .30, .010), "c_red"); b.put(shade=False)
 b = it("vdoor_item"); [b.box((s*.245, 0, 0), (.485, .045, 2.10), "door_old") for s in (-1, 1)]; [b.box((s*.245, -.03, z), (.45, .02, .08), "door_old") for s in (-1, 1) for z in (.25, 1.05, 1.80)]; [b.box((s*.06, -.045, 1.05), (.02, .02, .11), "rust") for s in (-1, 1)]; [b.box((s*.535, -.02, 0), (.09, .10, 2.18), "wood_dark") for s in (-1, 1)]; b.box((0, -.02, 2.12), (1.18, .12, .12), "wood_dark"); b.box((0, -.045, 1.22), (.40, .004, .40), "c_red", {"front": ("p_hy", A)}); b.put(shade=False)
 c = it("cloth_item"); c.box((0, 0, -.01), (1.36, .74, .012), "red_cloth"); c.sheet(lambda u, v: (-.68+1.36*u, -.372-.014*math.sin(u*34)*v, -.62*v), 30, 3, "red_cloth"); [c.sheet(lambda u, v, s=s: (s*(.682+.014*math.sin(u*20)*v), -.37+.74*u, -.62*v), 16, 3, "red_cloth") for s in (-1, 1)]; c.put(shade=False)
+def tail(n, P): o = it(n); q = len(P)-1; [o.tube([P[k], P[k+1]], .026*(1-k/q)+.005, "face_p0", 6) for k in range(q)]; o.uv = [(.235+.012*(i % 3), .925+.006*(i % 2)) for i in range(len(o.uv))]; o.put(shade=False)
+tail("tail_item", [(.05*math.sin(k*.9)*k/7, .03+.075*k, .30*max(0, 1-k/2.4)**2+.012) for k in range(10)])                  # comes out from under a hem and lies on the ground behind it
+tail("tail_hang", [(.02*math.sin(k*.8), .015*k, -.055*k) for k in range(8)]+[(.05, .16, -.41), (.10, .20, -.425), (.17, .20, -.43), (.23, .16, -.43)])      # over the edge of a stool
+sheet2("chep_item", .165, .22, "p_chep", "c_cream")
+# Chapter 2: the letters of the tin, grandfather's words, the cat (only ever seen as a shape)
+for n_ in ("l20", "l23", "l05", "l09", "l12", "l14"): sheet2(n_+"_item", .165, .227, "p_"+n_, "c_cream", .008)
+sheet2("ledger_item", .20, .235, "p_ledger", "c_brown", .010); sheet2("idbo_item", .06, .08, "p_id_bo", "c_cream", .002); sheet2("idme_item", .06, .08, "p_id_me", "c_cream", .002); sheet2("seal_item", .05, .05, "p_seal", "c_red", .001); sheet2("myname_item", .16, .08, "p_myname", "c_red", .003)
+for n_, m_ in (("backong_item", "p_back_ong"), ("backba_item", "p_back_ba")): b = it(n_); b.box((0, 0, -.147), (.235, .020, .295), "wood_dark", {"front": (m_, A)}); b.put(shade=False)
+c = it("chest_item"); c.box((0, 0, 0), (.72, .40, .34), "wood_dark"); [c.box((x, -.205, .02), (.05, .012, .30), "rust") for x in (-.27, .27)]; c.box((0, -.21, .20), (.10, .012, .09), "bronze"); c.put()
+c = it("chestlid_item"); c.box((0, -.20, 0), (.74, .42, .05), "wood_dark"); c.put()
+c = it("hole_item")                                                                    # a hand's breadth hacked out of a shutter
+_h = [.030+.010*((k*7) % 5)/5+.006*((k*3) % 4)/4 for k in range(16)]
+def _sq(t): return 1/max(abs(math.cos(t)), abs(math.sin(t)))
+def _p(r, t, y): return (r*math.cos(t), y, r*math.sin(t))
+for k in range(16):
+    a_, b_ = [2*pi*(k+e)/16 for e in (0, 1)]; r0, r1 = _h[k], _h[(k+1) % 16]
+    c.face([_p(r0, a_, 0), _p(r1, b_, 0), _p(.42*_sq(b_), b_, 0), _p(.42*_sq(a_), a_, 0)], "door_board"); c.face([_p(r0, a_, 0), _p(r0*1.05, a_, .03), _p(r1*1.05, b_, .03), _p(r1, b_, 0)], "wood_pale")
+c.put(shade=False)
+def lump(o, c_, r_, m_="cat_black", nu=8, nv=5): o.sheet(lambda u, v: (c_[0]+r_[0]*math.cos(u*2*pi)*math.sin(v*pi), c_[1]+r_[1]*math.sin(u*2*pi)*math.sin(v*pi), c_[2]-r_[2]*math.cos(v*pi)), nu, nv, m_)
+c = it("catbody_item"); lump(c, (0, 0, .235), (.085, .10, .085)); lump(c, (0, .17, .225), (.072, .16, .070)); lump(c, (0, .33, .22), (.080, .10, .080)); [lump(c, (s*.062, -.005, .245), (.036, .05, .062)) for s in (-1, 1)]                    # 0.30 m at the shoulder; looks to -y (the player)
+[c.tube([(s*.062, y, .22), (s*.064, y-.012, .11), (s*.062, y+.006, .02), (s*.062, y-.030, .012)], r, "cat_black", 6) for s in (-1, 1) for y, r in ((-.02, .024), (.34, .026))]; c.put(shade=False)
+c = it("cathead_item"); lump(c, (0, -.01, 0), (.062, .058, .052), nu=10, nv=6); lump(c, (0, -.058, -.018), (.026, .022, .018)); lump(c, (0, .06, -.02), (.05, .07, .05))
+for s in (-1, 1): c.face([(s*.016, -.005, .042), (s*.058, .004, .026), (s*.052, .010, .104)], "cat_black"); c.face([(s*.016, .022, .040), (s*.058, .022, .026), (s*.052, .010, .104)], "cat_black"); c.face([(s*.016, -.005, .042), (s*.016, .022, .040), (s*.052, .010, .104)], "cat_black")
+c.put(shade=False)
+c = it("cateye_item"); [c.face([(s*.028-.0115, -.070, -.0095), (s*.028+.0115, -.070, -.0095), (s*.028+.0115, -.066, .0115), (s*.028-.0115, -.066, .0115)], "back_cateye", A) for s in (-1, 1)]; c.put(shade=False)
+c = it("cattail_item"); c.tube([(0, 0, 0), (.01, .09, .05), (.0, .17, .13), (-.02, .20, .23), (.0, .18, .32), (.03, .20, .38)], .017, "cat_black", 6); c.put(shade=False)
+c = it("cathalf_item"); c.tube([(0, 0, 0), (.005, .05, .03), (.0, .09, .07)], .018, "cat_black", 6); c.put(shade=False)
+# ninety-nine guests: seen only as black shapes against red. Body seated on a chair of .45 m, looks to -y; head apart, its neck at 0; ears for those who are not people
+c = it("guestbody_item"); loft_ = lambda P, n=9: c.sheet(lambda u, v: (lambda k, t: ((P[k][1]+(P[k+1][1]-P[k][1])*t)*math.sin(u*2*pi), P[k][3]+(P[k+1][3]-P[k][3])*t-(P[k][2]+(P[k+1][2]-P[k][2])*t)*math.cos(u*2*pi), P[k][0]+(P[k+1][0]-P[k][0])*t))(min(len(P)-2, int(v*(len(P)-1))), v*(len(P)-1)-min(len(P)-2, int(v*(len(P)-1)))), n, len(P)-1, "cat_black")
+loft_([(.44, .17, .13, .04), (.60, .15, .11, .02), (.80, .19, .12, -.01), (.93, .20, .10, -.02), (1.00, .07, .07, -.02), (1.06, .05, .05, -.03)])
+[c.tube([(s*.09, .03, .50), (s*.10, -.36, .49), (s*.10, -.38, .04)], .068, "cat_black", 6).tube([(s*.19, -.02, .92), (s*.24, -.10, .68), (s*.13, -.34, .78)], .042, "cat_black", 6) for s in (-1, 1)]; c.put(shade=False)
+c = it("guesthead_item"); lump(c, (0, -.02, .13), (.088, .100, .118), nu=9, nv=6); c.tube([(0, 0, -.02), (0, 0, .08)], .045, "cat_black", 6); c.put(shade=False)
+c = it("guestear_item"); [c.face([(s*.03, 0, .20), (s*.105, 0, .16), (s*.115, .01, .33)], "cat_black") for s in (-1, 1)]; c.lathe([(.055, 0), (.0, .13)], "cat_black", 7, (0, 0, 0)); c.v[-14:] = [Vector((p.x, -.09-p.z, .10+p.y)) for p in c.v[-14:]]; c.put(shade=False)
 finish("items", keep=KP, merge_=False)

@@ -156,6 +156,7 @@ func _limit() -> float: return 1.5 + 0.35 * mini(_slips, 6)
 
 ## What a careful player would do next: [movement in pixels, button]. For the tests.
 func guide() -> Array:
+	if done >= 1.0 or (kind in ["pull", "drag"] and _part >= paths.size()): return [Vector2.ZERO, false]
 	match kind:
 		"turn": return [(_hand.rotated(way * 0.10) - _hand) / 0.0075, true]
 		"pull": return [paths[_part] * 0.012 / 0.0075, true]

@@ -1,0 +1,554 @@
+{
+"s_c1_junction": {
+"vi": "11. Ngã ba Mường Khoang",
+"en": "11. Mường Khoang junction"
+},
+"s_c1_road": {
+"vi": "12. Đường sạt, cánh đồng",
+"en": "12. The landslide and the field"
+},
+"s_c1_tree": {
+"vi": "13. Cây gạo",
+"en": "13. The cotton tree"
+},
+"s_c1_bridge": {
+"vi": "14. Cầu đá, cổng làng",
+"en": "14. The bridge and the gate"
+},
+"s_c1_lane": {
+"vi": "15. Con đường làng",
+"en": "15. The village lane"
+},
+"s_c1_home": {
+"vi": "16. Năm cái bát",
+"en": "16. Five bowls"
+},
+"s_c1_altar": {
+"vi": "17. Hai tấm ảnh",
+"en": "17. Two photographs"
+},
+"s_c1_chores": {
+"vi": "18. Dưới gầm giường",
+"en": "18. Under the bed"
+},
+"s_c1_rounds": {
+"vi": "19. Đừng quay đầu",
+"en": "19. Do not turn round"
+},
+"s_c1_voice": {
+"vi": "20. Bát thứ năm",
+"en": "20. The fifth bowl"
+},
+"scenes1": {
+"vi": "Chương Một: Thư Về",
+"en": "Chapter One: The Letter Home"
+},
+"s_c1_end": {
+"vi": "Hết chương một",
+"en": "End of chapter one"
+},
+"c_junction": {
+"vi": "Ngã ba Mường Khoang\n15 giờ 50, thứ Ba, 5 tháng 9 năm 2006",
+"en": "Mường Khoang junction\n3:50 pm, Tuesday, 5 September 2006"
+},
+"c_road": {
+"vi": "Còn 2 km\n17 giờ 10",
+"en": "2 km to go\n5:10 pm"
+},
+"c_tree": {
+"vi": "Đầu làng Bồ Hóng\n18 giờ",
+"en": "The edge of Bồ Hóng village\n6 pm"
+},
+"c_bridge": {
+"vi": "Cầu đá\n18 giờ 30",
+"en": "The stone bridge\n6:30 pm"
+},
+"c_lane": {
+"vi": "Đường làng\n18 giờ 55",
+"en": "The village lane\n6:55 pm"
+},
+"n_gate_home": {
+"vi": "cổng thứ tư",
+"en": "fourth gate"
+},
+"n_x_cross": {
+"vi": "trụ cổng",
+"en": "gate post"
+},
+"n_x_g": {
+"vi": "cánh cổng",
+"en": "gate"
+},
+"h_fourth": {
+"vi": "Đi tiếp. Cổng thứ tư bên trái",
+"en": "Keep walking. Fourth gate on the left"
+},
+"c_home": {
+"vi": "Nhà họ Tạ\n19 giờ",
+"en": "The Tạ house\n7 pm"
+},
+"c_night": {
+"vi": "22 giờ",
+"en": "10 pm"
+},
+"ends1": {
+"vi": "Hết chương một",
+"en": "End of chapter one"
+},
+"unbar": {
+"vi": "Rút then",
+"en": "Take out the bar"
+},
+"bar": {
+"vi": "Cài then",
+"en": "Bar"
+},
+"light": {
+"vi": "Châm",
+"en": "Light"
+},
+"lift": {
+"vi": "Nhấc lên",
+"en": "Lift"
+},
+"cook": {
+"vi": "Nấu",
+"en": "Cook"
+},
+"lie": {
+"vi": "Nằm xuống",
+"en": "Lie down"
+},
+"peek": {
+"vi": "Ghé mắt nhìn",
+"en": "Put an eye to"
+},
+"press": {
+"vi": "Tì vào",
+"en": "Lean on"
+},
+"touch": {
+"vi": "Sờ",
+"en": "Touch"
+},
+"call": {
+"vi": "Gọi",
+"en": "Call"
+},
+"wash": {
+"vi": "Rửa",
+"en": "Wash"
+},
+"count": {
+"vi": "Đếm",
+"en": "Count"
+},
+"ask": {
+"vi": "Hỏi",
+"en": "Ask"
+},
+"push": {
+"vi": "Đẩy",
+"en": "Push"
+},
+"n_j_driver": {
+"vi": "bác tài",
+"en": "the driver"
+},
+"n_j_bag": {
+"vi": "túi của mình",
+"en": "your bag"
+},
+"n_j_seat": {
+"vi": "cái ghế đỏ",
+"en": "the red stool"
+},
+"n_j_glass": {
+"vi": "chén nước chè",
+"en": "glass of tea"
+},
+"n_j_num": {
+"vi": "số nhà văn hóa",
+"en": "the hall's number"
+},
+"n_x_log": {
+"vi": "ô kính vỡ",
+"en": "broken pane"
+},
+"n_x_post": {
+"vi": "thùng thư",
+"en": "post box"
+},
+"n_x_flu": {
+"vi": "tờ phòng cúm gà",
+"en": "bird flu poster"
+},
+"n_x_sign": {
+"vi": "biển chỉ đường",
+"en": "signpost"
+},
+"h_bohong": {
+"vi": "Đi theo biển Bồ Hóng 6 km, con đường đất",
+"en": "Follow the sign to Bồ Hóng, the dirt road"
+},
+"n_x_board": {
+"vi": "tấm bảng",
+"en": "notice board"
+},
+"n_x_tyre": {
+"vi": "vệt bánh xe",
+"en": "tyre marks"
+},
+"n_slide": {
+"vi": "khe dưới gốc tre",
+"en": "gap under the bamboo"
+},
+"n_valley": {
+"vi": "thung lũng",
+"en": "valley"
+},
+"n_bag_down": {
+"vi": "thung lũng",
+"en": "valley"
+},
+"n_x_sickle": {
+"vi": "cái liềm",
+"en": "sickle"
+},
+"n_x_sheaf": {
+"vi": "lượm lúa cắt dở",
+"en": "half-cut sheaf"
+},
+"n_x_non": {
+"vi": "nón lá",
+"en": "palm-leaf hat"
+},
+"n_x_flask": {
+"vi": "bi đông nước",
+"en": "water flask"
+},
+"n_x_sandal": {
+"vi": "chiếc dép nhựa",
+"en": "plastic sandal"
+},
+"n_x_crow": {
+"vi": "bù nhìn",
+"en": "scarecrow"
+},
+"n_x_marks": {
+"vi": "vết khắc trên cọc",
+"en": "cuts in the post"
+},
+"n_ditch": {
+"vi": "nước mương",
+"en": "ditch water"
+},
+"n_throat": {
+"vi": "trước cây gạo",
+"en": "at the cotton tree"
+},
+"n_nghenh": {
+"vi": "tờ giấy đỏ",
+"en": "red paper"
+},
+"n_x_grass": {
+"vi": "vạt cỏ",
+"en": "patch of grass"
+},
+"n_x_shrine": {
+"vi": "nền miếu",
+"en": "base of the shrine"
+},
+"n_x_tuc": {
+"vi": "tờ thông báo",
+"en": "notice"
+},
+"n_x_slots": {
+"vi": "khe bài vị",
+"en": "slots for the tablets"
+},
+"n_x_saucer": {
+"vi": "cái đĩa",
+"en": "saucer"
+},
+"n_x_beam": {
+"vi": "cổng làng",
+"en": "village gate"
+},
+"h_road": {
+"vi": "Đi tiếp theo con đường",
+"en": "Keep to the road"
+},
+"h_gate": {
+"vi": "Đi tiếp về phía cổng làng",
+"en": "Go on towards the village gate"
+},
+"h_choose": {
+"vi": "Vào làng, hoặc quay lại",
+"en": "Go in, or turn back"
+},
+"w_nhan": {
+"vi": "Giữ chuột trái và kéo theo nét mờ",
+"en": "Hold the left button and follow the faint stroke"
+},
+"w_nhan_k": {
+"vi": "Giữ E và đi phím mũi tên theo nét mờ",
+"en": "Hold E and follow the faint stroke with the arrow keys"
+},
+"n_front": {
+"vi": "cửa trước",
+"en": "front door"
+},
+"n_side": {
+"vi": "cửa bên",
+"en": "side door"
+},
+"n_matches": {
+"vi": "hốc tường",
+"en": "niche in the wall"
+},
+"n_cover": {
+"vi": "lồng bàn",
+"en": "food cover"
+},
+"n_lamp_table": {
+"vi": "đèn dầu",
+"en": "oil lamp"
+},
+"n_lamp_altar": {
+"vi": "đèn bàn thờ",
+"en": "altar lamp"
+},
+"n_bed_parents": {
+"vi": "giường bố mẹ",
+"en": "Mum and Dad's bed"
+},
+"n_bed_tham": {
+"vi": "chồng tã",
+"en": "stack of nappies"
+},
+"n_bed_ti": {
+"vi": "vở của Tí",
+"en": "Tí's exercise book"
+},
+"n_bed_own": {
+"vi": "giường cạnh cửa sổ",
+"en": "bed by the window"
+},
+"n_bar_side": {
+"vi": "then cửa bên",
+"en": "bar of the side door"
+},
+"n_bar_front": {
+"vi": "then cửa trước",
+"en": "bar of the front door"
+},
+"n_bar_win0": {
+"vi": "then cửa sổ trái",
+"en": "bar of the left window"
+},
+"n_bar_win1": {
+"vi": "then cửa sổ phải",
+"en": "bar of the right window"
+},
+"n_stove": {
+"vi": "bếp rơm",
+"en": "straw stove"
+},
+"n_water_jar": {
+"vi": "chum nước",
+"en": "water jar"
+},
+"n_cook_pot": {
+"vi": "nồi",
+"en": "pot"
+},
+"n_altar": {
+"vi": "bát hương",
+"en": "incense bowl"
+},
+"n_tin": {
+"vi": "hộp hương",
+"en": "incense tin"
+},
+"n_photos": {
+"vi": "hai tấm ảnh",
+"en": "the two photographs"
+},
+"n_low": {
+"vi": "mặt bàn thờ",
+"en": "the altar top"
+},
+"n_gate": {
+"vi": "cổng nhà",
+"en": "yard gate"
+},
+"n_hinge_front": {
+"vi": "bản lề cửa trước",
+"en": "front door hinge"
+},
+"n_hinge_kitchen": {
+"vi": "bản lề cửa bếp",
+"en": "kitchen door hinge"
+},
+"n_knife": {
+"vi": "dao rựa",
+"en": "chopping knife"
+},
+"n_mat": {
+"vi": "chiếu",
+"en": "mat"
+},
+"n_gap": {
+"vi": "khe ván cửa sổ",
+"en": "gap in the window board"
+},
+"n_claw_eyes": {
+"vi": "mắt",
+"en": "your eyes"
+},
+"n_x_tin": {
+"vi": "hộp bánh quy",
+"en": "biscuit tin"
+},
+"n_x_photo": {
+"vi": "ảnh cưới bố mẹ",
+"en": "wedding photograph"
+},
+"n_x_calt": {
+"vi": "lịch của chị Thắm",
+"en": "Thắm's calendar"
+},
+"n_x_cal": {
+"vi": "lịch bloc",
+"en": "tear-off calendar"
+},
+"n_x_draw": {
+"vi": "bức vẽ",
+"en": "drawing"
+},
+"n_x_marble": {
+"vi": "viên bi xanh",
+"en": "blue marble"
+},
+"n_x_cert": {
+"vi": "giấy khen",
+"en": "certificates"
+},
+"n_x_trap": {
+"vi": "bẫy chuột",
+"en": "rat trap"
+},
+"n_x_ash": {
+"vi": "hõm tro",
+"en": "hollow in the ash"
+},
+"n_x_bin": {
+"vi": "cót thóc",
+"en": "rice basket"
+},
+"n_x_bowl": {
+"vi": "cái bát sứt",
+"en": "chipped bowl"
+},
+"n_x_slippers": {
+"vi": "đôi dép của mẹ",
+"en": "Mum's slippers"
+},
+"n_x_bag": {
+"vi": "túi của mình",
+"en": "your bag"
+},
+"w_strike": {
+"vi": "Giữ chuột trái và quẹt theo mũi tên",
+"en": "Hold the left button and strike along the arrow"
+},
+"w_strike_k": {
+"vi": "Giữ E và nhấn phím theo mũi tên để quẹt",
+"en": "Hold E and press the arrow key shown to strike"
+},
+"read_": {
+"vi": "Đọc",
+"en": "Read"
+},
+"blow_": {
+"vi": "Thổi tắt",
+"en": "Blow out"
+},
+"crawl_": {
+"vi": "Chui xuống",
+"en": "Crawl under"
+},
+"sit_": {
+"vi": "Ngồi xuống",
+"en": "Sit down"
+},
+"n_lamp": {
+"vi": "ngọn đèn",
+"en": "lamp"
+},
+"n_bin": {
+"vi": "cót thóc",
+"en": "rice basket"
+},
+"n_under": {
+"vi": "gầm giường",
+"en": "under the bed"
+},
+"n_dad": {
+"vi": "bố",
+"en": "Dad"
+},
+"n_stool": {
+"vi": "cái ghế thứ năm",
+"en": "the fifth stool"
+},
+"n_tray": {
+"vi": "mâm cơm",
+"en": "supper tray"
+},
+"n_x_cradle": {
+"vi": "cái nôi",
+"en": "cradle"
+},
+"w_lift": {
+"vi": "Giữ chuột trái và nhấc lên",
+"en": "Hold the left button and lift"
+},
+"w_lift_k": {
+"vi": "Giữ E và mũi tên lên để nhấc",
+"en": "Hold E and the up arrow to lift"
+},
+"h_knock": {
+"vi": "Đi theo tiếng gõ",
+"en": "Follow the knocking"
+},
+"h_eat": {
+"vi": "Lên nhà trên, tới mâm cơm",
+"en": "Go up to the supper tray"
+},
+"h_behind": {
+"vi": "Quay lại nhìn sau lưng",
+"en": "Turn round and look behind you"
+},
+"h_still": {
+"vi": "Đừng động đậy",
+"en": "Do not move"
+},
+"h_calldad": {
+"vi": "Gọi bố, hoặc nằm im",
+"en": "Call him, or lie still"
+},
+"h_out": {
+"vi": "Đi để chui ra",
+"en": "Walk to crawl out"
+},
+"h_togate": {
+"vi": "Cứ đi thẳng ra cổng. Đừng quay đầu",
+"en": "Straight on to the gate. Do not turn round"
+},
+"h_voice": {
+"vi": "Mở cửa, hoặc quay lại nhìn trong nhà",
+"en": "Open the door, or turn round and look into the room"
+}
+}
