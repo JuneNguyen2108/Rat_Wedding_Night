@@ -881,11 +881,13 @@ func _film_word(h: House) -> void:
 		c.pose = "sit"
 		cats.append(c)
 	h.vis("lamp_table", true)
+	var paper_ := _paper(-3.6)
 	hud.fade(0, 0.4)
 	await cut([
 		{"t": 4.6, "a": Vector3(-0.9, 1.6, -0.5), "b": Vector3(-0.5, 1.5, -0.8), "at": Vector3(0.9, 1.1, -2.6), "fov": 54, "say": "DN_19", "do": func(): Snd.sfx("pencil", Vector3(0.9, 1, -2.2), 2)},
 		{"t": 4.6, "a": Vector3(0.75, 1.45, -1.55), "b": Vector3(0.85, 1.35, -1.75), "at": Vector3(0.92, 0.95, -2.2), "fov": 46, "say": "DN_20", "do": func(): Snd.sfx("ink" if Snd.has("ink") else "page", Vector3(0.9, 1, -2.2), 2)},
 		{"t": 5.6, "a": Vector3(0.6, 1.1, -2.2), "b": Vector3(0.3, 0.9, -1.9), "at": Vector3(-0.3, 0.45, -0.7), "fov": 56, "say": "DG_05", "do": func():
+			paper_.position.z = -0.42
 			for c in cats: c.watch_at = Vector3(0.9, 1.3, -2.7)},
 		{"t": 3.4, "a": Vector3(0.2, 0.8, -1.9), "b": Vector3(0.0, 0.7, -1.6), "at": Vector3(-0.2, 0.4, -0.7), "fov": 48, "say": "DG_06", "do": func():
 			main.screen.set_shader_parameter("ink", 1.0)
@@ -894,6 +896,7 @@ func _film_word(h: House) -> void:
 				c.visible = c == cats[0]                                # one got away
 			Snd.sfx("earth", Vector3(0, 0.3, -0.8), 3)}])
 	await hud.fade(1, 0.2)
+	paper_.queue_free()
 	main.screen.set_shader_parameter("ink", 0.0)
 	h.vis("lamp_table", false)
 	_now(h, n_)
