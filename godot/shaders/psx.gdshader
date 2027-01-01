@@ -12,6 +12,7 @@ uniform vec3 glow_tint : source_color = vec3(1.0);
 uniform vec2 shift = vec2(0.0);   // which of the four painted faces
 uniform float wet = 0.0;          // water lying in the ruts gives back the light of the sky or the lanterns
 uniform vec3 wet_tint : source_color = vec3(0.5, 0.08, 0.05);
+uniform float black = 0.0;       // only his outline is left (lids.gd)
 uniform float blush = 0.0;       // a face that goes red: the cheeks most
 uniform vec2 slide = vec2(0.0);   // scenery that runs past a window
 void vertex() {
@@ -40,5 +41,7 @@ void fragment() {
 		float ripple = 0.75 + 0.25 * sin(UV.x * 90.0 + TIME * 2.0) * sin(UV.y * 70.0 - TIME * 1.4);
 		EMISSION += wet_tint * wet * water * (0.15 + edge) * ripple;
 	}
+	ALBEDO *= 1.0 - black;
+	EMISSION *= 1.0 - black;
 	ROUGHNESS = 1.0;
 }

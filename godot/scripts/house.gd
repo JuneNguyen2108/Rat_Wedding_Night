@@ -40,7 +40,7 @@ func _ready() -> void:
 		var o := lamp(at(n + "_flame") + Vector3(0, 0.03, 0), Color(1.0, 0.66, 0.32), 0.0, 5.2, true)
 		flames[n] = o
 		find(n + "_flame").visible = false
-	for n in ["parasol", "track", "grain", "stove_fire", "straw_wisp", "heap", "mum_slippers", "blanket_down", "mat_down", "pillow", "claws", "slit_door", "slit_win0", "slit_win1", "slit_side", "slit_eaves"]: vis(n, false)
+	for n in ["parasol", "track", "grain", "stove_fire", "straw_wisp", "heap", "mum_slippers", "blanket_down", "mat_down", "pillow", "claws", "scratches", "slit_door", "slit_win0", "slit_win1", "slit_side", "slit_eaves"]: vis(n, false)
 	for n in ["slit_door", "slit_win0", "slit_win1", "slit_side", "slit_eaves"]:
 		var m := StandardMaterial3D.new()
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -56,7 +56,7 @@ func _ready() -> void:
 	red.shadow_enabled = true
 	add_child(red)
 	flames["stove"] = lamp(at("stove_fire") + Vector3(0, 0.15, 0.15), Color(1.0, 0.46, 0.16), 0.0, 4.2, true)
-	breath = particles(Color(0.8, 0.86, 0.95, 0.10), 10, 1.5, Vector3.ZERO, Vector3(0.03, 0.02, 0.02), 0.14, true)
+	breath = particles(Color(0.8, 0.86, 0.95, 0.045), 7, 1.3, Vector3.ZERO, Vector3(0.03, 0.02, 0.02), 0.08, true)
 	breath.emitting = false
 	var dust := particles(Color(0.7, 0.66, 0.55, 0.25), 40, 9.0, Vector3(0, 1.6, -2.7), Vector3(4.4, 1.0, 2.5), 0.009)
 	dust.gravity = Vector3(0, -0.002, 0)
@@ -170,4 +170,4 @@ func _process(dt: float) -> void:
 		a.pitch_scale = band_pitch
 		a.attenuation_filter_cutoff_hz = 1700.0 if muffled else 8000.0
 		a.attenuation_filter_db = -26.0 if muffled else -12.0
-	if breath.emitting: breath.global_position = (who as Player).cam.global_position - (who as Player).cam.global_basis.z * 0.35 + Vector3.DOWN * 0.10
+	if breath.emitting: breath.global_position = (who as Player).cam.global_position - (who as Player).cam.global_basis.z * 0.60 + Vector3.DOWN * 0.24

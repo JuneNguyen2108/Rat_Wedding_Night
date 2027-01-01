@@ -20,24 +20,24 @@
 "en": "15. The village lane"
 },
 "s_c1_home": {
-"vi": "16. Nhà họ Tạ",
-"en": "16. The Tạ house"
+"vi": "16. Năm cái bát",
+"en": "16. Five bowls"
 },
 "s_c1_altar": {
-"vi": "17. Bàn thờ",
-"en": "17. The altar"
+"vi": "17. Hai tấm ảnh",
+"en": "17. Two photographs"
 },
 "s_c1_chores": {
-"vi": "18. Cài then",
-"en": "18. Barring the doors"
+"vi": "18. Dưới gầm giường",
+"en": "18. Under the bed"
 },
 "s_c1_rounds": {
-"vi": "19. Bảy vòng",
-"en": "19. Seven rounds"
+"vi": "19. Đừng quay đầu",
+"en": "19. Do not turn round"
 },
 "s_c1_voice": {
-"vi": "20. Tiếng gọi",
-"en": "20. The voice"
+"vi": "20. Bát thứ năm",
+"en": "20. The fifth bowl"
 },
 "scenes1": {
 "vi": "Chương Một: Thư Về",
@@ -111,17 +111,9 @@
 "vi": "Nhấc lên",
 "en": "Lift"
 },
-"oil": {
-"vi": "Tra dầu",
-"en": "Oil"
-},
 "cook": {
 "vi": "Nấu",
 "en": "Cook"
-},
-"eat": {
-"vi": "Ăn",
-"en": "Eat"
 },
 "lie": {
 "vi": "Nằm xuống",
@@ -134,10 +126,6 @@
 "press": {
 "vi": "Tì vào",
 "en": "Lean on"
-},
-"lower": {
-"vi": "Hạ thấp đèn, soi",
-"en": "Hold the lamp low over"
 },
 "touch": {
 "vi": "Sờ",
@@ -154,22 +142,6 @@
 "count": {
 "vi": "Đếm",
 "en": "Count"
-},
-"clear": {
-"vi": "Hắng giọng",
-"en": "Clear your throat"
-},
-"drink": {
-"vi": "Uống",
-"en": "Drink"
-},
-"dial_": {
-"vi": "Gọi",
-"en": "Ring"
-},
-"enter": {
-"vi": "Vào",
-"en": "Go in"
 },
 "ask": {
 "vi": "Hỏi",
@@ -315,14 +287,6 @@
 "vi": "Vào làng, hoặc quay lại",
 "en": "Go in, or turn back"
 },
-"w_count": {
-"vi": "Nhìn vào từng con bù nhìn để đếm",
-"en": "Look at each scarecrow to count it"
-},
-"w_count_k": {
-"vi": "Phím mũi tên: nhìn vào từng con bù nhìn để đếm",
-"en": "Arrow keys: look at each scarecrow to count it"
-},
 "w_nhan": {
 "vi": "Giữ chuột trái và kéo theo nét mờ",
 "en": "Hold the left button and follow the faint stroke"
@@ -439,10 +403,6 @@
 "vi": "khe ván cửa sổ",
 "en": "gap in the window board"
 },
-"shut_": {
-"vi": "Nhắm",
-"en": "Shut"
-},
 "n_claw_eyes": {
 "vi": "mắt",
 "en": "your eyes"
@@ -507,112 +467,88 @@
 "vi": "Giữ E và nhấn phím theo mũi tên để quẹt",
 "en": "Hold E and press the arrow key shown to strike"
 },
-"w_straw": {
-"vi": "Giữ chuột trái, kéo qua lại để nhét rơm",
-"en": "Hold the left button and push the straw to and fro"
+"read_": {
+"vi": "Đọc",
+"en": "Read"
 },
-"w_straw_k": {
-"vi": "Giữ E, mũi tên trái phải để nhét rơm",
-"en": "Hold E, left and right arrows to push the straw in"
+"blow_": {
+"vi": "Thổi tắt",
+"en": "Blow out"
 },
-"w_bar": {
-"vi": "Giữ chuột trái, đẩy then theo mũi tên",
-"en": "Hold the left button and slide the bar along the arrow"
+"crawl_": {
+"vi": "Chui xuống",
+"en": "Crawl under"
 },
-"w_bar_k": {
-"vi": "Giữ E và nhấn phím theo mũi tên để đẩy then",
-"en": "Hold E and press the arrow key shown to slide the bar"
+"sit_": {
+"vi": "Ngồi xuống",
+"en": "Sit down"
 },
-"w_oil": {
-"vi": "Đưa lông gà vào đúng bản lề rồi giữ chuột trái",
-"en": "Bring the feather to the hinge, then hold the left button"
+"n_lamp": {
+"vi": "ngọn đèn",
+"en": "lamp"
 },
-"w_oil_k": {
-"vi": "Phím mũi tên: đưa lông gà vào bản lề, rồi giữ E",
-"en": "Arrow keys: bring the feather to the hinge, then hold E"
+"n_bin": {
+"vi": "cót thóc",
+"en": "rice basket"
 },
-"w_swing": {
-"vi": "Giữ chuột trái, đẩy cửa qua lại cho hết kêu",
-"en": "Hold the left button and swing the door until it is quiet"
+"n_under": {
+"vi": "gầm giường",
+"en": "under the bed"
 },
-"w_swing_k": {
-"vi": "Giữ E, mũi tên trái phải để đẩy cửa",
-"en": "Hold E, left and right arrows to swing the door"
+"n_dad": {
+"vi": "bố",
+"en": "Dad"
 },
-"w_low": {
-"vi": "Giữ chuột trái, kéo xuống để hạ đèn",
-"en": "Hold the left button and drag down to lower the lamp"
+"n_stool": {
+"vi": "cái ghế thứ năm",
+"en": "the fifth stool"
 },
-"w_low_k": {
-"vi": "Giữ E và mũi tên xuống để hạ đèn",
-"en": "Hold E and the down arrow to lower the lamp"
+"n_tray": {
+"vi": "mâm cơm",
+"en": "supper tray"
 },
-"w_lean": {
-"vi": "Giữ chuột trái, đẩy về phía cửa",
-"en": "Hold the left button and push towards the door"
+"n_x_cradle": {
+"vi": "cái nôi",
+"en": "cradle"
 },
-"w_lean_k": {
-"vi": "Giữ E và mũi tên lên để đẩy",
-"en": "Hold E and the up arrow to push"
+"w_lift": {
+"vi": "Giữ chuột trái và nhấc lên",
+"en": "Hold the left button and lift"
 },
-"w_shield": {
-"vi": "Giữ chuột trái, đưa tay sang che ngọn đèn",
-"en": "Hold the left button and move your hand to shield the flame"
+"w_lift_k": {
+"vi": "Giữ E và mũi tên lên để nhấc",
+"en": "Hold E and the up arrow to lift"
 },
-"w_shield_k": {
-"vi": "Giữ E và mũi tên trái để che đèn",
-"en": "Hold E and the left arrow to shield the flame"
+"h_knock": {
+"vi": "Đi theo tiếng gõ",
+"en": "Follow the knocking"
 },
-"w_blanket": {
-"vi": "Giữ chuột trái, kéo chăn lên",
-"en": "Hold the left button and pull the blanket up"
+"h_eat": {
+"vi": "Lên nhà trên, tới mâm cơm",
+"en": "Go up to the supper tray"
 },
-"w_blanket_k": {
-"vi": "Giữ E và mũi tên lên để kéo chăn",
-"en": "Hold E and the up arrow to pull the blanket up"
+"h_behind": {
+"vi": "Quay lại nhìn sau lưng",
+"en": "Turn round and look behind you"
 },
-"w_rub": {
-"vi": "Giữ chuột trái, chà ngón tay trong nước",
-"en": "Hold the left button and rub your finger in the water"
+"h_still": {
+"vi": "Đừng động đậy",
+"en": "Do not move"
 },
-"w_rub_k": {
-"vi": "Giữ E, mũi tên trái phải để rửa tay",
-"en": "Hold E, left and right arrows to rub"
+"h_calldad": {
+"vi": "Gọi bố, hoặc nằm im",
+"en": "Call him, or lie still"
 },
-"w_under": {
-"vi": "Giữ chuột trái, đẩy túi qua gầm tre",
-"en": "Hold the left button and push the bag under the bamboo"
+"h_out": {
+"vi": "Đi để chui ra",
+"en": "Walk to crawl out"
 },
-"w_under_k": {
-"vi": "Giữ E và mũi tên lên để đẩy túi qua",
-"en": "Hold E and the up arrow to push the bag under"
+"h_togate": {
+"vi": "Cứ đi thẳng ra cổng. Đừng quay đầu",
+"en": "Straight on to the gate. Do not turn round"
 },
-"h_up": {
-"vi": "Đi để ngồi dậy, hoặc cứ nằm yên",
-"en": "Walk to get up, or stay where you are"
-},
-"h_door": {
-"vi": "Có thể ra cửa, hoặc cứ nằm yên",
-"en": "You can go to the door, or stay where you are"
-},
-"h_gap": {
-"vi": "Ánh đỏ lọt qua khe cửa sổ bên phải, có thể ghé mắt nhìn",
-"en": "Red light through the boards of the right window: you can look out"
-},
-"h_shut": {
-"vi": "[E] Nhắm mắt",
-"en": "[E] Shut your eyes"
-},
-"h_open": {
-"vi": "[E] Mở mắt",
-"en": "[E] Open your eyes"
-},
-"h_look": {
-"vi": "Quay lại nhìn",
-"en": "Turn round and look"
-},
-"h_yard": {
-"vi": "Gợi ý: nhìn quanh sân, rồi xem cổng",
-"en": "Hint: look round the yard, then at the gate"
+"h_voice": {
+"vi": "Mở cửa, hoặc quay lại nhìn trong nhà",
+"en": "Open the door, or turn round and look into the room"
 }
 }

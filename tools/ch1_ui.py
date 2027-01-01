@@ -6,11 +6,11 @@ s_c1_road: 12. Đường sạt, cánh đồng | 12. The landslide and the field
 s_c1_tree: 13. Cây gạo | 13. The cotton tree
 s_c1_bridge: 14. Cầu đá, cổng làng | 14. The bridge and the gate
 s_c1_lane: 15. Con đường làng | 15. The village lane
-s_c1_home: 16. Nhà họ Tạ | 16. The Tạ house
-s_c1_altar: 17. Bàn thờ | 17. The altar
-s_c1_chores: 18. Cài then | 18. Barring the doors
-s_c1_rounds: 19. Bảy vòng | 19. Seven rounds
-s_c1_voice: 20. Tiếng gọi | 20. The voice
+s_c1_home: 16. Năm cái bát | 16. Five bowls
+s_c1_altar: 17. Hai tấm ảnh | 17. Two photographs
+s_c1_chores: 18. Dưới gầm giường | 18. Under the bed
+s_c1_rounds: 19. Đừng quay đầu | 19. Do not turn round
+s_c1_voice: 20. Bát thứ năm | 20. The fifth bowl
 scenes1: Chương Một: Thư Về | Chapter One: The Letter Home
 s_c1_end: Hết chương một | End of chapter one
 c_junction: Ngã ba Mường Khoang\\n15 giờ 50, thứ Ba, 5 tháng 9 năm 2006 | Mường Khoang junction\\n3:50 pm, Tuesday, 5 September 2006
@@ -29,21 +29,14 @@ unbar: Rút then | Take out the bar
 bar: Cài then | Bar
 light: Châm | Light
 lift: Nhấc lên | Lift
-oil: Tra dầu | Oil
 cook: Nấu | Cook
-eat: Ăn | Eat
 lie: Nằm xuống | Lie down
 peek: Ghé mắt nhìn | Put an eye to
 press: Tì vào | Lean on
-lower: Hạ thấp đèn, soi | Hold the lamp low over
 touch: Sờ | Touch
 call: Gọi | Call
 wash: Rửa | Wash
 count: Đếm | Count
-clear: Hắng giọng | Clear your throat
-drink: Uống | Drink
-dial_: Gọi | Ring
-enter: Vào | Go in
 ask: Hỏi | Ask
 push: Đẩy | Push
 n_j_driver: bác tài | the driver
@@ -80,8 +73,6 @@ n_x_beam: cổng làng | village gate
 h_road: Đi tiếp theo con đường | Keep to the road
 h_gate: Đi tiếp về phía cổng làng | Go on towards the village gate
 h_choose: Vào làng, hoặc quay lại | Go in, or turn back
-w_count: Nhìn vào từng con bù nhìn để đếm | Look at each scarecrow to count it
-w_count_k: Phím mũi tên: nhìn vào từng con bù nhìn để đếm | Arrow keys: look at each scarecrow to count it
 w_nhan: Giữ chuột trái và kéo theo nét mờ | Hold the left button and follow the faint stroke
 w_nhan_k: Giữ E và đi phím mũi tên theo nét mờ | Hold E and follow the faint stroke with the arrow keys
 n_front: cửa trước | front door
@@ -111,7 +102,6 @@ n_hinge_kitchen: bản lề cửa bếp | kitchen door hinge
 n_knife: dao rựa | chopping knife
 n_mat: chiếu | mat
 n_gap: khe ván cửa sổ | gap in the window board
-shut_: Nhắm | Shut
 n_claw_eyes: mắt | your eyes
 n_x_tin: hộp bánh quy | biscuit tin
 n_x_photo: ảnh cưới bố mẹ | wedding photograph
@@ -128,33 +118,27 @@ n_x_slippers: đôi dép của mẹ | Mum's slippers
 n_x_bag: túi của mình | your bag
 w_strike: Giữ chuột trái và quẹt theo mũi tên | Hold the left button and strike along the arrow
 w_strike_k: Giữ E và nhấn phím theo mũi tên để quẹt | Hold E and press the arrow key shown to strike
-w_straw: Giữ chuột trái, kéo qua lại để nhét rơm | Hold the left button and push the straw to and fro
-w_straw_k: Giữ E, mũi tên trái phải để nhét rơm | Hold E, left and right arrows to push the straw in
-w_bar: Giữ chuột trái, đẩy then theo mũi tên | Hold the left button and slide the bar along the arrow
-w_bar_k: Giữ E và nhấn phím theo mũi tên để đẩy then | Hold E and press the arrow key shown to slide the bar
-w_oil: Đưa lông gà vào đúng bản lề rồi giữ chuột trái | Bring the feather to the hinge, then hold the left button
-w_oil_k: Phím mũi tên: đưa lông gà vào bản lề, rồi giữ E | Arrow keys: bring the feather to the hinge, then hold E
-w_swing: Giữ chuột trái, đẩy cửa qua lại cho hết kêu | Hold the left button and swing the door until it is quiet
-w_swing_k: Giữ E, mũi tên trái phải để đẩy cửa | Hold E, left and right arrows to swing the door
-w_low: Giữ chuột trái, kéo xuống để hạ đèn | Hold the left button and drag down to lower the lamp
-w_low_k: Giữ E và mũi tên xuống để hạ đèn | Hold E and the down arrow to lower the lamp
-w_lean: Giữ chuột trái, đẩy về phía cửa | Hold the left button and push towards the door
-w_lean_k: Giữ E và mũi tên lên để đẩy | Hold E and the up arrow to push
-w_shield: Giữ chuột trái, đưa tay sang che ngọn đèn | Hold the left button and move your hand to shield the flame
-w_shield_k: Giữ E và mũi tên trái để che đèn | Hold E and the left arrow to shield the flame
-w_blanket: Giữ chuột trái, kéo chăn lên | Hold the left button and pull the blanket up
-w_blanket_k: Giữ E và mũi tên lên để kéo chăn | Hold E and the up arrow to pull the blanket up
-w_rub: Giữ chuột trái, chà ngón tay trong nước | Hold the left button and rub your finger in the water
-w_rub_k: Giữ E, mũi tên trái phải để rửa tay | Hold E, left and right arrows to rub
-w_under: Giữ chuột trái, đẩy túi qua gầm tre | Hold the left button and push the bag under the bamboo
-w_under_k: Giữ E và mũi tên lên để đẩy túi qua | Hold E and the up arrow to push the bag under
-h_up: Đi để ngồi dậy, hoặc cứ nằm yên | Walk to get up, or stay where you are
-h_door: Có thể ra cửa, hoặc cứ nằm yên | You can go to the door, or stay where you are
-h_gap: Ánh đỏ lọt qua khe cửa sổ bên phải, có thể ghé mắt nhìn | Red light through the boards of the right window: you can look out
-h_shut: [E] Nhắm mắt | [E] Shut your eyes
-h_open: [E] Mở mắt | [E] Open your eyes
-h_look: Quay lại nhìn | Turn round and look
-h_yard: Gợi ý: nhìn quanh sân, rồi xem cổng | Hint: look round the yard, then at the gate
+read_: Đọc | Read
+blow_: Thổi tắt | Blow out
+crawl_: Chui xuống | Crawl under
+sit_: Ngồi xuống | Sit down
+n_lamp: ngọn đèn | lamp
+n_bin: cót thóc | rice basket
+n_under: gầm giường | under the bed
+n_dad: bố | Dad
+n_stool: cái ghế thứ năm | the fifth stool
+n_tray: mâm cơm | supper tray
+n_x_cradle: cái nôi | cradle
+w_lift: Giữ chuột trái và nhấc lên | Hold the left button and lift
+w_lift_k: Giữ E và mũi tên lên để nhấc | Hold E and the up arrow to lift
+h_knock: Đi theo tiếng gõ | Follow the knocking
+h_eat: Lên nhà trên, tới mâm cơm | Go up to the supper tray
+h_behind: Quay lại nhìn sau lưng | Turn round and look behind you
+h_still: Đừng động đậy | Do not move
+h_calldad: Gọi bố, hoặc nằm im | Call him, or lie still
+h_out: Đi để chui ra | Walk to crawl out
+h_togate: Cứ đi thẳng ra cổng. Đừng quay đầu | Straight on to the gate. Do not turn round
+h_voice: Mở cửa, hoặc quay lại nhìn trong nhà | Open the door, or turn round and look into the room
 """
 o = {}
 for l in U.strip().splitlines(): k, v = l.split(": ", 1); a, b = v.split(" | "); assert k not in o, k; o[k] = {"vi": a.replace("\\n", "\n"), "en": b.replace("\\n", "\n")}

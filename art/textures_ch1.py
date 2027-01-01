@@ -42,9 +42,9 @@ def head_(d, cx, cy, s, skin, hair, kind):                                      
     d.line((cx, cy-1*s, cx+2.4*s, cy+6*s), fill=md, width=max(1, int(s))); d.line((cx-2*s, cy+7*s, cx+3*s, cy+7*s), fill=dk)
     if kind == "man": d.line((cx-5*s, cy+11.5*s, cx+5*s, cy+11.5*s), fill=dk, width=max(1, int(s)))
     else: d.arc((cx-7*s, cy+5*s, cx+7*s, cy+13*s), 20, 160, fill=dk, width=max(1, int(1.4*s))); d.line((cx-3*s, cy+12*s, cx+3*s, cy+12*s), fill=(60, 30, 30))
-def pictures():
+def portraits(L):                                                                     # gx: the eyes look aside
     # altar portraits as a village photographer made them: retouched, grey, straight at the lens. Painted large with soft light from the left, then shrunk.
-    for n, kind in (("pt_ong", "man"), ("pt_ba", "woman")):
+    for n, kind, gx in L:
         W4, H4 = 512, 640; yy, xx = np.mgrid[0:H4, 0:W4].astype(float); g = 150 - 46*np.hypot((xx-256)/330, (yy-270)/420)
         def ball(cx, cy, rx, ry, c, soft=.10, flat=1.0):                                # an egg lit from the left and above
             global_ = None; u, v = (xx-cx)/rx, (yy-cy)/ry; r2 = u*u+v*v; z = np.sqrt(np.clip(1-r2, 0, 1)); L = np.clip(-.42*u-.40*v*flat+.80*z, 0, 1); m = np.clip((1-r2)/soft, 0, 1); return m, c*(.42+.62*L)
@@ -58,7 +58,7 @@ def pictures():
         [lay(*ball(256+e*76*k, cy+14, 13*k, 26*k, 128)) for e in (-1, 1)]; m, c = ball(256, cy, 78*k, 104*k, 188, .06); lay(m, c); m, c = ball(256, cy+52*k, 58*k, 56*k, 184, .3); lay(m*.85, c)                                                                    # ears, skull, jaw
         blot(256-44*k, cy+30*k, 24*k, 40*k, 120, .30); blot(256+46*k, cy+30*k, 24*k, 44*k, 84, .42)                              # hollow cheeks
         for e in (-1, 1):
-            x = 256+e*32*k; blot(x, cy-2, 23*k, 13*k, 78, .55); line([(x-17*k, cy+4), (x-7*k, cy-3), (x+8*k, cy-3), (x+17*k, cy+4)], 5, 40, .85); blot(x, cy+4, 9*k, 6*k, 168, .6); blot(x+1, cy+3, 6.5*k, 6.5*k, 18, 1.2); blot(x-2, cy+1, 1.8, 1.8, 220, .9); line([(x-15*k, cy+13*k), (x, cy+18*k), (x+16*k, cy+13*k)], 4, 92, .5); line([(x-e*14*k, cy-22*k), (x+e*4*k, cy-28*k), (x+e*22*k, cy-20*k)], 7 if man else 4, 96 if man else 70, .7)
+            x = 256+e*32*k; blot(x, cy-2, 23*k, 13*k, 78, .55); line([(x-17*k, cy+4), (x-7*k, cy-3), (x+8*k, cy-3), (x+17*k, cy+4)], 5, 40, .85); blot(x, cy+4, 9*k, 6*k, 168, .6); blot(x+1+gx, cy+3+abs(gx)*.2, 6.5*k, 6.5*k, 18, 1.2); blot(x-2+gx, cy+1+abs(gx)*.2, 1.8, 1.8, 220, .9); line([(x-15*k, cy+13*k), (x, cy+18*k), (x+16*k, cy+13*k)], 4, 92, .5); line([(x-e*14*k, cy-22*k), (x+e*4*k, cy-28*k), (x+e*22*k, cy-20*k)], 7 if man else 4, 96 if man else 70, .7)
         line([(256+7*k, cy-8), (256+13*k, cy+36*k), (256+4*k, cy+44*k)], 7, 104, .55); blot(256-3, cy+24*k, 6*k, 26*k, 214, .45); [blot(256+e*9*k, cy+43*k, 5*k, 3.5*k, 58, .7) for e in (-1, 1)]; [line([(256+e*20*k, cy+40*k), (256+e*34*k, cy+68*k)], 4, 104, .5) for e in (-1, 1)]
         line([(256-24*k, cy+66*k), (256-8*k, cy+64*k), (256+8*k, cy+64*k), (256+24*k, cy+67*k)], 5, 58, .8); blot(256, cy+74*k, 18*k, 5*k, 150, .5); blot(256, cy+82*k, 18*k, 4*k, 96, .4)
         if man:                                                                         # turban, thin beard, hands on his knees; the right hand is three fingers short
@@ -68,6 +68,8 @@ def pictures():
             m, c = ball(256, cy-46, 96, 78, 46, .1); lay(m*(yy < cy-40+26*np.abs((xx-256)/80)**1.6), c); line([(256, cy-122), (256, cy-46)], 3, 120, .6); i_ = Image.new("L", (W4, H4), 0); ImageDraw.Draw(i_).arc((256-108, cy-142, 256+108, cy+70), 184, 356, fill=255, width=30); mm = np.asarray(i_.filter(ImageFilter.GaussianBlur(4)), float)/255; lay(mm, 34+26*np.clip(-(xx-256)/110, 0, 1)); [line([(256+e*52*k, cy-10), (256+e*66*k, cy-4), (256+e*72*k, cy+6)], 3, 100, .4) for e in (-1, 1)]
         g = nonlocal_g[0]; g = np.asarray(Image.fromarray(np.clip(g, 0, 255).astype("uint8")).resize((128, 160), Image.LANCZOS), float); e = np.minimum.outer(np.minimum(np.arange(160), np.arange(160)[::-1]), np.minimum(np.arange(128), np.arange(128)[::-1])); a = g[..., None]/255*np.array([232, 214, 180.]); a[e < 6] = (206, 194, 166); i = img(a)
         save(n, aged(arr(i), .22, "7a6440"))
+def pictures():
+    portraits((("pt_ong", "man", 0), ("pt_ba", "woman", 0)))
     i, d = page(160, 128, "8c9aa0"); d.rectangle((0, 78, 160, 128), fill=(108, 92, 70)); d.rectangle((20, 14, 140, 76), fill=RED); ctext(d, 80, 20, "囍", han(40), rgb("e0b84a"))
     d.polygon([(48, 128), (52, 74), (66, 66), (78, 74), (80, 128)], fill=(226, 208, 214)); head_(d, 65, 50, .72, (222, 178, 148), (34, 28, 26), "woman"); d.polygon([(82, 128), (84, 72), (97, 62), (112, 72), (116, 128)], fill=(56, 58, 70)); head_(d, 98, 46, .74, (204, 160, 128), (34, 28, 26), "man"); d.ellipse((60, 92, 82, 112), fill=(210, 60, 70)); save("p_wed", aged(arr(i), .4))
     i, d = page(128, 176, "efe6d0"); d.rectangle((0, 0, 127, 26), fill=RED); ctext(d, 64, 3, "2006", font(15), rgb("f0d080")); ctext(d, 64, 28, "THÁNG 8", font(13), (40, 70, 110)); ctext(d, 64, 40, "5", font(74), (40, 70, 110)); ctext(d, 64, 122, "THỨ BẢY", font(15), (40, 70, 110)); d.line((10, 143, 118, 143), fill=K); ctext(d, 64, 146, "12 tháng Bảy, Bính Tuất", font(9), K); ctext(d, 64, 159, "ngày Đinh Sửu"[:0], font(8), K); save("p_aug5", aged(arr(i), .3))
@@ -145,8 +147,23 @@ def lane():                                                                     
     for k in range(46):
         x, y = rng.integers(14, 51), rng.integers(8, 120); c = (150, 124, 92) if k % 3 else (186, 158, 120); d.rectangle((x, y, x+1, y+1), fill=c); [d.point((x+a_, y-2), fill=c) for a_ in (-1, 1, 3)]
     save("p_step", arr(i), al)
+def night():                                                                          # what is different on this one night
+    portraits((("pt_ba2", "woman", 11),))                                             # she looks past him
+    W4, H4 = 512, 640; yy, xx = np.mgrid[0:H4, 0:W4].astype(float); g = 150 - 46*np.hypot((xx-256)/330, (yy-270)/420); i = img(np.repeat(g[..., None], 3, 2)); d = ImageDraw.Draw(i); q = lambda v: (v, v, v)      # the same photographer: Dũng in his school shirt
+    d.polygon([(60, 640), (92, 470), (190, 412), (322, 412), (420, 470), (452, 640)], fill=q(196)); d.rectangle((212, 340, 300, 430), fill=q(104)); d.polygon([(206, 404), (256, 470), (222, 500), (184, 418)], fill=q(222)); d.polygon([(306, 404), (256, 470), (290, 500), (328, 418)], fill=q(206)); d.line((256, 480, 256, 640), fill=q(150), width=4)
+    [d.ellipse(b, fill=q(v)) for b, v in (((134, 214, 172, 280), 118), ((340, 214, 378, 280), 92))]
+    f = np.asarray(Image.open(f"{OUT}/face_dung.png").convert("L").crop((0, 0, 128, 128)).resize((330, 330), Image.BICUBIC), float); f = (f-f.mean())*1.15+150; u, v = np.meshgrid(np.linspace(-1, 1, 330), np.linspace(-1, 1, 330)); f = f*(1-.30*np.clip(u, 0, 1)-.16*np.clip(v, 0, 1))
+    m = Image.new("L", (330, 330), 0); ImageDraw.Draw(m).ellipse((62, 4, 268, 316), fill=255); i.paste(img(np.repeat(f[..., None], 3, 2)), (91, 82), m.filter(ImageFilter.GaussianBlur(3)))
+    k = Image.new("L", (W4, H4), 0); D = ImageDraw.Draw(k); D.pieslice((144, 56, 368, 330), 178, 362, fill=255); D.polygon([(170, 206), (182, 164), (236, 152), (300, 168), (330, 150), (342, 206), (342, 330), (170, 330)], fill=0); i.paste(Image.new("RGB", (W4, H4), q(30)), (0, 0), k.filter(ImageFilter.GaussianBlur(2)))
+    g = np.asarray(i.convert("L").resize((128, 160), Image.LANCZOS), float); e = np.minimum.outer(np.minimum(np.arange(160), np.arange(160)[::-1]), np.minimum(np.arange(128), np.arange(128)[::-1])); a = g[..., None]/255*np.array([232, 214, 180.]); a[e < 6] = (206, 194, 166); save("pt_dung", aged(a, .12, "7a6440"))
+    a = fill(128, 160, "14130f"); yy, xx = np.mgrid[0:160, 0:128]; a = tint(a, np.exp(-((xx-yy*.35-22)/9.)**2)*.5, "5c5a4c", .8); a = tint(a, np.exp(-(((xx-64)/26.)**2+((yy-74)/36.)**2)), "3a342a", .9); a = tint(a, np.exp(-(((xx-64)/50.)**2+((yy-160)/44.)**2)), "302b22", .9); save("frame_glass", grain(a, 3))      # an empty frame: somebody stands in the glass
+    i, d = page(192, 256, "ece6d2"); [d.line((0, 14+k*8, 192, 14+k*8), fill=(196, 206, 222) if k % 3 else (150, 168, 206)) for k in range(31)]; [d.line((k*8, 0, k*8, 256), fill=(212, 218, 226)) for k in range(24)]; d.line((20, 0, 20, 256), fill=(206, 90, 90)); B = (42, 44, 128)
+    d.text((24, 2), "Phạt chép 20 lần", font=pf(12), fill=(170, 40, 40))
+    for k in range(5): x = 24+int(rng.integers(-1, 2)); d.text((x, 26+k*46), "Nó gọi bằng tiếng mẹ" if k < 4 else "Nó gọi bằng", font=pf(13), fill=B); (d.text((x, 48+k*46), "thì con không thưa.", font=pf(13), fill=B) if k < 4 else d.line((112, 226, 134, 233, 186, 252), fill=B, width=2))
+    save("p_chep", aged(arr(i), .3))
 if __name__ == "__main__":
-    house(); pictures(); outside(); land(); lane(); junction(); print("TEXTURES ch1", len(T.DONE))
+    if A == ["night"]: night(); sys.exit()
+    house(); pictures(); outside(); land(); lane(); junction(); night(); print("TEXTURES ch1", len(T.DONE))
     if A:
         S = Image.new("RGB", (6*200, 200*((len(T.DONE)+5)//6)), (90, 20, 90))
         for k, n in enumerate(T.DONE): i = Image.open(f"{OUT}/{n}.png").convert("RGBA"); i.thumbnail((192, 192), 0); S.paste(i, (k % 6*200, k//6*200), i)

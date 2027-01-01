@@ -24,8 +24,9 @@ CA_22,Dũng,Đường ấy ra huyện.,That way goes to the district town.,CA_22
 CA_23,Dũng,"Bồ Hóng, 6 cây. Hồi trước chỗ này có người đón.","Bồ Hóng, 6 kilometres. Somebody used to meet you here.",CA_23.mp3
 CA_24,Dũng,"Trang cuối toàn một dòng: ""Bồ Hóng, không nhấc.""","The last page says the same thing all the way down: ""Bồ Hóng, did not pick up.""",CA_24.mp3
 CA_25,Dũng,"Ba vạch một bên, một vạch một bên. Gỉ thôi.","Three marks on one side, one on the other. Rust.",CA_25.mp3
-CA_26,Dũng,Cả năm ngoái dán giấy phòng cúm gà. Chưa ai bóc.,Bird flu posters from last year. Nobody has taken them down.,CA_26.mp3
 CA_27,Dũng,Quên túi rồi.,My bag. I left it.,CA_27.mp3
+CT_41,[việc / task],Tìm thằng Tí: đi theo tiếng gõ,Find Tí: follow the knocking,
+CA_26,Dũng,Cả năm ngoái dán giấy phòng cúm gà. Chưa ai bóc.,Bird flu posters from last year. Nobody has taken them down.,CA_26.mp3
 CB_01,Dũng,Dịch cúm gà thôi mà.,It's only bird flu.,CB_01.mp3
 CB_02,Dũng,Sạt từ bao giờ mà không ai xúc?,How long has this been down? Nobody's cleared it?,CB_02.mp3
 CB_03,Dũng,Bằng kéo dấu ở đây là hết. Xe vào mà không thấy ra.,"The tyre marks stop here. They go in, and don't come out.",CB_03.mp3
@@ -74,18 +75,9 @@ CE_10,Dũng,Dấu chân mình. Trong ấy có... nhiều dấu nữa.,My footpri
 CE_11,Dũng,Đèn ở cổng làng. Thấp thế.,Lights at the village gate. So low.,CE_11.mp3
 CF_01,Dũng,Mẹ ơi! Con về rồi!,Mum! I'm home!,CF_01.mp3
 CF_02,Dũng,... Mùa này mà thở ra khói.,"... September, and I can see my breath.",CF_02.mp3
-CF_03,Dũng,Vẫn để chỗ cũ.,Still in the same place.,CF_03.mp3
-CF_04,Dũng,Dọn rồi. Chia ra bát rồi. Mà không ai ăn.,Laid out. Served. And nobody ate.,CF_04.mp3
-CF_05,Dũng,Năm bát. Nhà có bốn người... Chắc có khách.,Five bowls. Four people at home... They must have had a guest.,CF_05.mp3
-CF_06,Dũng,Còn dầu. Tốt rồi.,There's still oil. Good.,CF_06.mp3
 CF_07,Dũng,Đồ của mẹ. Không phải việc của mình.,Mum's things. Not my business.,CF_07.mp3
-CF_08,Dũng,Chăn gấp gọn. Không thiếu cái va li nào.,Blanket folded. No suitcase missing.,CF_08.mp3
 CF_09,Dũng,Tã? ... Chị Thắm đẻ rồi à?,Nappies? ... Thắm had the baby?,CF_09.mp3
 CF_10,Dũng,Sao không ai viết cho mình?,Why did nobody write to me?,CF_10.mp3
-CF_11,Dũng,Vở úp mặt xuống. Nó chạy đi đâu giữa chừng rồi.,Exercise book face down. He ran off in the middle of a line.,CF_11.mp3
-CF_12,Dũng,Mẹ vẫn trải giường cho mình.,Mum still makes my bed.,CF_12.mp3
-CF_13,Dũng,Mì của thằng Long. Cứu mạng thật.,Long's noodles. He really did save my life.,CF_13.mp3
-CF_14,Dũng,Cạn đáy rồi. Còn mỗi trấu.,Down to the bottom. Only husks.,CF_14.mp3
 CF_15,Dũng,Có con gì nằm trong tro. Lông trắng.,Something has been sleeping in the ash. White hairs.,CF_15.mp3
 CF_16,Dũng,"Lịch dừng ở thứ Bảy, mồng năm tháng Tám. Một tháng rồi.","The calendar stopped at Saturday, the fifth of August. A month ago.",CF_16.mp3
 CF_17,Dũng,Giấy khen của mình. Có người lau bụi. Một lần.,My school certificates. Somebody dusted them. Once.,CF_17.mp3
@@ -93,45 +85,46 @@ CF_18,Dũng,"""Bạn em."" Con mèo trắng.","""My friend."" A white cat.",CF_1
 CF_19,Dũng,Khoanh một ngày. Không ghi tên.,One day circled. No name written.,CF_19.mp3
 CF_20,Dũng,Bên cạnh có cái gì vừa bị gỡ xuống.,Something next to it has been taken down.,CF_20.mp3
 CF_21,Dũng,Bi xanh của thằng Tí.,Tí's blue marble.,CF_21.mp3
-CF_22,Dũng,Lò xo yếu thế này thì bẫy ai.,A spring that weak won't catch anyone.,CF_22.mp3
-CF_23,Dũng,Đun nước đã. Ăn xong nghĩ tiếp.,"Boil some water. Eat first, think after.",CF_23.mp3
-CF_24,Dũng,Bể nước vẫn đầy.,The jar is still full.,CF_24.mp3
-CG_01,Dũng,Mẹ thắp ngày hai lần. Chưa bỏ hôm nào.,Mum lights it twice a day. She never missed one.,CG_01.mp3
-CG_02,Dũng,"Chân hương bị rút hết. Rút, chứ không phải tàn.",Every stub has been pulled out. Pulled. Not burnt down.,CG_02.mp3
-CG_03,Dũng,"Còn đúng ba nén. ... Thôi, để mẹ.",Only three left. ... I'll leave them for Mum.,CG_03.mp3
 CG_04,Dũng,Hai.,Two.,CG_04.mp3
-CG_05,Dũng,... Hai.,... Two.,CG_05.mp3
-CG_06,Dũng,Tất nhiên là hai.,Of course it's two.,CG_06.mp3
-CG_07,Dũng,Có gió đâu mà tắt.,There's no wind. Why won't it light?,CG_07.mp3
-CH_01,Dũng,Bố! Mẹ ơi!,Dad! Mum!,CH_01.mp3
-CH_02,Dũng,Then cài từ bên trong. Mình có cài đâu.,Barred from the inside. I didn't bar it.,CH_02.mp3
-CH_03,Dũng,Có ai không? ... Tí! Tí ơi!,Anyone? ... Tí! Tí!,CH_03.mp3
-CH_04,Bà nội (nhớ lại) / Grandmother (memory),"Tối rồi, đừng gọi tên trẻ con.",Never call a child's name after dark.,CH_04.mp3
-CH_05,Dũng,Thằng Tí lại cho mèo ăn.,Tí's been feeding a cat again.,CH_05.mp3
-CH_06,Dũng,Sân quét sạch bong. Không một dấu chân.,The yard's been swept. Not one footprint.,CH_06.mp3
-CI_01,Dũng,"Đám cưới ở đình, âm vọng lại thôi.",It's the wedding down at the hall. Sound carries.,CI_01.mp3
-CI_02,Dũng,Mẹ bảo mỗi năm tra một lần. Chẳng năm nào ai tra.,Mum said oil it every year. Nobody ever did.,CI_02.mp3
-CI_03,Dũng,Nhà lâu không ở thì lạnh.,An empty house gets cold.,CI_03.mp3
-CI_04,Dũng,Dao rựa của bố. Để cạnh cho yên tâm.,Dad's chopping knife. Just to have it near.,CI_04.mp3
-CI_05,Dũng,Mai sáng họ về.,They'll be back in the morning.,CI_05.mp3
 CI_06,Dũng,Trả mày này. Hai viên.,Here you are. Two of them.,CI_06.mp3
-CI_07,Dũng,Trong ảnh có năm người.,There are five people in this photo.,CI_07.mp3
-CI_08,Dũng,Người.,A person.,CI_08.mp3
-CI_09,Dũng,Còn việc chưa xong đã.,Not yet. I'm not finished.,CI_09.mp3
-CJ_01,Dũng,Bố? ... Bố!,Dad? ... Dad!,CJ_01.mp3
-CJ_02,Dũng,Không mở nữa.,I'm not opening it again.,CJ_02.mp3
-CJ_03,Dũng,Mèo thôi.,Just a cat.,CJ_03.mp3
-CJ_04,Dũng,Mình tra dầu rồi mà.,But I oiled it.,CJ_04.mp3
-CJ_05,Bà nội / Grandmother,Ông bà ăn rồi. Ông bà phù hộ cho cháu.,The old ones have eaten. They'll look after you.,CJ_05.mp3
-CJ_06,Dũng,Then ngoài cổng vẫn nguyên.,The bar on the gate hasn't moved.,CJ_06.mp3
 CK_01,Mẹ / Mother,Dũng. Dũng ơi.,"Dũng. Dũng, love.",CK_01.mp3
 CK_02,Mẹ / Mother,Mở cửa cho mẹ.,Open the door for me.,CK_02.mp3
 CK_03,Mẹ / Mother,Đừng mở cửa.,Don't open the door.,CK_03.mp3
 CK_04,Dũng,Mẹ...,Mum...,CK_04.mp3
 CL_01,[thẻ / card],CHƯƠNG HAI,CHAPTER TWO,
 CL_02,[thẻ / card],Rạp Cưới Không Người,The Wedding Tent With No One In It,
-CL_03,[thẻ / card],CHƯƠNG MỘT,CHAPTER ONE,
-CL_04,[thẻ / card],Thư Về,The Letter Home,
+CM_01,Dũng,Ấm. Có gì dưới này còn ấm.,Warm. Something under here is still warm.,CM_01.mp3
+CM_02,Dũng,Bốn bát cơm khô như đá. Cả tháng rồi.,"Four bowls of rice, hard as stone. A month old.",CM_02.mp3
+CM_03,Dũng,... Bát thứ năm còn bốc khói.,... The fifth one is steaming.,CM_03.mp3
+CM_04,Dũng,Bát của mình. Có người vừa xới cho mình.,That's my bowl. Somebody has just filled it for me.,CM_04.mp3
+CM_05,Dũng,"Ba tiếng. Trốn tìm, thằng Tí trốn xong là gõ ba tiếng.",Three knocks. That's how Tí plays hide and seek: three knocks when he's hidden.,CM_05.mp3
+CM_06,Dũng,Tí! Anh nghe thấy rồi nhé!,Tí! I can hear you!,CM_06.mp3
+CM_07,Dũng,"""Nó gọi bằng tiếng mẹ thì con không thưa.""","""If it calls in Mum's voice, I do not answer.""",CM_07.mp3
+CM_08,Dũng,"Chép đến dòng thứ chín thì bỏ dở. ... ""Nó"" là ai?","He stopped halfway through line nine. ... Who is ""it""?",CM_08.mp3
+CM_09,Dũng,Ra đi. Anh tìm thấy em rồi.,Come out. I've found you.,CM_09.mp3
+CM_10,Dũng,"Không có ai. Một chỗ lõm, vừa một đứa bé nằm. ... Còn ấm.","Nobody. A hollow, the size of a child curled up. ... Still warm.",CM_10.mp3
+CM_11,Dũng,Bát của bố. Vét sạch. Vừa xong.,Dad's bowl. Scraped clean. Just now.,CM_11.mp3
+CM_12,Dũng,Ba nén hương cháy đỏ. Mình có thắp đâu.,Three sticks burning. I didn't light those.,CM_12.mp3
+CM_13,Dũng,Khung thứ ba. Chưa có ảnh.,A third frame. No picture in it yet.,CM_13.mp3
+CM_14,Dũng,Kính lau sạch bong. Soi thấy cả mặt mình.,The glass has been polished. I can see my own face in it.,CM_14.mp3
+CM_15,Dũng,... Bà. Bà đang nhìn đi đâu?,... Grandma. What are you looking at?,CM_15.mp3
+CM_16,Dũng,Hai bát rồi.,That's two bowls.,CM_16.mp3
+CM_17,Bà nội / Grandmother,"Nghe kèn thì tắt đèn, chui xuống gầm giường. Đếm chân. Đừng nhìn mặt.","When you hear the horn, put out the lamp and get under the bed. Count the feet. Don't look at the faces.",CM_17.mp3
+CM_18,Dũng,Sáu đôi chân nhỏ. ... Một đôi dép. Dép của bố.,Six pairs of little feet. ... One pair of sandals. Dad's.,CM_18.mp3
+CM_19,Dũng,... Bố?,... Dad?,CM_19.mp3
+CM_20,Dũng,Hai... ba... bốn... năm. Và bố.,Two... three... four... five. And Dad.,CM_20.mp3
+CM_21,Dũng,Vào bảy. Ra sáu.,Seven came in. Six went out.,CM_21.mp3
+CM_22,Dũng,Ra khỏi nhà. Ngay.,Out of this house. Now.,CM_22.mp3
+CM_23,Dũng,Ơ... Mình vừa ra khỏi cổng mà.,But... I just walked out of the gate.,CM_23.mp3
+CM_24,Mẹ / Mother,Dũng. Quay lại mẹ bảo.,"Dũng. Turn round, I want to tell you something.",CM_24.mp3
+CM_25,Tí,"Anh Dũng ơi, đợi em với.","Dũng, wait for me.",CM_25.mp3
+CM_26,Dũng,Lại là nhà mình.,It's our house again.,CM_26.mp3
+CM_27,Dũng,Mẹ... Bố... Chị Thắm... Tí.,Mum... Dad... Thắm... Tí.,CM_27.mp3
+CM_28,Mẹ / Mother,"Ngồi xuống ăn cơm, con. Cả nhà đợi mãi.","Sit down and eat, love. We've waited so long.",CM_28.mp3
+CM_29,Dũng,Đũa cắm đứng. ... Thế này là cơm cúng.,Chopsticks standing up. ... That's how you serve the dead.,CM_29.mp3
+CM_30,Dũng,Khung thứ ba. ... Ảnh mình.,The third frame. ... It's me.,CM_30.mp3
+CM_31,Dũng,... Mẹ?,... Mum?,CM_31.mp3
+CM_32,Rất nhiều giọng / Many voices,Đủ năm.,That makes five.,CM_32.mp3
 CT_01,[việc / task],Hỏi bác tài chở vào làng,Ask the driver to go further,
 CT_02,[việc / task],Ghé quán nước,Stop at the tea stall,
 CT_03,[việc / task],Gọi nhà văn hóa xã,Ring the commune hall,
@@ -148,23 +141,15 @@ CT_13,[việc / task],Vào nhà,Go in,
 CT_14,[việc / task],Tìm diêm ở hốc tường cạnh cửa,Find the matches in the niche by the door,
 CT_15,[việc / task],Xem mâm cơm,Look at the supper tray,
 CT_16,[việc / task],Thắp đèn dầu trên bàn,Light the oil lamp on the table,
-CT_17,[việc / task],Tìm mọi người: buồng bố mẹ,Look for them: Mum and Dad's room,
-CT_18,[việc / task],Buồng chị Thắm,Thắm's room,
-CT_19,[việc / task],Giường thằng Tí,Tí's bed,
-CT_20,[việc / task],Giường cạnh cửa sổ,The bed by the window,
-CT_21,[việc / task],Xuống bếp nấu mì (cửa bên),Cook the noodles in the kitchen (side door),
 CT_22,[việc / task],Xem bàn thờ,Look at the altar,
-CT_23,[việc / task],Ra mở cửa,Go and open the door,
-CT_24,[việc / task],Xem cổng,Look at the yard gate,
-CT_25,[việc / task],"Vào nhà, cài then",Go in and bar the door,
-CT_26,[việc / task],Tra dầu bản lề cửa bếp,Oil the kitchen door hinge,
-CT_27,[việc / task],Cài then cửa bên,Bar the side door,
-CT_28,[việc / task],Cài then hai cửa sổ,Bar both windows,
-CT_29,[việc / task],Châm cả hai đèn,Light both lamps,
-CT_30,[việc / task],"Lấy dao rựa của bố, sau chạn bát",Fetch Dad's knife from behind the food cabinet,
-CT_31,[việc / task],Trải chiếu nằm xuống,Unroll the mat and lie down,
-CT_32,[việc / task],Tra dầu bản lề cửa trước,Oil the front door hinge,
 CT_33,[việc / task],Lấy túi của mình,Take your bag,
+CT_34,[việc / task],Tiếng gõ ở dưới bếp (cửa bên),The knocking is in the kitchen (side door),
+CT_35,[việc / task],"Lên nhà trên, xem ai đang ăn",Go back up and see who is eating,
+CT_36,[việc / task],Thổi tắt đèn,Blow out the lamp,
+CT_37,[việc / task],Chui xuống gầm giường của mình,Get under your own bed,
+CT_38,[việc / task],"Ra cổng, ra khỏi nhà","Out through the gate, away from here",
+CT_39,[việc / task],Mẹ gọi ngoài cửa,Mum is calling at the door,
+CT_40,[việc / task],Ngồi vào mâm,Sit down with them,
 CS_01,[tiếng / sound],"[Chuông điện thoại, trong nhà văn hóa khóa cửa]","[An old phone, inside the locked hall]",
 CS_02,[tiếng / sound],[Tiếng thìa trong cốc],[A spoon in a glass],
 CS_03,[tiếng / sound],"[Tiếng vọng, chậm một nhịp, trầm hơn]","[The echo: one beat late, a little lower]",
@@ -172,16 +157,14 @@ CS_04,[tiếng / sound],[Mùi thuốc lào],[A smell of pipe tobacco],
 CS_05,[tiếng / sound],"[Kèn, trống đám cưới, phía trước]","[A wedding band, ahead]",
 CS_06,[tiếng / sound],"[Đám cưới, sau lưng]","[The band, behind you]",
 CS_07,[tiếng / sound],[Mùi gì ngòn ngọt],[Something smells sweet],
-CS_08,[tiếng / sound],[Im bặt],[Silence],
-CS_09,[tiếng / sound],[Rất nhiều bước chân ngoài sân],[Many feet in the yard],
-CS_10,[tiếng / sound],"[Ai đó nói ""suỵt""]","[Somebody says ""shh""]",
-CS_11,[tiếng / sound],"[Trống, ngay sau cánh cửa]","[A drum, right behind the door]",
-CS_12,[tiếng / sound],"[Bố ho, ngoài cửa]","[Dad's cough, outside the door]",
-CS_13,[tiếng / sound],"[Kèn trống, trong nhà]","[The band, inside the house]",
-CS_14,[tiếng / sound],"[Đất rơi, dưới cửa bên]","[Earth, under the side door]",
-CS_15,[tiếng / sound],"[Ngói lún, trên mái]","[Tiles, on the roof]",
-CS_16,[tiếng / sound],"[Óc... óc..., dưới bếp]","[Creak... creak..., in the kitchen]",
-CS_17,[tiếng / sound],"[Tiếng cào trên nền đất, bên tai]","[Scratching on the floor, beside your ear]",
-CS_18,[tiếng / sound],[Tiếng hát ru],"[A lullaby, hummed]",
-CS_19,[tiếng / sound],[Tiếng gõ dừng],[The tapping stops],
+CS_21,[tiếng / sound],[Gõ ba tiếng],[Three knocks],
+CS_22,[tiếng / sound],"[Gõ ba tiếng, ngay sau gáy]","[Three knocks, right behind your head]",
+CS_23,[tiếng / sound],"[Tiếng đũa vét bát, trên nhà]","[Chopsticks scraping a bowl, up in the house]",
+CS_24,[tiếng / sound],"[Tiếng đũa vét bát, sau lưng]","[Chopsticks scraping a bowl, behind you]",
+CS_25,[tiếng / sound],"[Kèn trống đám cưới, ngoài cổng]","[A wedding band, at the gate]",
+CS_26,[tiếng / sound],[Then cửa tự trượt ra],[The bar slides back by itself],
+CS_27,[tiếng / sound],[Bố ho],[Dad's cough],
+CS_28,[tiếng / sound],"[Giường kẽo kẹt, ngay trên mặt]","[The bed creaks, right above your face]",
+CS_29,[tiếng / sound],"[Một bước chân nữa, sau mình một nhịp]","[One more footstep, a beat after yours]",
+CS_30,[tiếng / sound],[Cánh cửa sập sau lưng],[The door slams behind you],
 CS_20,[tiếng / sound],"[Ai đó ho khẽ, sau gáy]","[A small cough, right behind you]",

@@ -69,7 +69,7 @@ func _ready() -> void:
 	picture.add_child(hud)
 	phone.player = player
 	player.cam.add_child(phone)
-	story = Journey.new()                       # the prologue and Chapter 1, one after the other
+	story = Chapter2.new()                      # the prologue, Chapter 1 and Chapter 2, one after the other
 	story.main = self
 	story.process_mode = PROCESS_MODE_PAUSABLE
 	add_child(story)
@@ -110,13 +110,14 @@ func clean() -> void:
 	player.reset()
 	phone.reset()
 	hud.reset()
+	story.lids.stop()
 	Mood.stop()
 	Mood.trip = 0.0
 	step_lag = 0.0
 	Snd.clear()
 	for t in _flashes.values(): t.kill()
 	_flashes.clear()
-	for k in ["drops", "warmth", "beat", "lids", "ink"]: screen.set_shader_parameter(k, 0.0)
+	for k in ["drops", "warmth", "beat", "lids", "ink", "shut", "faded"]: screen.set_shader_parameter(k, 0.0)
 	for k in ["plate_on", "tear", "through", "wood"]: screen.set_shader_parameter(k, 0.0)
 	screen.set_shader_parameter("stamp", 1.0)
 	screen.set_shader_parameter("sweep", -1.0)
@@ -177,7 +178,17 @@ func open(n: String) -> Place:
 	player.put(room.start.origin, room.start.basis.get_euler().y)
 	looked = {}
 	hud.caption.text = ""
+	if OS.has_feature("web"): _speck()
 	return room
+## The browser stands still for 2 s when it draws a person for the first time in a new light. Better now, while it is dark, than in the middle of a fright: one person, a dot high, for a few pictures.
+func _speck() -> void:
+	var q := Person.make("mum")
+	q.process_mode = Node.PROCESS_MODE_DISABLED
+	q.scale = Vector3.ONE * 0.001
+	q.position = Vector3(0, 0, -0.35)
+	player.cam.add_child(q)
+	for i in 4: await get_tree().process_frame
+	q.queue_free()
 
 func play(scene: String) -> void:
 	menu.still()
@@ -266,6 +277,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		if ok or e.is_action_pressed("skip"): story.close_item()
 		elif e is InputEventKey and e.pressed and e.physical_keycode in [KEY_W, KEY_S]: story.near_item(1 if e.physical_keycode == KEY_W else -1)
 	elif story.job.on or story.pad: return                     # E is his hand now
+	elif e.is_action_pressed("eyes") or e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT: story.lids.press()
 	elif ok: use()
 	elif e.is_action_pressed("torch"):
 		player.torch.visible = not player.torch.visible
@@ -277,6 +289,10 @@ func use() -> void:
 		story.used("answer")
 		return
 	var e := player.target
+	if story.lids.can() and (story.lids.shut or e.is_empty()):
+		story.lids.press()
+		return
+	if story.lids.shut: return
 	if e.is_empty():
 		_left = 0.0
 		return
@@ -359,7 +375,7 @@ func _process(dt: float) -> void:
 		if not story.speaking: hud.caption.text = ""
 	if story.speaking: looked = {}
 	var t := player.target
-	var quiet: bool = story.speaking or story.busy or hud.choosing or story.held != null or phone.up or not looked.is_empty() or player.still
+	var quiet: bool = story.speaking or story.busy or hud.choosing or story.held != null or phone.up or not looked.is_empty() or player.still or story.lids.shut
 	hud.prompt.text = Lang.ui("answer" if phone.lcd.mode == "ring" else "dial") if story.wants("answer") else ("" if t.is_empty() or quiet else ("" if Save.touch else "[E]  ") + "%s: %s" % [Lang.ui(_verb(t)), Lang.pick(t.name)])
 	hud.dot.visible = not quiet and hud.shade.color.a < 0.5 and player.cam.current
 	if hud.prompt.text == "" and not quiet and player.seat != Vector3.INF and player.can_rise and not player.frozen: hud.prompt.text = Lang.ui("down")
@@ -369,7 +385,7 @@ func _process(dt: float) -> void:
 func _sparks() -> void:
 	var c := hud.sparks
 	var want := []
-	if room and not story.busy and not story.speaking and player.cam.current:
+	if room and not story.lids.shut and not story.busy and not story.speaking and player.cam.current:
 		for e in room.things:
 			if not e.has("id"): continue
 			var d: float = e.center.distance_to(player.cam.global_position)
@@ -471,7 +487,7 @@ func _bench() -> void:
 	hud.fade(0, 0)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	player.set_physics_process(false)
-	for q in [["dorm", Vector3(0, 0, 2.6), 0.0], ["dorm", Vector3(9.5, -3.7, 14.5), 0.42], ["lane", Vector3(0, 0, -20), 1.0], ["school", Vector3(0, 0, -4), 0.0], ["classroom", Vector3(0, 0, -1), 0.0], ["station", Vector3(0, 0, 0), 0.1], ["bus", Vector3(0, 0, -1), 0.5], ["junction", Vector3(-1, 0, -5), 0.05], ["field", Vector3(20, 1, 0), 0.5], ["village", Vector3(0, 0, -20), 0.9], ["house", Vector3(0, 0.15, -2), 0.95]]:
+	for q in [["dorm", Vector3(0, 0, 2.6), 0.0], ["dorm", Vector3(9.5, -3.7, 14.5), 0.42], ["lane", Vector3(0, 0, -20), 1.0], ["school", Vector3(0, 0, -4), 0.0], ["classroom", Vector3(0, 0, -1), 0.0], ["station", Vector3(0, 0, 0), 0.1], ["bus", Vector3(0, 0, -1), 0.5], ["junction", Vector3(-1, 0, -5), 0.05], ["field", Vector3(20, 1, 0), 0.5], ["village", Vector3(0, 0, -20), 0.9], ["house", Vector3(0, 0.15, -2), 0.95], ["tent", Vector3(0, 0, -6), 0.9], ["tent", Vector3(0, 0, -19), 0.9]]:
 		open(q[0])
 		if q[0] == "bus": room.hang_mirror(player.cam)
 		player.position = q[1]

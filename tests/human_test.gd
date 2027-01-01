@@ -47,6 +47,12 @@ func _phone() -> void:
 	ok(not main.phone.mine and not p.frozen and not paused, "Esc puts it away")
 	_asking = false
 
+func blink() -> void:                                        ## in turn with Q and with E
+	var a: String = ["eyes", "use"][st.lids.count % 2]
+	if a == "use" and not p.target.is_empty(): a = "eyes"
+	press(a, true)
+	for i in 3: await physics_frame
+	press(a, false)
 func press(a: String, on: bool) -> void: _event(p.KEYS[a][0], on)
 ## A click of the left button, in the middle of the window.
 func tap() -> void:

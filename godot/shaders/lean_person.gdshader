@@ -7,6 +7,7 @@ uniform sampler2DArray tex : source_color, filter_nearest_mipmap_anisotropic, re
 uniform vec4 bones[33];
 uniform vec2 shift = vec2(0.0);   // which of the four painted faces
 uniform float blush = 0.0;
+uniform float black = 0.0;
 uniform float alive = 0.0;
 varying flat vec2 sheet;
 void vertex() {
@@ -26,6 +27,6 @@ void fragment() {
 		vec2 q = vec2((abs(UV.x - 0.5) - 0.27) / 0.15, (UV.y - 0.58) / 0.11);
 		a = mix(a, a * vec3(1.22, 0.50, 0.46), blush * (0.22 + 0.78 * exp(-dot(q, q))));
 	}
-	ALBEDO = a;
+	ALBEDO = a * (1.0 - black);
 	ROUGHNESS = 1.0;
 }

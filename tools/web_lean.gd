@@ -2,7 +2,7 @@ extends SceneTree
 ## Only for the browser: a wall, a yard or a person is made of up to 60 surfaces, one for every texture, and a telephone chokes on so many calls.
 ## Here the textures go into two stacks (128 and 256 points) and every model gets one surface for all solid ones and one for all with holes. It looks the same.
 ## Works on a copy of the project (tools/web_lean.sh); steps: "pack" writes lean/*.png, then an import, then "join" writes lean/*.scn.
-const MODELS := ["dorm", "lane", "lane_v0", "lane_v1", "village", "kitchen", "school", "classroom", "station", "bus", "junction", "field", "ta_house", "people", "items"]
+const MODELS := ["dorm", "lane", "lane_v0", "lane_v1", "village", "kitchen", "school", "classroom", "station", "bus", "junction", "field", "ta_house", "people", "items", "tent"]
 const DYNAMIC := ["mud", "stream", "cloth_dieu", "lantern", "print", "print_stare", "ember", "flame", "tube", "glass"]      ## surfaces the game changes while it runs
 const ALIVE := ["village_wall", "laterite", "roof_tile", "thatch", "door_old", "couplet", "red_cloth", "clay", "wood_dark", "brick_lane", "da_ong", "wall_old"]     ## lane.gd, village.gd
 const ALIVE_IN := ["lane", "lane_v0", "lane_v1", "village", "kitchen"]

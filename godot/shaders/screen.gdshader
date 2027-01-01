@@ -6,6 +6,8 @@ uniform vec2 size = vec2(480.0, 360.0);   // the film is printed finer: 960 x 72
 uniform float drops = 0.0;        // water on the face
 uniform float warmth = 0.0;       // steam of hot tea
 uniform float beat = 0.0;         // one blow of a drum
+uniform float shut = 0.0;         // light through closed lids: 1, and up to 2 when something is close
+uniform float faded = 0.0;        // an old photograph in which only the red has stayed
 uniform float lids = 0.0;         // eyes that close by themselves
 uniform float ink = 0.0;          // the picture as a print on shell paper: 1 red, 2 red and yellow, 3 with green, 4 with the black lines, 5 paper only
 uniform float stamp = 1.0;        // how much of the ink has taken
@@ -130,6 +132,20 @@ void fragment() {
 	c += d * 0.10 + drops * 0.05;
 	c = mix(c, c * vec3(1.10, 1.0, 0.86) + 0.05, warmth * 0.8);
 	c = mix(c, c * vec3(1.0, 0.72, 0.66), beat);
+	if (faded > 0.0) {
+		float g = dot(c, vec3(0.299, 0.587, 0.114));
+		c = mix(c, mix(vec3(g) * vec3(1.03, 1.0, 0.92), c, smoothstep(0.05, 0.16, c.r - max(c.g, c.b))), faded);
+	}
+	if (shut > 0.0) {
+		vec2 q = px * 0.012;
+		float vein = smoothstep(0.80, 1.0, 1.0 - abs(2.0 * n2(q * vec2(1.1, 2.3) + vec2(TIME * 0.05, 0.0)) - 1.0)) * n2(q * 5.0);
+		float blot = n2(q * 1.3 + vec2(sin(TIME * 0.21), TIME * 0.17));
+		float throb = 0.5 + 0.5 * sin(TIME * (3.2 + 3.0 * (shut - 1.0)));
+		c *= 0.72 + 0.50 * blot + 0.10 * throb * shut;
+		c = mix(c, c * vec3(0.45, 0.35, 0.35), vein * 0.75);
+		c.rg += vec2(0.030, 0.012) * smoothstep(0.93, 1.0, n2(q * 2.2 + TIME * vec2(0.11, -0.07)));
+		c *= 1.0 - (0.45 + 0.55 * (shut - 1.0)) * smoothstep(0.30, 0.78, length((UV - 0.5) * vec2(1.0, 1.25)));
+	}
 	if (lids > 0.0) {
 		float eye = (1.0 - lids) * 0.62 * (1.0 - 0.75 * pow(abs(UV.x - 0.5) * 2.0, 2.0) * lids);
 		c *= smoothstep(eye + 0.01, eye - 0.10, abs(UV.y - 0.5));

@@ -1,0 +1,210 @@
+{
+"scenes2": {
+"vi": "Chương Hai: Rạp Cưới Không Người",
+"en": "Chapter Two: The Wedding Tent With No One In It"
+},
+"s_c2_field": {
+"vi": "21. Mơ mở mắt",
+"en": "21. A dream with open eyes"
+},
+"s_c2_tent": {
+"vi": "22. Rạp không người",
+"en": "22. The empty tent"
+},
+"s_c2_eyes": {
+"vi": "23. Đếm đến mười",
+"en": "23. Count to ten"
+},
+"s_c2_held": {
+"vi": "24. Cửa bị giữ",
+"en": "24. The door is held"
+},
+"s_c2_letters": {
+"vi": "25. Mười bốn lá thư",
+"en": "25. Fourteen letters"
+},
+"s_c2_marks": {
+"vi": "26. Đèn soi chéo",
+"en": "26. The lamp held high"
+},
+"s_c2_names": {
+"vi": "27. Bốn cái tên",
+"en": "27. Four names"
+},
+"h_eyes": {
+"vi": "E hoặc Q: nhắm mắt",
+"en": "E or Q: shut your eyes"
+},
+"h_eyes_t": {
+"vi": "Chạm nút con mắt để nhắm mắt",
+"en": "Touch the eye button to shut your eyes"
+},
+"h_blind": {
+"vi": "Nhắm mắt (E hoặc Q) và cứ đi thẳng",
+"en": "Shut your eyes (E or Q) and keep walking"
+},
+"h_blind_t": {
+"vi": "Chạm nút con mắt, rồi cứ đi thẳng",
+"en": "Touch the eye button, then keep walking"
+},
+"h_open": {
+"vi": "E hoặc Q: mở mắt",
+"en": "E or Q: open your eyes"
+},
+"h_open_t": {
+"vi": "Chạm nút con mắt để mở mắt",
+"en": "Touch the eye button to open your eyes"
+},
+"h_row": {
+"vi": "Nhắm mắt trước khi tới gần, đi xuyên qua hàng",
+"en": "Shut your eyes before you reach them, and walk through"
+},
+"h_intent": {
+"vi": "Vén vải bước vào rạp",
+"en": "Walk in through the cloth"
+},
+"h_far": {
+"vi": "Đi về cuối rạp",
+"en": "Go to the far end of the tent"
+},
+"h_long": {
+"vi": "Lại gần cái bàn dài",
+"en": "Go up to the long table"
+},
+"h_aside": {
+"vi": "Bước sang một bên để hết lóa",
+"en": "Step to one side, out of the glare"
+},
+"h_count": {
+"vi": "E: nhắm mắt. Hoặc quay lại nhìn",
+"en": "E: shut your eyes. Or turn round"
+},
+"h_count_t": {
+"vi": "Chạm nút con mắt. Hoặc quay lại nhìn",
+"en": "Touch the eye button. Or turn round"
+},
+"h_dont": {
+"vi": "Đừng mở mắt cho đến khi đếm xong",
+"en": "Keep them shut until the count is done"
+},
+"h_run2": {
+"vi": "CHẠY! Vòng qua bên phải bàn dài",
+"en": "RUN! Past the right end of the long table"
+},
+"h_door": {
+"vi": "Thử mở cửa trước",
+"en": "Try the front door"
+},
+"h_table": {
+"vi": "Lại gần cái bàn giữa nhà",
+"en": "Go to the table in the middle room"
+},
+"h_marks": {
+"vi": "Đi theo tiếng cào",
+"en": "Follow the sound of the claws"
+},
+"w_tug": {
+"vi": "Giữ chuột trái và kéo mạnh theo mũi tên",
+"en": "Hold the left button and pull hard along the arrow"
+},
+"w_tug_k": {
+"vi": "Giữ E và nhấn phím theo hướng mũi tên để kéo",
+"en": "Hold E and press the arrow key shown to pull"
+},
+"w_chop": {
+"vi": "Giữ chuột trái và chém theo mũi tên",
+"en": "Hold the left button and swing along the arrow"
+},
+"w_chop_k": {
+"vi": "Giữ E và nhấn phím theo hướng mũi tên để chém",
+"en": "Hold E and press the arrow key shown to swing"
+},
+"w_over": {
+"vi": "Giữ chuột trái và kéo lá thư chồng lên lá kia",
+"en": "Hold the left button and drag one letter over the other"
+},
+"w_over_k": {
+"vi": "Giữ E và mũi tên phải để chồng hai lá",
+"en": "Hold E and the right arrow to lay one over the other"
+},
+"w_high": {
+"vi": "Giữ chuột trái và nâng đèn lên cao",
+"en": "Hold the left button and lift the lamp"
+},
+"w_high_k": {
+"vi": "Giữ E và mũi tên lên để nâng đèn",
+"en": "Hold E and the up arrow to lift the lamp"
+},
+"n_myname": {
+"vi": "tờ giấy có tên mình",
+"en": "the paper with my name"
+},
+"n_door2": {
+"vi": "cửa trước",
+"en": "front door"
+},
+"n_x_seal": {
+"vi": "mảnh giấy điều",
+"en": "slip of red paper"
+},
+"n_knife2": {
+"vi": "con dao rựa",
+"en": "big knife"
+},
+"n_win": {
+"vi": "cửa sổ",
+"en": "window"
+},
+"n_hole": {
+"vi": "cái lỗ",
+"en": "the hole"
+},
+"n_lamp2": {
+"vi": "đèn dầu",
+"en": "oil lamp"
+},
+"n_biscuit": {
+"vi": "hộp bánh",
+"en": "biscuit tin"
+},
+"n_ladder": {
+"vi": "cái thang",
+"en": "ladder"
+},
+"n_ledger": {
+"vi": "quyển sổ của ông",
+"en": "Grandfather's book"
+},
+"n_letters": {
+"vi": "hai lá thư",
+"en": "the two letters"
+},
+"n_ask": {
+"vi": "bàn thờ",
+"en": "altar"
+},
+"n_back_l": {
+"vi": "ảnh ông nội",
+"en": "Grandfather's photograph"
+},
+"n_back_r": {
+"vi": "ảnh bà nội",
+"en": "Grandmother's photograph"
+},
+"chop": {
+"vi": "Chém",
+"en": "Hack"
+},
+"light_": {
+"vi": "Thắp",
+"en": "Light"
+},
+"askthem": {
+"vi": "Hỏi",
+"en": "Ask"
+},
+"turnover": {
+"vi": "Lật lên",
+"en": "Turn over"
+}
+}

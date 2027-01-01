@@ -59,6 +59,14 @@
 "loop": false,
 "kind": "sfx"
 },
+"blow": {
+"files": [
+"sfx/blow"
+],
+"db": -6,
+"loop": false,
+"kind": "sfx"
+},
 "boil": {
 "files": [
 "src/boil"
@@ -80,6 +88,16 @@
 "files": [
 "sfx/bowl_break_0",
 "sfx/bowl_break_1"
+],
+"db": -5,
+"loop": false,
+"kind": "sfx"
+},
+"bowl_eat": {
+"files": [
+"sfx/bowl_eat_0",
+"sfx/bowl_eat_1",
+"sfx/bowl_eat_2"
 ],
 "db": -5,
 "loop": false,
@@ -700,6 +718,15 @@
 "loop": false,
 "kind": "sfx"
 },
+"knock3": {
+"files": [
+"sfx/knock3_0",
+"sfx/knock3_1"
+],
+"db": -4,
+"loop": false,
+"kind": "sfx"
+},
 "lamp_flame": {
 "files": [
 "src/lamp_flame"
@@ -1101,6 +1128,15 @@
 "loop": true,
 "kind": "music"
 },
+"rock": {
+"files": [
+"sfx/rock_0",
+"sfx/rock_1"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
 "rooster": {
 "files": [
 "sfx/rooster_0",
@@ -1223,6 +1259,16 @@
 "sfx/snake_over"
 ],
 "db": -8,
+"loop": false,
+"kind": "sfx"
+},
+"sniff": {
+"files": [
+"sfx/sniff_0",
+"sfx/sniff_1",
+"sfx/sniff_2"
+],
+"db": -4,
 "loop": false,
 "kind": "sfx"
 },
@@ -1411,6 +1457,16 @@
 "sfx/switch_3"
 ],
 "db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"tail_drag": {
+"files": [
+"sfx/tail_drag_0",
+"sfx/tail_drag_1",
+"sfx/tail_drag_2"
+],
+"db": -6,
 "loop": false,
 "kind": "sfx"
 },

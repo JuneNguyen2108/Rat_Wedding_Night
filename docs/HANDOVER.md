@@ -1,6 +1,6 @@
-# Handover (2026-12-31): start here on a new computer
+# Handover (2027-01-01): start here on a new computer
 
-**The game:** Vietnamese retro horror, first person, Godot 4.7.2 + Blender 5.2. Dũng, a Hanoi student in September 2006, gets a letter from home and goes back to a village that has emptied. The prologue and Chapter 1 ("Thư Về / The Letter Home") are built and playable from start to end. Chapter 2 is not started.
+**The game:** Vietnamese retro horror, first person, Godot 4.7.2 + Blender 5.2. Dũng, a Hanoi student in September 2006, gets a letter from home and goes back to a village that has emptied. The prologue, Chapter 1 ("Thư Về / The Letter Home") and Chapter 2 ("Rạp Cưới Không Người / The Wedding Tent With No One In It") are built and playable from start to end. Chapter 3 is not started.
 
 ## Read in this order
 | | File | What it is |
@@ -21,11 +21,26 @@ Where the built game and the plot differ, the game wins (the hero is Dũng, not 
 | `c1_junction` | `junction.gd`, `art/junction.py` | Take the bag, drink tea, one phone message, find the right road |
 | `c1_road`, `c1_tree`, `c1_bridge` | `field.gd`, `art/field.py` | Landslide, rice, scarecrows that come nearer, birds, plank, kapok tree, smashed shrine, village gate |
 | `c1_lane` | `village.gd`, `art/lane_v.py`, `art/village.py` | The wedding band behind him; looking back has a price; eyes behind a gate; the torch dies and the lane is blocked |
-| `c1_home`, `c1_altar`, `c1_chores`, `c1_rounds`, `c1_voice` | `house.gd`, `art/ta_house.py` | Light, altar, noodles, locking up, the procession, the voice at the door |
-| `c1_end` | `earth_page.gd` | The white field, card "Chương Hai" |
+| `c1_home`, `c1_altar`, `c1_chores`, `c1_rounds`, `c1_voice` | `house.gd`, `art/ta_house.py` | One night without sleep, "Five bowls": three knocks lead him round the house; a guest eats under Grandmother's eyes; under the bed he counts feet; the gate leads back into the house (never turn round); the family at the table. Design: `docs/2027-01-01-chapter1-night-design.md` |
+| `c1_end` | `field.gd` | Led along the field at night under the red veil; goes straight on into Chapter 2 |
 
-Story code: `journey.gd` (the way there), `chapter1.gd` (the house). Lines: `docs/chapter1_script.csv`; labels: `tools/ch1_ui.py`.
-Answers kept for later chapters: `looked_back`, `chien`, `turned_back`.
+## Chapter 2: what is built
+Design, reasons and the rules against the old faults: `docs/2027-01-01-chapter2-design.md`. Lines: `docs/chapter2_script.csv` (made by `tools/ch2_lines.py`); labels: `tools/ch2_ui.py`. Story code: `chapter2.gd`.
+**The one new thing he can do is shut his eyes** (`lids.gd`; E with nothing in reach, Q, right mouse button, eye button on a telephone). Open: the empty place. Shut: red, and in black whoever is really there. It costs time: after some seconds they fly open.
+| Scene | Place | Main thing to do |
+|---|---|---|
+| `c2_field` | `field.gd` | The red light only comes nearer while he walks with shut eyes; six scarecrows across the road let him through only when he does not look |
+| `c2_tent` | `tent.gd`, `art/tent.py` | Empty tables, and 99 guests when he shuts his eyes; one empty chair; a paper with his name |
+| `c2_eyes` | tent and cloth maze | Count to ten with shut eyes, or turn round; the cat (`cat.gd`) stands up; run |
+| `c2_held` | `house.gd` | The door is held from outside; he hacks a hole in the shutter; an eye |
+| `c2_letters` | house and loft | Four letters of Mum's lead to four places: the wall, the loft, the cradle, the table |
+| `c2_marks` | house | One letter over the other; the lamp held high shows the claw marks, all towards the altar |
+| `c2_names` | altar | Backs of the photographs, the ID pictures, four names said while a second shadow grows; he is dragged out; card "Chương Ba" |
+
+Answers kept: `c2_turned` (looked round while counting), `c2_names` (wrong names). People who do not do what they are told: `tests/eyes_test.gd`.
+
+Story code of Chapter 1: `journey.gd` (the way there), `chapter1.gd` (the house). Lines: `docs/chapter1_script.csv`; labels: `tools/ch1_ui.py`.
+Answers kept for later chapters: `looked_back`, `chien`, `turned_back`, `called_dad`, `turned` (times he looked behind him in the yard), `opened_door`.
 
 The papers behind it:
 | Paper | State |
@@ -38,7 +53,7 @@ The papers behind it:
 | `docs/reference/terrain/` | Drawings to scale and the scripts that make them |
 | `docs/reference/village/` | 30 photographs to look at, with sources and licences. Not for use as textures |
 
-**Next steps:** 1. The author plays Chapter 1 and says what is wrong. 2. Record the voices of Chapter 1 (`docs/chapter1_script.csv`). 3. Chapter 2, from `plot_v2.md`.
+**Next steps:** 1. The author plays Chapter 1 and says what is wrong. 2. Record the voices of Chapter 1 (`docs/chapter1_script.csv`). 3. Chapter 3, from `plot_v2.md`. 4. Voices of Chapter 2 (`docs/chapter2_script.csv`).
 
 ## Small leftovers in the prologue
 - Class: the character 婚 on the board is slightly cut at its right edge when seen from the seat.
@@ -59,7 +74,7 @@ The papers behind it:
 | What | Where |
 |---|---|
 | Original recordings | `sound_src/` (needed only to change sounds; the finished ones are in `godot/audio`). The catalogue is packed in `tools/sound_catalogue.zip` |
-| Videos | `video/`. The walkthrough is in five parts because GitHub refuses files over 100 MB. One small file per scene, for a telephone: `video/dien_thoai/` (`tools/walkthrough_phone.sh`) |
+| Videos | `video/`. The walkthrough is in five parts because GitHub refuses files over 100 MB. One small file per scene, for a telephone: `video/dien_thoai/` (`tools/walkthrough_phone.sh`). The long films of Chapter 1 and 2 (`tools/walkthrough_video.sh ch1`, `ch2`) stay on the computer: 700 and 490 MB |
 | First drafts of the prologue | `docs/archive/early_prologue/`, history only |
 | Test pictures (`shots/tmp`) | Not stored; the tools make them again |
 | The older games | Branches `main` (web) and `godot-3d` (first Godot version). Reference only |

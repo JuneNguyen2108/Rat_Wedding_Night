@@ -62,6 +62,18 @@ The prologue's open questions about the calendar and the twelve cats are answere
 | Breathing too loud, no night | Breathing removed as a loop; crickets, frogs, wind, far dogs, owl, bamboo; they stop when something is near |
 | Birds and animals | Egrets, drongos, one crow, dragonflies, frogs, bats; fewer towards the village, none in it |
 
+## The night in the house rebuilt, 2027-01-01 (June: scenes 16 to 20 boring, no flow, always dragged back to bed, nothing frightens, the end makes no sense)
+| Complaint | Done |
+|---|---|
+| Chores without a reason | All gone (noodles, bars, water, sweeping round). Every step answers a question he has just heard: who knocks, who eats, who comes in |
+| Lying down again and again | He never sleeps. One evening, one hiding place, no jumps in time |
+| No flow | One rule runs through all five scenes: five bowls, each scene one is empty; the fifth is his |
+| Not frightening | One thing at a time: silence, then a sign, then proof. Five frights, each prepared by its scene; what the player does (calls, moves, turns round, opens) changes them |
+| End without logic | The family sits with their backs to him, his bowl has upright chopsticks, his own photograph hangs in the third frame, three matches, the bridal cloth |
+| Line lost by the generator | "Quên túi rồi." (CA_27) stood only in the made file; now in `tools/ch1_lines.py` |
+
+`tests/night_test.gd` plays the other choices (turns round, is silent, moves under the bed, turns to the voice). Bots cannot judge fear: June plays and decides.
+
 ## The browser demo, 2026-12-31 (June: smooth, no faults, 30 pictures a second on strong and weak computers)
 Chrome, 1280 x 960. All 20 scenes were played by the bot in the browser: Vietnamese and English, all three choices, and once without any graphics card. 80 runs, 0 failed at the end (`tools/web_test.sh`).
 
@@ -114,3 +126,16 @@ June's strong telephone was far too slow and the sound crackled. The imitated te
 
 Also new: a small push walks, a full push that is held runs; all icons redrawn; arrows beside every setting (exe, browser, telephone); frame rate display in Settings.
 Open: again no real telephone here. The icons of the men, hand and torch follow Google's Material Icons (Apache License 2.0).
+
+## Chapter 2 and the night of Chapter 1, 2027-01-01
+Built: scenes 16 to 20 anew (one night, "Five bowls"), scenes 21 to 27 (Chapter 2). Reasons: the two design papers of 2027-01-01.
+| Found and mended while testing | |
+|---|---|
+| Telephone: a tap while looking about opened his eyes, the row of scarecrows threw him back again and again | Only the eye button does it there; after two failures they stay shut until he is through |
+| A wrong name could be chosen again without end | It is taken from the list |
+| Danger of shut eyes was carried from one place to the next | It falls all the time |
+| The maze could hardly be seen; bare cloth | A light goes with him; poles, lanterns, chairs, pennants |
+| Hole in the shutter, cat's shadow, family table: shown beside the picture | Light and view set anew |
+| Loudness of three scenes -15 to -18 LUFS | -21 to -23; scares about 8 dB over the scene |
+
+Open: bots and pictures cannot tell whether it is frightening. Nobody but June can.

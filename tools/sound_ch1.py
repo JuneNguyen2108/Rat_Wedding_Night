@@ -123,3 +123,35 @@ def register(m):
             for k in range(15): put(x, lev(fade(pitch(a[int(m.rng.integers(len(a)))], u(1.1, 1.5)), .004, .03), -20), t, m.db(u(-7, 0)), -.7+.1*k); t += u(.045, .10)
             o.append(lev(room(x, .3, .1), -20))
         return o
+    # ---------- the night of the five bowls ----------
+    @S(db=-5)
+    def bowl_eat():                                         # chopsticks scrape cold rice out of a bowl, quickly, and somebody chews
+        c = events(hp(load(32912), 500), gap=.3, longest=.22, n=6); w = hp(load(119129, .3, 3.2), 400); o = []
+        for q in range(3):
+            x = blank(2.6, False); t = .05
+            while t < 2.2: put(x, lev(fade(pitch(c[int(m.rng.integers(len(c)))], u(1.25, 1.6)), .002, .05), -20), t, m.db(u(-8, 0))); t += u(.11, .24)
+            for t in (.3, 1.0, 1.7): put(x, lev(fade(lp(w[int(u(0, 1.8)*SR):][:int(.40*SR)], 3500), .05, .12), -25), t)
+            o.append(lev(room(x, .35, .12), -18))
+        return o
+    @S(db=-6)
+    def blow(): x = hp(load(422342), 300); return lev(fade(lp(x[:int(.55*SR)], 5200), .03, .30), -20)                                    # a breath, and the flame is gone
+    @S(db=-4)
+    def sniff():                                            # close, wet and quick
+        a = [x for x in events(hp(load(432996), 200), gap=.5, longest=1.2)][:3]; o = []
+        for k in range(3):
+            y = blank(1.3, False); t = .02
+            for q in range(4): z = pitch(a[(k+q) % len(a)], 1.9)[:int(.17*SR)]; put(y, lev(fade(hp(z, 700), .02, .07), -20), t, m.db(-2*(q % 2))); t += u(.16, .27)
+            o.append(lev(y, -19))
+        return o
+    @S(db=-4)
+    def knock3():                                           # three knuckles on a board: a child at hide and seek
+        H = events(load(104002), n=4, longest=.3); o = []
+        for k in range(2):
+            x = blank(1.6, False)
+            for q in range(3): put(x, lev(lp(pitch(H[(k+q) % len(H)], .95), 3800), -15), .02+.36*q, m.db(-1.5*(q == 1)))
+            o.append(lev(room(x, .45, .16, 3400), -15))
+        return o
+    @S(db=-8)
+    def rock(): return [lev(room(fade(lp(hp(pitch(load(400328, a, a+1.0), .8), 160), 2400), .06, .3), .4, .15), -22) for a in (.0, .7)]       # the rope of a cradle
+    @S(db=-6)
+    def tail_drag(): x = hp(load(420117), 300); return [lev(fade(lp(x[int(a*SR):int((a+.7)*SR)], 3000), .12, .3), -24) for a in (.3, 1.2, 2.1)]

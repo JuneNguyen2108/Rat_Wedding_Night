@@ -9,6 +9,7 @@ var busy := false                  ## something is being shown; E does nothing e
 var speaking := false
 var held: Node3D                   ## the thing he turns in his hands
 var job := Handwork.new()          ## the small job his hands are doing, drawn over the picture
+var lids := Lids.new()             ## Chapter 2: shutting his eyes
 var pad: StrokePad                 ## the blackboard while he writes on it
 var step := ""                     ## what the story waits for, for the tests
 var _on := {}
@@ -31,6 +32,8 @@ func _room() -> Place: return main.room
 
 func _ready() -> void:
 	main.hud.add_child(job)
+	lids.main = main
+	add_child(lids)
 	Lang.changed.connect(func(): if speaking: _show_line())
 func _process(dt: float) -> void:
 	if held:
@@ -41,7 +44,9 @@ func _process(dt: float) -> void:
 
 # ---------- nobody is left standing about ----------
 const LATER := ["notice", "marble", "tea", "candy", "calendar", "charger", "reread", "coach1", "coach2"]      ## extras, never hinted at while there is something to do
-const STEPS := {"rise": "down", "home": "help_home", "reach": "help_out", "walk": "help_go", "thread": "help_thread", "down": "help_down", "mirror": "to_mirror", "book": "help_book", "search": "help_search", "write": "write", "work": "work", "hold": "hold", "close": "turn"}
+const STEPS := {"rise": "down", "home": "help_home", "reach": "help_out", "walk": "help_go", "thread": "help_thread", "down": "help_down", "mirror": "to_mirror", "book": "help_book", "search": "help_search", "write": "write", "work": "work", "hold": "hold", "close": "turn", "shut": "h_eyes", "open": "h_open"}
+var blind := false                     ## he walks with shut eyes now (for the bots)
+var fleeing := false                   ## he runs for his life (for the bots)
 var hint := ""                         ## a UI text that says what to do now, when the things themselves do not
 var calm_for := 0.0                    ## seconds without anything new while the story waits for him
 var _state := ""
@@ -76,6 +81,8 @@ func run(from: String) -> void:
 		speaking = false
 		step = ""
 		hint = ""
+		blind = false
+		fleeing = false
 		for t in _glides: if t.is_valid(): t.kill()
 		_glides.clear()
 		job.end()

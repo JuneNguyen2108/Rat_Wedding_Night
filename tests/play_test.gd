@@ -30,6 +30,13 @@ func ok(c: bool, m: String) -> void:
 	if not c: bad += 1
 	print(("PASS  " if c else "FAIL  ") + m)
 func _initialize() -> void: _run.call_deferred()
+## In the browser: what was going on when the picture stood still for more than a quarter of a second.
+var _was := 0
+func _process(_dt: float) -> bool:
+	var now := Time.get_ticks_msec()
+	if OS.has_feature("web") and _was > 0 and now - _was > 250 and st: print("LONG %d ms in %s, step '%s', shut %s, line %s, last heard '%s'" % [now - _was, st.scene, st.step, st.lids.shut, st._line, main.hud.note.text.left(40)])
+	_was = now
+	return false
 func _run() -> void:
 	for a in OS.get_cmdline_user_args(): if "=" in a and not a.begins_with("--"): opt[a.get_slice("=", 0)] = a.get_slice("=", 1)
 	main = load("res://scenes/main.tscn").instantiate()
@@ -76,7 +83,7 @@ var _slow := 0.0
 var _rang := false
 ## Lazy player: true while he still waits to be told.
 func _lazy(dt: float) -> bool:
-	if not opt.has("lazy") or st.speaking or main.hud.choosing or st.scene in ["film", "end", "c1_end"]: return false
+	if not opt.has("lazy") or not main.playing or st.speaking or main.hud.choosing or st.scene in ["film", "end", "c1_end"]: return false
 	var key := "%s/%s/%s" % [st.scene, st.step, st._on.keys()]
 	if key != _key:
 		_key = key
@@ -194,6 +201,12 @@ func _frame() -> void:
 			if opt.shots != "" and int(scene_t * 60) % 40 == 0: await _shot("work")
 			return
 		"answer": return main.use()
+		"shut", "open":
+			hold_line += dt
+			if hold_line > (0.5 if st.step == "shut" else 0.9) and st.lids.shut == (st.step == "open"):
+				hold_line = 0
+				st.lids.press()
+			return
 		"rise": return press("fwd", true)
 		"write":
 			var pad = st.pad
@@ -234,7 +247,7 @@ func _frame() -> void:
 			hold_line += dt
 			if hold_line > 0.4:
 				hold_line = 0
-				if not _can_walk(st.goal): ok(false, "no way on foot to %s in %s" % [st.goal, st.scene])
+				if not OS.has_feature("web") and not _can_walk(st.goal): ok(false, "no way on foot to %s in %s" % [st.goal, st.scene])
 				p.put(st.goal + Vector3.UP * 0.05, p.rotation.y)
 			return
 		"search":                                  # he turns on the spot
@@ -253,6 +266,7 @@ func _frame() -> void:
 				p.rotation.y = atan2(-way.x, -way.y)
 				p.cam.rotation.x = lerpf(p.cam.rotation.x, -0.12, 0.1)
 				press("fwd", true)
+				press("run", st.fleeing)
 				return
 		"home":
 			p.put(Vector3(0, 0.05, 1.0), 0.0)
@@ -290,7 +304,10 @@ func _frame() -> void:
 		press("skip", opt.shots == "" and st.scene == "film" and opt.get("film", "") == "")
 		if st.scene in ["end", "c1_end"] and not main.playing: over = true
 		return
-	if st.busy or main.phone.mine or p.frozen and p.seat == Vector3.INF: return
+	if st.scene == "c2_names" and not main.playing:
+		over = true
+		return
+	if main.room == null or st.busy or main.phone.mine or p.frozen and p.seat == Vector3.INF: return
 	if int(scene_t * 60) % 20 != 0: return
 	# choose the thing used longest ago
 	var best := {}

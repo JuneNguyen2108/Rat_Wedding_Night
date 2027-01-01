@@ -996,30 +996,64 @@ func _wrong_way(v: Village) -> void:
 	v.band_db = -3.0
 
 # ---------- the end of the chapter ----------
-## A field without colour, six red cloths, one step that makes no sound. Then the card: Chapter Two begins there.
+## The red cloth over his eyes, the field at night, small feet all round him. Then the card: Chapter Two begins in this dream.
 func _c1_end() -> void:
 	main.screen.set_shader_parameter("lids", 0.0)
 	hud.fade(1, 0)
 	Snd.silence()
-	var f := _field(["b"], 60.0, 40.0, 120.0, 0.0)
+	var f := _field(["b"], 60.0, 40.0, 120.0, 1.0)
 	has_phone = false
-	Mood.night = 0.0
-	f.blank()
+	Mood.night = 1.0
 	p.frozen = true
-	p.can_run = false
-	hud.fade(1, 0, Color.WHITE)
-	await wait(0.8)
-	hud.fade(0, 3.0, Color.WHITE)
-	await wait(4.2)
-	f.gust()
-	await wait(1.2)
-	f.step_kind = ""
-	await quick(0.0, 1.0, 1.0, func(v: float): p.global_position = f.spot_at("b", 60.0 + 0.75 * smoothstep(0.0, 1.0, v)))
-	await wait(0.7)
+	p.still = true
+	p.set_physics_process(false)
+	# the cloth is still over his eyes. Small hands lead him along the field, towards Chapter Two
+	call("_veil", 1.0, 0.05, 0.85)
+	var light_ := f.lamp(Vector3.ZERO, Color(1.0, 0.24, 0.10), 2.2, 7.0)
+	Snd.beds({"wedding_drum": 0.35, "wedding_horn": 0.22, "many_feet": 0.5}, 3.0)
+	Snd.air({"night_wind": 0.6}, {}, 2.0)
+	await wait(0.6)
+	hud.fade(0, 2.5)
+	var stride := [0.0]
+	var led := [light_]
+	var pages: Array = []
+	for i in 2:                                                          # two small backs before him
+		var q := Person.make(["vil3", "groom"][i])
+		f.add_child(q)
+		q.scale = Vector3.ONE * 0.62
+		q.pose = "walk"
+		q.speed = 0.7
+		var tail := _item("tail_item")
+		q.add_child(tail)
+		tail.scale = Vector3.ONE * 1.35
+		tail.position = Vector3(0, 0.01, 0.07)
+		pages.append(q)
+	quick(0.0, 1.0, 14.0, func(k: float):
+		if led.is_empty(): return
+		var s := 60.0 + 9.5 * k
+		p.global_position = f.spot_at("b", s) + Vector3(0.05 * sin(k * 34.0), 0.022 * absf(sin(k * 42.0)), 0)
+		p.rotation.y = f.yaw_at("b", s) + 0.03 * sin(k * 17.0)
+		p.cam.rotation.x = -0.10 + 0.02 * sin(k * 42.0)
+		led[0].global_position = f.spot_at("b", s + 2.2) + Vector3(0, 1.1 + 0.1 * sin(k * 42.0), 0)
+		for i in 2:
+			pages[i].global_position = f.spot_at("b", s + 1.9 + 0.25 * i) + Basis(Vector3.UP, f.yaw_at("b", s)) * Vector3(-0.42 + 0.84 * i, 0, 0)
+			pages[i].rotation.y = f.yaw_at("b", s) + PI
+		if s - stride[0] > 0.60:
+			stride[0] = s
+			Snd.sfx("step_dirt", Vector3.INF, -4))
+	await wait(4.0)
+	await say("CE_02")
+	await wait(4.6)
 	hud.fade(1, 0)
-	await card("CL_01", "CL_02", 4.0)
+	Snd.silence()
+	Snd.sfx("near_drum", Vector3.INF, 2)
+	call("_unveil")
+	led.clear()
+	light_.queue_free()
+	await wait(1.8)
 	Save.story.answers["chapter1"] = "done"
 	Save.write()
+	p.set_physics_process(true)
+	p.still = false
 	p.frozen = false
-	Save.reach("")
-	main.menu.home()
+	await wait(0.6)                                                       # and on into Chapter 2, whose card comes first

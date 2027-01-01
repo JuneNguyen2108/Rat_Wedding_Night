@@ -32,6 +32,8 @@ knob = f'<circle cx="64" cy="64" r="58" fill="{C}" fill-opacity=".30"/><circle c
 CELLS = [disc, lit, ring, knob, glyph(fill(HAND), .86), crouch, stand, torch, notes, phone, nxt, pause, line("M5 5l14 14M19 5L5 19", 3.2)(.82), near, far, glyph(fill(WALK), .92) ]
 RUNNER = glyph(fill(RUN), .92)
 CELLS += [RUNNER]
+CELLS += [line("M1.8 9.2C5 14.6 8.4 16 12 16s7-1.4 10.2-6.8M4.6 13L2.6 16M8.6 15.4L7.6 19M15.4 15.4L16.4 19M19.4 13L21.4 16", 2.3)(.92)]      # shut your eyes (Chapter 2)
+CELLS += [line("M1.8 12C5 6.8 8.4 5.4 12 5.4s7 1.4 10.2 6.6C19 17.2 15.6 18.6 12 18.6S5 17.2 1.8 12z", 2.2)(.92) + glyph('<circle cx="12" cy="12" r="3.3" @/>', .92)]      # open them again
 out = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="512" viewBox="0 0 640 512">'      # 5 across, 4 down
 for i, c in enumerate(CELLS): out += f'<g transform="translate({i%5*128} {i//5*128})">{c}</g>'
 import os

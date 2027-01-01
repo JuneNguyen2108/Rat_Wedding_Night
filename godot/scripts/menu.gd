@@ -261,6 +261,7 @@ func back() -> void:
 		"pause": main.pause(false)
 		"settings", "scenes", "credits": show_page(_from)
 		"scenes1": show_page("scenes")
+		"scenes2": show_page("scenes1")
 		_: pass
 
 func _go(p: String) -> void:
@@ -392,6 +393,10 @@ func show_page(p: String) -> void:
 			_button(Lang.ui("back"), back)
 		"scenes1":
 			for s in Journey.WAY + Chapter1.CH1: if s != "c1_end": _button(Lang.ui("s_" + s), _start.bind(s))
+			_button(Lang.ui("scenes2") + "   ›", show_page.bind("scenes2"))
+			_button(Lang.ui("back"), back)
+		"scenes2":
+			for s in Chapter2.CH2: _button(Lang.ui("s_" + s), _start.bind(s))
 			_button(Lang.ui("back"), back)
 		"settings":
 			for k: String in _keys(): _setting(k)

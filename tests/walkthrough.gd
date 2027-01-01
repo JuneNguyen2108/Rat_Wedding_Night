@@ -76,6 +76,7 @@ func tap() -> void:
 	if main.hud.choosing: main.hud.take(main.hud._pick)
 	elif st.held: st.close_item()
 	else: main.use()
+func blink() -> void: st.lids.press()
 func closer(_e: Dictionary) -> void: pass
 func lift(to: Vector3) -> void: p.put(to, p.rotation.y, p.cam.rotation.x)
 func hand_job(rel: Vector2, grip: bool) -> void: st.job.move(rel, grip)
@@ -327,6 +328,12 @@ func play() -> void:
 			if st.step == "answer": tap()
 			await rest(0.3)
 			return
+		"shut", "open":
+			let_go()
+			await rest(1.0 if s == "shut" else 1.4)
+			if st.step == s and st.lids.shut == (s == "open"): await blink()
+			await rest(0.4)
+			return
 		"rise":
 			await rest(1.3)
 			press("fwd", true)
@@ -381,11 +388,16 @@ func play() -> void:
 			var yaw := atan2(-way.x, -way.y)
 			bend(yaw, -0.16 + 0.05 * sin(clock * 0.7))
 			press("fwd", absf(wrapf(yaw - p.rotation.y, -PI, PI)) < 0.6)
+			press("run", st.fleeing)
 			return
 		"walk": if st.scene == "dream":
 			await _lane()
 			return
 	press("use", false)
+	if st.scene == "c2_names" and not main.playing:
+		await rest(4.0)
+		over = true
+		return
 	if p.frozen or st.scene in ["film", "end", "c1_end"] or (st.busy and not (st.scene == "night" and not p.still)):
 		let_go()
 		await step()

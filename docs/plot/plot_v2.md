@@ -80,7 +80,7 @@ Và món thứ bảy, không ai dám viết lên giấy: một trăm hồn ngư�
 
 ## Chương 1 — Thư Về
 
-> **Bản game.** Phần 1 và nửa đầu phần 2 (lá thư, cú điện thoại, chuyến xe) đã nằm trong phần mở đầu; Chương 1 bắt đầu lúc xe dừng ở ngã ba, gần bốn giờ chiều thứ Ba 5-9-2006, 13 tháng Bảy nhuận. Lời thoại đúng từng câu: `docs/chapter1_script.csv`. Đoạn văn dưới đây là truyện nền; chỗ nào khác thì theo bản game.
+> **Bản game.** Phần 1 và nửa đầu phần 2 (lá thư, cú điện thoại, chuyến xe) đã nằm trong phần mở đầu; Chương 1 bắt đầu lúc xe dừng ở ngã ba, gần bốn giờ chiều thứ Ba 5-9-2006, 13 tháng Bảy nhuận. Lời thoại đúng từng câu: `docs/chapter1_script.csv`. Đoạn văn dưới đây là truyện nền; chỗ nào khác thì theo bản game. Đêm trong nhà (cảnh 16 đến 20) là "Năm cái bát": `docs/2027-01-01-chapter1-night-design.md`; mâm cơm cuối và tấm khăn đỏ là ảo ảnh, Chương 2 mở ra trong giấc mơ ấy.
 
 ### 1.
 

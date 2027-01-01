@@ -1,6 +1,6 @@
 # Đám cưới Làng Chuột: the rebuild (Godot 4.7.2 + Blender 5.2)
 New here, or on a new computer: read `docs/HANDOVER.md` first. Style guide: `.claude/skills/viet-retro-horror-style/SKILL.md`. Whole plot: `docs/plot/plot_v2.md` (made by `make_v2.py`; the draft stays untouched).
-Vietnamese retro horror, first person. Story and scenes: `docs/2026-12-29-prologue-design.md`; all lines: `docs/prologue_script.csv`, `docs/chapter1_script.csv`.
+Vietnamese retro horror, first person. Story and scenes: `docs/2026-12-29-prologue-design.md`; all lines: `docs/prologue_script.csv`, `docs/chapter1_script.csv`, `docs/chapter2_script.csv`.
 The old games (branches `godot-3d` and `main`; on the laptop `../Rat_Wedding_Night_3D`, `../Rat_Wedding_Night`) are reference only; never change them from here.
 The owner is Nguyen Ngoc Dung (June; called Albert below). Albert likes short answers, small tables, one step at a time, and is asked before big rebuilds.
 
@@ -44,7 +44,9 @@ Run them in Git Bash. On another computer set `GODOT` (the console program) and,
 | `main.gd` | picture, input, menu, pause; `open(place)`, `play(scene)` |
 | `story.gd` | the whole prologue, one function per scene: dream, wake, school, class, letter, night, pack, station, bus, film, end |
 | `journey.gd`, `chapter1.gd` | Chapter 1: the way to the village; the night in the house |
-| `place.gd` | base of every place (lane, dorm, school, classroom, station, bus, film, junction, field, village, house, earth_page) |
+| `chapter2.gd` | Chapter 2: the dream in the wedding tent, the locked house (`docs/2027-01-01-chapter2-design.md`) |
+| `lids.gd`, `cat.gd`, `tent.gd` | shut eyes and who is seen then; the cat; tent and cloth maze |
+| `place.gd` | base of every place (lane, dorm, school, classroom, station, bus, film, junction, field, village, house, tent, earth_page) |
 | `person.gd`, `items.gd`, `phone.gd`, `mirror.gd`, `stroke_pad.gd`, `hud.gd`, `menu.gd` | people, held things, phone with snake, true mirrors, chalk writing, captions and tasks, menus |
 | `snd.gd` | all sound; `LEVEL` = loudness per scene |
 Extra start options: `--scene=bus`, `--bench`, `--profile=name` (own save file), `--idle` (tests: no menu, no pause when the window loses focus).
@@ -69,6 +71,7 @@ Rules learned from faults:
 - While `tools/walkthrough*.sh` records, start nothing else that draws: twelve games at once restarted the graphics driver and killed six recordings (2026-12-31).
 - A telephone is slow at orders to the graphics card, not at dots: aim under 3500 WebGL calls a picture (`tools/web_test.sh cost`). `tools/web.sh` therefore builds from a copy whose models `tools/web_lean.gd` has joined (textures in stacks, a person in one piece; shaders `lean_*`); `Place.scene()` takes the twin from `res://lean/`. `godot/` and the exe never contain them. Load every model through `Place.scene()`.
 - `fingers.gd`: small push walks, at the rim for 0.3 s runs. It redraws only when something changes; never draw there every frame.
+- The browser stops for about 2 s when a person is drawn for the first time in a place; `main._speck()` does that while it is still dark. `tools/web_test.sh play` prints in its log a line LONG for every stop over 0.25 s, with scene and step; look there before blaming the game (the bot's own search for a way was one).
 - Telephones get 0.18 s of stored sound (`tools/web.sh`), or it crackles at every slow picture.
 - Settings: every row is made by `Menu._setting(key)` with an arrow at each side; a new setting needs its key in `_keys()`, its text in `Lang.UI`, its value in `Save` and `_value`.
 - `web_demo.gd` lowers the picture in 7 steps for weak computers (and one lamp at most throws a shadow). The browser draws every circle by itself: many dots go through one small picture (`stroke_pad.gd` `_dot`). `OmniLight3D` dual paraboloid does not exist there.
@@ -76,13 +79,15 @@ Rules learned from faults:
 - The ditch in the field has an invisible lid at bank height (`art/field.py`): nobody can get stuck in it. Do the same for any other hole with steep sides.
 - Never move the player per drawn frame (`tick`, `_process`) without `dt`: the laptop draws 500 pictures a second, the bots 60. It threw June through the bus and under the ground. To stop him use `Place.wall()` and a spoken line. Test with `FPS=500 tools/test1.sh junction_test`, `FPS=500 tools/human.sh c1_road`.
 - A property's setter does not run for its default value (the house was black because of it): set it once in `_ready`.
-- Labels of Chapter 1 are in `tools/ch1_ui.py`; run it with `python -X utf8` after a change.
+- Labels of Chapter 1 and 2 are in `tools/ch1_ui.py`, `tools/ch2_ui.py`, lines in `ch1_lines.py`, `ch2_lines.py` (then `make_text.py`); run them with `python -X utf8` after a change. A label with the ending `_t` is for telephones, `_k` for arrow keys.
+- Shutting his eyes (Chapter 2): `lids.begin(room)` gives the room of the ghosts; `await eyes_shut()`, `await eyes_open(seconds)`; `lids.threat` says what comes nearer, `lids.pace` how long he can. Shut eyes always answer a question he has just asked. The bots know the steps "shut" and "open" and the flags `blind`, `fleeing`.
+- The cat is seen black, as a shadow, or as eyes; never whole in full light. It has only one near fright per scene.
 - The table fan is a Vinawind / Điện cơ Thống Nhất with a cage (his photo), not the "con cóc".
 
 - Plants and houses of Chapter 1 stand where they have a reason: rice only in plots, low grass where people walk, gardens behind fences, bamboo on boundaries, areca before and bananas behind a house. Kinds of house are in `art/viet.py` (`house`, `home`: rom, gachvo, cap4, go, ba, bep, chuong); the lane is `art/lane_v.py`; materials `art/textures_viet.py`. Yards are packed earth with broken brick, never tiles.
 - Animals (`wildlife.gd`): a few, only what a valley without people has in early September; none after the bridge. No kites, smoke, herds or sparrows.
 - Outdoor and night sound is `Snd.air(beds, calls)`. When something is near, the insects stop: `Snd.hold_breath()`, then `Snd.sing()`. Never his own breathing as a loop.
-- `eyes.gd`: pairs of eyes at knee height are all that is ever shown of them; they shut when looked at. A jump scare is at most about 8 dB over the scene (measure with `tools/mix.sh`).
+- `eyes.gd`: before the house, pairs of eyes at knee height are all that is shown of them; they shut when looked at. In the house he sees them for moments only: masked at the table, feet under the bed, one mask upside down; never a whole one in full light. A jump scare is at most about 8 dB over the scene (measure with `tools/mix.sh`).
 - Before the village gate only the story's own actions need E; anything else he does while walking.
 
 ## Sub agents (Albert's plan has few tokens: spend as little as possible)
@@ -103,4 +108,6 @@ Speed: `--bench` (all places over 450 fps on an RTX 3070; weak laptop not measur
 
 ## Status
 2026-12-30: full prologue built, from the nightmare to the opening film and the Chapter One card. See `docs/audit.md`.
-2026-12-31: Chapter 1 built, from the junction to the white field; plot holes closed in `plot_v2.md`. Later that day Chapter 1 was rebuilt after his criticism (land, lane, house, sound, scares, fewer chores). Next: see `docs/HANDOVER.md`.
+2026-12-31: Chapter 1 built, from the junction to the white field; plot holes closed in `plot_v2.md`. Later that day Chapter 1 was rebuilt after his criticism (land, lane, house, sound, scares, fewer chores). 
+2027-01-01: scenes 16 to 20 and the end rebuilt as one night, "Five bowls": no chores, no sleeping, one bowl emptied per scene (`docs/2027-01-01-chapter1-night-design.md`). 
+2027-01-01, later: Chapter 2 built, scenes 21 to 27. Next: see `docs/HANDOVER.md`.

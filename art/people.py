@@ -114,6 +114,7 @@ def tail(m): return lambda o: loft(o, [(-.20, .175, .120), (-.05, .170, .112)], 
 person("mum", "mum", "mum", "long", "c_hair", legs="c_black", feet="sandal", tall=.92, long=True, woman=True, extra=tail("top_mum")); person("nb", "nb", "nb", None, legs="c_black", feet="sandal", tall=.93, fat=1.08, long=True, woman=True, hat=scarf("towel_pink"), extra=tail("top_nb"))
 person("kid", "p3", "kid", "messy", legs="c_blue", feet="sandal", tall=.64, bare=False); person("kidb", "p4", "kid2", "bob", legs="c_brown", feet="sandal", tall=.60, woman=True)
 person("luot", "p7", "rags", "bun", "c_grey", legs="c_black", feet="sandal", tall=.90, fat=1.04, long=True, woman=True, extra=tail("top_rags")); person("chien", "p5", "polo", "messy", legs="c_blue", feet="sandal", tall=.70)
+person("dad", "p6", "m1", "old", "c_grey", legs="c_brown", feet="sandal", tall=.98, long=True); person("tham", "p7", "seller", "pony", legs="c_black", feet="sandal", tall=.93, long=True, woman=True, extra=tail("top_seller")); person("ti", "p3", "kid2", "messy", legs="c_blue", feet="sandal", tall=.66)
 person("groom", "groom", "wed_red", "short", legs="c_black", feet="c_black", long=True, hat=khan, extra=dress("top_wed_red"))
 for o, _ in OBJS:                                                                # soft dark under arms and chin, no ray casting: these move
     me = o.data; ca = me.color_attributes.new("Color", "BYTE_COLOR", "CORNER"); part_ = o.name.split("_")[1]
