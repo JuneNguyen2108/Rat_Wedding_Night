@@ -8,9 +8,11 @@ const REACH := 2.1
 const NEAR := 1.15                ## metres over the ground: from farther off there is nothing to press
 const EYE := 1.60
 const EYE_LOW := 0.72
+var eye := EYE                   ## Chapter 3: he is a rat (small()); reset() makes him himself again
+var tall := 1.68
 const KEYS := {"fwd": [KEY_W], "back": [KEY_S], "left": [KEY_A], "right": [KEY_D], "run": [KEY_SHIFT],
 	"look_up": [KEY_UP], "look_down": [KEY_DOWN], "look_left": [KEY_LEFT], "look_right": [KEY_RIGHT],
-	"crouch": [KEY_CTRL, KEY_C], "use": [KEY_E], "hood": [KEY_Q], "torch": [KEY_F], "phone": [KEY_P], "notes": [KEY_TAB], "skip": [KEY_SPACE, KEY_ENTER]}
+	"crouch": [KEY_CTRL, KEY_C], "use": [KEY_E], "eyes": [KEY_Q], "torch": [KEY_F], "phone": [KEY_P], "notes": [KEY_TAB], "skip": [KEY_SPACE, KEY_ENTER]}
 var target: Dictionary = {}      ## the entry looked at, empty when nothing
 var frozen := false              ## may not walk
 var still := false               ## may not look round either
@@ -150,6 +152,7 @@ func reset() -> void:
 	_shake = 0.0
 	cam.fov = 62
 	cam.rotation = Vector3.ZERO
+	small()
 	cam.position = Vector3(0, EYE, 0)
 	velocity = Vector3.ZERO
 	set_physics_process(true)
@@ -158,6 +161,14 @@ func reset() -> void:
 	torch.spot_angle = 24.0
 	torch.light_energy = 1.6
 	target = {}
+## Another body: eye height, length and half width of the capsule, metres.
+func small(eye_ := EYE, tall_ := 1.68, wide := 0.2) -> void:
+	eye = eye_
+	tall = tall_
+	body.shape.radius = wide
+	body.shape.height = tall_
+	body.position.y = tall_ * 0.5
+	cam.position.y = eye_
 func shake(v: float) -> void: _shake = maxf(_shake, v if Save.settings.shake else v * 0.15)
 
 func put(p: Vector3, yaw := 0.0, tilt := 0.0) -> void:
@@ -183,7 +194,7 @@ func sit(p: Vector3, yaw: float, rise := true, turn := PI, tilt := -0.25) -> voi
 func _free() -> void:
 	seat = Vector3.INF
 	body.disabled = false
-	cam.position.y = EYE
+	cam.position.y = eye
 
 func stand(p := Vector3.INF) -> void:
 	if seat == Vector3.INF: return
@@ -236,7 +247,7 @@ func _walk(dt: float) -> void:
 	var want := Input.is_action_pressed("crouch") and not frozen
 	if want != _low and (want or not _low_ceiling()):
 		_low = want
-		body.shape.height = 0.9 if want else 1.68
+		body.shape.height = minf(0.9, tall) if want else tall
 		body.position.y = body.shape.height * 0.5
 	var running := (Input.is_action_pressed("run") or push != Vector2.ZERO) and can_run
 	var stairs := is_on_floor() and get_floor_normal().y < 0.95
@@ -259,7 +270,7 @@ func _walk(dt: float) -> void:
 	var stride := 0.56 if stairs else (1.18 if running and s / dt > 2.4 else 0.78)
 	if int((_way + s) / stride) != int(_way / stride): stepped.emit(0.35 if _low else (1.35 if running and s / dt > 1.9 else 1.0))
 	_way += s
-	cam.position.y = lerpf(cam.position.y, (EYE_LOW if _low else EYE) + sin(_way * TAU / 1.44 * 2.0) * (0.022 if stride > 0.9 else 0.012), minf(1.0, dt * 9))
+	cam.position.y = lerpf(cam.position.y, (minf(EYE_LOW, eye * 0.7) if _low else eye) + sin(_way * TAU / 1.44 * 2.0) * (0.022 if stride > 0.9 else 0.012), minf(1.0, dt * 9))
 	_aim()
 
 func _process(dt: float) -> void:

@@ -158,6 +158,7 @@ func _frame() -> void:
 		return
 	press("use", st.step == "hold" or st.job.on and st.job.guide()[1] or st.pad != null and st.pad.strict and _grip)      # he really holds the button, the game looks at it too
 	press("fwd", false)
+	press("back", false)
 	press("run", false)
 	if st.filming:
 		idle = 0
@@ -168,6 +169,12 @@ func _frame() -> void:
 	if st.hunt.on and st.hunt.deaths > 3 and not last_use.has("dead"):
 		last_use["dead"] = 1.0
 		ok(false, "%s: he keeps being caught at %s" % [st.scene, p.global_position.snapped(Vector3.ONE * 0.01)])
+	if st.lids.on and st.step in ["shut", "open"]: _lid_t = 0.0
+	elif st.lids.on:              # a tip asks him to shut his eyes: he does, looks, and opens them again
+		_lid_t += dt
+		if not st.lids.shut and main.hud.asks("h_eyes") and _lid_t > 1.0 or st.lids.shut and _lid_t > float(opt.get("lids", 5.0)):
+			_lid_t = 0.0
+			eyes()
 	if st.hunt.on and st.step not in ["rail", "thread"] and heed() != "": return
 	if main.hud.choosing:
 		idle = 0
@@ -175,7 +182,7 @@ func _frame() -> void:
 		if hold_line > (1.2 if opt.shots != "" else 0.1):
 			if opt.shots != "": await _shot("choice")
 			hold_line = 0
-			main.hud.take(mini(int(opt.pick), main.hud.box.get_child_count() - 1))
+			main.hud.take(st.answer_at if st.answer_at >= 0 else mini(int(opt.pick), main.hud.box.get_child_count() - 1))
 		return
 	if st.scene == "bus" and st.speaking and st._line == "P8_10" and opt.shots != "" and not last_use.has("guest_seen"):      # the mirror must show the pale face, not the road
 		last_use["guest_seen"] = 1.0
@@ -206,6 +213,13 @@ func _frame() -> void:
 				st.close_item()
 			return
 		"hold": return
+		"shut", "open":                            # he is asked to shut his eyes, or to open them
+			hold_line += dt
+			if hold_line > (1.0 if opt.shots != "" else 0.2):
+				hold_line = 0
+				if opt.shots != "": await _shot("eyes_" + st.step)
+				eyes()
+			return
 		"work":
 			var g: Array = st.job.guide()
 			st.job.move(g[0], g[1])
@@ -274,9 +288,9 @@ func _frame() -> void:
 					st.route.pop_front()
 					idle = 0
 					return
-				p.rotation.y = atan2(-way.x, -way.y)
+				p.rotation.y = atan2(-way.x, -way.y) if not st.backward else atan2(way.x, way.y)
 				p.cam.rotation.x = lerpf(p.cam.rotation.x, -0.12, 0.1)
-				press("fwd", true)
+				press("back" if st.backward else "fwd", true)
 				press("run", st.fleeing)
 				return
 		"home":
@@ -315,7 +329,7 @@ func _frame() -> void:
 		press("skip", opt.shots == "" and st.scene == "film" and opt.get("film", "") == "")
 		if st.scene in ["end", "c1_end"] and not main.playing: over = true
 		return
-	if st.scene == "c2_names" and not main.playing:
+	if st.scene == "c3_moon" and not main.playing:
 		over = true
 		return
 	if main.room == null or st.busy or main.phone.mine or p.frozen and p.seat == Vector3.INF: return
@@ -323,21 +337,16 @@ func _frame() -> void:
 	# choose the thing used longest ago
 	var best := {}
 	for e in main.room.things:
-		if not e.has("id") or not st._on.has(e.id): continue
+		if not e.has("id") or not st._on.has(e.id) or e.has("trap"): continue           # a trap is a wrong answer
 		if best.is_empty() or last_use.get(e.id, -1.0) < last_use.get(best.id, -1.0): best = e
 	if best.is_empty(): return
 	last_use[best.id] = scene_t
 	await _use(best)
 
-## What the rule asks of him now; the lamp he covers at once.
-var _hood := 0.0
-func heed() -> String:
-	var a: String = st.hunt.advice()
-	if a in ["cover", "uncover"] and clock - _hood > 0.4:
-		_hood = clock
-		hood()
-	return "stand" if a in ["stand", "cover"] else ""
-func hood() -> void: st.hunt.press()
+## What the rule asks of him now.
+func heed() -> String: return st.hunt.advice()
+var _lid_t := 0.0
+func eyes() -> void: st.lids.press()
 func _use(e: Dictionary) -> void:
 	var c: Vector3 = e.center
 	if p.seat != Vector3.INF and p.can_rise and p.cam.global_position.distance_to(c) > 2.0:
@@ -410,6 +419,7 @@ func _can_walk(g: Vector3) -> bool:
 	return false
 
 func _spot(e: Dictionary) -> Vector3:
+	if e.has("stand"): return e.stand
 	var c: Vector3 = e.center
 	var best := Vector3.INF
 	var score := 99.0

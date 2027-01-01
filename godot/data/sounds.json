@@ -135,6 +135,14 @@
 "loop": false,
 "kind": "sfx"
 },
+"breath_flee": {
+"files": [
+"src/breath_flee"
+],
+"db": -7,
+"loop": true,
+"kind": "src"
+},
 "breath_low": {
 "files": [
 "src/breath_low"
@@ -227,6 +235,17 @@
 "loop": true,
 "kind": "bed"
 },
+"cat_below": {
+"files": [
+"sfx/cat_below_0",
+"sfx/cat_below_1",
+"sfx/cat_below_2",
+"sfx/cat_below_3"
+],
+"db": -2,
+"loop": false,
+"kind": "sfx"
+},
 "cat_growl": {
 "files": [
 "sfx/cat_growl_0",
@@ -313,6 +332,30 @@
 "db": -8,
 "loop": false,
 "kind": "sfx"
+},
+"chase_cry": {
+"files": [
+"music/chase_cry"
+],
+"db": -8,
+"loop": true,
+"kind": "music"
+},
+"chase_drum": {
+"files": [
+"music/chase_drum"
+],
+"db": -5,
+"loop": true,
+"kind": "music"
+},
+"chase_horn": {
+"files": [
+"music/chase_horn"
+],
+"db": -8,
+"loop": true,
+"kind": "music"
 },
 "chicken_alarm": {
 "files": [
@@ -496,6 +539,14 @@
 "loop": false,
 "kind": "sfx"
 },
+"dig": {
+"files": [
+"music/dig"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
 "dog": {
 "files": [
 "sfx/dog"
@@ -599,6 +650,14 @@
 "db": -6,
 "loop": false,
 "kind": "sfx"
+},
+"elegy": {
+"files": [
+"music/elegy"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
 },
 "engine_out": {
 "files": [
@@ -706,6 +765,14 @@
 "loop": true,
 "kind": "src"
 },
+"flood": {
+"files": [
+"src/flood"
+],
+"db": -3,
+"loop": true,
+"kind": "src"
+},
 "frogs": {
 "files": [
 "bed/frogs"
@@ -720,6 +787,27 @@
 "sfx/gasp_1"
 ],
 "db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"giant_step": {
+"files": [
+"sfx/giant_step_0",
+"sfx/giant_step_1",
+"sfx/giant_step_2",
+"sfx/giant_step_3"
+],
+"db": 0,
+"loop": false,
+"kind": "sfx"
+},
+"giant_voice": {
+"files": [
+"sfx/giant_voice_0",
+"sfx/giant_voice_1",
+"sfx/giant_voice_2"
+],
+"db": -4,
 "loop": false,
 "kind": "sfx"
 },
@@ -913,6 +1001,30 @@
 "music/letter"
 ],
 "db": -8,
+"loop": true,
+"kind": "music"
+},
+"lids_open": {
+"files": [
+"sfx/lids_open"
+],
+"db": -9,
+"loop": false,
+"kind": "sfx"
+},
+"lids_shut": {
+"files": [
+"sfx/lids_shut"
+],
+"db": -6,
+"loop": false,
+"kind": "sfx"
+},
+"lua": {
+"files": [
+"music/lua"
+],
+"db": -7,
 "loop": true,
 "kind": "music"
 },
@@ -1344,6 +1456,14 @@
 "loop": true,
 "kind": "src"
 },
+"rat_home": {
+"files": [
+"music/rat_home"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
 "rat_run": {
 "files": [
 "sfx/rat_run_0",
@@ -1369,6 +1489,14 @@
 "src/rat_teeth"
 ],
 "db": -5,
+"loop": true,
+"kind": "src"
+},
+"red_hum": {
+"files": [
+"src/red_hum"
+],
+"db": -7,
 "loop": true,
 "kind": "src"
 },
@@ -1483,6 +1611,17 @@
 "loop": false,
 "kind": "sfx"
 },
+"s_gates": {
+"files": [
+"sfx/s_gates_0",
+"sfx/s_gates_1",
+"sfx/s_gates_2",
+"sfx/s_gates_3"
+],
+"db": -2,
+"loop": false,
+"kind": "sfx"
+},
 "s_last": {
 "files": [
 "sfx/s_last"
@@ -1525,6 +1664,26 @@
 "loop": false,
 "kind": "sfx"
 },
+"s_pounce": {
+"files": [
+"sfx/s_pounce_0",
+"sfx/s_pounce_1",
+"sfx/s_pounce_2"
+],
+"db": -2,
+"loop": false,
+"kind": "sfx"
+},
+"s_reach": {
+"files": [
+"sfx/s_reach_0",
+"sfx/s_reach_1",
+"sfx/s_reach_2"
+],
+"db": -1,
+"loop": false,
+"kind": "sfx"
+},
 "s_rip": {
 "files": [
 "sfx/s_rip"
@@ -1546,6 +1705,26 @@
 "sfx/s_take"
 ],
 "db": -3,
+"loop": false,
+"kind": "sfx"
+},
+"s_thread": {
+"files": [
+"sfx/s_thread_0",
+"sfx/s_thread_1",
+"sfx/s_thread_2"
+],
+"db": -3,
+"loop": false,
+"kind": "sfx"
+},
+"s_tile": {
+"files": [
+"sfx/s_tile_0",
+"sfx/s_tile_1",
+"sfx/s_tile_2"
+],
+"db": 0,
 "loop": false,
 "kind": "sfx"
 },
@@ -1612,6 +1791,17 @@
 "db": -8,
 "loop": true,
 "kind": "bed"
+},
+"scratch": {
+"files": [
+"sfx/scratch_0",
+"sfx/scratch_1",
+"sfx/scratch_2",
+"sfx/scratch_3"
+],
+"db": 2,
+"loop": false,
+"kind": "sfx"
 },
 "scream": {
 "files": [
@@ -1802,6 +1992,20 @@
 "loop": false,
 "kind": "sfx"
 },
+"step_rat": {
+"files": [
+"sfx/step_rat_0",
+"sfx/step_rat_1",
+"sfx/step_rat_2",
+"sfx/step_rat_3",
+"sfx/step_rat_4",
+"sfx/step_rat_5",
+"sfx/step_rat_6"
+],
+"db": -8,
+"loop": false,
+"kind": "sfx"
+},
 "step_shoe": {
 "files": [
 "sfx/step_shoe_0",
@@ -1911,6 +2115,15 @@
 "loop": false,
 "kind": "sfx"
 },
+"tails": {
+"files": [
+"sfx/tails_0",
+"sfx/tails_1"
+],
+"db": 0,
+"loop": false,
+"kind": "sfx"
+},
 "tap_drip": {
 "files": [
 "src/tap_drip"
@@ -2007,6 +2220,14 @@
 "loop": false,
 "kind": "sfx"
 },
+"trap_snap": {
+"files": [
+"sfx/trap_snap"
+],
+"db": 0,
+"loop": false,
+"kind": "sfx"
+},
 "trunk_close": {
 "files": [
 "sfx/trunk_close"
@@ -2072,6 +2293,14 @@
 "db": -10,
 "loop": false,
 "kind": "sfx"
+},
+"under_floor": {
+"files": [
+"src/under_floor"
+],
+"db": -6,
+"loop": true,
+"kind": "src"
 },
 "unease": {
 "files": [

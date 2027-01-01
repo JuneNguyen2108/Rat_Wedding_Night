@@ -223,11 +223,15 @@ func fade(a: float, seconds := 1.0, c := Color.BLACK) -> void:
 		await get_tree().create_timer(seconds, false).timeout
 
 func help(k: String, seconds := 7.0) -> void:
+	_tip_k = k
 	tip.text = Lang.ui(k)
 	_tip_t = seconds
 ## A hint that stays until the thing is done.
 func need(k: String) -> void: help(k, INF)
+func asks(k: String) -> bool: return tip.text != "" and _tip_k == k
+var _tip_k := ""
 func met() -> void:
+	_tip_k = ""
 	_tip_t = -1.0
 	tip.text = ""
 

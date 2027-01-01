@@ -108,4 +108,9 @@ c = it("altarlow_item"); c.box((0, 0, .60), (.84, .46, .04), "wood_dark"); [c.bo
 [c.lathe([(.018, .64), (.016, .80)], "c_white", 6, (s*.30, -.05, 0)) for s in (-1, 1)]; c.box((0, .14, .64), (.28, .02, .36), "wood", {"front": ("c_black", A)}); c.put()
 c = it("chairpile_item"); [[c.box((q*.02, .01*q, .34+.13*q), (.38, .36, .03), ("c_red", "c_blue", "c_red", "c_green", "c_red")[q]), c.box((q*.02, .175+.01*q, .37+.13*q), (.36, .02, .30), ("c_red", "c_blue", "c_red", "c_green", "c_red")[q])] for q in range(5)]; [c.box((x, y, 0), (.035, .035, .36), "c_red") for x in (-.16, .16) for y in (-.15, .15)]; c.put()
 c = it("storm_item"); c.lathe([(.07, 0), (.08, .05), (.045, .07)], "c_teal", 7).lathe([(.045, .07), (.065, .13), (.04, .20)], "c_yellow", 7, caps=False).lathe([(.05, .20), (.04, .26), (.0, .28)], "c_teal", 7).tube([(0, 0, .28), (0, 0, .62)], .005, "steel", 3); c.put(shade=False)
+c = it("coldbowl_item"); c.lathe([(.028, 0), (.027, .009), (.052, .038), (.058, .054), (.055, .054), (.047, .036), (0, .015)], ["c_white", "c_white", "c_blue", "c_white", "c_white", "c_white"], 18, caps=False); c.put()
+for sd, tg in ((1, "r"), (-1, "l")):                                                       # the forepaw of a rat, seen by the rat: it lies along -y.. from the elbow
+    c = it("ratpaw_" + tg); c.tube([(0, .16, -.02), (0, .05, .0), (0, -.02, .0)], .024, "pelt_rat", 7); c.tube([(0, -.02, 0), (0, -.045, -.004)], .021, "hide_bare", 7)
+    for k in range(4): a = (-.45+.3*k)*1.1; x, y = .018*math.sin(a)*1.6, -.045; c.tube([(x, y, -.004), (x+.022*math.sin(a), y-.022, .004), (x+.036*math.sin(a), y-.040, -.010)], .0062, "hide_bare", 5); c.tube([(x+.036*math.sin(a), y-.040, -.010), (x+.042*math.sin(a), y-.050, -.020)], .0028, "fang", 4)
+    c.put(shade=False)
 finish("items", keep=KP, merge_=False)

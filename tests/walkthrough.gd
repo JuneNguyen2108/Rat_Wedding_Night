@@ -266,7 +266,7 @@ func choose() -> Dictionary:
 
 func study(e: Dictionary, q: Vector3) -> void:
 	var k: String = st.scene + key(e)
-	if p.seat == Vector3.INF:
+	if p.seat == Vector3.INF and q != Vector3.INF:
 		if not await go(q): return
 	var c: Vector3 = e.center
 	var t := 0.0
@@ -319,6 +319,7 @@ func idle_eyes() -> void:                                      # nothing to do: 
 		bend(p.yaw_mid + (1.15 * signf(k) if absf(k) > 0.45 else 0.0), 0.0 + 0.05 * sin(clock * 0.5), 0.45)
 
 # ---------- one thing after another ----------
+var _lids_at := 0.0
 func play() -> void:
 	var s: String = st.step
 	if main.hud.choosing:
@@ -329,7 +330,8 @@ func play() -> void:
 				main.hud.move_pick(1)
 				await rest(0.55)
 			pick_n += 1
-			for i in pick_n % main.hud.box.get_child_count(): main.hud.move_pick(1)
+			var n_: int = main.hud.box.get_child_count()
+			for i in posmod(st.answer_at - main.hud._pick, n_) if st.answer_at >= 0 else pick_n % n_: main.hud.move_pick(1)
 			await rest(0.6)
 		if main.hud.choosing: tap()
 		return
@@ -340,6 +342,11 @@ func play() -> void:
 		let_go()
 		await step()
 		return
+	if st.lids.on and s not in ["shut", "open"] and not p.still:      # a tip asks him to shut his eyes: he does, looks about, and opens them again
+		if not st.lids.shut and main.hud.asks("h_eyes") and clock - _lids_at > 1.5 or st.lids.shut and clock - _lids_at > 5.0:
+			_lids_at = clock
+			await eyes()
+			return
 	match s:
 		"close":
 			let_go()
@@ -357,6 +364,12 @@ func play() -> void:
 			await rest(2.6)
 			if st.step == "answer": tap()
 			await rest(0.3)
+			return
+		"shut", "open":                                            # he is asked to shut his eyes, or to open them
+			let_go()
+			await rest(1.2)
+			if st.step == s: await eyes()
+			await rest(0.5)
 			return
 		"rail":
 			await step()
@@ -413,9 +426,10 @@ func play() -> void:
 			if way.length() < 0.45:
 				st.route.pop_front()
 				return
-			var yaw := atan2(-way.x, -way.y)
+			var yaw := atan2(-way.x, -way.y) if not st.backward else atan2(way.x, way.y)
 			bend(yaw, -0.16 + 0.05 * sin(clock * 0.7))
-			press("fwd", absf(wrapf(yaw - p.rotation.y, -PI, PI)) < 0.6)
+			press("fwd", not st.backward and absf(wrapf(yaw - p.rotation.y, -PI, PI)) < 0.6)
+			press("back", st.backward and absf(wrapf(yaw - p.rotation.y, -PI, PI)) < 0.6)
 			press("run", st.fleeing)
 			return
 		"walk": if st.scene == "dream":
@@ -426,7 +440,7 @@ func play() -> void:
 		let_go()
 		await step()
 		return
-	if st.scene == "c2_names" and not main.playing:
+	if st.scene == "c3_moon" and not main.playing:
 		await rest(4.0)
 		over = true
 		return
@@ -476,6 +490,11 @@ func play() -> void:
 		await step()
 		idle_eyes()
 		return
+	if not p.is_physics_processing():                           # he hangs on something: only his eyes move
+		for e in main.room.things: if e.has("id") and st.wants(e.id) and allowed(e):
+			idle = 0.0
+			await study(e, Vector3.INF)
+			return
 	var todo := choose()
 	if not todo.is_empty():
 		idle = 0.0

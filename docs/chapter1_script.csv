@@ -92,22 +92,26 @@ CL_02,[thẻ / card],Rạp Cưới Không Người,The Wedding Tent With No One 
 CM_17,Bà nội / Grandmother,"Nghe kèn thì tắt đèn, chui xuống gầm giường. Đếm chân. Đừng nhìn mặt.","When you hear the horn, put out the lamp and get under the bed. Count the feet. Don't look at the faces.",CM_17.mp3
 CM_32,Rất nhiều giọng / Many voices,Đủ năm.,That makes five.,CM_32.mp3
 CN_01,Dũng,Trong nhà có đèn.,There's a light on inside.,CN_01.mp3
-CN_02,Dũng,Tí? ... Sao mặc đồ cưới thế em?,Tí? ... Why are you dressed for a wedding?,CN_02.mp3
+CN_02,Dũng,Tí? ... Em ngồi đấy từ bao giờ?,Tí? ... How long have you been sitting there?,CN_02.mp3
 CN_04,Dũng,... Nó có đuôi.,... It has a tail.,CN_04.mp3
 CN_05,Dũng,"Vở của thằng Tí. ""Luật trốn tìm.""","Tí's exercise book. ""Rules of hide and seek.""",CN_05.mp3
 CN_06,Dũng,"""Nó nhai thì đi. Nó im thì đứng. Nó gọi bằng tiếng mẹ thì đừng thưa.""","""When it chews, go. When it is silent, stand. When it calls in Mum's voice, do not answer.""",CN_06.mp3
 CN_07,Tiếng thì thào / A whisper,Anh... Dũng... ơi.,Dũng... big... brother.,CN_07.mp3
 CN_08,Dũng,Không phải người. Ra khỏi đây. Ngay.,That's not a person. Out. Now.,CN_08.mp3
+CN_43,Dũng,"Có tiếng nhai, ngay chỗ cái ghế. Mà có ai ngồi đâu.","Chewing, right there at the stool. And nobody is sitting on it.",CN_43.mp3
+CN_44,Dũng,Mở mắt thì không có. Nhắm mắt thì nó ngồi đấy.,"Eyes open, nothing. Eyes shut, there it sits.",CN_44.mp3
+CN_45,Dũng,Chúng nó cầm. Chúng nó đang tìm mình.,They are. They are looking for me.,CN_45.mp3
+CN_46,Dũng,Có tiếng chân. Có vết chân. Mà không có chân.,I hear feet. I see footprints. There are no feet.,CN_46.mp3
 CN_09,Dũng,Xích. Khóa. Mình vừa vào lối này mà.,Chained. Locked. I just came in this way.,CN_09.mp3
 CN_10,Thư / Letter,Con về đến cổng mà thấy giấy này thì quay đi ngay. Chìa khóa sau ảnh ông. Đừng ăn. Đừng thưa. Mẹ.,"If you find this at the gate, turn round and go. The key is behind Grandfather's picture. Do not eat. Do not answer. Mum.",CN_10.mp3
 CN_11,Dũng,Mẹ có bảo mình về đâu. ... Vậy ai viết thư?,Mum never asked me home. ... Then who wrote that letter?,CN_11.mp3
-CN_12,Dũng,Đèn lồng. Chúng nó đang tìm.,Lanterns. They're searching.,CN_12.mp3
+CN_12,Dũng,Hai cái đèn lồng. Mà có ai cầm đâu.,Two lanterns. And nobody is carrying them.,CN_12.mp3
 CN_13,Dũng,Chìa khóa.,The key.,CN_13.mp3
 CN_14,Dũng,... Bà vừa liếc sang trái.,... Grandmother just looked to the left.,CN_14.mp3
 CN_15,Dũng,Kèn. Ngay ngoài cổng.,A horn. Right outside the gate.,CN_15.mp3
-CN_16,Dũng,Chân đi giày thêu. Không đứa nào cao quá cái bàn.,Embroidered shoes. None of them taller than the table.,CN_16.mp3
+CN_16,Dũng,Giày thêu. Kín cả nhà. Không đứa nào cao quá cái bàn.,Embroidered shoes. The house is full of them. None taller than the table.,CN_16.mp3
 CN_17,Chuột / Rats,"Thiếu một. Năm bát, mới có bốn.","One short. Five bowls, and only four.",CN_17.mp3
-CN_18,Chuột / Rats,Tìm đi. Nó có mùi Hà Nội.,Look for him. He smells of Hanoi.,CN_18.mp3
+CN_18,Chuột / Rats,Chiếu còn ấm. Nó chưa ra khỏi nhà đâu.,The mat is still warm. It has not left the house.,CN_18.mp3
 CN_19,Tiếng thì thào / A whisper,Đừng kêu. Trùm vào.,Don't shout. Put this on.,CN_19.mp3
 CN_20,Dũng,Ai đấy?,Who are you?,CN_20.mp3
 CN_21,Tiếng thì thào / A whisper,"Đi trong hàng, như chúng tao. Trống thì đi. Im thì đứng.","Walk in the row, like us. Drums, walk. Silence, stand.",CN_21.mp3
@@ -118,6 +122,9 @@ CN_25,Dũng,Y như bức tranh treo ở nhà. Đám cưới chuột.,Just like t
 CN_26,Mẹ / Mother,Dũng ơi! Mẹ đây! Vào đây con!,"Dũng! It's Mum! Come in here, love!",CN_26.mp3
 CN_27,Tiếng thì thào / A whisper,Mẹ mày không ở đấy.,Your mother isn't in there.,CN_27.mp3
 CN_28,Mẹ / Mother,Dũng. Sao con không thưa mẹ?,Dũng. Why don't you answer your mother?,CN_28.mp3
+CN_47,Dũng,Có tiếng thở. Cả hai bên đường.,I hear breathing. On both sides of the lane.,CN_47.mp3
+CN_48,Dũng,"Cả làng. Già, trẻ, đủ từng nhà. Đứng nhìn mình.","The whole village. Old and young, house by house. Watching me.",CN_48.mp3
+CN_49,Tiếng thì thào / A whisper,Đừng nhìn lâu. Họ đang đếm.,Do not look long. They are counting.,CN_49.mp3
 CN_29,Dũng,"Trong tranh, cuối đường có con mèo.",In the print there's a cat at the end of the road.,CN_29.mp3
 CN_30,Tiếng thì thào / A whisper,Cúi xuống. Đến lượt thì giơ cái bút của ông mày ra. Đừng nói.,"Head down. When it's your turn, hold out your grandfather's brush. Don't speak.",CN_30.mp3
 CN_31,Chuột / Rats,"Cá chép, ạ.","A carp, if you please.",CN_31.mp3
@@ -155,6 +162,7 @@ CT_55,[việc / task],Bò ra cửa bên,Crawl to the side door,
 CT_56,[việc / task],Đi trong hàng. Đừng thưa ai,Keep in the row. Answer nobody,
 CT_57,[việc / task],Qua được chỗ con mèo,Get past the cat,
 CT_58,[việc / task],Chạy về nhà,Run home,
+CS_41,[tiếng / sound],[Tiếng ghế xê. Tiếng nhai ngừng hẳn],[The stool scrapes. The chewing is over],
 CS_31,[tiếng / sound],"[Tiếng nhai, trong nhà]","[Chewing, inside]",
 CS_32,[tiếng / sound],[Tiếng nghiến răng],[Teeth grinding],
 CS_33,[tiếng / sound],[Bặt tiếng],[Not a sound],

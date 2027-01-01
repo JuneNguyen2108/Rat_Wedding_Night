@@ -1,6 +1,6 @@
 """The lines of Chapter 2 -> docs/chapter2_script.csv, the recording sheet. Then run tools/make_text.py."""
 import csv, os
-D, OK, TI, ME, BN = "Dũng", "Ông nội / Grandfather", "Tí", "Mẹ / Mother", "Bà nội / Grandmother"
+D, OK, TI, ME, BN, CA, CO = "Dũng", "Ông nội / Grandfather", "Tí", "Mẹ / Mother", "Bà nội / Grandmother", "Con mèo / The cat", "Chuột cụt đuôi / The rat with half a tail"
 T, S, C, TH = "[việc / task]", "[tiếng / sound]", "[thẻ / card]", "Thư / Letter"
 U = f"""
 DB_01 | {D} | Có người. Cả làng đang ở đây. | People. The whole village is here.
@@ -87,6 +87,43 @@ DN_17 | {D} | Mèo mướp. Ba chân. ... Nó viết bằng nét chữ của m�
 DN_18 | {ME} | "Dũng ơi, về với mẹ. Mang theo cái gì của ông nội." | "Dũng, come home to Mum. Bring something of Grandfather's."
 DN_19 | {OK} | Năm ấy mất mùa. Họ bảo tao: mèo ăn mất lộc. | That year the harvest failed. They told me: the cats have eaten our luck.
 DN_20 | {OK} | Tao chỉ thêm mấy nét. THỜ thành TRẤN. | I only added a few strokes. HONOUR became BURY.
+DN_30 | {D} | Then cài thì nó không vào được. Nó đi vòng tìm chỗ khác. | With the bar in, it can't get through. It's going round to find another way.
+DN_31 | {D} | Con này có vằn. | This one has stripes.
+DN_32 | {D} | Con này đen như mực. | This one is black as ink.
+DN_33 | {D} | Con này xám như tro bếp. | This one is grey as ash.
+DN_34 | {D} | Lông con này mượt, óng như nhung. | This one's coat shines like velvet.
+DN_35 | {D} | Không có ai. ... Không. Phải nhắm mắt mới biết. | Nobody there. ... No. I have to shut my eyes to know.
+DN_36 | {CA} | Bốn đứa nó về được rồi. | The four of them can go home now.
+DN_37 | {CA} | Còn tao. Chín mươi chín món rồi. Thiếu một. Ai đứng ra? | But not me. I have ninety-nine gifts. One is missing. Who stands up for it?
+DN_38 | {CA} | Tên? | Name?
+DN_39 | {D} | Tạ Văn Dũng. | Tạ Văn Dũng.
+DN_40 | {CA} | Tự mày nói đấy nhé. | You said it yourself.
+DN_41 | {CO} | Nó tưởng mẹ nó gọi nó về. | He thinks his mother called him home.
+DN_42 | {CO} | Thư ấy là tao đưa. | I carried that letter.
+DT_27 | {T} | Xong trước khi nó tới nơi | Be done before it reaches you
+DN_22 | {D} | Ai viết phấn lên cột. "Tới năm. Lùi hai. Tới bốn. Đếm người." | Chalk on the pole. "Forward five. Back two. Forward four. Count the people."
+DN_23 | {D} | Đường này làm gì có ai mà đếm. | There's nobody on this road to count.
+DN_24 | {D} | ... Có. Họ đứng cạnh cột. | ... There is. They stand by the poles.
+DN_25 | {D} | Lùi hai người. Đi giật lùi. Người ấy đang đi theo mình. | Back two. Walking backwards. That one is coming after me.
+DN_26 | {D} | Tới bốn. ... Có đứa không phải người. | Forward four. ... One of them isn't a person.
+DN_27 | {D} | Đếm sai rồi. | I counted wrong.
+DN_28 | {D} | Mình quay lưng lại với họ. Không được quay lưng. | I turned my back on them. I mustn't.
+DN_29 | {D} | Cổng. Lúc nãy chỗ này làm gì có cổng. | A gate. There was no gate here before.
+DB_03 | {D} | ... Không có ai. Canh còn bốc khói. | ... There's nobody. The soup is still steaming.
+DB_04 | {ME} | Dũng ơi. Nhà mình ngồi cuối rạp. | Dũng, love. We're sitting at the far end.
+DB_07 | {D} | Họ ở đây. Đông kín. Mở mắt thì không thấy. | They're here. Every seat. With my eyes open I can't see them.
+DB_08 | {D} | Họ nhìn mình. Đừng nhúc nhích. | They're looking at me. Don't move.
+DB_10 | {D} | Bàn này năm cái bát. ... Có tên mình. | Five bowls at this table. ... And my name.
+DB_13 | {ME} | Ngồi xuống đi con. Thiếu mỗi con thôi. | Sit down, love. You're the only one missing.
+DB_15 | {TI} | Anh đừng ngồi. | Don't sit down.
+DB_16 | {D} | Chín mươi chín người. Và một cái ghế. | Ninety-nine people. And one chair.
+DB_17 | {D} | Nến cưới. Tắt đi thì không cưới xin gì nữa. | The wedding candles. Put them out, and there's no wedding.
+DC_12 | {D} | Im hết rồi. Cái gì ở sau lưng mình? | It's all gone quiet. What is behind me?
+DT_22 | {T} | Tới người thứ 5, chạm vào cột | Forward to the 5th person, touch the pole
+DT_23 | {T} | Đi giật lùi 2 người, chạm vào cột | Walk backwards past 2 people, touch the pole
+DT_24 | {T} | Tới người thứ 4. Chuột không tính | Forward to the 4th person. Rats do not count
+DT_25 | {T} | Tìm bàn có tên mình | Find the table with your name
+DT_26 | {T} | Thổi tắt hai cây nến trên bàn thờ | Blow out the two candles on the altar
 DN_21 | {D} | Nó vào rồi. Gọi tên. Ông bảo nó cần cái tên. | It's inside. The names. Grandfather said it wants the names.
 DT_20 | {T} | Cài then chỗ nó đang cào | Bar the place where it scratches
 DT_21 | {T} | Gọi tên bốn con mèo ở bốn góc nhà | Name the four cats at the four corners of the room

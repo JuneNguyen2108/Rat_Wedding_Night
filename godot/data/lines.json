@@ -2764,8 +2764,8 @@
 "vi": "Dũng",
 "en": "Dũng"
 },
-"vi": "Tí? ... Sao mặc đồ cưới thế em?",
-"en": "Tí? ... Why are you dressed for a wedding?"
+"vi": "Tí? ... Em ngồi đấy từ bao giờ?",
+"en": "Tí? ... How long have you been sitting there?"
 },
 "CN_04": {
 "who": {
@@ -2807,6 +2807,38 @@
 "vi": "Không phải người. Ra khỏi đây. Ngay.",
 "en": "That's not a person. Out. Now."
 },
+"CN_43": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Có tiếng nhai, ngay chỗ cái ghế. Mà có ai ngồi đâu.",
+"en": "Chewing, right there at the stool. And nobody is sitting on it."
+},
+"CN_44": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mở mắt thì không có. Nhắm mắt thì nó ngồi đấy.",
+"en": "Eyes open, nothing. Eyes shut, there it sits."
+},
+"CN_45": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Chúng nó cầm. Chúng nó đang tìm mình.",
+"en": "They are. They are looking for me."
+},
+"CN_46": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Có tiếng chân. Có vết chân. Mà không có chân.",
+"en": "I hear feet. I see footprints. There are no feet."
+},
 "CN_09": {
 "who": {
 "vi": "Dũng",
@@ -2836,8 +2868,8 @@
 "vi": "Dũng",
 "en": "Dũng"
 },
-"vi": "Đèn lồng. Chúng nó đang tìm.",
-"en": "Lanterns. They're searching."
+"vi": "Hai cái đèn lồng. Mà có ai cầm đâu.",
+"en": "Two lanterns. And nobody is carrying them."
 },
 "CN_13": {
 "who": {
@@ -2868,8 +2900,8 @@
 "vi": "Dũng",
 "en": "Dũng"
 },
-"vi": "Chân đi giày thêu. Không đứa nào cao quá cái bàn.",
-"en": "Embroidered shoes. None of them taller than the table."
+"vi": "Giày thêu. Kín cả nhà. Không đứa nào cao quá cái bàn.",
+"en": "Embroidered shoes. The house is full of them. None taller than the table."
 },
 "CN_17": {
 "who": {
@@ -2884,8 +2916,8 @@
 "vi": "Chuột",
 "en": "Rats"
 },
-"vi": "Tìm đi. Nó có mùi Hà Nội.",
-"en": "Look for him. He smells of Hanoi."
+"vi": "Chiếu còn ấm. Nó chưa ra khỏi nhà đâu.",
+"en": "The mat is still warm. It has not left the house."
 },
 "CN_19": {
 "who": {
@@ -2966,6 +2998,30 @@
 },
 "vi": "Dũng. Sao con không thưa mẹ?",
 "en": "Dũng. Why don't you answer your mother?"
+},
+"CN_47": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Có tiếng thở. Cả hai bên đường.",
+"en": "I hear breathing. On both sides of the lane."
+},
+"CN_48": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cả làng. Già, trẻ, đủ từng nhà. Đứng nhìn mình.",
+"en": "The whole village. Old and young, house by house. Watching me."
+},
+"CN_49": {
+"who": {
+"vi": "Tiếng thì thào",
+"en": "A whisper"
+},
+"vi": "Đừng nhìn lâu. Họ đang đếm.",
+"en": "Do not look long. They are counting."
 },
 "CN_29": {
 "who": {
@@ -3262,6 +3318,14 @@
 },
 "vi": "Chạy về nhà",
 "en": "Run home"
+},
+"CS_41": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Tiếng ghế xê. Tiếng nhai ngừng hẳn]",
+"en": "[The stool scrapes. The chewing is over]"
 },
 "CS_31": {
 "who": {
@@ -4031,6 +4095,302 @@
 "vi": "Tao chỉ thêm mấy nét. THỜ thành TRẤN.",
 "en": "I only added a few strokes. HONOUR became BURY."
 },
+"DN_30": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Then cài thì nó không vào được. Nó đi vòng tìm chỗ khác.",
+"en": "With the bar in, it can't get through. It's going round to find another way."
+},
+"DN_31": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Con này có vằn.",
+"en": "This one has stripes."
+},
+"DN_32": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Con này đen như mực.",
+"en": "This one is black as ink."
+},
+"DN_33": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Con này xám như tro bếp.",
+"en": "This one is grey as ash."
+},
+"DN_34": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Lông con này mượt, óng như nhung.",
+"en": "This one's coat shines like velvet."
+},
+"DN_35": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Không có ai. ... Không. Phải nhắm mắt mới biết.",
+"en": "Nobody there. ... No. I have to shut my eyes to know."
+},
+"DN_36": {
+"who": {
+"vi": "Con mèo",
+"en": "The cat"
+},
+"vi": "Bốn đứa nó về được rồi.",
+"en": "The four of them can go home now."
+},
+"DN_37": {
+"who": {
+"vi": "Con mèo",
+"en": "The cat"
+},
+"vi": "Còn tao. Chín mươi chín món rồi. Thiếu một. Ai đứng ra?",
+"en": "But not me. I have ninety-nine gifts. One is missing. Who stands up for it?"
+},
+"DN_38": {
+"who": {
+"vi": "Con mèo",
+"en": "The cat"
+},
+"vi": "Tên?",
+"en": "Name?"
+},
+"DN_39": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Tạ Văn Dũng.",
+"en": "Tạ Văn Dũng."
+},
+"DN_40": {
+"who": {
+"vi": "Con mèo",
+"en": "The cat"
+},
+"vi": "Tự mày nói đấy nhé.",
+"en": "You said it yourself."
+},
+"DN_41": {
+"who": {
+"vi": "Chuột cụt đuôi",
+"en": "The rat with half a tail"
+},
+"vi": "Nó tưởng mẹ nó gọi nó về.",
+"en": "He thinks his mother called him home."
+},
+"DN_42": {
+"who": {
+"vi": "Chuột cụt đuôi",
+"en": "The rat with half a tail"
+},
+"vi": "Thư ấy là tao đưa.",
+"en": "I carried that letter."
+},
+"DT_27": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Xong trước khi nó tới nơi",
+"en": "Be done before it reaches you"
+},
+"DN_22": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Ai viết phấn lên cột. \"Tới năm. Lùi hai. Tới bốn. Đếm người.\"",
+"en": "Chalk on the pole. \"Forward five. Back two. Forward four. Count the people.\""
+},
+"DN_23": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Đường này làm gì có ai mà đếm.",
+"en": "There's nobody on this road to count."
+},
+"DN_24": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Có. Họ đứng cạnh cột.",
+"en": "... There is. They stand by the poles."
+},
+"DN_25": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Lùi hai người. Đi giật lùi. Người ấy đang đi theo mình.",
+"en": "Back two. Walking backwards. That one is coming after me."
+},
+"DN_26": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Tới bốn. ... Có đứa không phải người.",
+"en": "Forward four. ... One of them isn't a person."
+},
+"DN_27": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Đếm sai rồi.",
+"en": "I counted wrong."
+},
+"DN_28": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Mình quay lưng lại với họ. Không được quay lưng.",
+"en": "I turned my back on them. I mustn't."
+},
+"DN_29": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Cổng. Lúc nãy chỗ này làm gì có cổng.",
+"en": "A gate. There was no gate here before."
+},
+"DB_03": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Không có ai. Canh còn bốc khói.",
+"en": "... There's nobody. The soup is still steaming."
+},
+"DB_04": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Dũng ơi. Nhà mình ngồi cuối rạp.",
+"en": "Dũng, love. We're sitting at the far end."
+},
+"DB_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Họ ở đây. Đông kín. Mở mắt thì không thấy.",
+"en": "They're here. Every seat. With my eyes open I can't see them."
+},
+"DB_08": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Họ nhìn mình. Đừng nhúc nhích.",
+"en": "They're looking at me. Don't move."
+},
+"DB_10": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bàn này năm cái bát. ... Có tên mình.",
+"en": "Five bowls at this table. ... And my name."
+},
+"DB_13": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Ngồi xuống đi con. Thiếu mỗi con thôi.",
+"en": "Sit down, love. You're the only one missing."
+},
+"DB_15": {
+"who": {
+"vi": "Tí",
+"en": "Tí"
+},
+"vi": "Anh đừng ngồi.",
+"en": "Don't sit down."
+},
+"DB_16": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Chín mươi chín người. Và một cái ghế.",
+"en": "Ninety-nine people. And one chair."
+},
+"DB_17": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Nến cưới. Tắt đi thì không cưới xin gì nữa.",
+"en": "The wedding candles. Put them out, and there's no wedding."
+},
+"DC_12": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Im hết rồi. Cái gì ở sau lưng mình?",
+"en": "It's all gone quiet. What is behind me?"
+},
+"DT_22": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tới người thứ 5, chạm vào cột",
+"en": "Forward to the 5th person, touch the pole"
+},
+"DT_23": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đi giật lùi 2 người, chạm vào cột",
+"en": "Walk backwards past 2 people, touch the pole"
+},
+"DT_24": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tới người thứ 4. Chuột không tính",
+"en": "Forward to the 4th person. Rats do not count"
+},
+"DT_25": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tìm bàn có tên mình",
+"en": "Find the table with your name"
+},
+"DT_26": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Thổi tắt hai cây nến trên bàn thờ",
+"en": "Blow out the two candles on the altar"
+},
 "DN_21": {
 "who": {
 "vi": "Dũng",
@@ -4078,5 +4438,869 @@
 },
 "vi": "Con Chuột Đuôi Cụt",
 "en": "The Rat With Half a Tail"
+},
+"R1_01": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Thư ấy là tao đưa. Nên chuyện này phải kể từ tao.",
+"en": "I carried that letter. So this has to be told by me."
+},
+"R1_02": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Hốc gỗ mục dưới bàn thờ nhà họ Tạ. Tao ở đây bảy mùa lúa.",
+"en": "A rotten hollow under the altar of the Tạ. I have lived here seven harvests."
+},
+"R1_03": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Cái bẫy trong bếp. Nó lấy của tao nửa cái đuôi.",
+"en": "The trap in the kitchen. It took half my tail."
+},
+"R1_04": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Cúc áo của bà cụ. Bà đánh rơi. Tao giữ hộ.",
+"en": "The old woman's button. She dropped it. I'm keeping it for her."
+},
+"R1_05": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Mắt chuột kém lắm. Nhắm lại thì rõ hơn: mùi không biết nói dối.",
+"en": "A rat's eyes are poor. Shut them and it is clearer: smells can't lie."
+},
+"R1_06": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Mùi cơm. Cũ rồi. Nhưng vẫn là mùi cơm.",
+"en": "Rice. Old. But still rice."
+},
+"R1_07": {
+"who": {
+"vi": "Bà nội",
+"en": "Grandmother"
+},
+"vi": "Ăn đi, Cộc. Bà để phần cho mày đấy.",
+"en": "Eat up, Cộc. I kept some for you."
+},
+"R1_08": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Đêm nào bà cũng nói một câu ấy. Tao không hiểu tiếng người. Nhưng tao biết câu ấy là nói với tao.",
+"en": "Every night she said the same thing. I don't know people's talk. But I knew it was said to me."
+},
+"R1_09": {
+"who": {
+"vi": "Mẹ",
+"en": "Mother"
+},
+"vi": "Con ăn cá đi. Mẹ ăn đầu quen rồi.",
+"en": "You have the fish. I'm used to the head."
+},
+"R1_10": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Họ gắp cho nhau. Lụa thích nhất chỗ này. Dưới làng tao chẳng ai làm thế.",
+"en": "They put food in each other's bowls. Lụa liked that best. In my village nobody does it."
+},
+"R1_11": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Chỗ này là người mẹ. Khóc không ra tiếng. Một tay bịt miệng, một tay viết.",
+"en": "This one is the mother. Crying without a sound. One hand over her mouth, the other writing."
+},
+"R1_12": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Bát không. Bảy đêm nay không ai đặt cơm nữa. Nhà này không còn ai.",
+"en": "Empty. Nobody has set out rice for seven nights. There is no one left in this house."
+},
+"R1_13": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Tao nợ nhà này hai nghìn bát cơm. Chuột không có từ nào để nói thế, nên tao nói bằng tiếng người: nợ.",
+"en": "I owe this house two thousand bowls of rice. Rats have no word for that, so I use theirs: a debt."
+},
+"R1_14": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Đuôi đập đất. Lý trưởng gọi cả làng.",
+"en": "Tails on the ground. The headman is calling the village."
+},
+"R2_01": {
+"who": {
+"vi": "Bầy chuột",
+"en": "The rats"
+},
+"vi": "Thằng cụt kìa. Đứng xa ra, xui lây.",
+"en": "There's the stump. Keep off, it's catching."
+},
+"R2_02": {
+"who": {
+"vi": "Bầy chuột",
+"en": "The rats"
+},
+"vi": "Đi trước đi. Hầu thì đi trước. Lỡ có bẫy.",
+"en": "You go first. Servants go first. In case of traps."
+},
+"R2_03": {
+"who": {
+"vi": "Tổng Xám",
+"en": "Tổng Xám"
+},
+"vi": "Đụn Rạ ba trăm bốn mươi hộ. Nghe ta nói.",
+"en": "Đụn Rạ, three hundred and forty homes. Hear me."
+},
+"R2_04": {
+"who": {
+"vi": "Tổng Xám",
+"en": "Tổng Xám"
+},
+"vi": "Con Lụa nhà ta gả về Mễ Thượng. Cưới đêm rằm, trước cửa đình. Ai thuận thì đập đuôi.",
+"en": "My Lụa marries into Mễ Thượng. The wedding is on the night of the full moon, before the temple. Whoever agrees, beat your tail."
+},
+"R2_05": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Đuôi tao không chạm đất.",
+"en": "My tail doesn't reach the ground."
+},
+"R2_06": {
+"who": {
+"vi": "Tổng Xám",
+"en": "Tổng Xám"
+},
+"vi": "Thiếu một tiếng.",
+"en": "One beat is missing."
+},
+"R2_07": {
+"who": {
+"vi": "Tổng Xám",
+"en": "Tổng Xám"
+},
+"vi": "Thằng cụt ở lại. Còn đâu về hang.",
+"en": "The stump stays. The rest of you, home."
+},
+"R2_08": {
+"who": {
+"vi": "Tổng Xám",
+"en": "Tổng Xám"
+},
+"vi": "Mèo đòi sáu món lễ. Cá chép. Gà trống. Lọng đỏ. Kèn trống. Hai nén hương chưa thắp của một nhà không còn người.",
+"en": "The cat wants six gifts. Carp. A rooster. A red parasol. Horns and drums. Two unlit sticks of incense from a house with no one left in it."
+},
+"R2_09": {
+"who": {
+"vi": "Tổng Xám",
+"en": "Tổng Xám"
+},
+"vi": "Và mực pha máu. Để viết một cái tên.",
+"en": "And ink mixed with blood. To write one name."
+},
+"R2_10": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Cưới chuột thì cần gì mực?",
+"en": "What does a rat wedding want with ink?"
+},
+"R2_11": {
+"who": {
+"vi": "Tổng Xám",
+"en": "Tổng Xám"
+},
+"vi": "Nó đưa danh sách trước khi ta nghĩ đến chuyện gả con. Họ Mốc hỏi lại nó một câu. Bảy mươi hai mạng. Nó không ăn con nào. Nó chỉ xếp thành hàng.",
+"en": "It sent the list before I had thought of a wedding. The Mốc family asked it one question. Seventy-two of them. It ate none. It only laid them in a row."
+},
+"R2_12": {
+"who": {
+"vi": "Tổng Xám",
+"en": "Tổng Xám"
+},
+"vi": "Mày biết nhà người. Mày đi.",
+"en": "You know the people's houses. You go."
+},
+"R2_13": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Lão Mót giữ sổ. Lão mù, nhưng lão nhớ hết.",
+"en": "Old Mót keeps the book. He's blind, but he remembers everything."
+},
+"R2_14": {
+"who": {
+"vi": "Lão Mót",
+"en": "Old Mót"
+},
+"vi": "Cộc đấy à? Nghe bước là biết. Ba chân đều, một chân vội.",
+"en": "Is that Cộc? I know the step. Three feet steady, one in a hurry."
+},
+"R2_15": {
+"who": {
+"vi": "Lão Mót",
+"en": "Old Mót"
+},
+"vi": "Chép để vượt cửa. Gà để gọi canh. Hương để dẫn đường. Vải đỏ để che mặt. Kèn trống để giữ nhịp.",
+"en": "Carp to leap the gate. A rooster to call the hour. Incense to show the way. Red cloth to cover the face. Horns and drums to keep the beat."
+},
+"R2_16": {
+"who": {
+"vi": "Lão Mót",
+"en": "Old Mót"
+},
+"vi": "Đấy không phải lễ cưới, con ạ. Đấy là lễ gọi hồn.",
+"en": "That is no wedding, child. That is how you call back the dead."
+},
+"R2_17": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Nó gọi ai?",
+"en": "Who is it calling?"
+},
+"R2_18": {
+"who": {
+"vi": "Lão Mót",
+"en": "Old Mót"
+},
+"vi": "Gọi ai thì phải viết tên người ấy. Cô dâu chú rể chỉ là sợi dây. Tìm cái tên đi.",
+"en": "Whoever it is, the name must be written. Bride and groom are only the rope. Find the name."
+},
+"R2_19": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Mùi Lụa. Mùi vỏ trứng với lá khô.",
+"en": "Lụa. Eggshell and dry leaves."
+},
+"R2_20": {
+"who": {
+"vi": "Lụa",
+"en": "Lụa"
+},
+"vi": "Bảy hạt. Mỗi đêm mày để lại một hạt, tao chẳng ăn hạt nào.",
+"en": "Seven grains. You left me one every night, and I haven't eaten a single one."
+},
+"R2_21": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Lễ gọi hồn đấy. Mày với nó là sợi dây. Dây thì đứt.",
+"en": "It's to call the dead. You and he are the rope. Ropes break."
+},
+"R2_22": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Đừng cưới.",
+"en": "Don't marry."
+},
+"R2_23": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Đi với tao. Lên nhà người mà ở.",
+"en": "Come with me. We'll live up in the house."
+},
+"R2_24": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "(Không nói gì)",
+"en": "(Say nothing)"
+},
+"R2_25": {
+"who": {
+"vi": "Lụa",
+"en": "Lụa"
+},
+"vi": "Tao không cưới thì nó xếp cả làng thành hàng. Ba trăm bốn mươi hộ.",
+"en": "If I don't, it lays the whole village in a row. Three hundred and forty homes."
+},
+"R2_26": {
+"who": {
+"vi": "Lụa",
+"en": "Lụa"
+},
+"vi": "Tao cưới. Còn mày tìm cho ra nó gọi ai về. Còn sáu đêm.",
+"en": "I'll marry. And you find out who it is calling home. Six nights left."
+},
+"R2_27": {
+"who": {
+"vi": "Lụa",
+"en": "Lụa"
+},
+"vi": "Ở trên ấy họ gắp cho nhau, nhỉ.",
+"en": "Up there they feed each other, don't they."
+},
+"R3_01": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Hương của một nhà không còn người. Lý trưởng không biết nhà ai. Tao biết.",
+"en": "Incense from a house with no one left. The headman doesn't know whose. I do."
+},
+"R3_02": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Bà ơi, cháu xin hai nén. Cháu trả sau.",
+"en": "Granny, I'm taking two. I'll pay you back."
+},
+"R3_03": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Cái bát...",
+"en": "The bowl..."
+},
+"R3_04": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Nó ở ngoài cửa.",
+"en": "It's at the door."
+},
+"R3_05": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Nó rút tay rồi.",
+"en": "It's pulled back."
+},
+"R3_06": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Nửa cái đuôi. Ta nhớ mùi mày.",
+"en": "Half a tail. I remember your smell."
+},
+"R3_07": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Mày là đứa đưa thư. Đưa tốt lắm. Nó đọc rồi. Nó đang về.",
+"en": "You are the one who carried the letter. Well carried. He has read it. He is coming."
+},
+"R3_08": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Thư... Thư nào?",
+"en": "Letter... What letter?"
+},
+"R4_01": {
+"who": {
+"vi": "Tổng Xám",
+"en": "Tổng Xám"
+},
+"vi": "Đêm đi, đừng để ướt. Ra phố huyện, có cái hộp vàng trên cột. Nhét vào khe.",
+"en": "Go by night and keep it dry. In the town there is a yellow box on a pole. Push it through the slot."
+},
+"R4_02": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Cái này là gì ạ?",
+"en": "What is it?"
+},
+"R4_03": {
+"who": {
+"vi": "Tổng Xám",
+"en": "Tổng Xám"
+},
+"vi": "Ta không biết. Nó đưa xuống. Nó bảo gửi thì làng được yên.",
+"en": "I don't know. It was handed down. Send it, they said, and the village will be left alone."
+},
+"R4_04": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Nước!",
+"en": "Water!"
+},
+"R4_05": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Cống này cụt.",
+"en": "This one is blocked."
+},
+"R4_06": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Hộp vàng. Cao thế.",
+"en": "The yellow box. So high."
+},
+"R4_07": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Mùi mực. Mùi máu. Mùi tro hương.",
+"en": "Ink. Blood. Incense ash."
+},
+"R4_08": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Và mùi gầm bàn thờ nhà họ Tạ. Mùi nhà tao. Sao tao không hỏi?",
+"en": "And the space under the Tạ altar. The smell of my own home. Why didn't I ask?"
+},
+"R4_09": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Chưa con chuột nào trèo lên được đây. Đêm ấy tao tự hào lắm.",
+"en": "No rat had ever climbed this high. I was so proud that night."
+},
+"R5_01": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Trên nóc đình có hai con. Mèo nói gì tao không hiểu. Nhưng loài nào đếm cũng một nhịp.",
+"en": "There are two of them on the temple roof. I don't understand cat. But every creature counts to the same beat."
+},
+"R5_02": {
+"who": {
+"vi": "Mèo già",
+"en": "The old cat"
+},
+"vi": "Chín mươi sáu. Chín mươi bảy. Chín mươi tám. Chín mươi chín.",
+"en": "Ninety-six. Ninety-seven. Ninety-eight. Ninety-nine."
+},
+"R5_03": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Thiếu một.",
+"en": "One short."
+},
+"R5_04": {
+"who": {
+"vi": "Mèo già",
+"en": "The old cat"
+},
+"vi": "Món cuối không lấy được. Nó phải tự đưa.",
+"en": "The last one can't be taken. It has to be given."
+},
+"R5_05": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Nó sẽ tự đưa. Ta viết bằng chữ của mẹ nó.",
+"en": "He will give it. I wrote in his mother's hand."
+},
+"R5_06": {
+"who": {
+"vi": "Mèo già",
+"en": "The old cat"
+},
+"vi": "Nó tên gì?",
+"en": "What is he called?"
+},
+"R5_07": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Dũng.",
+"en": "Dũng."
+},
+"R5_08": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Dũng. ... Cái tiếng bà mẹ gọi vọng ra sân mỗi bữa cơm.",
+"en": "Dũng. ... The sound his mother called across the yard at every meal."
+},
+"R5_09": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Nhà không còn người... Còn một đứa. Tao vừa gọi nó về.",
+"en": "A house with no one left... There is one left. And I have just called him home."
+},
+"R5_10": {
+"who": {
+"vi": "Mèo già",
+"en": "The old cat"
+},
+"vi": "Dưới ngói có chuột.",
+"en": "There is a rat under the tiles."
+},
+"R6_01": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Đêm rằm. Kiệu hoa đi ngang cổng nhà họ Tạ. Và đèn trong nhà có sáng.",
+"en": "Full moon. The bride passes the gate of the Tạ. And there is a light in the house."
+},
+"R6_02": {
+"who": {
+"vi": "Lụa",
+"en": "Lụa"
+},
+"vi": "Mày tìm ra chưa? Nó gọi ai?",
+"en": "Did you find out? Who is it calling?"
+},
+"R6_03": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Đứa cuối cùng của nhà cho tao ăn.",
+"en": "The last one of the house that fed me."
+},
+"R6_04": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Người đi đưa thư là tao.",
+"en": "The one who carried the letter was me."
+},
+"R6_05": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Mày đừng đi nữa.",
+"en": "Don't go any further."
+},
+"R6_06": {
+"who": {
+"vi": "Lụa",
+"en": "Lụa"
+},
+"vi": "Thế thì đứng đây làm gì? Đi mà trả.",
+"en": "Then what are you standing here for? Go and pay."
+},
+"R6_07": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Tạ Văn Dũng.",
+"en": "Tạ Văn Dũng."
+},
+"R6_08": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Đừng nói tên! Đừng...",
+"en": "Don't say your name! Don't..."
+},
+"R6_09": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Thả nó ra!",
+"en": "Let him go!"
+},
+"R6_10": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Rách rồi!",
+"en": "It's tearing!"
+},
+"R6_11": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Lại nửa cái đuôi.",
+"en": "Half a tail again."
+},
+"R6_12": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Trăm con chôn ở đây. Chín mươi chín đứa có người nhớ tên. Còn một đứa chết khi chưa ai kịp đặt tên. Ta mượn cho nó cái tên này.",
+"en": "A hundred are buried here. Ninety-nine had somebody who remembered a name. One died before anyone had named it. I am borrowing this name for that one."
+},
+"R6_13": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "... Cộc?",
+"en": "... Cộc?"
+},
+"R6_14": {
+"who": {
+"vi": "Dũng",
+"en": "Dũng"
+},
+"vi": "Bà hay để phần cơm cho mày. Bà gọi mày là Cộc.",
+"en": "Gran used to keep rice for you. She called you Cộc."
+},
+"R6_15": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Nó gọi tao. Người lớn gọi tên tao.",
+"en": "He called me. One of the big ones called me by name."
+},
+"R6_16": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Lấy tên tao đi. Tao cũng có một cái.",
+"en": "Take mine. I have one too."
+},
+"R6_17": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Tên nó có người đang gọi. Đừng lấy.",
+"en": "Somebody still calls him by that name. Don't take it."
+},
+"R6_18": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Nó không nợ gì. Tao nợ.",
+"en": "He owes nothing. I do."
+},
+"R6_19": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Tên người ta đặt cho lúc mời ăn. ... Ta không nỡ xoá.",
+"en": "A name given with food. ... I haven't the heart to wipe that out."
+},
+"R6_20": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Mày về đi. Nó thì không. Gà gáy canh năm mới mở cửa. Từ giờ đến đó, muốn đòi nó thì tìm cho ra tên đứa thứ một trăm.",
+"en": "You may go. He may not. The gate opens at the fifth watch. If you want him back before then, find the name of the hundredth."
+},
+"R6_21": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Tao còn nửa cái đuôi, một mảnh áo, và một cái tên.",
+"en": "I have half a tail, a piece of his shirt, and a name."
+},
+"R6_22": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Mà đứa thứ một trăm là mèo. Thì phải đi hỏi mèo.",
+"en": "And the hundredth is a cat. So it's the cats I'll have to ask."
+},
+"RT_01": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Theo mùi cơm",
+"en": "Follow the smell of rice"
+},
+"RT_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tìm ba chỗ mùi còn nhớ người",
+"en": "Find three places where the smell remembers people"
+},
+"RT_03": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Trèo lên bàn thờ xem bát cơm",
+"en": "Climb the altar and look at the bowl"
+},
+"RT_04": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Về làng, lại gần bệ đá",
+"en": "Go to the village, up to the stone seat"
+},
+"RT_05": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Hỏi lão Mót trong hầm cụt",
+"en": "Ask old Mót in the blind tunnel"
+},
+"RT_06": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tìm Lụa",
+"en": "Find Lụa"
+},
+"RT_07": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Lấy hai nén hương trên bàn thờ",
+"en": "Take two sticks from the altar"
+},
+"RT_08": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Về hốc!",
+"en": "To the hollow!"
+},
+"RT_09": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tránh bàn tay",
+"en": "Keep away from the paw"
+},
+"RT_10": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Mang thư qua bảy cái cống",
+"en": "Carry the letter through seven drains"
+},
+"RT_11": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Trèo lên hộp thư vàng",
+"en": "Climb to the yellow box"
+},
+"RT_12": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Nghe ở ba chỗ ngói hở",
+"en": "Listen at three gaps in the tiles"
+},
+"RT_13": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "CHẠY!",
+"en": "RUN!"
+},
+"RT_14": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đuổi theo, cắn đứt dải vải đỏ",
+"en": "Catch up and bite through the red cloth"
+},
+"RL_01": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "HẾT CHƯƠNG BA",
+"en": "END OF CHAPTER THREE"
+},
+"RL_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Chương Bốn: Đứa Thứ Một Trăm",
+"en": "Chapter Four: The Hundredth"
+},
+"RS_01": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Ba trăm cái đuôi cùng đập xuống đất]",
+"en": "[Three hundred tails strike the ground together]"
+},
+"RS_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Nước dồn tới trong cống]",
+"en": "[Water coming down the drain]"
 }
 }

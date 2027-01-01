@@ -4,7 +4,7 @@ class_name Fingers extends Control
 ## Only there when Save.touch is set (web_demo.gd on a telephone, or --touch on a computer).
 ## One sheet of pictures (art/touch_icons.py). Nothing is drawn anew while nothing changes: the first version drew every circle in every picture and took a quarter of a telephone's time.
 const SHEET := preload("res://art/ui/touch.svg")
-const CELL := {"disc": 0, "lit": 1, "ring": 2, "knob": 3, "use": 4, "crouch": 5, "stand": 6, "torch": 7, "notes": 8, "phone": 9, "next": 10, "pause": 11, "shut": 12, "nearer": 13, "farther": 14, "walk": 15, "run": 16, "hood": 17, "bare": 18}
+const CELL := {"disc": 0, "lit": 1, "ring": 2, "knob": 3, "use": 4, "crouch": 5, "stand": 6, "torch": 7, "notes": 8, "phone": 9, "next": 10, "pause": 11, "shut": 12, "nearer": 13, "farther": 14, "walk": 15, "run": 16, "eyes": 17, "open": 18}
 const DEAD := 0.16                     ## less than this is a resting thumb
 const FAR := 0.86                      ## the thumb at the rim ...
 const HOLD := 0.30                     ## ... for so many seconds: he runs
@@ -66,10 +66,12 @@ func buttons() -> Dictionary:
 			out["use"] = [Vector2(x, size.y * 0.59), size.y * 0.108]
 			out["crouch"] = [Vector2(x - d, size.y * 0.83), s]
 			if main.story.phone_free(): out["phone"] = [Vector2(x + d, size.y * 0.83), s]
-			if main.story.hunt.lamp: out["hood"] = [Vector2(x - d, size.y * 0.33), size.y * 0.086]
+			if main.story.lids.on: out["eyes"] = [Vector2(x - d, size.y * 0.33), size.y * 0.086]
 			else: out["torch"] = [Vector2(x - d, size.y * 0.35), s]
 			if not main.hud.open_tasks().is_empty(): out["notes"] = [Vector2(x + d, size.y * 0.35), s]
-		"talk", "film": out["next"] = [Vector2(x, size.y * 0.58), size.y * 0.100]
+		"talk", "film":
+			out["next"] = [Vector2(x, size.y * 0.58), size.y * 0.100]
+			if mode == "talk" and main.story.lids.on and not main.story.filming: out["eyes"] = [Vector2(x - d, size.y * 0.33), size.y * 0.086]      # also while somebody talks
 		"phone":
 			out["use"] = [Vector2(x, size.y * 0.58), size.y * 0.108]
 			out["shut"] = [Vector2(x, size.y * 0.82), s]
@@ -192,7 +194,7 @@ func _press(n: String, on: bool) -> void:
 			low = not low
 			act("crouch", low)
 		"pause": if on: main.pause(true)
-		"hood": if on: main.story.hunt.press()
+		"eyes": if on: main.story.lids.press()
 		"shut": if on: main.phone.put_away()
 		"nearer": if on: main.story.near_item(1)
 		"farther": if on: main.story.near_item(-1)
@@ -229,7 +231,7 @@ func _process(dt: float) -> void:
 	_glow = move_toward(_glow, 1.0 if mode == "walk" and main.hud.prompt.text != "" else 0.0, dt * 6.0)
 	visible = mode != ""
 	_place_stick()
-	var look := "%s %s %d %s %s %s" % [mode, buttons().keys(), roundi(_glow * 4.0), _f.values().map(func(q): return q.role), low, "%s %s %s" % [main.player.torch.visible, main.story.hunt.covered, main.story.hunt.advice() == "cover"]]
+	var look := "%s %s %d %s %s %s" % [mode, buttons().keys(), roundi(_glow * 4.0), _f.values().map(func(q): return q.role), low, "%s %s %s" % [main.player.torch.visible, main.story.lids.shut, main.story.step in ["shut", "open"]]]
 	if look != _shown:
 		_shown = look
 		queue_redraw()
@@ -266,8 +268,8 @@ func _draw() -> void:
 		var c: Vector2 = b[n][0]
 		var r: float = b[n][1]
 		var held: bool = _busy(n) or (n == "crouch" and low) or (n == "torch" and main.player.torch.visible)
-		var ready_: bool = n == "hood" and main.story.hunt.advice() == "cover" or n == "use" and (mode != "walk" or _glow > 0.5)
+		var ready_: bool = n == "eyes" and main.story.step in ["shut", "open"] or n == "use" and (mode != "walk" or _glow > 0.5)
 		var a := 1.0 if held else (0.50 + 0.45 * _glow if n == "use" and mode == "walk" else (0.50 if n == "pause" else 0.62))
 		var box := Rect2(c - Vector2.ONE * r, Vector2.ONE * r * 2.0)
 		draw_texture_rect_region(SHEET, box, _cell("lit" if held or (ready_ and mode == "walk") else "disc"), Color(1, 1, 1, a))
-		draw_texture_rect_region(SHEET, box.grow(r * (0.24 if n == "torch" else 0.18)), _cell("stand" if n == "crouch" and low else ("bare" if n == "hood" and main.story.hunt.covered else n)), Color(1, 1, 1, minf(1.0, a + 0.25)))
+		draw_texture_rect_region(SHEET, box.grow(r * (0.24 if n == "torch" else 0.18)), _cell("stand" if n == "crouch" and low else ("open" if n == "eyes" and main.story.lids.shut else n)), Color(1, 1, 1, minf(1.0, a + 0.25)))

@@ -1,6 +1,6 @@
-# Handover (2027-01-01): start here on a new computer
+# Handover (2027-01-02): start here on a new computer
 
-**The game:** Vietnamese retro horror, first person, Godot 4.7.2 + Blender 5.2. Dũng, a Hanoi student in September 2006, gets a letter from home and goes back to a village that has emptied. The prologue, Chapter 1 ("Thư Về / The Letter Home") and Chapter 2 ("Rạp Cưới Không Người / The Wedding Tent With No One In It") are built and playable from start to end. Chapter 3 is not started.
+**The game:** Vietnamese retro horror, first person, Godot 4.7.2 + Blender 5.2. Dũng, a Hanoi student in September 2006, gets a letter from home and goes back to a village that has emptied. The prologue, Chapter 1 ("Thư Về / The Letter Home"), Chapter 2 ("Rạp Cưới Không Người / The Wedding Tent With No One In It") and Chapter 3 ("Con Chuột Đuôi Cụt / The Rat With Half a Tail") are built and playable from start to end. Chapter 4 is not started.
 
 ## Read in this order
 | | File | What it is |
@@ -24,22 +24,31 @@ Where the built game and the plot differ, the game wins (the hero is Dũng, not 
 | `c1_home`, `c1_altar`, `c1_chores`, `c1_rounds`, `c1_voice` | `house.gd`, `village.gd`, `hunt.gd`, `beast.gd` | The rats' wedding, one night: a guest at the tray; Mum's note and the key; under the bed while they count bowls; in the row itself, under a red cloth; the cat takes its gifts |
 | `c1_end` | `field.gd`, `omen.gd` | Led along the field at night under the cloth; the wind lifts it, they walk over his head; goes straight on into Chapter 2 |
 
-## Scenes 16 to 27: one rule
-**They make a noise: walk. Silence: stand still and cover the lamp** (`hunt.gd`; Q, on a telephone its own button). Caught: a short death and back to the last safe place. Design and reasons: `docs/2027-01-01-hunt-design.md` (it replaces `chapter1-night-design` and `chapter2-design`, kept as history).
-The lane, the field and the maze: `docs/2027-01-01-loop-maze-design.md`.
-Lines: `docs/chapter2_script.csv` (made by `tools/ch2_lines.py`); labels: `tools/ch2_ui.py`. Story code: `chapter2.gd`.
+## Scenes 16 to 27: shut eyes
+Q (telephone: the eye button) shuts his eyes: the world turns red and shapes are seen that open eyes cannot see (`lids.gd`). Each scene uses it for another purpose: table and reasons in `docs/2027-01-02-eyes-design.md` (it replaces `hunt-design`, `chapter1-night-design` and `chapter2-design`, kept as history).
+The lane and the maze: `docs/2027-01-01-loop-maze-design.md`.
 | Scene | Place | Main thing to do |
 |---|---|---|
-| `c2_field` | `field.gd`, `omen.gd` | Something as big as a cow in the rice; poles that bow, a road that repeats, a procession in the sky; film 1: what the wedding was for |
-| `c2_tent` | `tent.gd`, `art/tent.py` | 95 guests with their backs turned; between the tables while they eat |
-| `c2_eyes` | tent | Lights out; hundreds of eyes open; he runs behind the curtain |
-| `c2_maze` | `maze.gd`, `art/maze_plan.py` | The maze whose right way writes 迎婚, hundreds of cat shadows behind him |
-| `c2_held` | `house.gd` | Bar window, window and side door before it has gone round the house |
-| `c2_letters` | house | Three letters while it walks on the roof; films 2 to 4 |
-| `c2_marks` | house | The lamp held high shows the claw marks; film 5: the changed word |
-| `c2_names` | altar | It is in the room. Four corners, a name at each; he is dragged out; card "Chương Ba" |
+| `c2_field` | `field.gd`, `omen.gd` | Count the people between the posts with shut eyes: forward, back, forward, until the gate is there |
+| `c2_tent` | `tent.gd`, `art/tent.py` | An empty tent; with shut eyes every stool is taken, and they look round. Find the table with his name, then the altar |
+| `c2_eyes` | tent | He turns round: hundreds of cats |
+| `c2_maze` | `maze.gd`, `art/maze_plan.py` | The maze whose right way writes 迎婚; lit curtains are open, white boards shut |
+| `c2_held` | `house.gd` | It scratches at one place: hear or see where, bar it |
+| `c2_letters`, `c2_marks` | house | Three letters, the claw marks; films 2 to 5 |
+| `c2_names` | altar | Four cats in four corners ask for their names; he is dragged out; the film goes into the eye of Cộc |
 
-Answers kept: `c2_names` (wrong names). Players who rush, never cover the lamp or are slow: `tests/hunt_test.gd`.
+## Chapter 3: seven nights as a rat
+Design: `docs/2027-01-02-chapter3-design.md`. Story code: `chapter3.gd`. Lines: `docs/chapter3_script.csv`.
+| Scene | Place | Main thing to do |
+|---|---|---|
+| `c3_bowl` | hollow, house | Smell three memories, climb to the empty bowl |
+| `c3_village` | `burrow.gd`, `art/burrow.py` | The village under the floor of the đình; the chief, old Mót, Lụa |
+| `c3_paw` | house, hollow | Take the incense; the paw of the cat through three holes |
+| `c3_letter` | `drain.gd`, `art/drain.py` | The letter through the drains, before the water, up to the yellow box |
+| `c3_roof` | roof of the đình | Listen to two cats that count, run |
+| `c3_moon` | the lane | The cat drags Dũng away; bite through the cloth |
+
+Players who rush, never shut their eyes or are slow: `tests/hunt_test.gd`.
 
 Story code of Chapter 1: `journey.gd` (the way there), `chapter1.gd` (the house). Lines: `docs/chapter1_script.csv`; labels: `tools/ch1_ui.py`.
 Answers kept for later chapters: `looked_back`, `chien`, `turned_back`, `called_dad`, `turned` (times he looked behind him in the yard), `opened_door`.
@@ -55,7 +64,7 @@ The papers behind it:
 | `docs/reference/terrain/` | Drawings to scale and the scripts that make them |
 | `docs/reference/village/` | 30 photographs to look at, with sources and licences. Not for use as textures |
 
-**Next steps:** 1. The author plays Chapter 1 and says what is wrong. 2. Record the voices of Chapter 1 (`docs/chapter1_script.csv`). 3. Chapter 3, from `plot_v2.md`. 4. Voices of Chapter 2 (`docs/chapter2_script.csv`).
+**Next steps:** 1. The author plays scenes 16 to 33 and says what is wrong. 2. Voices of Chapters 1 to 3 (`docs/chapter1_script.csv`, `chapter2_script.csv`, `chapter3_script.csv`). 3. Chapter 4, from `plot_v2.md`.
 
 ## Small leftovers in the prologue
 - Class: the character 婚 on the board is slightly cut at its right edge when seen from the seat.
