@@ -1,12 +1,13 @@
 # Handover (2027-01-02): start here on a new computer
 
-**The game:** Vietnamese retro horror, first person, Godot 4.7.2 + Blender 5.2. Dũng, a Hanoi student in September 2006, gets a letter from home and goes back to a village that has emptied. The prologue, Chapter 1 ("Thư Về / The Letter Home"), Chapter 2 ("Rạp Cưới Không Người / The Wedding Tent With No One In It") Chapter 3 ("Con Chuột Đuôi Cụt / The Rat With Half a Tail") and Chapter 4 ("Đứa Thứ Một Trăm / The Hundredth") are built and playable from start to end. Chapter 5 is not designed yet: one day in which Cộc and Dũng take the six gifts back.
+**The game:** Vietnamese retro horror, first person, Godot 4.7.2 + Blender 5.2. Dũng, a Hanoi student in September 2006, gets a letter from home and goes back to a village that has emptied. The prologue, Chapter 1 ("Thư Về / The Letter Home"), Chapter 2 ("Rạp Cưới Không Người / The Wedding Tent With No One In It"), Chapter 3 ("Con Chuột Đuôi Cụt / The Rat With Half a Tail") and Chapter 4 ("Đứa Thứ Một Trăm / The Hundredth") are built and playable from start to end. Chapter 5 is not designed yet: one day in which Cộc and Dũng take the six gifts back.
 
 ## Read in this order
 | | File | What it is |
 |---|---|---|
 | 1 | `README.md` | Install and play |
 | 2 | `CLAUDE.md` | Rules, commands, how the code fits together, faults to avoid |
+| 2b | `docs/LESSONS.md` | **June's feedback on every chapter, a check list, what was used already, faults that cost time.** Before any new or changed scene |
 | 3 | `.claude/skills/viet-retro-horror-style/SKILL.md` | The look: day, night, colours, triangles, textures |
 | 4 | `docs/plot/plot_v2.md` | The whole story, 6 chapters, with the holes closed (94 changes, listed at its end). Made by `docs/plot/make_v2.py` from the untouched draft `plot_draft.md` / `.docx` |
 | 5 | `docs/2026-12-29-prologue-design.md`, `docs/2026-12-30-nightmares-and-film-design.md` | What the prologue is and why |
@@ -81,7 +82,34 @@ The papers behind it:
 
 **Menu:** `menu.gd`, prints `art/menu_prints.py`, the name of the game `art/menu_title.py`; fonts Protest Revolution and Charm; the names of the acts are a rhyme. **Music:** `tools/score2.py`, `Snd.SCORE`.
 
-**Next steps:** 1. The author plays scenes 16 to 41 and says what is wrong. 2. Voices of Chapters 1 to 4 (`docs/chapter<n>_script.csv`). 3. Design Chapter 5.
+**Next steps:** 1. June plays scenes 16 to 41 and says what is wrong. 2. Ask June whether Chapter 3 (and `c2_letters`, `c2_marks`, `c2_names`) should be made more playable like Chapter 4: the player holds only 21 to 64 % of Chapter 3 (`docs/LESSONS.md`, part 4). 3. Design Chapter 5 and show it to June before building. 4. Voices of Chapters 1 to 4 (`docs/chapter<n>_script.csv`).
+
+## Chapter 5: what the game has already promised
+Card at the end of Chapter 4: "Chương Năm: Sáu Món Lễ / The Six Gifts". The plot (`plot_v2.md`, from "Chương 5") tells it as six nights; **that no longer fits**. What the player has heard (scene 41, lines M8_19 to M8_24; scene 33, R6_20):
+| Fixed | Where |
+|---|---|
+| One day only: from the morning after the fourteenth night to the cockcrow of the next night | R6_20, M8_24 |
+| The six gifts go **back** to those they were taken from; without them the gate takes nothing | M8_21 |
+| The gifts: pair of carp, rooster, red parasol, horns and drums, two sticks of incense, bride and groom | `plot_v2.md` "Sáu món lễ", R2_08 |
+| The two sticks were taken by Cộc himself, from the altar of the Tạ house | scene 30 |
+| Dũng lies in his own house, held by four strips of paper. The black cat cannot touch them; Cộc has teeth | M8_22, M8_23 |
+| The name "Tuyết" must be called by a human hand, or the gate does not hear it. So Dũng must be freed, and he calls **one** name; the four cats of scene 27 are free already | M8_22, design of Chapter 4, section 6 |
+| The black cat lies across the mouth of the deep cave and holds the three-legged one until then | M8_24 |
+| Ninety-nine people died although the hundredth had a name all along: the question Chapter 6 must answer | scene 41 |
+
+Not decided: whose eyes (Cộc, Dũng or both), who gets each gift back, what the one rule of each scene is. Answers of the player that may come back: below.
+
+## Git, and the demo page
+Commit and push only when June says so. Then to both branches:
+```bash
+git add -A && git commit            # on game-reboot, after ALL GREEN and a look for private data
+git push origin game-reboot         # the workflow "Web demo to GitHub Pages" builds the page (some minutes)
+git fetch origin; H=$(git rev-parse HEAD); G=$(git rev-parse origin/GPT-Reboot)
+T=$(git merge-tree --write-tree $G $H)   # stops with a list if there is a conflict: then merge by hand
+C=$(git commit-tree $T -p $G -p $H -m "Merge game-reboot: ..."); git push origin $C:refs/heads/GPT-Reboot
+tools/live.sh                       # when the page is built: does it open?
+```
+Never push to `main` or `godot-3d`. `gh` is not signed in; the state of the workflow can be read at `https://api.github.com/repos/JuneNguyen2108/Rat_Wedding_Night/actions/runs?per_page=2`. Page: https://junenguyen2108.github.io/Rat_Wedding_Night/
 
 ## Small leftovers in the prologue
 - Class: the character 婚 on the board is slightly cut at its right edge when seen from the seat.

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# A player who presses everything at random for 75 s, headless, 6 at a time. Look for script errors and for lo/hi far outside the place.   tools/chaos.sh c4_ask c4_name      SEED=3 tools/chaos.sh c4_name
+cd "$(dirname "$0")/.."; export R="$(cygpath -m "$PWD")"; export G="${GODOT:-C:/Users/LucyS/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe}"; export SEED="${SEED:-1}"; mkdir -p shots/tmp
+printf '%s\n' "$@" | xargs -P 6 -I{} bash -c 'timeout 170 "$G" --headless --path godot --fixed-fps 60 --script "$R/tests/chaos_test.gd" -- --profile=chaos_{} --idle from={} seed=$SEED > "shots/tmp/chaos_{}.txt" 2>&1; grep -hE "^CHAOS|SCRIPT ERROR|Parse Error" "shots/tmp/chaos_{}.txt" | sort | uniq -c | head -5; grep -q "^CHAOS" "shots/tmp/chaos_{}.txt" || echo "NO RESULT {}"'

@@ -17,7 +17,7 @@ Seven nights before Dũng comes home. The player is Cộc, the rat with half a t
 | 30 Two sticks of incense | climbs the altar, takes them, the bowl falls, the cat comes; then the paw through three holes: a dark hole means the paw is there, later all are dark and only the smell tells | the cat says: you are the one who carried the letter |
 | 31 The letter | looks back: with the letter in his teeth through the drains, water behind him, the open pipe is the one from which wind blows; up the pole to the yellow box | he brought Dũng home himself |
 | 32 The roof | listens at three gaps to two cats that count; hears "Dũng"; a tile breaks, he runs | he knows the name now |
-| 33 Full moon | the night of scene 20 from below: he runs after the cat and bites through the red cloth, three times; Dũng knows him and says his name | the cat spares Cộc, not Dũng: they must find the name of the hundredth. Leads to Chapter 4 |
+| 33 The fourteenth night (planned as the full moon, changed for Chapter 4) | the night of scene 20 from below: he runs after the cat and bites through the red cloth, three times; Dũng knows him and says his name | the cat spares Cộc, not Dũng: they must find the name of the hundredth. Leads to Chapter 4 |
 
 No scene uses the noise and silence rule. Each has its own kind of danger: height, a paw, water, height and noise, distance.
 
