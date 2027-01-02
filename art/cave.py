@@ -58,7 +58,7 @@ warren([(C[0]+10.6*math.cos(2.45), C[1]+10.6*math.sin(2.45), 0), (C[0]+14*math.c
 o = T3("stone_flat"); o.lathe([(2.9, 0), (2.75, .55), (2.55, .86), (0, .90)], "cavestone", 9, (0, 26.4, 0)); o.put(); solid("flat", None, (0, 26.4, .45), (4.6, 4.4, .9))
 for a in (.4, 1.9, 3.3, 4.4): o = T3("shard"); o.lathe([(.16, 0), (.30, .14), (.34, .24)], ["c_blue", "c_white"], 9, caps=False); o.put(at(2.05*math.cos(a), 26.4+1.9*math.sin(a), .88, rx=u_(-30, 30), ry=u_(-30, 30)))
 for k in range(7): T3("stub").tube([(0, 0, 0), (u_(-.05, .05), 0, u_(.25, .5))], .022, "c_red", 4).put(at(-.9+.16*k, 24.55, .86))
-for x, y, h, r in ((-5.2, 12.6, 2.4, .5), (5.9, 14.2, 3.1, .6), (-7.4, 18.2, 2.0, .55), (3.4, 18.4, 1.3, .4), (-2.9, 20.4, 1.7, .42), (7.8, 21.4, 2.6, .6), (5.0, 25.8, 1.9, .45), (-5.6, 24.6, 2.3, .5), (-8.9, 14.9, 1.6, .5), (8.8, 17.4, 1.5, .5), (1.6, 13.4, .8, .3), (-3.6, 16.0, .7, .28)): mite(x, y, h, r)
+for x, y, h, r in ((-5.2, 12.6, 2.4, .5), (5.9, 14.2, 3.1, .6), (-7.4, 18.2, 2.0, .55), (3.4, 18.4, 1.3, .4), (-2.9, 20.4, 1.7, .42), (7.8, 21.4, 2.6, .6), (5.0, 25.8, 1.9, .45), (-5.6, 24.6, 2.3, .5), (-8.9, 14.9, 1.6, .5), (8.8, 17.4, 1.5, .5), (1.6, 13.4, .8, .3), (-2.9, 15.4, .7, .28)): mite(x, y, h, r)
 for k in range(34):
     a = u_(0, 2*pi); q = 10.0*math.sqrt(u_(.02, .85)); x, y = C[0]+q*math.cos(a), C[1]+q*math.sin(a); z = 8.5*math.sqrt(max(.05, 1-(q/12)**4))-.15; mite(x, y, u_(.8, 3.0), u_(.14, .42), z, True)
 LEDGE = []
@@ -68,6 +68,23 @@ for k in range(15):                                         # shelves in the wal
     o = T3("stone_ledge"); o.lathe([(.35, -.9), (1.0, -.25), (1.25, 0), (0, .06)], "cavestone", 8); o.put(at(x, y, z, rz=u_(0, 90))); LEDGE.append([round(x, 2), round(y, 2), round(z+.05, 2)])
 for x, y, s in ((-9.3, 21.4, 1.1), (9.4, 24.4, 1.2), (7.2, 11.2, .9), (-7.4, 11.0, 1.0), (2.9, 29.3, .9), (-3.4, 29.0, 1.0)): boulder(x, y, s)
 for x, y, r in ((3.9, 11.7, 1.3), (-4.8, 21.9, 1.0)): o = T3("pool"); o.face([(x+r*math.cos(a)*(1+.2*math.sin(a*3)), y+r*.7*math.sin(a), .075) for a in [2*pi*q/12 for q in range(12)]], "black_water"); o.put(shade=False)
+def crack(x, y, s):                                          # a block with a hole in it that a rat fits into and a cat does not; s: the side its mouth looks to (-1 west, 1 east)
+    o = T3("cave_crack"); P = [(1.75, .05, .05), (1.62, .60, 1.30), (.9, .68, 1.50), (.05, .74, 1.58), (-.14, .98, 1.86), (.30, 1.42, 2.25), (1.2, 1.55, 2.30), (2.1, 1.20, 1.60), (2.55, .30, .30)]; n = len(P)-1
+    def f(u, v):
+        i = min(n-1, int(v*n)); k = v*n-i; d, w, t = (a+(b-a)*k for a, b in zip(P[i], P[i+1])); a = u*pi; j = (.34*lump(u*6+x, v*7+y)+.14*lump(u*17+y, v*19+x) if v > .45 else .10*lump(u*9+x, v*9+y)+.03); return (x-s*(d+j*.6), y+s*(w+j)*math.cos(a), max(-.05, (t+j)*math.sin(a)**.75-.04))
+    o.sheet(lambda u, v: f(u, v*.34), 15, 7, "soot"); o.sheet(lambda u, v: f(u, .34+v*.66), 15, 14, "cavestone", uv=(0, .7, 1.5, 2.1)); o.put()
+    for q in (-1, 1): solid("crack", None, (x-s*1.05, y+q*1.02, .9), (2.1, .76, 1.8))
+    solid("crack", None, (x-s*2.05, y, .9), (.6, 2.4, 1.8))
+for x, y, s in ((4.0, 15.6, -1), (-4.4, 17.6, 1), (2.9, 21.9, -1)): crack(x, y, s)
+# ---------- what the one-eyed cat keeps (scene 41): hers, and what belonged to others ----------
+def fur(name, mat, ash):
+    o = k_(name)
+    if ash: o.face([(.34*math.cos(a)*(1+.2*math.sin(a*3)), .28*math.sin(a), .012) for a in [2*pi*q/12 for q in range(12)]], "c_grey")
+    for k in range(34):
+        a = k*2.4; q = .15*math.sqrt(k/34); w = .018; h = .10+.12*((k*7) % 5)/5; b = a+.8; e = (.10*math.cos(b), .10*math.sin(b)); p = (q*math.cos(a), q*math.sin(a)); t = (-math.sin(b)*w, math.cos(b)*w)
+        for z0, z1, c0, c1 in ((.01, h, 0, .6), (h, h*.8, .6, 1.5)): o.face([(p[0]+e[0]*c0-t[0], p[1]+e[1]*c0-t[1], z0), (p[0]+e[0]*c0+t[0], p[1]+e[1]*c0+t[1], z0), (p[0]+e[0]*c1+t[0]*.5, p[1]+e[1]*c1+t[1]*.5, z1), (p[0]+e[0]*c1-t[0]*.5, p[1]+e[1]*c1-t[1]*.5, z1)], mat)
+    o.put(shade=False)
+fur("her_fur", "c_white", True); fur("old_fur", "c_black", False)
 # ---------- the throat: no light ever came here ----------
 zone("throat"); C1, C2, C3, C4 = (60, 0), (54.5, 12), (62, 23), (54, 37.5); ang = lambda a, b: math.atan2(b[1]-a[1], b[0]-a[0])
 M1 = [ang(C1, C2), .55]; M2 = [ang(C2, C1), ang(C2, C3), 2.78, 1.87]; M3 = [ang(C3, C2), ang(C3, C4), .9]; M4 = [ang(C4, C3)]; W = 1.45

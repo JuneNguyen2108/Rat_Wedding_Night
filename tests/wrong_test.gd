@@ -11,10 +11,20 @@ func _frame() -> void:
 			"c3_letter": _drains()
 			"c3_village": _tunnels()
 			"c2_field": _poles()
-			"c4_ask": _press_all(["eye_a", "eye_b", "eye_c"])
+			"c4_ask":
+				_stared_at()
+				_press_all(["eye_a", "eye_b", "eye_c"])
 			"c4_gates": _press_all(["gate_0", "gate_2", "gate_5", "gate_7"])
-			"c4_throat": _edges()
-			"c4_field", "c4_name": _rash()
+			"c4_throat":
+				_stays()
+				_edges()
+			"c4_field": _rash()
+			"c4_name":
+				_press_all(["old_bowl", "old_rice", "old_fur"])
+				_rash()
+		if main.hud.small.text != _said:
+			_said = main.hud.small.text
+			if _said != "": print("  on the screen: ", _said)
 	await super()
 	if over: _judge()
 func _drains() -> void:
@@ -57,6 +67,7 @@ func _tunnels() -> void:
 	var b := go.duplicate()
 	b.reverse()
 	st.route = go + b + st.route
+var _said := ""
 var _next := 0
 var _since := 0.0
 func _poles() -> void:
@@ -92,6 +103,20 @@ func _edges() -> void:                                          # every blind wa
 		st.route = [c.room_at(r)] + c.tubes[k]
 		print("wrong: ", k)
 		return
+func _stared_at() -> void:                                      # stands in the open until they see him; then he runs like everybody
+	if _did.has("seen") or st.step != "thread" or not st.hunt.on or p.frozen: return
+	if st.fleeing:
+		_did.seen = 1
+		print("wrong: seen")
+	elif p.global_position.z < -10.5: p.put(Vector3(1.0, 0.05, -11.2), p.rotation.y)
+func _stays() -> void:                                          # taps in the second room and stays there, until what crawls has come
+	if _did.has("crawl") and main.hud.small.text == root.get_node("Lang").ui("d_crawl"): _did["caught"] = 1
+	if p.frozen or st.busy: return
+	if _did.has("crawl") or not st._on.has("answer") or not "tubes" in main.room or p.global_position.distance_to(main.room.room_at(1)) > 1.6: return
+	_did.crawl = 1
+	st.route.clear()
+	st._on.answer.call()
+	print("wrong: stays where he tapped")
 func _rash() -> void:                                           # presses at the wrong moment, again and again
 	_since += 1.0 / 60.0
 	if st.step != "answer" or p.frozen or st.busy or _since < 0.45 or _did.size() >= 8: return
@@ -103,7 +128,7 @@ var _judged := false
 func _judge() -> void:
 	if _judged: return
 	_judged = true
-	ok(_did.size() >= {"c3_letter": 9, "c3_village": 1, "c2_field": 4, "c4_ask": 1, "c4_gates": 2, "c4_throat": 4, "c4_field": 4, "c4_name": 5}[opt.from], "%s: tried the wrong ways %s, washed away %d times, and came through" % [opt.from, _did, _deaths])
+	ok(_did.size() >= {"c3_letter": 9, "c3_village": 1, "c2_field": 4, "c4_ask": 4, "c4_gates": 2, "c4_throat": 6, "c4_field": 4, "c4_name": 8}[opt.from], "%s: tried the wrong ways %s, washed away %d times, and came through" % [opt.from, _did, _deaths])
 func _entered(s: String) -> void:
 	if _prev == opt.from: _judge()
 	super(s)

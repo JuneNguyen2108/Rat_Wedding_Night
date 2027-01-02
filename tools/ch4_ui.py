@@ -41,9 +41,33 @@ h_noeyes_t: Nút con mắt: nhắm lại | Eye button: shut it
 h_beat: E năm lần: hai, nghỉ, ba | E five times: two, a rest, three
 h_beat_t: Chạm nút tay năm lần: hai, nghỉ, ba | Touch the hand five times: two, a rest, three
 h_throat: Đá dốc xuống. Nhìn bằng tai | The rock goes down. See with your ears
-d_ask: Không phải nó. Hơi thở nóng phả vào gáy, rồi mọi con mắt đều tắt. | Not this one. Hot breath on your neck, then every eye goes out.
+d_ask: Móng vuốt tới trước, rồi mọi con mắt đều tắt. | The claws came first. Then every eye went out.
 d_field: Ba lần hụt. Lúa đổ một vạt. | Three misses. A strip of rice is down.
 d_edge: Hết đá. Có thứ gì nắm lấy chân. | The rock ends. Something takes hold of the leg.
+a_sit: [E]  Ngồi xuống | [E]  Sit down
+a_sit_t: Ngồi xuống | Sit down
+a_shield: [E]  Che đèn | [E]  Shield the lamp
+a_shield_t: Che đèn | Shield the lamp
+n_her_bowl: Cái bát | The bowl
+n_her_rice: Cơm cháy | Burnt rice
+n_her_fur: Túm lông | A tuft of fur
+n_old_bowl: Cái bát | The bowl
+n_old_rice: Cơm cháy | Burnt rice
+n_old_fur: Túm lông | A tuft of fur
+n_bowl5: Cái bát thứ năm | The fifth bowl
+h_sneak: Thấy hai mắt: nó đang nhìn, nấp sau đá. Còn một mắt: đi | Two eyes: it is looking, hide behind rock. One eye: go
+h_crack: CHẠY vào khe đá | RUN into the crack in the rock
+h_stay: Ở yên trong khe, đợi nó bỏ đi | Stay in the crack until it gives up
+h_crawl: Nó bò tới chỗ vừa gõ. Gõ xong thì rời chỗ ấy ngay | It crawls to where you tapped. Tap, then leave that place
+h_last_boy: Đi theo cái đèn | Follow the lamp
+h_back_to_him: Quay lại chỗ Miêu Chủ | Go back to the lord of the cats
+h_tray: Lại gần cái mâm, ngửi cái bát thứ năm | Go to the tray and smell the fifth bowl
+h_shield: CHẠY tới che đèn cho thằng bé | RUN and shield the boy's lamp
+h_things: Bát trẻ con, hai miếng bẻ đều, lông mùi tro bếp. Phím Q: nhắm mắt mà ngửi mùi tro | A child's bowl, two even pieces, fur that smells of ash. Q: shut your eyes and smell the ash
+h_things_t: Bát trẻ con, hai miếng bẻ đều, lông mùi tro bếp. Nút con mắt: nhắm lại mà ngửi mùi tro | A child's bowl, two even pieces, fur that smells of ash. Eye button: shut them and smell the ash
+h_cave_out: Đi ra phía cửa hang | Walk to the mouth of the cave
+d_crawl: Nó bò tới đúng chỗ vừa gõ. | It crawled to the very spot that was tapped.
+d_name: Không phải của nó. Miêu Chủ vồ trước khi kịp quay đầu. | Not hers. The lord pounced before you could turn your head.
 t_young: Mười lăm năm trước | Fifteen years ago
 t_june: Tháng Sáu, đêm mưa | June, a night of rain
 t_before: Trước đêm mưa ấy | Before that night of rain

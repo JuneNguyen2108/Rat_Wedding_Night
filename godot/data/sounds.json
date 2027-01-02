@@ -673,6 +673,17 @@
 "loop": false,
 "kind": "sfx"
 },
+"crawl_rock": {
+"files": [
+"sfx/crawl_rock_0",
+"sfx/crawl_rock_1",
+"sfx/crawl_rock_2",
+"sfx/crawl_rock_3"
+],
+"db": 1,
+"loop": false,
+"kind": "sfx"
+},
 "crockery": {
 "files": [
 "sfx/crockery_0",
@@ -1507,6 +1518,14 @@
 "loop": false,
 "kind": "sfx"
 },
+"lord_pounce": {
+"files": [
+"sfx/lord_pounce"
+],
+"db": -1,
+"loop": false,
+"kind": "sfx"
+},
 "lua": {
 "files": [
 "music/lua"
@@ -1821,6 +1840,16 @@
 "sfx/paper_tear_2"
 ],
 "db": -5,
+"loop": false,
+"kind": "sfx"
+},
+"paw_grope": {
+"files": [
+"sfx/paw_grope_0",
+"sfx/paw_grope_1",
+"sfx/paw_grope_2"
+],
+"db": 1,
 "loop": false,
 "kind": "sfx"
 },

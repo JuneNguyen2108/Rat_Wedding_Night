@@ -5407,6 +5407,22 @@
 "vi": "Bắt đầu từ con mắt.",
 "en": "It starts with the eye."
 },
+"M1_13": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Ba con ngồi dưới đất. Thấy đủ hai mắt là nó đang nhìn mình.",
+"en": "Three of them sit on the ground. If I can see both eyes, it is looking at me."
+},
+"M1_14": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Khe này nó không chui vừa.",
+"en": "It can't fit into this crack."
+},
 "M2_01": {
 "who": {
 "vi": "Hắc Tuyền",
@@ -5895,6 +5911,14 @@
 "vi": "Không gió, không sấm. Chỉ lạnh đi, và tiếng xương. Bốn mươi con nhà ta đứng dậy trong những cái thân khác.",
 "en": "No wind, no thunder. It only grew cold, and there was the sound of bones. My forty stood up in other bodies."
 },
+"M6_16": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Gõ thì có thứ trả lời. Cũng có thứ bò tới. Gõ xong thì đi, đừng đứng lại.",
+"en": "When you tap, something answers. And something comes crawling. Tap, then move. Don't stay there."
+},
 "M7_01": {
 "who": {
 "vi": "Hắc Tuyền",
@@ -6014,6 +6038,22 @@
 },
 "vi": "Ta nghe xong, và ta im. Lần thứ ba.",
 "en": "I heard him out, and I kept still. For the third time."
+},
+"M7_16": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Kể tới đây lần nào ta cũng chạy. Lần nào cũng không kịp.",
+"en": "Each time I tell it, I run. Each time I am too late."
+},
+"M7_17": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Đêm ấy thì ta đứng yên.",
+"en": "That night I stood still."
 },
 "M8_01": {
 "who": {
@@ -6207,6 +6247,54 @@
 "vi": "Đi đi. Trước gà gáy đêm mai. Ta nằm đây giữ lão.",
 "en": "Go. Before the cock crows tomorrow night. I will lie here and hold him."
 },
+"M8_25": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Ông kể có một cái bát, với hai miếng cơm cháy. Để cho ai?",
+"en": "You told of a bowl and two pieces of burnt rice. Who were they for?"
+},
+"M8_26": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Bát, cơm cháy, lông của nó, ta để cả trong hang. Tìm cho đúng. Động vào đồ của đứa khác, ta vồ.",
+"en": "The bowl, the burnt rice, her fur: I keep them all in this cave. Find the right ones. Touch what is another's, and I pounce."
+},
+"M8_27": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Bát con con. Bát của trẻ con, không phải bát thờ.",
+"en": "Such a small bowl. A child's bowl, not one from a shrine."
+},
+"M8_28": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Hai miếng, bẻ đều nhau. Một miếng nó ăn. Một miếng nó để phần.",
+"en": "Two pieces, broken even. One for himself. One he was saving."
+},
+"M8_29": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Lông trắng, mùi tro bếp. Con này ngủ trong bếp nhà người.",
+"en": "White fur that smells of hearth ash. This cat slept in people's kitchen."
+},
+"M8_30": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Có đứa cho nó ăn. Đã cho ăn thì phải gọi.",
+"en": "Somebody fed her. And whoever feeds, calls."
+},
 "MT_01": {
 "who": {
 "vi": "",
@@ -6286,6 +6374,38 @@
 },
 "vi": "Gõ lại đúng nhịp ấy",
 "en": "Tap the same beat"
+},
+"MT_11": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Chạy tới che đèn cho thằng bé",
+"en": "Run and shield the boy's lamp"
+},
+"MT_12": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tìm ba thứ của nó: bát, cơm cháy, lông",
+"en": "Find three things of hers: bowl, burnt rice, fur"
+},
+"MT_13": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Lại gần cái mâm năm bát",
+"en": "Go up to the tray with five bowls"
+},
+"MT_14": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Ra khỏi hang",
+"en": "Leave the cave"
 },
 "ML_01": {
 "who": {
@@ -6430,5 +6550,13 @@
 },
 "vi": "[Xương kêu răng rắc]",
 "en": "[Bones cracking]"
+},
+"MS_17": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Có thứ gì lê trên đá]",
+"en": "[Something drags itself over the rock]"
 }
 }

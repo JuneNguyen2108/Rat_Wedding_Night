@@ -49,6 +49,8 @@ Design: `docs/2027-01-02-chapter3-design.md`. Story code: `chapter3.gd`. Lines: 
 | `c3_moon` | the lane | The cat drags Dũng away; bite through the cloth |
 
 ## Chapter 4: the one-eyed cat tells
+
+Made again the same evening so that it is played and not watched (38 % to about 75 % of the time in the player's hands): section 2b of `docs/2027-01-02-chapter4-design.md` goes before the older table.
 Design: `docs/2027-01-02-chapter4-design.md`. Story code: `chapter4.gd`. Lines: `docs/chapter4_script.csv`. People's talk reaches a cat only as dots; 2 + 3 beats is "Tuyết ơi. Ăn cơm không?".
 | Scene | Place | Main thing to do |
 |---|---|---|
@@ -77,7 +79,7 @@ The papers behind it:
 | `docs/reference/terrain/` | Drawings to scale and the scripts that make them |
 | `docs/reference/village/` | 30 photographs to look at, with sources and licences. Not for use as textures |
 
-**Menu:** `menu.gd`, prints `art/menu_prints.py`. **Music:** `tools/score2.py`, `Snd.SCORE`.
+**Menu:** `menu.gd`, prints `art/menu_prints.py`, the name of the game `art/menu_title.py`; fonts Protest Revolution and Charm; the names of the acts are a rhyme. **Music:** `tools/score2.py`, `Snd.SCORE`.
 
 **Next steps:** 1. The author plays scenes 16 to 41 and says what is wrong. 2. Voices of Chapters 1 to 4 (`docs/chapter<n>_script.csv`). 3. Design Chapter 5.
 
