@@ -160,8 +160,8 @@
 "en": "The rock goes down. See with your ears"
 },
 "d_ask": {
-"vi": "Không phải nó. Hơi thở nóng phả vào gáy, rồi mọi con mắt đều tắt.",
-"en": "Not this one. Hot breath on your neck, then every eye goes out."
+"vi": "Móng vuốt tới trước, rồi mọi con mắt đều tắt.",
+"en": "The claws came first. Then every eye went out."
 },
 "d_field": {
 "vi": "Ba lần hụt. Lúa đổ một vạt.",
@@ -170,6 +170,102 @@
 "d_edge": {
 "vi": "Hết đá. Có thứ gì nắm lấy chân.",
 "en": "The rock ends. Something takes hold of the leg."
+},
+"a_sit": {
+"vi": "[E]  Ngồi xuống",
+"en": "[E]  Sit down"
+},
+"a_sit_t": {
+"vi": "Ngồi xuống",
+"en": "Sit down"
+},
+"a_shield": {
+"vi": "[E]  Che đèn",
+"en": "[E]  Shield the lamp"
+},
+"a_shield_t": {
+"vi": "Che đèn",
+"en": "Shield the lamp"
+},
+"n_her_bowl": {
+"vi": "Cái bát",
+"en": "The bowl"
+},
+"n_her_rice": {
+"vi": "Cơm cháy",
+"en": "Burnt rice"
+},
+"n_her_fur": {
+"vi": "Túm lông",
+"en": "A tuft of fur"
+},
+"n_old_bowl": {
+"vi": "Cái bát",
+"en": "The bowl"
+},
+"n_old_rice": {
+"vi": "Cơm cháy",
+"en": "Burnt rice"
+},
+"n_old_fur": {
+"vi": "Túm lông",
+"en": "A tuft of fur"
+},
+"n_bowl5": {
+"vi": "Cái bát thứ năm",
+"en": "The fifth bowl"
+},
+"h_sneak": {
+"vi": "Thấy hai mắt: nó đang nhìn, nấp sau đá. Còn một mắt: đi",
+"en": "Two eyes: it is looking, hide behind rock. One eye: go"
+},
+"h_crack": {
+"vi": "CHẠY vào khe đá",
+"en": "RUN into the crack in the rock"
+},
+"h_stay": {
+"vi": "Ở yên trong khe, đợi nó bỏ đi",
+"en": "Stay in the crack until it gives up"
+},
+"h_crawl": {
+"vi": "Nó bò tới chỗ vừa gõ. Gõ xong thì rời chỗ ấy ngay",
+"en": "It crawls to where you tapped. Tap, then leave that place"
+},
+"h_last_boy": {
+"vi": "Đi theo cái đèn",
+"en": "Follow the lamp"
+},
+"h_back_to_him": {
+"vi": "Quay lại chỗ Miêu Chủ",
+"en": "Go back to the lord of the cats"
+},
+"h_tray": {
+"vi": "Lại gần cái mâm, ngửi cái bát thứ năm",
+"en": "Go to the tray and smell the fifth bowl"
+},
+"h_shield": {
+"vi": "CHẠY tới che đèn cho thằng bé",
+"en": "RUN and shield the boy's lamp"
+},
+"h_things": {
+"vi": "Bát trẻ con, hai miếng bẻ đều, lông mùi tro bếp. Phím Q: nhắm mắt mà ngửi mùi tro",
+"en": "A child's bowl, two even pieces, fur that smells of ash. Q: shut your eyes and smell the ash"
+},
+"h_things_t": {
+"vi": "Bát trẻ con, hai miếng bẻ đều, lông mùi tro bếp. Nút con mắt: nhắm lại mà ngửi mùi tro",
+"en": "A child's bowl, two even pieces, fur that smells of ash. Eye button: shut them and smell the ash"
+},
+"h_cave_out": {
+"vi": "Đi ra phía cửa hang",
+"en": "Walk to the mouth of the cave"
+},
+"d_crawl": {
+"vi": "Nó bò tới đúng chỗ vừa gõ.",
+"en": "It crawled to the very spot that was tapped."
+},
+"d_name": {
+"vi": "Không phải của nó. Miêu Chủ vồ trước khi kịp quay đầu.",
+"en": "Not hers. The lord pounced before you could turn your head."
 },
 "t_young": {
 "vi": "Mười lăm năm trước",

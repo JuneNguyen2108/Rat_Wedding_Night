@@ -77,6 +77,25 @@ def register(m):
     @S(db=1)
     def sledge():                                          # a hammer as long as a leg, on old brick, at noon
         H = events(load(344438), gap=.45, longest=.9, n=4); return [(lambda x: (put(x, lev(h, -10), 0), put(x, lev(lp(load(332661), 120)[:int(.8*SR)], -11), .01), put(x, lev(far(h, 1500, 1.4, .6), -22), .05), x)[-1])(blank(1.8)) for h in H]
+    @S(db=1)
+    def crawl_rock():                                      # one pull of something that has no eyes: stone under a belly, joints, nails that come last
+        g = lp(pitch(load(390858), .55), 1500); B = [hp(x, 200) for x in events(load(249811), gap=.08, longest=.3, n=6)]; o = []
+        for k in range(4):
+            x = blank(1.15, False); a = int((.2+.35*k)*SR) % max(1, len(g)-SR); put(x, lev(fade(g[a:a+int(.8*SR)], .12, .3), -12), 0); put(x, lev(pitch(B[k], .6), -20), .22)
+            for q in range(3): put(x, lev(T(.8, k+q), -19), .62+.07*q)
+            o.append(lev(fade(hp(room(x, .45, .16, 2600), 75)[..., :int(1.6*SR)], .004, .3), -12))   # short: a new one comes every 1.1 s
+        return o
+    @S(db=1)
+    def paw_grope():                                       # a forepaw in a hole made for a rat: it feels along the stone and finds nothing
+        g = hp(load(390858), 350); o = []
+        for k in range(3):
+            x = blank(1.3, False)
+            for q in range(3): a = int((.1+.3*k+.22*q)*SR) % max(1, len(g)-SR//2); put(x, lev(fade(pitch(g[a:a+int(.34*SR)], .8+.1*q), .03, .1), -13-2*q), .05+.30*q); put(x, lev(T(1.1, k+q), -16), .02+.30*q)
+            o.append(lev(room(x, .3, .12, 3500), -12))
+        return o
+    @S(db=-1)
+    def lord_pounce():                                     # no warning: the stone lets go of him, and then the whole weight
+        x = blank(1.5); put(x, lev(T(.5, 1), -14), 0); put(x, lev(fade(hp(pitch(cut(load(350411)), .62), 70)[:int(1.1*SR)], .01, .35), -10), .10); put(x, lev(lp(pitch(events(load(400188), n=2, longest=.3)[1], .5), 500), -7), .34); return [x]
     # ---------- beds ----------
     @S("bed", -8, True)
     def rain_tiles():                                      # heard by somebody who lies on them

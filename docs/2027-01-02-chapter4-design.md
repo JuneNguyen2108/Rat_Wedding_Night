@@ -37,11 +37,31 @@ People's talk reaches a cat only as **rhythm**: the voice is dull and the captio
 
 **Second truth, told in a film between 40 and 41 (1 minute, inside the 5 of scene 40):** the fifth bowl smells of the boy from the ditch. Hắc Tuyền lost his eye for Dũng. The carp were sold for the same child's fever, so the other cat lost his leg for him. "Một con mắt. Một cái chân. Giờ thì cả nó." / "An eye. A leg. Now all of him." Hắc Tuyền says nothing: the third time he keeps still.
 
+## 2b. Changed the same evening: "Chương 4 thuần cut scene"
+June found the chapter a string of cut scenes, and the measure agreed: the bot had the player's control for only about 38 % of the time. Where this part differs from the table above, this part is right. Story, order and twist are the same.
+
+**Rule from now on:** the cat tells while the player moves. `_tell([ids])` queues captions and returns at once, `_heard_out()` waits for them, `_untell()` drops them; `say()` only at key moments. Films carry what cannot be played, and are about half as long.
+
+| No. | New | Consequence | Share of control, before / after | Film, after |
+|---|---|---|---|---|
+| 34 | Three black cats (`GUARDS`) sweep the hall with their look; he sneaks past. Afterwards he goes near the one eye by himself | Seen: flight with `flight_music` into a crack in the rock (`CRACKS`), a paw gropes for him. Caught: back at the last crack | 26 % / 65 % | 0 % |
+| 35 | Captions while he hunts; he limps behind the boy himself | as before | 39 % / 74 % | 0 % |
+| 36 | "Năm bước" unchanged; captions free, dawn 13 s to 7 s | as before | 50 % / 84 % | 11 % |
+| 37 | unchanged | as before | 81 % / 81 % | 0 % |
+| 38 | Head and feet free at the gates, film 16 s to 9 s | as before | 37 % / 77 % | 13 % |
+| 39 | Something without eyes crawls to the place of his **last tap** (`Crawler`): tap, then go elsewhere. The bargain is heard with the three-legged cat circling in the dark | It reaches him: back to the last room | 32 % / 69 % | 7 % |
+| 40 | At Tí's lamp he runs, and can stand before the boy. Too late every time. He walks to the tray and smells the fifth bowl himself | The two pass him: this cannot be won, by design | 45 % / 79 % | 9 % |
+| 41 | Cộc looks for her bowl, crust and white fur among six things; then the beat, the name, and he walks out himself | Another cat's thing: the black cat pounces | 5 % / 70 % | 3 % |
+
+`tests/wrong_test.gd` makes every one of these mistakes and must come through.
+
 ## 3. No challenge is repeated
 | Used before | Here |
 |---|---|
 | 16 step in the noise; 17 behind backs; 18 lie still; 19 in step; 22 do not move while seen | Nobody has to stand still to live. In 40 it is turned round: **his** look is the danger |
-| 20, 23, 30, 32, 33 run, flee, chase | No chase in this chapter. Chapter 5 and 6 need it fresh |
+| 20, 23, 30, 32, 33 run, flee, chase | Lifted for 34 only, and short: who is seen flees a few metres into a crack. In 40 he runs **towards** somebody, and nothing hunts him |
+| 16 to 20 noise and silence; 22 do not move while seen | 34: the look moves and can be walked round. 39: his own tap is bait, he leads the thing away with it |
+| 28 three smells lead the way | 41: smell tells true from false among six things, a wrong one is punished |
 | 21 count people between posts | 40 counts by itself and cannot be stopped; 41 counts beats |
 | 23b maze; 31 choose the pipe with wind | 39 has no map and no wind: the ear tells three beats from four |
 | 24 hear where it scratches, bar it | 35 also uses the ear, but to **hunt** in the open, not to lock out. Nearest relative in this table, so keep it short |

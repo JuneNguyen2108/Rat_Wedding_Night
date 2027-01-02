@@ -346,6 +346,9 @@ func _frame() -> void:
 		if st.scene in ["end", "c1_end"] and not main.playing: over = true
 		return
 	if st.scene == "c4_name" and not main.playing:
+		# the last scene: no other one follows that would say how it went
+		ok(said.has("M8_17") and st._line == "M8_24", "c4_name played to its last line in %.0f s (%s)" % [scene_t, st._line])
+		ok(_mutest < 7.0, "c4_name: longest time without music %.1f s (until second %.0f)" % [_mutest, _mute_at])
 		over = true
 		return
 	if main.room == null or st.busy or main.phone.mine or p.frozen and p.seat == Vector3.INF: return

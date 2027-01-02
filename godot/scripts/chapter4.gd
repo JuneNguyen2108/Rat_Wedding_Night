@@ -57,7 +57,176 @@ func _three_legs(b: Beast) -> Beast:
 	b.sk.set_bone_pose_scale(b._rest["uarmL"][0], Vector3.ONE * 0.02)
 	return b
 
+# ---------- he tells while the player walks ----------
+## Nobody stands still for a story that is told: the line is shown, E keeps its meaning, his feet are his own. A real say() goes first, and the line comes again after it.
+var _tale: Array = []
+var _telling := false
+var _tale_of := ""
+func _tell(ids: Array) -> void:
+	if _tale_of != scene:
+		_tale_of = scene
+		_tale = []
+		_telling = false
+	_tale.append_array(ids)
+	if _telling: return
+	_telling = true
+	var here := scene
+	while scene == here and not _tale.is_empty():
+		if speaking or hunt.dying:
+			await tick
+			continue
+		var id: String = _tale[0]
+		_line = id
+		_show_line()
+		var secs := Snd.voice(ProjectSettings.globalize_path("res://").path_join("../voice/%s/%s.mp3" % [Lang.code, id]).simplify_path())
+		if secs <= 0.0: secs = 1.5 + Lang.line(id).length() * 0.055
+		Snd.duck(true)
+		var me := _say
+		var t := 0.0
+		while t < secs and me == _say and scene == here and not hunt.dying and not _tale.is_empty(): t += await tick
+		if scene != here: return
+		if not _tale.is_empty() and (t > 0.6 * secs or me == _say and not hunt.dying): _tale.pop_front()
+		if me != _say: continue
+		Snd.hush()
+		Snd.duck(false)
+		hud.who.text = ""
+		hud.caption.text = ""
+		await wait(0.14)
+	if scene == here: _telling = false
+func _heard_out() -> void: while _telling: await tick
+func _untell() -> void: _tale.clear()
+## Flat and black: a cat that is only a hole in the dark. eyes: its own stay.
+func _shadow(b: Beast, eyes := false) -> Beast:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(0.004, 0.005, 0.009)
+	b.black()
+	for s in b.skin.mesh.get_surface_count(): if not eyes or b.skin.mesh.surface_get_material(s).resource_name != "back_eye": b.skin.set_surface_override_material(s, m)
+	return b
+func _flat(a: Vector3, b: Vector3) -> float: return Vector2(a.x - b.x, a.z - b.z).length()
+
 # ---------- 34. asking the cats ----------
+## Two eyes: it sees him. One eye: it looks aside. Three sit on the ground between him and the stone; whoever is seen has to reach a crack in the rock (docs/2027-01-02-chapter4-design.md).
+const CRACKS := [[Vector3(4.0, 0, -15.6), Vector3(-1, 0, 0)], [Vector3(-4.4, 0, -17.6), Vector3(1, 0, 0)], [Vector3(2.9, 0, -21.9), Vector3(-1, 0, 0)]]      ## the mouth of each (art/cave.py), and the side it looks to
+const GUARDS := [[Vector3(-2.4, 0.03, -13.0), 1.16, -0.84, 0.0], [Vector3(0.9, 0.03, -17.0), 0.26, -1.74, 8.4], [Vector3(-1.6, 0.03, -21.4), 0.90, -1.10, 4.6]]      ## seat, where it watches, where it looks in between, when its round begins
+const ROUND := 9.2
+func _gaze(i: int, t: float) -> float:
+	var u := fposmod(t + GUARDS[i][3], ROUND)
+	return lerp_angle(GUARDS[i][1], GUARDS[i][2], smoothstep(3.2, 4.0, u) * (1.0 - smoothstep(ROUND - 0.8, ROUND, u)))
+## How badly he would be seen at this place at this moment (danger a second).
+func _seen_at(at: Vector3, t: float) -> float:
+	var bad := 0.0
+	for i in 3:
+		var d: Vector3 = at - GUARDS[i][0]
+		d.y = 0.0
+		if d.length() > 8.0 or absf(wrapf(atan2(d.x, d.z) - _gaze(i, t), -PI, PI)) > 0.60: continue
+		var q := PhysicsRayQueryParameters3D.create(GUARDS[i][0] + Vector3(0, 1.5, 0) + d.normalized() * 0.8, at + Vector3.UP * 0.8, 1, [p.get_rid()])
+		if p.get_world_3d().direct_space_state.intersect_ray(q).is_empty(): bad = maxf(bad, 1.0 / lerpf(0.5, 1.3, d.length() / 8.0))
+	return bad
+func _in_crack() -> int:
+	for i in 3:
+		var d: Vector3 = p.global_position - CRACKS[i][0]
+		if -d.dot(CRACKS[i][1]) > 0.20 and -d.dot(CRACKS[i][1]) < 2.2 and absf(d.z) < 0.8: return i
+	return -1
+## Can a rat run straight from a to b?
+func _open_way(a: Vector3, b: Vector3) -> bool:
+	var side := (b - a).cross(Vector3.UP).normalized() * 0.36
+	for k in [-1.0, 0.0, 1.0]:
+		if not p.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(a * Vector3(1, 0, 1) + side * k + Vector3.UP * 0.5, b * Vector3(1, 0, 1) + side * k + Vector3.UP * 0.5, 1, [p.get_rid()])).is_empty(): return false
+	return true
+## A black one is after him. True: he got into a crack, and it gave up. False: it has him.
+func _into_crack(cat: Beast, from: Vector3, falls: int) -> bool:
+	var best := 0
+	var least := 1e9
+	var round_: Array = []                                       # where he has to go round a rock on the way
+	var here := p.global_position
+	for i in 3:
+		var to: Vector3 = CRACKS[i][0] + CRACKS[i][1] * 1.1
+		var far := _flat(here, to)
+		var by: Array = []
+		if not _open_way(here, to):
+			far += 9.0
+			for k in [0.9, -0.9, 1.8, -1.8]:
+				var m: Vector3 = here.lerp(to, 0.5) + (to - here).cross(Vector3.UP).normalized() * k
+				if not _open_way(here, m) or not _open_way(m, to): continue
+				far = _flat(here, m) + _flat(m, to)
+				by = [m]
+				break
+		if far < least:
+			least = far
+			best = i
+			round_ = by
+	var mouth: Vector3 = CRACKS[best][0]
+	var out_: Vector3 = CRACKS[best][1]
+	cat.position = from * Vector3(1, 0, 1) + Vector3.UP * 0.03
+	cat.visible = true
+	cat.pose = "stalk"
+	cat.face_to(p.global_position)
+	cat.watch = p
+	Snd.sfx("cat_trill", from, 5)
+	Snd.sfx("cat_spit", from, 0)
+	Snd.hold_breath(0.3, 0.1, 1.0)
+	hud.need("h_crack")
+	_walk_to(round_ + [mouth + out_ * 1.1, mouth + out_ * 0.1, mouth - out_ * 0.95], "h_crack")
+	fleeing = true
+	flight_music(true)
+	var t := 0.0
+	var tread := 0.0
+	var safe := false
+	while true:
+		var dt: float = await tick
+		t += dt
+		var gap := _flat(cat.position, p.global_position)
+		flight(smoothstep(7.0, 1.5, gap), dt)
+		if _in_crack() >= 0:
+			safe = true
+			break
+		if gap < 1.05: break
+		if t < 0.75: continue
+		var v := maxf(3.9, 4.7 - 0.3 * falls) + 0.1 * t
+		cat.pose = "run"
+		cat.speed = v
+		cat.face_to(p.global_position)
+		cat.position += ((p.global_position - cat.position) * Vector3(1, 0, 1)).normalized() * minf(v * dt, gap)
+		tread -= dt
+		if tread < 0.0:
+			tread = 0.30
+			Snd.sfx("cat_tread", cat.position, 2, 1.1)
+			p.shake(0.12)
+	fleeing = false
+	flight_music(false)
+	main.screen.set_shader_parameter("flee", 0.0)
+	_arrived()
+	hud.met()
+	if not safe: return false
+	# it cannot come in; its paw can
+	busy = true
+	mouth = CRACKS[_in_crack()][0]
+	out_ = CRACKS[_in_crack()][1]
+	Snd.tension(0.7)
+	p.look_to(mouth + out_ * 2.0 + Vector3.UP * 0.9, 0.45)
+	hud.help("h_stay", 5.0)
+	cat.pose = "stalk"
+	cat.position = mouth + out_ * 1.5 + Vector3.UP * 0.03
+	cat.face_to(mouth)
+	t = 0.0
+	var feel := 0.2
+	while t < 4.4:
+		var dt: float = await tick
+		t += dt
+		feel -= dt
+		cat.paw = 0.5 + 0.5 * sin(t * 4.2)
+		if feel < 0.0:
+			feel = 1.35
+			Snd.sfx("paw_grope", mouth + Vector3.UP * 0.4, -7)
+			p.shake(0.25)
+		if _in_crack() < 0:
+			busy = false
+			cat.paw = 0.0
+			return false
+	cat.paw = 0.0
+	busy = false
+	return true
 func _c4_ask() -> void:
 	hud.fade(1, 0)
 	p.frozen = true
@@ -66,7 +235,7 @@ func _c4_ask() -> void:
 	Mood.night = 0.85
 	p.put(Vector3(0, 0.05, 11.0), 0.0)
 	Snd.air({"night_wind": 0.7, "night_insects": 0.6}, {"owl": 24.0}, 1.0)
-	var eyes := Stares.begin(c, p, 44)
+	var eyes := Stares.begin(c, p, 48)
 	var him := Beast.make("cat", 1.9)
 	c.add_child(him)
 	him.position = Vector3(0, 0.88, -27.1)
@@ -81,44 +250,55 @@ func _c4_ask() -> void:
 		e["seat"] = seats[k]
 		liars.append(e)
 	for k in seats.size(): if k not in [1, 6, 11]: eyes.add(seats[k] + ((Vector3(0, 0, -19) - seats[k]) * Vector3(1, 0, 1)).normalized() * 0.7 + Vector3.UP * randf_range(0.7, 1.2), 0.0, 0.26, false, true)
-	while eyes.pairs.size() < 39:
+	while eyes.pairs.size() < 36:
 		var a := randf_range(-PI, PI)
 		var at := Vector3(10.9 * sin(a), randf_range(0.5, 4.8), -19.0 - 10.9 * cos(a) * 0.98)
 		if at.z > -9.5 and absf(at.x) < 3.0 or absf(at.x) < 3.4 and at.z < -25.0: continue
 		if liars.any(func(q): return q.at.distance_to(at) < 2.0): continue
 		eyes.add(at, 0.0, randf_range(0.18, 0.28), false, true)
+	var guards: Array = []                                      # and three on the ground, in his way
+	for g: Array in GUARDS:
+		var b := _shadow(Beast.make("cat", 1.35))
+		c.add_child(b)
+		b.position = g[0]
+		b.rotation.y = lerp_angle(g[1], g[2], 0.5)
+		b.pose = "sit"
+		b.set_meta("eyes", eyes.add(g[0] + Vector3.UP * 1.7, g[1], 0.20))
+		b.set_meta("wall", c.wall(Place.box(g[0].x, 0, g[0].z, 0.8, 1.6, 0.8)))
+		guards.append(b)
 	for e in eyes.pairs:
 		e.goal = 0.0
 		e.open = 0.0
+	for q: Array in CRACKS: c.lamp(q[0] + q[1] * 0.9 + Vector3.UP * 1.9, Color(0.60, 0.72, 1.0), 1.0, 3.4)        # a little moon before each: whoever has to run must have seen them
+	var hunter := _shadow(Beast.make("cat", 1.35), true)
+	c.add_child(hunter)
+	hunter.visible = false
 	await wait(0.6)                                              # he has to sit down first, or his eye hangs over his head
 	var real := eyes.add(him.eye_at(-1.0) + Vector3(0, 0, 0.1), 0.0, 0.30, true, true)
 	real.goal = 0.0
 	hud.fade(0, 1.8)
 	p.look_to(Vector3(0, 2.4, 0), 0.1)
-	await wait(0.8)
-	await say("M1_01")
-	await say("M1_02")
 	p.frozen = false
 	hud.task(["MT_01"])
-	_walk_to([Vector3(0, 0, 6.0), Vector3(0, 0, 1.0)] + c.tubes["in"] + [Vector3(0, 0, -9.4)], "")
+	_tell(["M1_01", "M1_02"])
+	_walk_to([Vector3(0, 0, 6.0), Vector3(0, 0, 1.0)] + c.tubes["in"] + [Vector3(0, 0, -9.0)], "")
 	await until(func(): return p.global_position.z < -1.5)
 	Snd.air({"cave_air": 1.0, "many_breaths": 0.5}, {}, 2.5)
-	await until(func(): return p.global_position.z < -8.6)
+	await until(func(): return p.global_position.z < -8.2)
 	_arrived()
-	p.frozen = true
-	p.look_to(Vector3(0, 2.6, -24), 0.9)
-	Snd.hold_breath(0.8, 0.3, 1.5)
-	await wait(1.0)
+	p.frozen = true                                              # the one moment that is not his: all of them open
+	p.look_to(Vector3(0, 2.6, -24), 0.7)
+	Snd.hold_breath(0.6, 0.3, 1.5)
+	await wait(0.7)
 	Snd.sfx("s_eyes_open", Vector3.INF, -4)
 	for e in eyes.pairs:
 		e.goal = 1.0
-		e.rate = randf_range(0.5, 2.6)
+		e.rate = randf_range(0.8, 2.6)
 	Snd.sing(1.5)
 	Snd.tension(0.45)
-	await wait(1.1)
-	await say("M1_03")
-	await say("M1_04")
+	await wait(1.5)
 	p.frozen = false
+	_tell(["M1_03", "M1_13"])
 	_nose({"near": 3.4, "far": 28.0})
 	_wisp([Vector3(0, 0.6, -9.5), Vector3(-0.8, 0.7, -14), Vector3(0.6, 1.0, -19), Vector3(0, 1.8, -23.4), Vector3(0, 3.2, -26)], "blood", 1.4)
 	for e in liars: _wisp([e.at, Vector3(e.at.x * 0.6, 0.9, lerpf(e.at.z, -19.0, 0.4)), Vector3(e.at.x * 0.25, 0.6, lerpf(e.at.z, -19.0, 0.75))], "cat", 0.8)
@@ -132,39 +312,122 @@ func _c4_ask() -> void:
 		var e_ := spot(names[i], Place.box(s.x, 0.0, s.z, 2.9, s.y + 2.2, 2.9), "ask", 3.0)
 		e_["trap"] = true
 		on(names[i], func(): asked[0] = liars[i])
-	hint = "h_eye"
-	hud.help("h_eye", 9.0)
+	var clock := [3.4]                                           # when he may move, the three have just looked away
+	var ways := [[Vector3(0.9, 0, -11.2), Vector3(2.5, 0, -13.0), Vector3(2.9, 0, -15.4), Vector3(2.35, 0, -17.0), Vector3(2.1, 0, -19.4), Vector3(1.1, 0, -21.6), Vector3(0, 0, -23.5)],
+		[Vector3(2.9, 0, -15.6), Vector3(2.35, 0, -17.0), Vector3(2.1, 0, -19.4), Vector3(1.1, 0, -21.6), Vector3(0, 0, -23.5)],
+		[Vector3(-3.3, 0, -17.6), Vector3(-0.8, 0, -18.9), Vector3(1.4, 0, -19.8), Vector3(1.1, 0, -21.6), Vector3(0, 0, -23.5)],
+		[Vector3(1.9, 0, -21.9), Vector3(0, 0, -23.5)]]
+	# for the bots: is it better to go now, or to stay? They see the next seconds as somebody does who has watched a while
+	var wise := func() -> bool:
+		if fleeing or route.is_empty(): return true
+		var go_ := 0.0
+		var stay := 0.0
+		for k in 11:
+			var left := 0.3 * k * 1.9
+			var at: Vector3 = p.global_position
+			for q: Vector3 in route:
+				var d := _flat(at, q)
+				if d >= left:
+					at = at.lerp(q, left / maxf(d, 0.01))
+					break
+				left -= d
+				at = q
+			go_ += 0.3 * _seen_at(at * Vector3(1, 0, 1), clock[0] + 0.3 * k)
+			stay += 0.3 * _seen_at(p.global_position, clock[0] + 0.3 * k)
+		return go_ < 0.3 or go_ <= stay
+	var seen := [false]
+	hunt.begin("", func(): return Vector3(0, 1, -19), [], {"manual": true, "sight": 1.0, "full": func(): seen[0] = true, "calm": wise})
+	_walk_to(ways[0], "h_sneak")
+	hud.help("h_sneak", 10.0)
+	var last := -1                                               # the crack that saved him last
+	var falls := 0
 	var t := 0.0
+	var near_ := false
 	while not is_same(asked[0], real):
-		t += await tick
-		if t > 30.0 and hint == "h_eye":
+		var dt: float = await tick
+		t += dt
+		clock[0] += dt
+		var bad := 0.0 if hunter.visible or _in_crack() >= 0 else _seen_at(p.global_position, clock[0])
+		hunt.extra = bad * (0.7 if falls > 1 else 1.0)
+		for i in 3:
+			var b: Beast = guards[i]
+			var e: Dictionary = b.get_meta("eyes")
+			var y := _gaze(i, clock[0])
+			b.watch_at = b.position + Vector3(sin(y), 0, cos(y)) * 6.0 + Vector3.UP * 1.2
+			e.at = (b.eye_at(-1.0) + b.eye_at(1.0)) * 0.5 + Vector3(sin(y), 0, cos(y)) * 0.16
+			e.yaw = y
+			if b.visible: e.goal = 1.0
+		if t > 3.0: for e in eyes.pairs: if e.follow and not e.one and not e.has("off"):        # those on the ledges have seen a rat before
+			e["off"] = true
+			e.goal = 0.0
+			e.rate = randf_range(0.4, 1.2)
+		if hunter.visible and not hunter.moving(): hunter.visible = false
+		if not hunter.visible: for b in guards: b.visible = true
+		Snd.tension(0.45 + 0.1 * falls + 0.3 * hunt.danger)
+		if step == "thread" and (route.is_empty() or p.global_position.z < -23.3): step = ""
+		if not near_ and p.global_position.z < -20.6:
+			near_ = true
+			hint = "h_eye"
+			hud.help("h_eye", 9.0)
+			_tell(["M1_04"])
+			t = 4.0
+		if near_ and t > 34.0 and hint == "h_eye":
 			hint = "h_eye2"
 			hud.help("h_eye2", 9.0)
-		if asked[0] == null or is_same(asked[0], real): continue
-		var e: Dictionary = asked[0]
-		asked[0] = null
+		if is_same(asked[0], real) or asked[0] == null and not seen[0]: continue
+		# seen, or the wrong one was asked: every eye opens, and one of them comes
+		var from: Vector3 = GUARDS[0][0]
+		if asked[0] != null:
+			var e: Dictionary = asked[0]
+			asked[0] = null
+			off(names[liars.find(e)])
+			e.follow = true                                          # now it looks at him: two eyes
+			from = e.seat
+			p.look_to(e.at, 0.25)
+			_tell(["M1_05"])
+		else:
+			var most := 1e9
+			for i in 3: if _flat(GUARDS[i][0], p.global_position) < most and absf(wrapf(atan2(p.global_position.x - GUARDS[i][0].x, p.global_position.z - GUARDS[i][0].z) - _gaze(i, clock[0]), -PI, PI)) < 0.8:
+				most = _flat(GUARDS[i][0], p.global_position)
+				from = GUARDS[i][0]
+			for b in guards: if _flat(b.position, from) < 0.1: b.visible = false
+		seen[0] = false
+		hunt.extra = 0.0
+		hunt.danger = 0.0
 		if lids.shut: lids.put(false, true)
-		eyes.all(0.0, 9.0)
-		Snd.hold_breath(0.0, 0.05)
-		Snd.sfx("breath_ear", Vector3.INF, 2)
-		await wait(0.9)
-		await _caught("d_ask")
-		off(names[liars.find(e)])
-		e.follow = true                                          # now it looks at him: two eyes
-		for q in eyes.pairs: if not is_same(q, real) and q not in liars: q.at = q.at.lerp(Vector3(0, q.at.y * 0.75 + 0.3, -18.5), 0.15)
-		p.put(Vector3(0, 0.05, -8.8), 0.0)
-		p.look_to(e.at, 0.2)
-		eyes.all(1.0, 2.0)
-		Snd.sing(1.0)
-		Snd.tension(minf(0.9, 0.5 + 0.2 * hunt.deaths))
-		hunt.deaths += 1
-		await say("M1_05")
-		say("M1_06")
-		hint = "h_eye2"
-		hud.help("h_eye2", 9.0)
+		lids.on = false
+		for e in eyes.pairs: if not e.one:
+			e.goal = 1.0
+			e.rate = 5.0
+		for b in guards: if not b.visible: b.get_meta("eyes").goal = 0.0
+		main.pulse(0.8)
+		var saved: bool = await _into_crack(hunter, from, falls)
+		if saved:
+			last = _in_crack()
+			hunter.go([from * Vector3(1, 0, 1) + Vector3.UP * 0.03], 2.4)
+			if falls == 0: _tell(["M1_14"])
+		else:
+			falls += 1
+			hunter.visible = false
+			await _caught("d_ask")
+			hunt.deaths = falls
+			if last < 0: p.put(Vector3(0, 0.05, -7.6), 0.0)
+			else: p.put(CRACKS[last][0] - CRACKS[last][1] * 0.95 + Vector3.UP * 0.05, atan2(-CRACKS[last][1].x, -CRACKS[last][1].z))
+			if falls == 1: _tell(["M1_06"])
+			Snd.sing(1.0)
+		for e in eyes.pairs: if e.has("off"):
+			e.goal = 0.0
+			e.rate = 1.0
+		clock[0] = 3.4
+		lids.on = true
+		if p.global_position.z > -23.0 or not near_: _walk_to(ways[last + 1], "h_sneak" if not near_ else "h_eye2")
+		if near_: hud.help("h_eye2", 9.0)
 	hint = ""
+	hunt.end()
+	_arrived()
 	off("eye")
 	for q in names: off(q)
+	_untell()
 	busy = true
 	p.frozen = true
 	if lids.shut: lids.put(false)
@@ -176,7 +439,7 @@ func _c4_ask() -> void:
 	Snd.tension(0.0)
 	p.look_to(real.at, 0.8)
 	await say("M1_07")
-	await wait(0.7)
+	await wait(0.5)
 	p.put(Vector3(0, 0.05, -23.25), p.rotation.y, p.cam.rotation.x)
 	him.visible = true
 	him.watch = p
@@ -193,13 +456,30 @@ func _c4_ask() -> void:
 	hud.done("MT_01")
 	await say("M1_08")
 	Snd.sing(3.0, 0.6)
-	await say("M1_09")
-	await say("M1_10")
+	# the rest he may hear walking; sitting down means: tell me
+	p.zoom(62, 0.8)
+	p.frozen = false
+	busy = false
+	_tell(["M1_09", "M1_10", "M1_11"])
+	await wait(0.6)
+	for b in guards: b.watch = p
 	eyes.all(1.0, 1.2)
-	await say("M1_11")
-	p.zoom(30, 3.5)
+	for b in guards: b.get_meta("eyes").follow = true
+	await until(func(): return _tale.size() < 2)
+	_press("a_sit", func(): asked[0] = null)
+	hint = "a_sit"
+	hud.help("a_sit", 7.0)
+	while asked[0] != null: await tick
+	_pressed()
+	hint = ""
+	busy = true
+	p.frozen = true
+	await _heard_out()
+	glide(p.cam, "position:y", 0.72, 0.6)
+	p.look_to(him.head_at() + Vector3.DOWN * 0.15, 0.6)
+	p.zoom(30, 3.0)
 	await say("M1_12")
-	await hud.fade(1, 1.0)
+	await hud.fade(1, 0.8)
 	Save.story.answers["c4_ask"] = "asked"
 	busy = false
 
@@ -217,14 +497,13 @@ func _c4_field() -> void:
 	p.set_physics_process(false)                                 # his feet stay where they are; he listens
 	Snd.air({"night_frogs": 0.8, "night_insects": 0.8, "night_wind": 0.4}, {}, 1.0)
 	_sign("t_young", 3.0)
-	await say("M2_01")
+	_tell(["M2_01", "M2_02", "M2_03"])
+	await wait(0.8)
 	hud.fade(0, 1.6)
 	p.look_to(here + Vector3(0, 0.6, -6), 0.1)
-	await say("M2_02")
 	lids.begin(f, COLD_LID.merged({"near": 1.3, "far": 26.0}, true))
 	var rings := Rings.begin(lids.ghosts)
 	hud.task(["MT_02"])
-	say("M2_03")
 	hud.help("h_field", 8.0)
 	p.frozen = false
 	var ditch := Vector3(here.x - 2.0, here.y - 0.9, here.z - 1.0)
@@ -270,12 +549,13 @@ func _c4_field() -> void:
 			got += 1
 			t = 0.0
 			Snd.tension(0.3 * got)
-			await say("M2_04" if got == 1 else "M2_05")
+			_untell()
+			_tell(["M2_04" if got == 1 else "M2_05"])
 			continue
 		miss += 1
 		hud.help("h_ears", 7.0)
 		if miss < 3:
-			await say("M2_06")
+			_tell(["M2_06"])
 			continue
 		miss = 0
 		nights += 1
@@ -286,9 +566,10 @@ func _c4_field() -> void:
 		await wait(2.0)
 		hud.small.text = ""
 		hud.fade(0, 0.8)
-		await say("M2_07")
+		_tell(["M2_07"])
 	hint = ""
 	hud.done("MT_02")
+	await _heard_out()
 	# the third: everything stops
 	if lids.shut: lids.put(false)
 	lids.on = false
@@ -309,8 +590,8 @@ func _c4_field() -> void:
 	hud.hear("MS_13", 4.0)
 	await p.look_to(snake.position + Vector3.UP * 0.4, 0.7)
 	p.zoom(46, 1.5)
-	await say("M2_08")
-	await say("M2_09")
+	_tell(["M2_08", "M2_09"])
+	await until(func(): return _tale.size() < 2)                   # until the small Hand has been named he can only look
 	struck[0] = false
 	_press("-", func(): struck[0] = true)
 	aim_at = snake.position
@@ -334,6 +615,7 @@ func _c4_field() -> void:
 			if _off(snake.position) < 0.32: break
 	hint = ""
 	_pressed()
+	_untell()
 	busy = true
 	p.frozen = true
 	paws.reach = 1.0
@@ -363,18 +645,38 @@ func _c4_field() -> void:
 	Snd.sing(4.0)
 	Snd.tension(0.0)
 	hud.fade(0, 2.2)
-	await wait(1.2)
+	await wait(0.9)
 	await say("M2_10", boy)
-	boy.go([f.spot_at("b", 170.5), f.spot_at("b", 176.0), f.spot_at("b", 184.0)], 1.0, "stand")
-	var on_way := func(_dt: float): if is_instance_valid(boy): glow.position = boy.position + Vector3(0.2, 0.6, 0)
+	# he gets up and limps after the light: half the world is gone, and the boy does not look round
+	boy.go([f.spot_at("b", 171.0), f.spot_at("b", 177.0), f.spot_at("b", 183.0), f.spot_at("b", 190.0), f.spot_at("b", 200.0)], 0.85, "stand")
+	var limp := [0.0, 0]
+	var on_way := func(dt: float):
+		if is_instance_valid(boy): glow.position = boy.position + Vector3(0.2, 0.6, 0)
+		limp[0] += Vector2(p.velocity.x, p.velocity.z).length() * dt
+		p.roll = lerpf(p.roll, 0.05 + 0.05 * sin(limp[0] * 9.0), minf(1.0, dt * 3.0))
+		if int(limp[0] / 0.7) != limp[1]:
+			limp[1] = int(limp[0] / 0.7)
+			Snd.sfx("cat_tread", p.global_position, -8, 1.2)
 	tick.connect(on_way)
-	await say("M2_11")
-	await say("M2_12")
-	await say("M2_13")
+	f.from_s = 165.0
+	p.put(f.spot_at("b", 166.5) + Vector3(0, 0.05, 0), p.rotation.y, p.cam.rotation.x)
+	p.small(0.44, 0.5, 0.14)
+	p.cam.position.y = 0.16
+	glide(p.cam, "position:y", 0.44, 1.6)
+	p.speed_scale = 0.62
+	p.set_physics_process(true)
+	p.frozen = false
+	paws.visible = true
+	busy = false
+	_tell(["M2_11", "M2_12", "M2_13"])
+	_walk_to([f.spot_at("b", 169.0), f.spot_at("b", 173.0), f.spot_at("b", 178.0), f.spot_at("b", 184.0), f.spot_at("b", 190.0)], "h_last_boy")
+	await _heard_out()
+	_arrived()
+	busy = true
+	p.frozen = true
 	tick.disconnect(on_way)
 	await hud.fade(1, 1.0)
 	p.roll = 0.0
-	p.set_physics_process(true)
 	Save.story.answers["c4_field"] = "blind"
 	busy = false
 ## Into the rice and back to where he stood.
@@ -408,7 +710,8 @@ func _c4_roof() -> void:
 	Snd.beds({"rain_tiles": 1.0}, 1.0)
 	Snd.room(0.12, 0.5)
 	_sign("t_june", 3.0)
-	await say("M3_01")
+	_tell(["M3_01"])
+	await wait(0.7)
 	hud.fade(0, 1.2)
 	p.look_to(Forge.GAP + Vector3(0, 0.4, 0), 0.1)
 	Snd.sfx("thunder", Vector3(20, 10, -30), -6)
@@ -435,11 +738,15 @@ func _c4_roof() -> void:
 	hud.done("MT_03")
 	p.frozen = true
 	p.look_to(Forge.GAP, 0.7)
-	await say("M3_02")
-	await say("M3_03")
+	await wait(0.8)
+	p.frozen = false
+	_tell(["M3_02", "M3_03"])
+	await _heard_out()
+	p.frozen = true
 	Snd.sfx("mew_small", Vector3(2.6, 1.0, 1.9), 3)
 	hud.hear("MS_05", 3.0)
 	p.look_to(Vector3(2.6, 1.0, 1.9), 0.5)
+	await wait(0.6)
 	Snd.tension(0.5)
 	# the lid is half off; something white is moving under it
 	var lid := g.find("jar_lid")
@@ -458,8 +765,10 @@ func _c4_roof() -> void:
 	p.set_physics_process(false)
 	p.frozen = true
 	p.look_to(Vector3(2.6, 1.0, 1.9), 0.6)
-	await say("M3_04")
+	await wait(0.6)
 	p.frozen = false
+	_tell(["M3_04"])
+	await _heard_out()
 	lids.on = true
 	var oath := ["M3_05", "M3_06", "M3_07", ""]
 	var hit := [false]
@@ -515,9 +824,10 @@ func _c4_roof() -> void:
 	white.pose = "lie"
 	white.visible = false
 	white._jaw = 0.0
-	hud.fade(0, 1.2)
-	await cut([{"t": 4.0, "a": Vector3(2.1, 2.5, 3.1), "b": Vector3(2.3, 2.2, 2.8), "at": Vector3(2.6, 0.9, 1.9), "fov": 46, "say": "M3_09", "hear": [[0.5, "tap_drip", Vector3(2.6, 1, 1.9), 2.0], [1.9, "tap_drip", Vector3(2.6, 1, 1.9), 0.0], [3.2, "crows", Vector3(-20, 8, -20), -8.0]]},
-		{"t": 5.4, "a": Vector3(-1.5, 0.45, 5.6), "b": Vector3(-1.7, 0.5, 5.9), "at": Vector3(1.4, 0.3, 3.4), "to": Vector3(-0.3, 0.35, 7.6), "fov": 52, "say": "M3_10", "do": func():
+	_tell(["M3_09", "M3_10"])
+	hud.fade(0, 0.8)
+	await cut([{"t": 2.9, "a": Vector3(2.1, 2.5, 3.1), "b": Vector3(2.3, 2.2, 2.8), "at": Vector3(2.6, 0.9, 1.9), "fov": 46, "hear": [[0.5, "tap_drip", Vector3(2.6, 1, 1.9), 2.0], [1.9, "tap_drip", Vector3(2.6, 1, 1.9), 0.0], [2.3, "crows", Vector3(-20, 8, -20), -8.0]]},
+		{"t": 3.9, "a": Vector3(-1.5, 0.45, 5.6), "b": Vector3(-1.7, 0.5, 5.9), "at": Vector3(1.4, 0.3, 3.4), "to": Vector3(-0.3, 0.35, 7.6), "fov": 52, "do": func():
 			g.find("jar_white").visible = false
 			white.visible = true
 			him.pose = "walk"
@@ -525,12 +835,9 @@ func _c4_roof() -> void:
 			"run": func(_k: float, _dt: float):
 				white.global_position = him.head_at() + him.global_basis.z.normalized() * 0.10 + Vector3.DOWN * 0.10
 				white.rotation = Vector3(0, him.rotation.y + PI / 2, 0.25),
-			"hear": [[0.4, "cat_tread", Vector3(1, 0, 4), 2.0], [1.8, "rooster", Vector3(-30, 2, 0), -10.0], [3.0, "cat_tread", Vector3(0, 0, 6), 2.0]]},
-		{"t": 3.6, "a": Vector3(-3.2, 1.2, 5.6), "b": Vector3(-3.0, 1.15, 5.8), "at": Vector3(-1.9, 0.9, 8.3), "fov": 50, "run": func(_k: float, _dt: float):
-				white.global_position = him.head_at() + him.global_basis.z.normalized() * 0.10 + Vector3.DOWN * 0.10
-				white.rotation = Vector3(0, him.rotation.y + PI / 2, 0.25),
-			"hear": [[0.3, "page", Vector3(-1.9, 1, 8.2), -4.0], [1.0, "cat_tread", Vector3(-0.4, 0, 8), 0.0]]}])
+			"hear": [[0.4, "cat_tread", Vector3(1, 0, 4), 2.0], [1.4, "rooster", Vector3(-30, 2, 0), -10.0], [2.6, "cat_tread", Vector3(0, 0, 6), 2.0]]}])
 	await hud.fade(1, 1.2)
+	await _heard_out()
 	Snd.music("", 1.5)
 	him.queue_free()
 	white.queue_free()
@@ -748,9 +1055,8 @@ func _c4_gates() -> void:
 				got += 1
 	hud.fade(0, 1.4)
 	few.call(-4.0, 6)
-	await say("M5_01")
 	p.frozen = false
-	say("M5_02")
+	_tell(["M5_01", "M5_02"])
 	hud.task(["MT_07"])
 	lids.begin(v, COLD_LID.merged({"near": 2.4, "far": 20.0, "hide": [sh]}, true))
 	var recall := [0.0, 4]
@@ -812,7 +1118,9 @@ func _c4_gates() -> void:
 			p.shake(0.6)
 			for k in sh.multimesh.instance_count: sh.hide_(k)
 			slits[i].visible = false
-			await say("M5_07")
+			_untell()
+			_tell(["M5_07"])
+			await wait(0.5)
 			hint = "h_gates2"
 			hud.help("h_gates2", 8.0)
 			p.frozen = false
@@ -824,21 +1132,27 @@ func _c4_gates() -> void:
 		await wait(0.5)
 		Snd.sfx(HOUSES[i][0], at + Vector3(g[0], 0, 0), 3)
 		hud.hear(HOUSES[i][1], 2.0)
+		_untell()
+		p.frozen = false                                          # he sits; what he does with his eye is his own affair
+		p.set_physics_process(false)
 		await wait(1.6)
 		found.append(i)
 		Snd.tension(0.24 * found.size())
 		if i == 6: break
 		Snd.sfx("blow", at, 2)
 		slits[i].visible = false
-		await say(HOUSES[i][3])
+		_tell([HOUSES[i][3]])
+		await wait(0.9)
 		for k in tops.size(): if absf(tops[k].z + g[1]) < 5.0 and randf() < 0.5: sh.hide_(k)
-		p.frozen = false
+		glide(p.cam, "position:y", p.eye, 0.4)
+		p.set_physics_process(true)
 		busy = false
 		if found.size() == 3:
 			open_gate.call(6)
 			hint = ""
 			_walk_to([Vector3(0, 0, lerpf(p.global_position.z, -32.4, 0.5)), Vector3(-0.5, 0, -32.2)], "")
-			await say("M5_06")
+			_tell(["M5_06"])
+			await until(func(): return p.global_position.z < -30.5 or not _telling)
 			step = ""
 			hint = "h_gates"
 	hint = ""
@@ -855,7 +1169,7 @@ func _c4_gates() -> void:
 	await wait(1.1)
 	for k in tops.size(): seat.call(k, 1.0)
 	p.look_to(Vector3(1.9, 1.5, -24.0), 1.0)
-	await wait(1.0)
+	await wait(0.6)
 	var amb: float = v.env.ambient_light_energy
 	for q in [[6.5, 0.22], [0.6, 0.45], [5.0, 0.5]]:
 		v.sun.light_energy = q[0]
@@ -866,9 +1180,12 @@ func _c4_gates() -> void:
 	glide(v.sun, "light_energy", 0.8, 1.2)
 	glide(v.env, "ambient_light_energy", amb, 1.2)
 	glide(v.env, "background_color", Color(0.016, 0.022, 0.040), 1.2)
-	p.look_to(Vector3(-1.9, 1.5, -20.0), 1.6)
-	await wait(1.6)
-	await say("M5_08")
+	await wait(0.8)
+	_tell(["M5_08", "M5_09"])                                     # they all sit there, and he may look at every one of them
+	await _heard_out()
+	p.frozen = true
+	p.set_physics_process(true)
+	_tell(["M5_10", "M5_11"])
 	await hud.fade(1, 0.8)
 	back.queue_free()
 	sh.queue_free()
@@ -924,20 +1241,66 @@ func _the_shrine() -> void:
 		men[n % 2].pose = "reach"
 	hud.fade(0, 0.8)
 	var at := s + Vector3(0, 0.7, 0)
-	await cut([{"t": 4.6, "a": s + Vector3(5.6, 1.3, 7.2), "b": s + Vector3(4.6, 1.2, 6.2), "at": at, "fov": 46, "say": "M5_09", "run": func(k: float, _dt: float):
-				for n in 2: men[n].pose = "wave" if fmod(k * 4.0 + 0.5 * n, 1.0) < 0.5 else "reach"
-				if k > 0.45: blow_.call(4, 0)
+	await cut([{"t": 2.6, "a": s + Vector3(5.6, 1.3, 7.2), "b": s + Vector3(4.9, 1.2, 6.5), "at": at, "fov": 46, "run": func(k: float, _dt: float):
+				for n in 2: men[n].pose = "wave" if fmod(k * 2.4 + 0.5 * n, 1.0) < 0.5 else "reach"
+				if k > 0.35: blow_.call(4, 0)
 				if k > 0.8: blow_.call(3, 1),
-			"hear": [[0.9, "sledge", at, 4.0], [2.0, "sledge", at, 4.0], [3.1, "sledge", at, 5.0], [3.2, "rock", at, 4.0], [4.2, "sledge", at, 4.0]]},
-		{"t": 3.4, "a": s + Vector3(-0.5, 0.5, 2.9), "b": s + Vector3(-0.4, 0.45, 2.7), "at": s + Vector3(0, 0.5, 0), "fov": 52, "run": func(k: float, _dt: float):
-				if k > 0.3: blow_.call(1, 0)
+			"hear": [[0.3, "sledge", at, 4.0], [1.2, "sledge", at, 5.0], [1.3, "rock", at, 4.0], [2.2, "sledge", at, 4.0]]},
+		{"t": 2.0, "a": s + Vector3(-0.5, 0.5, 2.9), "b": s + Vector3(-0.4, 0.45, 2.7), "at": s + Vector3(0, 0.5, 0), "fov": 52, "run": func(k: float, _dt: float):
+				if k > 0.25: blow_.call(1, 0)
 				if k > 0.7: blow_.call(0, 1),
-			"hear": [[0.9, "sledge", at, 5.0], [1.0, "rock", at, 4.0], [2.3, "sledge", at, 5.0], [2.4, "rock", at, 4.0]]},
-		{"t": 4.0, "a": s + Vector3(0.1, 0.75, 5.5), "b": s + Vector3(0.15, 0.65, 5.1), "at": s + Vector3(0.3, 0.45, 2.6), "fov": 48, "say": "M5_10", "hear": [[0.1, "straw_fire", s + Vector3(0.3, 0, 3.2), 4.0], [1.8, "sledge", at, -2.0], [3.0, "crowd", at, -14.0]]},
-		{"t": 4.4, "a": s + Vector3(9.5, 4.4, 9.5), "b": s + Vector3(10.5, 5.0, 10.5), "at": s, "fov": 42, "say": "M5_11", "do": func(): blow_.call(2, 0), "hear": [[0.6, "sledge", at, 0.0], [2.2, "tu_hu", s + Vector3(20, 3, -10), -4.0]]}])
+			"hear": [[0.4, "sledge", at, 5.0], [0.5, "rock", at, 4.0], [1.4, "sledge", at, 5.0], [1.5, "rock", at, 4.0]]},
+		{"t": 2.2, "a": s + Vector3(0.1, 0.75, 5.5), "b": s + Vector3(0.15, 0.68, 5.3), "at": s + Vector3(0.3, 0.45, 2.6), "fov": 48, "hear": [[0.1, "straw_fire", s + Vector3(0.3, 0, 3.2), 4.0], [1.2, "sledge", at, -2.0]]},
+		{"t": 2.2, "a": s + Vector3(9.5, 4.4, 9.5), "b": s + Vector3(10.0, 4.7, 10.0), "at": s, "fov": 42, "do": func(): blow_.call(2, 0), "hear": [[0.3, "sledge", at, 0.0], [1.2, "tu_hu", s + Vector3(20, 3, -10), -4.0]]}])
+	await _heard_out()
 	await hud.fade(1, 1.0)
 
 # ---------- 39. the throat of rock ----------
+## What crawls: no eyes, no name. It goes to the place where a claw was heard last, through every bend, and waits there. He sees it only when a tap runs over it.
+class Crawler:
+	var on := false
+	var at := Vector3.ZERO
+	var path: Array = []
+	var body: Beast
+	var net := AStar3D.new()
+	var pace := 1.5
+	var _t := 0.0
+	var _beat := 0.0
+	func build(c: Cave) -> void:
+		for i in 4: net.add_point(i, c.room_at(i))
+		var n := 4
+		for k in ["1", "2", "3", "x1", "x2a", "x2b", "x3"]:
+			var last: int = {"1": 0, "2": 1, "3": 2, "x1": 0, "x2a": 1, "x2b": 1, "x3": 2}[k]
+			var to := last + 1
+			var P: Array = c.tubes[k]
+			for i in P.size() - (2 if k.begins_with("x") else 0):
+				net.add_point(n, P[i])
+				net.connect_points(last, n)
+				last = n
+				n += 1
+			if not k.begins_with("x"): net.connect_points(last, to)
+	func hear(to: Vector3) -> void:
+		path = Array(net.get_point_path(net.get_closest_point(at), net.get_closest_point(to)))
+		if path.size() > 1 and at.distance_to(path[1]) < path[0].distance_to(path[1]): path.pop_front()
+		path.append(Vector3(to.x, 0.05, to.z))
+	## True at every pull.
+	func move(dt: float) -> bool:
+		_t += dt
+		_beat -= dt
+		if not path.is_empty():
+			var d: Vector3 = (path[0] - at) * Vector3(1, 0, 1)
+			var v := pace * (0.35 + 1.0 * absf(sin(_t * 2.85)))               # it pulls, and lies, and pulls
+			if d.length() < 0.06 + v * dt: path.pop_front()
+			else:
+				at += d.normalized() * v * dt
+				body.rotation.y = lerp_angle(body.rotation.y, atan2(d.x, d.z), minf(1.0, dt * 4.0))
+			body.speed = v
+		at.y = 0.03
+		body.position = at
+		if _beat > 0.0: return false
+		_beat = 1.1 if not path.is_empty() else 2.6
+		return true
+
 func _c4_throat() -> void:
 	hud.fade(1, 0)
 	p.frozen = true
@@ -952,7 +1315,7 @@ func _c4_throat() -> void:
 	var rings := Rings.begin(c)
 	rings.stone(c.model)
 	hud.fade(0, 1.0)
-	await say("M6_01")
+	_tell(["M6_01"])
 	p.frozen = false
 	hud.task(["MT_08"])
 	# room -> its ways: [name of the passage, how many taps]
@@ -960,15 +1323,26 @@ func _c4_throat() -> void:
 	var queue: Array = []                                        # [seconds, what]
 	var taps := [0]
 	var last := [false]                                          # he has tapped in the last room
+	var it := Crawler.new()
+	it.build(c)
+	it.body = _shadow(Beast.make("cat", 1.5))
+	c.add_child(it.body)
+	it.body.pose = "stalk"
+	it.body.visible = false
+	it.body.skin.material_overlay = rings._over
+	var rest := [0.0]                                            # one claw, one tap at a time: pressed without a stop it roared
 	var tap := func():
+		if rest[0] > 0.0: return
+		rest[0] = 0.28
 		taps[0] += 1
 		var at := p.global_position + Vector3(0, 0.1, 0) - p.global_basis.z * 0.5
 		Snd.sfx("claw_tap", at, 3)
 		rings.run(at, 15.0, 5.5, Rings.COLD, 1.15)
 		p.nod(0.03)
+		if it.on: it.hear(p.global_position)
 		queue.clear()
 		var here := -1
-		for i in 3: if Vector2(p.global_position.x - c.room_at(i).x, p.global_position.z - c.room_at(i).z).length() < 4.2: here = i
+		for i in 3: if _flat(p.global_position, c.room_at(i)) < 4.2: here = i
 		if here < 0:
 			if p.global_position.distance_to(c.room_at(3)) < 7.0: last[0] = true
 			return
@@ -986,60 +1360,101 @@ func _c4_throat() -> void:
 			rings.run(q[1], 4.6, 7.0, Rings.WARM, 0.7)
 			if q[2] != "": hud.hear(q[2], 1.3)
 	tick.connect(run_)
+	var rest_ := func(dt: float): rest[0] -= dt
+	tick.connect(rest_)
 	_press("a_tap", tap)
-	say("M6_02")
+	_tell(["M6_02"])
 	hint = "h_tap"
 	while taps[0] == 0: await tick
-	while speaking: await tick
-	say("M6_03")
+	_tell(["M6_03"])
 	hud.help("h_tap", 9.0)
 	var route_: Array = []
 	for i in 3: route_.append_array([c.room_at(i)] + c.tubes[str(i + 1)])
 	route_.append(c.room_at(3) + Vector3(0.5, 0, -0.6))
 	_walk_to(route_, "h_tap")
 	var falls := 0
+	var got_him := 0
+	var been := 0                                                # the farthest of the three rooms he has reached
+	var heard := false
 	var quiet_ := 0.0
 	while not (last[0] and p.global_position.distance_to(c.room_at(3)) < 5.5):
 		var dt: float = await tick
-		Snd.tension(0.15 + 0.12 * falls)
+		var gap := 99.0
+		for i in [1, 2]: if been < i and _flat(p.global_position, c.room_at(i)) < 3.2: been = i
+		if been == 1 and not it.on:                                  # from the second room on he is not alone
+			it.on = true
+			it.body.visible = true
+			it.at = c.tubes["x1"][3]
+			it.hear(c.room_at(0))
+			_untell()
+			_tell(["M6_16"])
+			hud.help("h_crawl", 10.0)
+			hint = "h_crawl"
+		if it.on:
+			gap = _flat(it.at, p.global_position)
+			if it.move(dt) and gap < 26.0:
+				Snd.sfx("crawl_rock", it.at + Vector3.UP * 0.2, -6.0 if not it.path.is_empty() else -12.0, randf_range(0.9, 1.08))
+				if gap < 15.0 and rings._runs.size() < 5: rings.run(it.at + Vector3.UP * 0.25, 2.3, 2.6, Color(0.80, 0.07, 0.03), 0.9 if not it.path.is_empty() else 0.45)
+				if not heard and gap < 14.0:
+					heard = true
+					hud.hear("MS_17", 3.0)
+		Snd.tension(minf(0.95, 0.15 + 0.08 * (falls + got_him) + 0.55 * smoothstep(12.0, 2.5, gap)))
 		if p.global_position.distance_to(c.room_at(3)) < 4.5:
 			if step == "thread": _arrived()
 			quiet_ += dt
 			if step == "": step = "answer"
 			if quiet_ > 12.0: last[0] = true
+		var gone := ""
 		for k in ["x1", "x2a", "x2b", "x3"]:
 			var e: Vector3 = c.tubes[k][-2]
-			if Vector2(p.global_position.x - e.x, p.global_position.z - e.z).length() > 1.5: continue
-			falls += 1
-			queue.clear()
-			p.frozen = true
-			busy = true
-			Snd.sfx("s_under" if Snd.has("s_under") else "s_drag", Vector3.INF, 2)
-			Snd.sfx("whisper", Vector3.INF, 0)
-			p.shake(1.0)
-			glide(p.cam, "position:y", -0.6, 0.5)
-			await hud.fade(1, 0.4)
-			hud.small.text = Lang.ui("d_edge")
-			await wait(2.3)
-			hud.small.text = ""
-			var r := 0 if k == "x1" else 1 if k.begins_with("x2") else 2
-			p.put(c.room_at(r), 0.0)
-			p.cam.position.y = p.eye
-			hud.fade(0, 0.7)
-			p.frozen = false
-			busy = false
-			if falls == 1: say("M6_04")
-			_walk_to(route_.slice(route_.find(c.room_at(r))), "h_tap")
-			break
+			if _flat(p.global_position, e) < 1.5: gone = "d_edge"
+		if gone == "" and gap < 1.25: gone = "d_crawl"
+		if gone == "": continue
+		if gone == "d_edge": falls += 1
+		else: got_him += 1
+		queue.clear()
+		p.frozen = true
+		busy = true
+		if gone == "d_edge": Snd.sfx("s_under" if Snd.has("s_under") else "s_drag", Vector3.INF, 2)
+		else:
+			Snd.sfx("crawl_rock", Vector3.INF, 1, 1.35)
+			Snd.sfx("joints", Vector3.INF, 0)
+			main.pulse(1.0)
+			p.look_to(it.at + Vector3.UP * 0.4, 0.2)
+			rings.run(it.at + Vector3.UP * 0.3, 3.0, 5.0, Color(1.0, 0.10, 0.04), 1.6)
+			await wait(0.28)
+		Snd.sfx("whisper", Vector3.INF, 0)
+		p.shake(1.0)
+		glide(p.cam, "position:y", -0.6, 0.5)
+		await hud.fade(1, 0.4)
+		hud.small.text = Lang.ui(gone)
+		await wait(2.1)
+		hud.small.text = ""
+		var r := been if gone == "d_crawl" else 0 if _flat(p.global_position, c.tubes["x1"][-2]) < 2.5 else 2 if _flat(p.global_position, c.tubes["x3"][-2]) < 2.5 else 1
+		p.put(c.room_at(r), 0.0)
+		p.cam.position.y = p.eye
+		it.path.clear()
+		it.pace = maxf(0.85, 1.5 - 0.2 * got_him)
+		it.at = c.room_at(r - 1) if r > 0 else c.tubes["2"][2]          # it has to begin again as well
+		hud.fade(0, 0.7)
+		p.frozen = false
+		busy = false
+		if falls == 1 and gone == "d_edge": _tell(["M6_04"])
+		if gone == "d_crawl": hud.help("h_crawl", 9.0)
+		_walk_to(route_.slice(route_.find(c.room_at(r))), "h_tap" if gone == "d_edge" else "h_crawl")
 	_arrived()
 	_pressed()
 	hint = ""
 	tick.disconnect(run_)
+	it.on = false
+	it.body.queue_free()
 	hud.done("MT_08")
 	busy = true
 	p.frozen = true
+	_untell()
 	# nothing answers; and then it comes from right behind him
-	await wait(1.9)
+	Snd.tension(0.0)
+	await wait(1.6)
 	var dir := (p.global_basis.z * Vector3(1, 0, 1)).normalized()
 	p.put(c.room_at(3), p.rotation.y, p.cam.rotation.x)           # in the dark nobody sees that he stands in the middle now, with room behind him
 	var behind := p.global_position + dir * 2.7
@@ -1049,6 +1464,7 @@ func _c4_throat() -> void:
 	old.face_to(p.global_position)
 	old.pose = "sit"
 	old.visible = false
+	old.skin.material_overlay = rings._over
 	for i in 3:
 		Snd.sfx("tap_back", behind, 8)
 		rings.run(behind + Vector3.UP * 0.2, 9.0, 8.0, Rings.WARM, 0.8)
@@ -1058,24 +1474,63 @@ func _c4_throat() -> void:
 	c.fire.light_color = Color(0.66, 0.74, 0.92)
 	old.visible = true
 	old.watch = p
-	create_tween().tween_property(c.fire, "light_energy", 5.0, 1.2)
+	create_tween().tween_property(c.fire, "light_energy", 5.0, 0.9)
 	p.zoom(54, 0.6)
 	await wait(0.1)
 	await p.look_to(old.head_at() + Vector3.DOWN * 0.1 + p.global_basis.x * 0.0, 0.55)
 	p.look_to(old.head_at() + Vector3.DOWN * 0.1 + p.global_basis.x * 0.45, 0.3)
 	Snd.tension(0.45)
 	Snd.sfx("cat_speaks", old.position, 0)
-	for q in ["M6_05", "M6_06", "M6_07", "M6_08", "M6_09", "M6_10"]: await say(q)
-	old.paw = 0.0
+	await say("M6_05")
+	# then the light goes, and he talks while he walks round him: who wants to know where he is has to tap
+	create_tween().tween_property(c.fire, "light_energy", 0.0, 0.8)
+	p.zoom(62, 0.6)
+	var gate := c.wall(Place.box(c.tubes["3"][-1].x, 0, c.tubes["3"][-1].z, 2.8, 2.6, 2.8))
+	var mid := c.room_at(3)
+	var round_ := [mid + Vector3(2.9, 0, 0.2), mid + Vector3(2.0, 0, 2.3), mid + Vector3(-0.6, 0, 3.1), mid + Vector3(-2.9, 0, 1.2), mid + Vector3(-0.6, 0, 3.1), mid + Vector3(2.0, 0, 2.3)]
+	old.patrol(round_, 1.0)
+	var hop := [0.0, 0]
+	var steps_ := func(dt: float):                                # three feet: two quick, one late
+		hop[0] -= dt
+		if hop[0] > 0.0 or not is_instance_valid(old): return
+		hop[1] += 1
+		hop[0] = [0.34, 0.34, 0.80][hop[1] % 3]
+		Snd.sfx("cat_tread", old.position, 3, 1.15)
+		if hop[1] % 3 == 0 and rings._runs.size() < 5: rings.run(old.position + Vector3.UP * 0.15, 1.7, 3.0, Rings.WARM, 0.35)
+	tick.connect(steps_)
+	p.frozen = false
+	busy = false
+	_press("a_tap", tap)
+	_tell(["M6_06", "M6_07", "M6_08", "M6_09", "M6_10"])
+	await _heard_out()
+	_pressed()
+	tick.disconnect(rest_)
+	tick.disconnect(steps_)
+	busy = true
+	p.frozen = true
+	gate.queue_free()
+	old.stop()
+	old.pose = "sit"
+	p.velocity = Vector3.ZERO
+	# he sits down right before him
+	dir = (-p.global_basis.z * Vector3(1, 0, 1)).normalized()
+	if (p.global_position + dir * 2.7).distance_to(mid) > 4.0: p.put(mid, p.rotation.y, p.cam.rotation.x)
+	old.position = (p.global_position + dir * 2.7) * Vector3(1, 0, 1) + Vector3(0, 0.05, 0)
+	old.face_to(p.global_position)
+	c.fire.position = p.global_position + Vector3(0.9, 2.2, 0) + dir * 1.4
+	create_tween().tween_property(c.fire, "light_energy", 5.0, 0.7)
 	Snd.sfx("tap_back", old.position, 3)
+	await wait(0.6)
+	p.look_to(old.head_at() + Vector3.DOWN * 0.1 + p.global_basis.x * 0.45, 0.4)
 	await say("M6_11")
 	var a := await choose(["M6_12", "M6_13"])
 	Save.story.answers["c4_throat"] = a
 	old.open = 0.7
 	Snd.sfx("purr_big", old.position, 0)
-	await wait(0.8)
+	await wait(0.6)
 	old.open = 0.0
 	if a == "M6_13": await say("M6_14")
+	_tell(["M6_15"])
 	await hud.fade(1, 0.8)
 	old.queue_free()
 	await _the_rite(c)
@@ -1107,10 +1562,10 @@ func _the_rite(c: Cave) -> void:
 			three[i].scale = Vector3(1, 1, 1) * 1.5 * Vector3(1.0 + 0.22 * u, 1.0 + 0.85 * u, 1.0 + 0.55 * u)
 			three[i].scared = u
 			if u > 0.25: three[i].pose = "stand"
-	await cut([{"t": 3.6, "a": Vector3(0, 1.2, -9.6), "b": Vector3(0, 1.3, -10.6), "at": Vector3(0, 1.4, -19), "fov": 52, "say": "M6_15", "do": func(): eyes.all(1.0, 0.6), "hear": [[1.4, "joints", Vector3(-2, 1, -17), 0.0], [2.6, "joints", Vector3(3, 1, -18), 1.0]]},
-		{"t": 4.2, "a": Vector3(-0.6, 0.5, -13.4), "b": Vector3(-0.4, 0.5, -13.9), "at": Vector3(0.4, 1.2, -19), "to": Vector3(0.4, 2.4, -19), "fov": 56, "run": func(k: float, _dt: float): grow.call(k), "hear": [[0.2, "joints", Vector3(0, 1, -19), 4.0], [1.2, "joints", Vector3(-2, 1, -17), 4.0], [2.1, "joints", Vector3(3, 1, -18), 5.0], [3.2, "cat_below" if Snd.has("cat_below") else "cat_growl", Vector3(0, 1, -19), 2.0]]},
-		{"t": 2.6, "a": Vector3(2.4, 0.4, -14.6), "b": Vector3(2.2, 0.4, -15.0), "at": Vector3(2.9, 2.6, -17.6), "fov": 50, "hear": [[0.3, "joints", Vector3(3, 1, -18), 5.0], [1.5, "s_near" if Snd.has("s_near") else "cat_growl", Vector3(3, 2, -17), 0.0]]}])
+	await cut([{"t": 1.9, "a": Vector3(0, 1.2, -9.6), "b": Vector3(0, 1.3, -10.2), "at": Vector3(0, 1.4, -19), "fov": 52, "do": func(): eyes.all(1.0, 0.9), "hear": [[0.9, "joints", Vector3(-2, 1, -17), 0.0]]},
+		{"t": 3.4, "a": Vector3(-0.6, 0.5, -13.4), "b": Vector3(-0.4, 0.5, -13.9), "at": Vector3(0.4, 1.2, -19), "to": Vector3(0.4, 2.4, -19), "fov": 56, "run": func(k: float, _dt: float): grow.call(k), "hear": [[0.1, "joints", Vector3(0, 1, -19), 4.0], [1.0, "joints", Vector3(-2, 1, -17), 4.0], [1.8, "joints", Vector3(3, 1, -18), 5.0], [2.5, "cat_below" if Snd.has("cat_below") else "cat_growl", Vector3(0, 1, -19), 2.0]]}])
 	await hud.fade(1, 0.7)
+	await _heard_out()
 	eyes.queue_free()
 
 # ---------- 40. the count ----------
@@ -1236,7 +1691,8 @@ func _c4_count() -> void:
 			big[k].afoot = p.velocity.length() > 0.3
 	tick.connect(watch_)
 	_sign("t_eleven", 3.0)
-	await say("M7_01")
+	_tell(["M7_01"])
+	await wait(0.8)
 	hud.fade(0, 1.4)
 	p.frozen = false
 	hud.task(["MT_09"])
@@ -1245,26 +1701,19 @@ func _c4_count() -> void:
 	pts.append(Vector3(0.3, 0, -71.2))
 	_walk_to(pts, "h_last")
 	await until(func(): return n_[0] >= 30)
-	say("M7_02")
+	_tell(["M7_02"])
 	lids.on = true
 	hud.help("h_noeyes", 9.0)
-	var names_ := func(s: bool): if s and not "M7_03" in Save.story.bag: say("M7_03")
+	var names_ := func(s: bool): if s: _tell(["M7_03"])
 	lids.turned.connect(names_, CONNECT_ONE_SHOT)
 	await until(func(): return n_[0] >= 52)
-	while speaking: await tick
-	say("M7_04")
-	# the seventy-fourth
-	await until(func(): return p.global_position.z < -68.6)
+	_tell(["M7_04"])
+	# the seventy-fourth: he hears the beat from afar, and in the telling he runs
+	await until(func(): return p.global_position.z < -56.5)
 	_arrived()
 	if lids.turned.is_connected(names_): lids.turned.disconnect(names_)
 	if lids.shut: lids.put(false)
 	lids.on = false
-	busy = true
-	p.frozen = true
-	while speaking: await tick
-	while n_[0] < 73 and lamps.slice(0, 73).any(func(q): return q.on):
-		for i in 73: if lamps[i].on and n_[1] <= 0.0: out.call(i); break
-		await tick
 	go_[0] = false
 	var boy := Person.make("kid")
 	v.add_child(boy)
@@ -1272,28 +1721,58 @@ func _c4_count() -> void:
 	boy.rotation.y = PI / 2
 	boy.watch = p
 	v._turn(v.gate_at(-1, home.z), 1.35)
-	light.position = home + Vector3(0.9, 1.9, 0.3)
-	light.light_energy = 2.0
+	var his := v.lamp(home + Vector3(0.9, 1.9, 0.3), Color(1.0, 0.58, 0.26), 2.2, 6.0)
+	Snd.hold_breath(0.25, 0.3)
+	Snd.sfx("ti_calls", boy.position + Vector3.UP, 6)
+	_untell()
+	_tell(["M7_05", "M7_06"])
+	for k in 2:
+		big[k].afoot = false
+		big[k].go([home + Vector3(1.9 + 0.7 * k, 0, 3.2 + 0.5 * k)], 2.5, "stalk")
+	hud.done("MT_09")
+	hud.add_task("MT_11")
+	hud.need("h_shield")
+	p.can_run = true
+	_walk_to([Vector3(0.2, 0, -62.0), Vector3(-0.2, 0, -67.0), home + Vector3(1.3, 0, 0.4)], "h_shield")
+	fleeing = true
+	flight_music(true)
+	var ran := 0.0
+	var leapt := [false]
+	while ran < 13.0 and not leapt[0]:
+		var dt: float = await tick
+		ran += dt
+		var gap := _flat(p.global_position, boy.position)
+		flight(smoothstep(15.0, 2.5, gap), dt)
+		if gap < 4.4 and verb == "":
+			_press("a_shield", func(): leapt[0] = true)
+			aim_at = boy.position
+			may = func(): return true
+		if gap < 2.3: break
+	# one step short, every time
+	_pressed()
+	fleeing = false
+	_untell()
+	busy = true
+	p.frozen = true
+	route.clear()
+	p.look_to(boy.position + Vector3.UP * 0.9, 0.2)
+	big[0].stop()
+	big[0].pose = "pounce"
+	var from_: Vector3 = big[0].position
+	var mine := p.global_position
+	Snd.sfx("cat_roar", big[0].position, -6)
+	await quick(0.0, 1.0, 0.34, func(k: float):
+		big[0].position = from_.lerp(home + Vector3(0.9, 0, 0.1), k * 0.8) + Vector3.UP * 0.7 * sin(k * PI)
+		p.global_position = mine.lerp(mine.lerp(boy.position * Vector3(1, 0, 1) + Vector3(0.6, mine.y, 0.2), 0.5), k))
+	flight_music(false)
+	main.screen.set_shader_parameter("flee", 0.0)
+	hud.met()
+	for i in 73: if lamps[i].on: out.call(i)
 	limit[0] = 0
 	tick.disconnect(watch_)
-	hud.note.text = "73"
-	hud._note_t = 9.0
-	Snd.hold_breath(0.0, 0.3)
-	p.look_to(boy.position + Vector3.UP * 0.85, 1.0)
-	p.zoom(44, 2.0)
-	await wait(1.1)
-	await _calls("ti_calls", boy.position + Vector3.UP, "M7_05", 2.0)
-	await say("M7_06")
-	for k in 2:
-		big[k].position = Vector3(0.9 - 0.7 * k, 0, home.z - 7.0 - 1.2 * k)
-		big[k].rotation.y = 0.0
-		big[k].afoot = false
-		big[k].pose = "stalk"
-		big[k].go([home + Vector3(1.0 + 0.4 * k, 0, -2.0 - 0.8 * k)], 1.0, "stand")
-	Snd.sfx("cat_tread", home + Vector3(1, 0, -3), 2)
-	await say("M7_07")
 	out.call(73)
 	light.light_energy = 0.0
+	his.queue_free()
 	v.sun.light_energy = 0.0
 	hud.fade(1, 0.0)
 	boy.queue_free()
@@ -1301,8 +1780,10 @@ func _c4_count() -> void:
 	hud.note.text = ""
 	Snd.sfx("bowl_roll", home + Vector3(0.7, 0.1, 0), 4)
 	Snd.score("", 0.0, 0.2)
-	hud.hear("MS_14", 3.0)
-	await wait(4.6)
+	hud.hear("MS_14", 2.0)
+	await wait(1.6)
+	_tell(["M7_16", "M7_17"])
+	await wait(2.2)
 	var floor_ := Vector3(-1.05, 0.03, home.z + 0.35)
 	prop("tibowl_item", floor_, 0.6)
 	prop("crust_item", floor_ + Vector3(0.16, 0.0, 0.10), 0.3)
@@ -1314,42 +1795,46 @@ func _c4_count() -> void:
 	p.look_to(floor_, 0.05)
 	hud.fade(0, 1.6)
 	Snd.score_of(scene)
-	await wait(1.2)
 	hud.note.text = "74"
 	hud._note_t = 4.0
-	await say("M7_08")
-	await wait(0.8)
+	hud.task(["MT_09"])
+	p.frozen = false
+	busy = false
+	await _heard_out()
+	_tell(["M7_08", "M7_07"])
+	await until(func(): return _tale.size() < 2 or p.global_position.z < home.z - 2.5)
 	# and he goes on
-	l_.queue_free()
 	p.zoom(62, 1.0)
 	limit[0] = 99
 	stop.queue_free()
 	tick.connect(watch_)
-	p.frozen = false
-	busy = false
 	pts.clear()
 	for i in 8: pts.append(Vector3(0.2 * sin(i * 1.3), 0, -74.5 - 3.8 * i))
 	_walk_to(pts, "h_last")
 	await until(func(): return n_[0] >= 99 or p.global_position.z < -102.0)
 	_arrived()
-	busy = true
-	p.frozen = true
 	while lamps.any(func(q): return q.on): await tick
 	hud.done("MT_09")
 	Snd.tension(0.0)
-	await say("M7_09")
+	_untell()
+	await _heard_out()
+	_tell(["M7_09"])
+	await wait(1.2)
+	busy = true
+	p.frozen = true
 	await hud.fade(1, 0.8)
+	l_.queue_free()
 	tick.disconnect(watch_)
 	hud.note.text = ""
 	await _the_fifth_bowl()
 	Save.story.answers["c4_count"] = "99"
 	busy = false
-## Film: five bowls for four people. Who the boy of the ditch was.
+## Five bowls for four people: he goes up to the tray himself and smells whose the fifth is. Then, short, the film of what he did with it.
 func _the_fifth_bowl() -> void:
 	_blind(0.0)
 	var h := _house("night")
-	_cat(0.4)
-	p.hand.visible = false
+	_blind()
+	var paws := _cat(0.40)
 	Mood.night = 0.85
 	h.moon = 1.0
 	bowls(4)
@@ -1361,21 +1846,60 @@ func _the_fifth_bowl() -> void:
 	var him := Beast.make("cat", 0.34)
 	for b in [old, him]: h.add_child(b)
 	old.position = Vector3(t_.x - 1.15, 0.16, t_.z + 0.55)
-	him.position = Vector3(t_.x + 0.35, 0.16, t_.z + 1.25)
 	old.pose = "sit"
+	old.watch = p
+	him.visible = false
+	p.put(Vector3(3.55, 0.20, -3.35), 0.0)
+	old.face_to(p.global_position)
+	p.look_to(t_, 0.05)
+	hud.fade(0, 1.0)
+	hud.task(["MT_13"])
+	p.frozen = false
+	busy = false
+	_tell(["M7_10", "M7_11"])
+	spot("bowl5", ["rice_4"], "smell_it", 1.7)
+	hint = "h_tray"
+	await use("bowl5")
+	hud.done("MT_13")
+	hint = ""
+	busy = true
+	p.frozen = true
+	p.set_physics_process(false)
+	_untell()
+	# up on his hind legs, his nose over the rim
+	paws.reach = 0.6
+	glide(p.cam, "position:y", t_.y + 0.26 - p.global_position.y, 0.5)
+	await wait(0.5)
+	p.look_to(t_, 0.35)
+	Snd.sfx("nose", t_, 3)
+	p.zoom(38, 1.2)
+	await wait(1.1)
+	Snd.sfx("cobra_hiss", Vector3.INF, -12)
+	main.pulse(0.8)
+	_tell(["M7_12"])
+	await wait(0.9)
+	paws.reach = 0.0
+	p.zoom(62, 0.7)
+	glide(p.cam, "position:y", p.eye, 0.5)
+	p.look_to(old.position + Vector3.UP * 0.3, 0.7)
+	p.set_physics_process(true)
+	p.frozen = false
+	_tell(["M7_13", "M7_14", "M7_15"])
+	await until(func(): return _tale.size() < 3 and _line == "M7_14")
+	p.frozen = true
+	p.hand.visible = false
+	_blind(0.0)
+	him.visible = true
+	him.position = Vector3(t_.x + 0.35, 0.16, t_.z + 1.25)
 	him.pose = "stand"
 	old.face_to(him.position)
 	him.face_to(old.position)
 	old.watch = him
 	him.watch = old
-	hud.fade(0, 1.0)
-	var top := t_ + Vector3(0, 0.02, 0)
-	await cut([{"t": 3.6, "a": top + Vector3(0.55, 0.75, 0.75), "b": top + Vector3(0.40, 0.55, 0.60), "at": top + Vector3(-0.1, 0, -0.1), "fov": 46, "say": "M7_10", "hear": [[0.3, "crockery", top, -6.0], [1.8, "tap_back", old.position, 2.0]]},
-		{"t": 3.4, "a": old.position + Vector3(0.50, 0.30, 0.80), "b": old.position + Vector3(0.42, 0.30, 0.68), "at": old.position + Vector3(0, 0.34, 0), "fov": 44, "say": "M7_11", "hear": [[0.4, "cat_speaks", old.position, -2.0]]},
-		{"t": 3.6, "a": him.position + Vector3(-0.60, 0.30, 0.50), "b": him.position + Vector3(-0.48, 0.32, 0.40), "at": him.position + Vector3(0, 0.36, 0), "fov": 44, "say": "M7_12", "hear": [[0.2, "nose", him.position, 2.0], [1.6, "cobra_hiss", null, -14.0]]},
-		{"t": 5.0, "a": old.position + Vector3(0.55, 0.16, 0.55), "b": old.position + Vector3(0.45, 0.16, 0.45), "at": old.position + Vector3(0, 0.26, 0), "fov": 46, "say": ["M7_13", "M7_14"], "hear": [[0.5, "tap_back", old.position, 3.0], [4.0, "tap_back", old.position, 3.0], [8.0, "purr_big", old.position, -6.0]]},
-		{"t": 4.4, "a": him.position + Vector3(-1.3, 0.7, 1.4), "b": him.position + Vector3(-1.6, 0.9, 1.8), "at": him.position + Vector3(-0.3, 0.3, -0.2), "fov": 50, "say": "M7_15", "hear": [[0.6, "night_wind", null, -8.0], [2.4, "bamboo_groan", Vector3(-8, 2, 6), -4.0]]}])
-	await hud.fade(1, 1.0)
+	await cut([{"t": 3.8, "a": old.position + Vector3(0.55, 0.16, 0.55), "b": old.position + Vector3(0.45, 0.16, 0.45), "at": old.position + Vector3(0, 0.26, 0), "fov": 46, "hear": [[0.5, "tap_back", old.position, 3.0], [2.4, "purr_big", old.position, -6.0]]},
+		{"t": 3.8, "a": him.position + Vector3(-1.3, 0.7, 1.4), "b": him.position + Vector3(-1.5, 0.85, 1.7), "at": him.position + Vector3(-0.3, 0.3, -0.2), "fov": 50, "hear": [[0.4, "night_wind", null, -8.0], [1.8, "bamboo_groan", Vector3(-8, 2, 6), -4.0]]}])
+	await hud.fade(1, 0.8)
+	await _heard_out()
 
 # ---------- 41. her name ----------
 func _c4_name() -> void:
@@ -1400,13 +1924,25 @@ func _c4_name() -> void:
 	p.put(Vector3(0, 0.05, -22.9), 0.0)
 	await wait(0.6)
 	p.look_to(him.head_at() + Vector3.DOWN * 0.15, 0.05)
-	p.zoom(42, 0.1)
+	p.zoom(50, 0.1)
 	hud.fade(0, 1.6)
-	await say("M8_01")
-	await say("M8_02")
+	p.frozen = false
+	_tell(["M8_01", "M8_25", "M8_26"])
+	await until(func(): return _tale.size() < 2)
+	p.zoom(62, 1.5)
+	var shut_ := c.wall(Place.box(0, 0, -5.5, 4.4, 3.2, 0.4))         # nobody leaves before it is found
+	c.wall(Place.box(c.tubes["down"][2].x, -0.5, c.tubes["down"][2].z, 3.4, 3.2, 3.4))
+	c.set_meta("ways", 1)
+	await _her_things(c, him)
+	_tell(["M8_30", "M8_02"])
+	hint = "h_back_to_him"
+	await reach(Vector3(0, 0, -22.6), 1.2)
+	hint = ""
+	await _heard_out()
 	var stone := Vector3(0.7, 0.95, -25.0)
+	p.frozen = true
 	await _knocks(him, stone, 1.0)
-	await say("M8_03")
+	_tell(["M8_03"])
 	hud.task(["MT_10"])
 	# the beat, given back
 	var got: Array = []
@@ -1442,17 +1978,19 @@ func _c4_name() -> void:
 		if ok_: break
 		tries += 1
 		Snd.sfx("st_sai", Vector3.INF, -3.0 - Snd.level)
-		await say("M8_09")
+		_tell(["M8_09"])
+		await _heard_out()
 		await _knocks(him, stone, 1.0 + 0.25 * tries)
 	tick.disconnect(run_)
 	Snd.sfx("st_xong", Vector3.INF, -2.0 - Snd.level)
 	hud.done("MT_10")
 	busy = true
+	Snd.tension(0.5)
+	_untell()
+	_tell(["M8_04", "M8_05"])
+	await _heard_out()
 	p.frozen = true
 	p.set_physics_process(true)
-	Snd.tension(0.5)
-	await say("M8_04")
-	await say("M8_05")
 	while true:
 		answer_at = 1
 		var a := await choose(["M8_07", "M8_06", "M8_08"])
@@ -1464,11 +2002,18 @@ func _c4_name() -> void:
 		hud.fade(1, 0.10)
 		await wait(0.9)
 		hud.fade(0, 0.5)
-		await say("M8_09")
+		_tell(["M8_09"])
+		await _heard_out()
 		await _knocks(him, stone, 1.25)
 	Snd.music("elegy", 3.0)
 	him.scared = 0.0
-	for q in ["M8_10", "M8_11", "M8_12"]: await say(q)
+	p.frozen = false
+	p.set_physics_process(false)
+	_tell(["M8_10", "M8_11", "M8_12"])
+	await _heard_out()
+	p.set_physics_process(true)
+	p.frozen = true
+	p.look_to(him.head_at() + Vector3.DOWN * 0.15, 0.5)
 	p.zoom(28, 4.0)
 	await wait(0.6)
 	await say("M8_13")
@@ -1486,14 +2031,32 @@ func _c4_name() -> void:
 	await wait(1.6)
 	await say("M8_17")
 	Snd.sing(3.0)
-	p.zoom(42, 2.0)
-	him.watch = p
+	shut_.queue_free()
+	# the cat gets down and goes to lie across the way to the throat; the rat goes the other way, and hears the rest walking
+	p.zoom(62, 1.2)
 	him.watch_at = Vector3.INF
-	for q in ["M8_18", "M8_19", "M8_20", "M8_21", "M8_22", "M8_23"]: await say(q)
-	await hud.fade(1, 0.8)
-	# he lies down across the way to the throat
 	var m: Vector3 = c.tubes["down"][0]
 	var in_: Vector3 = (c.tubes["down"][1] - m).normalized()
+	him.go([Vector3(-2.9, 0.03, -24.4), Vector3(-5.6, 0.03, -23.4), m - in_ * 0.5 + Vector3(0, 0.03, 0)], 1.5)
+	p.frozen = false
+	p.can_run = false
+	busy = false
+	hud.task(["MT_14"])
+	_tell(["M8_18", "M8_19", "M8_20", "M8_21", "M8_22", "M8_23"])
+	var out_: Array = c.tubes["in"].duplicate()
+	out_.reverse()
+	_walk_to([Vector3(0, 0, -19.0), Vector3(0, 0, -12.0), Vector3(0, 0, -9.0)] + out_ + [Vector3(0, 0, 3.0), Vector3(0, 0, 6.0)], "h_cave_out")
+	await until(func(): return p.global_position.z > 1.0)
+	Snd.air({"night_wind": 0.7, "night_insects": 0.6}, {"owl": 24.0}, 2.0)
+	await until(func(): return p.global_position.z > 4.5)
+	_arrived()
+	await _heard_out()
+	hud.done("MT_14")
+	busy = true
+	p.frozen = true
+	_tell(["M8_24"])
+	await hud.fade(1, 0.7)
+	him.stop()
 	him.position = m - in_ * 0.5 + Vector3(0, 0.03, 0)
 	him.rotation.y = atan2(in_.x, in_.z) + PI / 2
 	him.pose = "lie"
@@ -1504,11 +2067,11 @@ func _c4_name() -> void:
 	c.fire.light_energy = 4.0
 	eyes.queue_free()
 	p.put(Vector3(0, 0.05, -14), 0.0)
-	hud.fade(0, 1.0)
-	await cut([{"t": 4.2, "a": m - in_ * 5.6 + Vector3(0.8, 1.6, 0.6), "b": m - in_ * 4.8 + Vector3(0.6, 1.5, 0.4), "at": m + Vector3.UP * 0.8, "fov": 50, "say": "M8_24", "hear": [[0.3, "cat_tread", m, 2.0], [1.2, "purr_big", m, -6.0]]},
-		{"t": 4.6, "a": m + in_ * 4.2 + Vector3(0, 1.2, 0), "b": m + in_ * 4.8 + Vector3(0, 1.2, 0), "at": m + Vector3.UP * 0.9, "fov": 54, "do": func():
+	hud.fade(0, 0.7)
+	await cut([{"t": 2.4, "a": m - in_ * 5.4 + Vector3(0.8, 1.6, 0.6), "b": m - in_ * 5.0 + Vector3(0.7, 1.55, 0.5), "at": m + Vector3.UP * 0.8, "fov": 50, "hear": [[0.2, "cat_tread", m, 2.0], [0.8, "purr_big", m, -6.0]]},
+		{"t": 3.0, "a": m + in_ * 4.2 + Vector3(0, 1.2, 0), "b": m + in_ * 4.6 + Vector3(0, 1.2, 0), "at": m + Vector3.UP * 0.9, "fov": 54, "do": func():
 				l.light_energy = 6.0
-				c.fire.light_energy = 1.2, "hear": [[0.9, "tap_back", m + in_ * 7.0, 8.0], [1.25, "tap_back", m + in_ * 7.0, 8.0], [1.6, "tap_back", m + in_ * 7.0, 8.0], [3.4, "rooster", Vector3(0, 2, 40), -14.0]]}])
+				c.fire.light_energy = 1.2, "hear": [[0.7, "tap_back", m + in_ * 7.0, 2.0], [1.05, "tap_back", m + in_ * 7.0, 2.0], [1.4, "tap_back", m + in_ * 7.0, 2.0], [2.2, "rooster", Vector3(0, 2, 40), -14.0]]}])
 	hud.fade(1, 0.05)
 	Snd.music("", 1.5)
 	Save.story.answers["chapter4"] = "done"
@@ -1518,6 +2081,96 @@ func _c4_name() -> void:
 	busy = false
 	Save.reach("")
 	main.menu.home()
+## Six things lie in the hall, two of each kind. Hers speak for themselves: a child's bowl, two even pieces, white fur with ash in it. Whoever touches another's is pounced on.
+func _her_things(c: Cave, him: Beast) -> void:
+	var seat := him.position
+	var things := {"her_bowl": Vector3(-7.0, 0.05, -14.4), "old_bowl": Vector3(6.9, 0.05, -18.9), "her_rice": Vector3(7.3, 0.07, -24.0), "old_rice": Vector3(-3.3, 0.07, -11.4), "her_fur": Vector3(-7.5, 0.05, -21.2), "old_fur": Vector3(2.6, 0.05, -10.4)}
+	_nose({"near": 3.2, "far": 26.0})
+	var made := {}
+	for k: String in things:
+		var at: Vector3 = things[k]
+		var n_ := Node3D.new()
+		c.add_child(n_)
+		n_.position = at
+		if k.ends_with("fur"):
+			var f := c.find(k)
+			f.get_parent().remove_child(f)
+			n_.add_child(f)
+			f.position = Vector3.ZERO
+			f.scale = Vector3.ONE * 1.7
+		elif k.ends_with("bowl"):
+			var b := _item("tibowl_item" if k == "her_bowl" else "coldbowl_item")
+			n_.add_child(b)
+			b.scale = Vector3.ONE * (4.6 if k == "her_bowl" else 7.0)
+		else: for i in (2 if k == "her_rice" else 1):
+			var b := _item("crust_item")
+			n_.add_child(b)
+			b.position = Vector3(0.42 * i, 0.02, 0.10 * i)
+			b.rotation.y = 0.5 + 1.2 * i
+			b.scale = Vector3(5.0, 5.0, 5.0) if k == "her_rice" else Vector3(9.5, 11.0, 7.0)
+		made[k] = n_
+		if k.begins_with("her"): _wisp([at + Vector3.UP * 0.3, at.lerp(Vector3(0, 0, -19), 0.35) + Vector3.UP * 0.7, at.lerp(Vector3(0, 0, -19), 0.75) + Vector3.UP * 0.9], "ash", 1.3)
+		var e := spot(k, Place.box(at.x, 0.0, at.z, 1.1, 0.7, 1.1), "smell_it", 1.9)
+		if not k.begins_with("her"): e["trap"] = true
+	hud.task(["MT_12"])
+	hint = "h_things"
+	hud.help("h_things", 12.0)
+	var got := 0
+	var hit := [""]
+	for k: String in things: on(k, func(): hit[0] = k)
+	while got < 3:
+		await tick
+		if hit[0] == "": continue
+		var k: String = hit[0]
+		hit[0] = ""
+		off(k)
+		if lids.shut: lids.put(false)
+		if k.begins_with("her"):
+			got += 1
+			Snd.sfx("nose", made[k].position, 3)
+			p.nod(0.14)
+			Snd.tension(0.18 * got)
+			_untell()
+			_tell([{"her_bowl": "M8_27", "her_rice": "M8_28", "her_fur": "M8_29"}[k]])
+			busy = true
+			await wait(1.0)
+			busy = false
+			Snd.sfx("put_down", p.global_position, -4)
+			made[k].position = Vector3(-1.5 + 0.75 * got, 0.93, -24.9)     # he lays them before the cat, one beside the other
+			continue
+		# another's: he was already off the stone
+		busy = true
+		p.frozen = true
+		lids.on = false
+		var dir := ((seat - p.global_position) * Vector3(1, 0, 1)).normalized()
+		var there := p.global_position * Vector3(1, 0, 1) + dir * 5.2 + Vector3.UP * 0.05
+		him.pose = "pounce"
+		him.position = there
+		him.face_to(p.global_position)
+		him.open = 0.2
+		Snd.hold_breath(0.5, 0.03)
+		p.look_to(there + Vector3.UP * 1.3, 0.22)
+		await wait(0.34)
+		Snd.sfx("lord_pounce", there, -4)
+		him.open = 1.0
+		var to := there - dir * 4.0
+		await quick(0.0, 1.0, 0.36, func(u: float): him.position = there.lerp(to, u * u) + Vector3.UP * 0.9 * sin(u * PI))
+		await _caught("d_name")
+		him.open = 0.0
+		him.pose = "sit"
+		him.position = seat
+		him.rotation.y = 0.0
+		p.put(Vector3(0, 0.05, -22.3), PI)
+		lids.on = true
+		busy = false
+		Snd.hold_breath(0.02, 0.02, 1.0)                            # air and music come back at once
+		hud.help("h_things", 10.0)
+	for k: String in things: off(k)
+	hint = ""
+	hud.done("MT_12")
+	await _heard_out()
+	if lids.shut: lids.put(false)
+	lids.on = false
 func _dots(n: int) -> String:
 	var s := ""
 	for i in n: s += ("   " if i == 2 else " " if i > 0 else "") + "●"

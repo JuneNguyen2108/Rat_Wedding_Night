@@ -16,6 +16,8 @@ M1_09 | {CO} | Đứa thứ một trăm là mèo. Tên nó là gì? | The hundre
 M1_10 | {HT} | Nó là con gái ta. Nó không có tên. Vì thế mới thành chuyện. | She is my daughter. She has no name. That is how all this began.
 M1_11 | {HT} | Ba trăm năm nay chưa có chuột nào dám lên hỏi. Ngồi xuống. Ta kể một lần. | In three hundred years no rat has dared to come and ask. Sit. I will tell it once.
 M1_12 | {HT} | Bắt đầu từ con mắt. | It starts with the eye.
+M1_13 | {CO} | Ba con ngồi dưới đất. Thấy đủ hai mắt là nó đang nhìn mình. | Three of them sit on the ground. If I can see both eyes, it is looking at me.
+M1_14 | {CO} | Khe này nó không chui vừa. | It can't fit into this crack.
 M2_01 | {HT} | Mười lăm năm trước. Ta còn đủ hai mắt. | Fifteen years ago. I still had both eyes.
 M2_02 | {HT} | Mèo gọi người là Bàn Tay. Ta với Bàn Tay có khế ước: giữ đồng, không ăn lúa, không hại Bàn Tay. | We cats call people Hands. We have a pact with the Hands: guard the field, eat no rice, harm no Hand.
 M2_03 | {HT} | Đứng yên mà nghe. Xoay cho tới khi nó ở ngay trước mặt. Rồi vồ. | Stand and listen. Turn until it is right in front of you. Then pounce.
@@ -77,6 +79,7 @@ M6_12 | {HT} | Được. | Yes.
 M6_13 | {HT} | (Im lặng) | (Say nothing)
 M6_14 | {CA} | Mèo im lặng là ưng. | A cat that says nothing agrees.
 M6_15 | {HT} | Không gió, không sấm. Chỉ lạnh đi, và tiếng xương. Bốn mươi con nhà ta đứng dậy trong những cái thân khác. | No wind, no thunder. It only grew cold, and there was the sound of bones. My forty stood up in other bodies.
+M6_16 | {HT} | Gõ thì có thứ trả lời. Cũng có thứ bò tới. Gõ xong thì đi, đừng đứng lại. | When you tap, something answers. And something comes crawling. Tap, then move. Don't stay there.
 M7_01 | {HT} | Mười một đêm. Chúng nó đi trước. Ta đi cuối, và ta đếm. | Eleven nights. They went ahead. I went last, and I counted.
 M7_02 | {HT} | Ba mươi. Từ đây ta không muốn nhìn nữa. | Thirty. From here on I did not want to look.
 M7_03 | {HT} | Nhắm lại thì thấy tên. Rồi tên cũng tắt. | With the eye shut I saw names. Then the names went out as well.
@@ -92,6 +95,8 @@ M7_12 | {HT} | Ta biết mùi này. Bờ mương. Cạnh con hổ mang. | I know
 M7_13 | {CA} | Nó ốm, họ bán hai con cá chép trên bàn thờ lấy thuốc, rồi đổ cho ta ăn vụng. Ta mất một chân vì nó. | It fell ill. They sold the two carp from the altar for its medicine, and said I had stolen them. I lost a leg for it.
 M7_14 | {CA} | Một con mắt. Một cái chân. Giờ thì cả nó. | An eye. A leg. Now all of him.
 M7_15 | {HT} | Ta nghe xong, và ta im. Lần thứ ba. | I heard him out, and I kept still. For the third time.
+M7_16 | {HT} | Kể tới đây lần nào ta cũng chạy. Lần nào cũng không kịp. | Each time I tell it, I run. Each time I am too late.
+M7_17 | {HT} | Đêm ấy thì ta đứng yên. | That night I stood still.
 M8_01 | {HT} | Hết rồi. Đứa thứ một trăm là con ta. Nó không có tên. | That is all. The hundredth is my child. She has no name.
 M8_02 | {CO} | Khoan. Lúc kể tới thằng bé, ông gõ móng. Gõ lại tao nghe. | Wait. When you came to the boy, you tapped with your claw. Tap it again.
 M8_03 | {HT} | Nhịp của nó đấy. Ta nghe hai lần. Ta không hiểu tiếng Bàn Tay. | That was its beat. I heard it twice. I don't understand Hand-talk.
@@ -116,6 +121,12 @@ M8_21 | {HT} | Lễ mở rồi, ta không đóng được. Sáu món lễ lấy 
 M8_22 | {HT} | Còn tên con ta, phải có Bàn Tay gọi thì cửa mới nghe. Nó nằm trong nhà nó, bốn tờ giấy giữ. | And my child's name must be called by a Hand, or the gate won't hear. He lies in his own house, held by four strips of paper.
 M8_23 | {HT} | Ta không gỡ được giấy. Mày có răng. | I can't touch the paper. You have teeth.
 M8_24 | {HT} | Đi đi. Trước gà gáy đêm mai. Ta nằm đây giữ lão. | Go. Before the cock crows tomorrow night. I will lie here and hold him.
+M8_25 | {CO} | Ông kể có một cái bát, với hai miếng cơm cháy. Để cho ai? | You told of a bowl and two pieces of burnt rice. Who were they for?
+M8_26 | {HT} | Bát, cơm cháy, lông của nó, ta để cả trong hang. Tìm cho đúng. Động vào đồ của đứa khác, ta vồ. | The bowl, the burnt rice, her fur: I keep them all in this cave. Find the right ones. Touch what is another's, and I pounce.
+M8_27 | {CO} | Bát con con. Bát của trẻ con, không phải bát thờ. | Such a small bowl. A child's bowl, not one from a shrine.
+M8_28 | {CO} | Hai miếng, bẻ đều nhau. Một miếng nó ăn. Một miếng nó để phần. | Two pieces, broken even. One for himself. One he was saving.
+M8_29 | {CO} | Lông trắng, mùi tro bếp. Con này ngủ trong bếp nhà người. | White fur that smells of hearth ash. This cat slept in people's kitchen.
+M8_30 | {CO} | Có đứa cho nó ăn. Đã cho ăn thì phải gọi. | Somebody fed her. And whoever feeds, calls.
 MT_01 | {T} | Tìm con mắt lẻ trong hang | Find the odd eye in the cave
 MT_02 | {T} | Nghe tiếng sột soạt, xoay lại, rồi vồ | Hear the rustle, turn to it, pounce
 MT_03 | {T} | Đi trên mái, tới chỗ ngói hở có đèn | Cross the roof to the lit gap in the tiles
@@ -126,6 +137,10 @@ MT_07 | {T} | Tìm nhà ho, nhà búa, nhà cười, nhà điếu cày | Find th
 MT_08 | {T} | Gõ móng. Đi về phía có ba tiếng | Tap. Go where three taps answer
 MT_09 | {T} | Đi cuối. Đi hết làng | Go last. Go through the whole village
 MT_10 | {T} | Gõ lại đúng nhịp ấy | Tap the same beat
+MT_11 | {T} | Chạy tới che đèn cho thằng bé | Run and shield the boy's lamp
+MT_12 | {T} | Tìm ba thứ của nó: bát, cơm cháy, lông | Find three things of hers: bowl, burnt rice, fur
+MT_13 | {T} | Lại gần cái mâm năm bát | Go up to the tray with five bowls
+MT_14 | {T} | Ra khỏi hang | Leave the cave
 ML_01 | {C} | HẾT CHƯƠNG BỐN | END OF CHAPTER FOUR
 ML_02 | {C} | Chương Năm: Sáu Món Lễ | Chapter Five: The Six Gifts
 MS_01 | {S} | [Ho khan, hai tiếng] | [A dry cough, twice]
@@ -144,6 +159,7 @@ MS_13 | {S} | [Rắn hổ mang phun phì phì] | [A cobra hisses]
 MS_14 | {S} | [Bát lăn trên bậc đá] | [A bowl rolling on the step]
 MS_15 | {S} | [Búa tạ đập gạch] | [A sledgehammer on brick]
 MS_16 | {S} | [Xương kêu răng rắc] | [Bones cracking]
+MS_17 | {S} | [Có thứ gì lê trên đá] | [Something drags itself over the rock]
 """
 N = [[x.strip() for x in l.split(" | ")] for l in U.strip().splitlines()]; assert all(len(n) == 4 for n in N), [n for n in N if len(n) != 4]; assert len({n[0] for n in N}) == len(N)
 w = csv.writer(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "chapter4_script.csv"), "w", encoding="utf-8-sig", newline="")); w.writerow(["id", "speaker", "vi", "en", "voice_file"]); [w.writerow([i, s, v, e, "" if s.startswith("[") else i + ".mp3"]) for i, s, v, e in N]; print(len(N), "lines of Chapter 3")

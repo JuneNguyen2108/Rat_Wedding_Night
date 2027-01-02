@@ -17,7 +17,7 @@ const LEVEL := {"dream": -3.0, "wake": 3.0, "school": 6.5, "class": 13.0, "lette
 	"c1_junction": 3.0, "c1_road": 6.5, "c1_tree": 10.5, "c1_bridge": 3.5, "c1_lane": -3.5, "c1_home": -4.5, "c1_altar": -2.5, "c1_chores": 3.0, "c1_rounds": 3.0, "c1_voice": -5.0, "c1_end": -1.0,
 	"c2_field": 2.0, "c2_tent": 2.0, "c2_eyes": -6.0, "c2_maze": -4.0, "c2_held": -5.0, "c2_letters": 1.5, "c2_marks": -5.0, "c2_names": -8.0,
 	"c3_bowl": 4.5, "c3_village": 8.5, "c3_paw": 2.0, "c3_letter": 1.0, "c3_roof": -4.0, "c3_moon": -4.5,
-	"c4_ask": 2.5, "c4_field": -7.0, "c4_roof": -5.5, "c4_warm": -5.0, "c4_gates": -4.0, "c4_throat": -1.5, "c4_count": 1.5, "c4_name": 0.0}
+	"c4_ask": 4.5, "c4_field": -7.0, "c4_roof": -5.5, "c4_warm": -5.0, "c4_gates": -4.0, "c4_throat": -1.5, "c4_count": 1.5, "c4_name": 2.5}
 var _echo: AudioEffectReverb
 var _muffle: AudioEffectLowPassFilter
 var world: Node3D                     ## where sounds with a place are put (inside the picture's world)
