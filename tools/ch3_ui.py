@@ -2,12 +2,12 @@
 import json, os
 U = """
 scenes3: Chương Ba: Con Chuột Đuôi Cụt | Chapter Three: The Rat With Half a Tail
-s_c3_bowl: 28. Bát cơm nguội | 28. The bowl of cold rice
-s_c3_village: 29. Ba trăm cái đuôi | 29. Three hundred tails
-s_c3_paw: 30. Hai nén hương | 30. Two sticks of incense
-s_c3_letter: 31. Bảy cái cống | 31. Seven drains
-s_c3_roof: 32. Thiếu một | 32. One short
-s_c3_moon: 33. Đêm rằm | 33. The night of the full moon
+s_c3_bowl: Bát cơm nguội | The bowl of cold rice
+s_c3_village: Ba trăm cái đuôi | Three hundred tails
+s_c3_paw: Hai nén hương | Two sticks of incense
+s_c3_letter: Đường cống | The drains
+s_c3_roof: Thiếu một | One short
+s_c3_moon: Đêm rằm | The night of the full moon
 h_smell: Phím Q: nhắm mắt lại mà ngửi | Q: shut your eyes and smell
 h_smell_t: Chạm nút con mắt: nhắm lại mà ngửi | Touch the eye button: shut them and smell
 h_trail: Đi theo vệt mùi. Nhắm mắt mới thấy | Follow the trail. Only shut eyes can see it

@@ -276,4 +276,29 @@ func wall(box: AABB) -> StaticBody3D:              ## an invisible limit
 	add_child(s)
 	return s
 
+## The ground and the two sides of a crooked tunnel (art/tubes.py), as one body. pts: its middle on the ground; half: half its width, one number or one for every point.
+func gallery(pts: Array, half: Variant, top := 2.5, shut := false) -> StaticBody3D:
+	var f := PackedVector3Array()
+	var rim: Array = []
+	for i in pts.size():
+		var d: Vector3 = (pts[mini(i + 1, pts.size() - 1)] - pts[maxi(i - 1, 0)]) * Vector3(1, 0, 1)
+		var side := d.normalized().cross(Vector3.UP) * (float(half[i]) if half is Array else float(half))
+		rim.append([pts[i] - side, pts[i] + side])
+	var quad := func(a: Vector3, b: Vector3, c: Vector3, e: Vector3): f.append_array(PackedVector3Array([a, b, c, a, c, e]))
+	var up := Vector3.UP * top
+	for i in pts.size() - 1:
+		quad.call(rim[i][0], rim[i][1], rim[i + 1][1], rim[i + 1][0])
+		for k in 2: quad.call(rim[i][k], rim[i + 1][k], rim[i + 1][k] + up, rim[i][k] + up)
+	if shut:
+		var e: Array = rim[-2]
+		quad.call(e[0], e[1], e[1] + up, e[0] + up)
+	var s := StaticBody3D.new()
+	var c := CollisionShape3D.new()
+	var sh := ConcavePolygonShape3D.new()
+	sh.backface_collision = true
+	sh.set_faces(f)
+	c.shape = sh
+	s.add_child(c)
+	add_child(s)
+	return s
 static func box(x: float, y: float, z: float, w: float, h: float, d: float) -> AABB: return AABB(Vector3(x - w / 2, y, z - d / 2), Vector3(w, h, d))

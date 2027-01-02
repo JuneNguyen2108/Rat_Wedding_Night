@@ -35,6 +35,8 @@ R2_15 | {MO} | Chép để vượt cửa. Gà để gọi canh. Hương để d�
 R2_16 | {MO} | Đấy không phải lễ cưới, con ạ. Đấy là lễ gọi hồn. | That is no wedding, child. That is how you call back the dead.
 R2_17 | {CO} | Nó gọi ai? | Who is it calling?
 R2_18 | {MO} | Gọi ai thì phải viết tên người ấy. Cô dâu chú rể chỉ là sợi dây. Tìm cái tên đi. | Whoever it is, the name must be written. Bride and groom are only the rope. Find the name.
+R2_28 | {CO} | Kho thóc. Lão không ở ngách này. | The store of rice. He isn't down this tunnel.
+R2_29 | {MO} | Về lối này, ngắn hơn. Ta lấp lại, kẻo nó thò tay vào. | Go back this way, it's shorter. I keep it shut, or its paw would come in.
 R2_19 | {CO} | Mùi Lụa. Mùi vỏ trứng với lá khô. | Lụa. Eggshell and dry leaves.
 R2_20 | {LU} | Bảy hạt. Mỗi đêm mày để lại một hạt, tao chẳng ăn hạt nào. | Seven grains. You left me one every night, and I haven't eaten a single one.
 R2_21 | {CO} | Lễ gọi hồn đấy. Mày với nó là sợi dây. Dây thì đứt. | It's to call the dead. You and he are the rope. Ropes break.
@@ -57,6 +59,7 @@ R4_02 | {CO} | Cái này là gì ạ? | What is it?
 R4_03 | {TX} | Ta không biết. Nó đưa xuống. Nó bảo gửi thì làng được yên. | I don't know. It was handed down. Send it, they said, and the village will be left alone.
 R4_04 | {CO} | Nước! | Water!
 R4_05 | {CO} | Cống này cụt. | This one is blocked.
+R4_10 | {CO} | Lại ra chỗ cũ. Hai miệng này là một. | The same place again. These two mouths are one.
 R4_06 | {CO} | Hộp vàng. Cao thế. | The yellow box. So high.
 R4_07 | {CO} | Mùi mực. Mùi máu. Mùi tro hương. | Ink. Blood. Incense ash.
 R4_08 | {CO} | Và mùi gầm bàn thờ nhà họ Tạ. Mùi nhà tao. Sao tao không hỏi? | And the space under the Tạ altar. The smell of my own home. Why didn't I ask?
@@ -102,7 +105,7 @@ RT_06 | {T} | Tìm Lụa | Find Lụa
 RT_07 | {T} | Lấy hai nén hương trên bàn thờ | Take two sticks from the altar
 RT_08 | {T} | Về hốc! | To the hollow!
 RT_09 | {T} | Tránh bàn tay | Keep away from the paw
-RT_10 | {T} | Mang thư qua bảy cái cống | Carry the letter through seven drains
+RT_10 | {T} | Mang thư qua cống ngầm ra phố huyện | Carry the letter through the drains to the town
 RT_11 | {T} | Trèo lên hộp thư vàng | Climb to the yellow box
 RT_12 | {T} | Nghe ở ba chỗ ngói hở | Listen at three gaps in the tiles
 RT_13 | {T} | CHẠY! | RUN!

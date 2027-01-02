@@ -101,12 +101,12 @@ DN_40 | {CA} | Tự mày nói đấy nhé. | You said it yourself.
 DN_41 | {CO} | Nó tưởng mẹ nó gọi nó về. | He thinks his mother called him home.
 DN_42 | {CO} | Thư ấy là tao đưa. | I carried that letter.
 DT_27 | {T} | Xong trước khi nó tới nơi | Be done before it reaches you
-DN_22 | {D} | Ai viết phấn lên cột. "Tới năm. Lùi hai. Tới bốn. Đếm người." | Chalk on the pole. "Forward five. Back two. Forward four. Count the people."
-DN_23 | {D} | Đường này làm gì có ai mà đếm. | There's nobody on this road to count.
+DN_22 | {D} | Cây đa. Chiều nay đi qua đây làm gì có cây đa nào. | A banyan. I came this way in the afternoon and there was no banyan.
+DN_23 | {D} | Ai khắc lên thân cây, nhựa còn ướt. Đường này làm gì có ai mà đếm. | Somebody has cut words into it. The sap is still wet. But there's nobody on this road to count.
 DN_24 | {D} | ... Có. Họ đứng cạnh cột. | ... There is. They stand by the poles.
-DN_25 | {D} | Lùi hai người. Đi giật lùi. Người ấy đang đi theo mình. | Back two. Walking backwards. That one is coming after me.
-DN_26 | {D} | Tới bốn. ... Có đứa không phải người. | Forward four. ... One of them isn't a person.
-DN_27 | {D} | Đếm sai rồi. | I counted wrong.
+DN_25 | {D} | Người vừa rồi đang đi theo mình. Đừng quay lưng lại. | The one I just touched is coming after me. I mustn't turn my back.
+DN_26 | {D} | Khoan. ... Có đứa không phải người. | Wait. ... One of them isn't a person.
+DN_27 | {D} | Lại dưới gốc đa. Mình đếm sai rồi. | Under the banyan again. I counted wrong.
 DN_28 | {D} | Mình quay lưng lại với họ. Không được quay lưng. | I turned my back on them. I mustn't.
 DN_29 | {D} | Cổng. Lúc nãy chỗ này làm gì có cổng. | A gate. There was no gate here before.
 DB_03 | {D} | ... Không có ai. Canh còn bốc khói. | ... There's nobody. The soup is still steaming.
@@ -119,9 +119,7 @@ DB_15 | {TI} | Anh đừng ngồi. | Don't sit down.
 DB_16 | {D} | Chín mươi chín người. Và một cái ghế. | Ninety-nine people. And one chair.
 DB_17 | {D} | Nến cưới. Tắt đi thì không cưới xin gì nữa. | The wedding candles. Put them out, and there's no wedding.
 DC_12 | {D} | Im hết rồi. Cái gì ở sau lưng mình? | It's all gone quiet. What is behind me?
-DT_22 | {T} | Tới người thứ 5, chạm vào cột | Forward to the 5th person, touch the pole
-DT_23 | {T} | Đi giật lùi 2 người, chạm vào cột | Walk backwards past 2 people, touch the pole
-DT_24 | {T} | Tới người thứ 4. Chuột không tính | Forward to the 4th person. Rats do not count
+DT_22 | {T} | Làm theo lời khắc trên cây đa | Do what is cut into the banyan
 DT_25 | {T} | Tìm bàn có tên mình | Find the table with your name
 DT_26 | {T} | Thổi tắt hai cây nến trên bàn thờ | Blow out the two candles on the altar
 DN_21 | {D} | Nó vào rồi. Gọi tên. Ông bảo nó cần cái tên. | It's inside. The names. Grandfather said it wants the names.

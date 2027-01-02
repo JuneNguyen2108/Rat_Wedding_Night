@@ -2,18 +2,20 @@
 import json, os
 U = """
 scenes2: Chương Hai: Rạp Cưới Không Người | Chapter Two: The Wedding Tent With No One In It
-s_c2_field: 21. Đếm người | 21. Count the people
-s_c2_tent: 22. Rạp cưới không người | 22. The tent with no one in it
-s_c2_eyes: 23. Tắt đèn | 23. Lights out
-s_c2_maze: 23b. Viết lại | 23b. Write it again
-s_c2_held: 24. Cài then | 24. Bar the doors
-s_c2_letters: 25. Mười bốn lá thư | 25. Fourteen letters
-s_c2_marks: 26. Dấu cào | 26. Claw marks
-s_c2_names: 27. Ai đứng ra? | 27. Who stands up for it?
-h_far2: Lại gần cái cột có chữ | Go up to the pole with the writing
-t_count: TỚI 5 / LÙI 2 / TỚI 4 / đếm người / chuột không tính | FORWARD 5 / BACK 2 / FORWARD 4 / count people / rats don't count
-h_count: Nhắm mắt (Q) mới thấy người để đếm. Tới đúng người thì chạm vào cột (E) | Shut your eyes (Q) to see whom to count. At the right one touch the pole (E)
-h_count_t: Nhắm mắt mới thấy người để đếm. Tới đúng người thì chạm vào cột | Shut your eyes to see whom to count. At the right one touch the pole
+s_c2_field: Đếm người | Count the people
+s_c2_tent: Rạp cưới không người | The tent with no one in it
+s_c2_eyes: Tắt đèn | Lights out
+s_c2_maze: Viết lại | Write it again
+s_c2_held: Cài then | Bar the doors
+s_c2_letters: Mười bốn lá thư | Fourteen letters
+s_c2_marks: Dấu cào | Claw marks
+s_c2_names: Ai đứng ra? | Who stands up for it?
+h_far2: Lại gần cây đa | Go up to the banyan
+h_tree: Quên lời khắc thì quay lại cây đa mà đọc | If you forget the words, walk back to the banyan and read them
+t_count: TỚI NĂM / LÙI HAI / TỚI BỐN / ĐẾM NGƯỜI / ĐỪNG ĐẾM CHUỘT | FORWARD FIVE / BACK TWO / FORWARD FOUR / COUNT THE PEOPLE / NOT THE RATS
+n_carving: Lời khắc | The carving
+h_count: Nhắm mắt (Q) để thấy họ. Chạm vào cột (E) | Shut your eyes (Q) to see them. Touch the pole (E)
+h_count_t: Nhắm mắt để thấy họ. Chạm vào cột | Shut your eyes to see them. Touch the pole
 h_count2: Mỗi bóng người đứng cạnh cột là một. Cột trống không tính. Chuột không tính | Each figure at a pole is one. An empty pole does not count. A rat does not count
 h_backward: Giữ S: đi giật lùi. Đừng quay lưng lại | Hold S: walk backwards. Do not turn round
 h_backward_k: Giữ mũi tên xuống: đi giật lùi. Đừng quay lưng lại | Hold the down arrow: walk backwards. Do not turn round

@@ -19,6 +19,30 @@
 "loop": false,
 "kind": "sfx"
 },
+"ban_tay_a": {
+"files": [
+"music/ban_tay_a"
+],
+"db": -6,
+"loop": true,
+"kind": "music"
+},
+"ban_tay_b": {
+"files": [
+"music/ban_tay_b"
+],
+"db": -6,
+"loop": true,
+"kind": "music"
+},
+"ban_tay_c": {
+"files": [
+"music/ban_tay_c"
+],
+"db": -6,
+"loop": true,
+"kind": "music"
+},
 "bar_in": {
 "files": [
 "sfx/bar_in_0",
@@ -385,6 +409,38 @@
 "loop": false,
 "kind": "sfx"
 },
+"chu_de": {
+"files": [
+"music/chu_de"
+],
+"db": -6,
+"loop": true,
+"kind": "music"
+},
+"chuot_a": {
+"files": [
+"music/chuot_a"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"chuot_b": {
+"files": [
+"music/chuot_b"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"chuot_c": {
+"files": [
+"music/chuot_c"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
 "cicadas": {
 "files": [
 "bed/cicadas"
@@ -451,6 +507,30 @@
 "db": -9,
 "loop": false,
 "kind": "sfx"
+},
+"cong_a": {
+"files": [
+"music/cong_a"
+],
+"db": -6,
+"loop": true,
+"kind": "music"
+},
+"cong_b": {
+"files": [
+"music/cong_b"
+],
+"db": -6,
+"loop": true,
+"kind": "music"
+},
+"cong_c": {
+"files": [
+"music/cong_c"
+],
+"db": -6,
+"loop": true,
+"kind": "music"
 },
 "corridor": {
 "files": [
@@ -522,6 +602,54 @@
 "db": -6,
 "loop": false,
 "kind": "sfx"
+},
+"dem_nguoi_a": {
+"files": [
+"music/dem_nguoi_a"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"dem_nguoi_b": {
+"files": [
+"music/dem_nguoi_b"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"dem_nguoi_c": {
+"files": [
+"music/dem_nguoi_c"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"dem_ram_a": {
+"files": [
+"music/dem_ram_a"
+],
+"db": -6,
+"loop": true,
+"kind": "music"
+},
+"dem_ram_b": {
+"files": [
+"music/dem_ram_b"
+],
+"db": -6,
+"loop": true,
+"kind": "music"
+},
+"dem_ram_c": {
+"files": [
+"music/dem_ram_c"
+],
+"db": -6,
+"loop": true,
+"kind": "music"
 },
 "die_cat": {
 "files": [
@@ -631,6 +759,22 @@
 "db": -10,
 "loop": false,
 "kind": "sfx"
+},
+"duong_ve_a": {
+"files": [
+"music/duong_ve_a"
+],
+"db": -8,
+"loop": true,
+"kind": "music"
+},
+"duong_ve_b": {
+"files": [
+"music/duong_ve_b"
+],
+"db": -8,
+"loop": true,
+"kind": "music"
 },
 "dusk_field": {
 "files": [
@@ -811,6 +955,30 @@
 "loop": false,
 "kind": "sfx"
 },
+"goi_ten_a": {
+"files": [
+"music/goi_ten_a"
+],
+"db": -6,
+"loop": true,
+"kind": "music"
+},
+"goi_ten_b": {
+"files": [
+"music/goi_ten_b"
+],
+"db": -6,
+"loop": true,
+"kind": "music"
+},
+"goi_ten_c": {
+"files": [
+"music/goi_ten_c"
+],
+"db": -6,
+"loop": true,
+"kind": "music"
+},
 "grit": {
 "files": [
 "sfx/grit_0",
@@ -820,6 +988,22 @@
 "db": -6,
 "loop": false,
 "kind": "sfx"
+},
+"ha_noi_a": {
+"files": [
+"music/ha_noi_a"
+],
+"db": -12,
+"loop": true,
+"kind": "music"
+},
+"ha_noi_b": {
+"files": [
+"music/ha_noi_b"
+],
+"db": -12,
+"loop": true,
+"kind": "music"
 },
 "hall_phone": {
 "files": [
@@ -947,6 +1131,22 @@
 "loop": false,
 "kind": "sfx"
 },
+"la_thu_a": {
+"files": [
+"music/la_thu_a"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"la_thu_b": {
+"files": [
+"music/la_thu_b"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
 "lamp_flame": {
 "files": [
 "src/lamp_flame"
@@ -987,6 +1187,30 @@
 "loop": true,
 "kind": "bed"
 },
+"lang_a": {
+"files": [
+"music/lang_a"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"lang_b": {
+"files": [
+"music/lang_b"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"lang_c": {
+"files": [
+"music/lang_c"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
 "laugh": {
 "files": [
 "sfx/laugh_0",
@@ -995,6 +1219,30 @@
 "db": -9,
 "loop": false,
 "kind": "sfx"
+},
+"le_vat_a": {
+"files": [
+"music/le_vat_a"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"le_vat_b": {
+"files": [
+"music/le_vat_b"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"le_vat_c": {
+"files": [
+"music/le_vat_c"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
 },
 "letter": {
 "files": [
@@ -1025,6 +1273,30 @@
 "music/lua"
 ],
 "db": -7,
+"loop": true,
+"kind": "music"
+},
+"mai_a": {
+"files": [
+"music/mai_a"
+],
+"db": -6,
+"loop": true,
+"kind": "music"
+},
+"mai_b": {
+"files": [
+"music/mai_b"
+],
+"db": -6,
+"loop": true,
+"kind": "music"
+},
+"mai_c": {
+"files": [
+"music/mai_c"
+],
+"db": -6,
 "loop": true,
 "kind": "music"
 },
@@ -1147,6 +1419,14 @@
 "db": -8,
 "loop": false,
 "kind": "sfx"
+},
+"nhan_ten": {
+"files": [
+"music/nhan_ten"
+],
+"db": -5,
+"loop": true,
+"kind": "music"
 },
 "night_frogs": {
 "files": [
@@ -1438,6 +1718,30 @@
 "loop": true,
 "kind": "src"
 },
+"rap_a": {
+"files": [
+"music/rap_a"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"rap_b": {
+"files": [
+"music/rap_b"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"rap_c": {
+"files": [
+"music/rap_c"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
 "rat_cry": {
 "files": [
 "sfx/rat_cry_0",
@@ -1500,6 +1804,30 @@
 "loop": true,
 "kind": "src"
 },
+"ren_a": {
+"files": [
+"music/ren_a"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"ren_b": {
+"files": [
+"music/ren_b"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"ren_c": {
+"files": [
+"music/ren_c"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
 "riser": {
 "files": [
 "music/riser"
@@ -1554,6 +1882,30 @@
 "db": -4,
 "loop": false,
 "kind": "sfx"
+},
+"ruoc_a": {
+"files": [
+"music/ruoc_a"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"ruoc_b": {
+"files": [
+"music/ruoc_b"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"ruoc_c": {
+"files": [
+"music/ruoc_c"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
 },
 "s_bowl": {
 "files": [
@@ -1927,6 +2279,72 @@
 "loop": false,
 "kind": "sfx"
 },
+"st_chuong": {
+"files": [
+"sfx/st_chuong"
+],
+"db": -2,
+"loop": false,
+"kind": "sfx"
+},
+"st_sai": {
+"files": [
+"sfx/st_sai"
+],
+"db": -3,
+"loop": false,
+"kind": "sfx"
+},
+"st_ten1": {
+"files": [
+"sfx/st_ten1"
+],
+"db": -3,
+"loop": false,
+"kind": "sfx"
+},
+"st_ten2": {
+"files": [
+"sfx/st_ten2"
+],
+"db": -3,
+"loop": false,
+"kind": "sfx"
+},
+"st_ten3": {
+"files": [
+"sfx/st_ten3"
+],
+"db": -3,
+"loop": false,
+"kind": "sfx"
+},
+"st_ten4": {
+"files": [
+"sfx/st_ten4"
+],
+"db": -3,
+"loop": false,
+"kind": "sfx"
+},
+"st_thay": {
+"files": [
+"sfx/st_thay"
+],
+"db": -3,
+"loop": false,
+"kind": "sfx"
+},
+"st_xong": {
+"files": [
+"sfx/st_xong_0",
+"sfx/st_xong_1",
+"sfx/st_xong_2"
+],
+"db": -5,
+"loop": false,
+"kind": "sfx"
+},
 "step_bare": {
 "files": [
 "sfx/step_bare_0",
@@ -2183,6 +2601,30 @@
 "loop": false,
 "kind": "sfx"
 },
+"then_cua_a": {
+"files": [
+"music/then_cua_a"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"then_cua_b": {
+"files": [
+"music/then_cua_b"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
+"then_cua_c": {
+"files": [
+"music/then_cua_c"
+],
+"db": -7,
+"loop": true,
+"kind": "music"
+},
 "thud": {
 "files": [
 "sfx/thud_0",
@@ -2341,6 +2783,15 @@
 "db": -12,
 "loop": true,
 "kind": "src"
+},
+"wedding_gong_hit": {
+"files": [
+"sfx/wedding_gong_hit_0",
+"sfx/wedding_gong_hit_1"
+],
+"db": -6,
+"loop": false,
+"kind": "sfx"
 },
 "wedding_horn": {
 "files": [

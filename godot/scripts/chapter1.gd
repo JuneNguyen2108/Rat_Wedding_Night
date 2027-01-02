@@ -14,6 +14,7 @@ func _end() -> void:
 	await card("CREDIT_09", "CREDIT_10", 5.0)
 	Save.reach(order()[ORDER.size()])
 func card(a: String, b: String, seconds: float) -> void:
+	Snd.sfx("st_chuong", Vector3.INF, -Snd.level)
 	Snd.sfx("boom", Vector3.INF, -2)
 	hud.big.text = Lang.line(a)
 	hud.small.text = Lang.line(b)
@@ -155,11 +156,14 @@ func cut(shots: Array) -> void:
 		hud.move_child(r, 1)
 		main.cover(r)
 		bars.append(r)
+	Snd.film = true
+	var first_ := true
 	for s: Dictionary in shots:
+		if not first_ and s.get("hit", true): Snd.sfx("near_drum", Vector3.INF, -9.0 - Snd.level, 0.8)       # every new picture is struck, like the blocks of the opening film
+		first_ = false
 		if s.has("do"): s.do.call()
 		var d: float = s.get("t", 3.0)
-		var b: Vector3 = s.get("b", s.a)
-		var to: Vector3 = s.get("to", s.at)
+		var heard: Array = s.get("hear", []).duplicate()                         # [second, sound, where (or null), dB, pitch]: what one would hear standing there
 		eye.fov = s.get("fov", 55.0)
 		eye.look_at_from_position(s.a, s.at)
 		eye.make_current()
@@ -171,10 +175,14 @@ func cut(shots: Array) -> void:
 			t += dt
 			var k := smoothstep(0.0, 1.0, clampf(t / d, 0.0, 1.0))
 			if s.has("run"): s.run.call(k, dt)
-			eye.look_at_from_position(s.a.lerp(b, k), s.at.lerp(to, k))
+			while not heard.is_empty() and t >= heard[0][0]:
+				var q: Array = heard.pop_front()
+				Snd.sfx(q[1], q[2] if q.size() > 2 and q[2] != null else Vector3.INF, q[3] if q.size() > 3 else 0.0, q[4] if q.size() > 4 else 1.0)
+			eye.look_at_from_position(s.a.lerp(s.get("b", s.a), k), s.at.lerp(s.get("to", s.at), k))     # read anew: a shot may follow something that moves
 			if _skip and not speaking and t > 0.25:
 				if s.has("run"): s.run.call(1.0, 0.0)
 				break
+	Snd.film = false
 	for r in bars: r.queue_free()
 	p.cam.make_current()
 	eye.queue_free()
@@ -314,6 +322,7 @@ func _layer(n_: String, to: Node) -> AudioStreamPlayer:
 	return a
 ## The music of a flight: three layers of one piece, all running from the start; how near it is says how many are heard.
 func flight_music(on_: bool) -> void:
+	Snd.under = on_
 	for a in _flight: if is_instance_valid(a):
 		var t := create_tween()
 		t.tween_property(a, "volume_db", -60.0, 0.5)
@@ -997,8 +1006,8 @@ func _c1_rounds() -> void:
 	var z := _start
 	var paper_ := _paper(z + 17.0)
 	await cut([
-		{"t": 4.2, "a": Vector3(1.25, 1.35, z - 3.6), "b": Vector3(1.25, 1.25, z - 4.6), "at": Vector3(-0.1, 0.55, z + 1.5), "fov": 60, "say": "CN_25"},
-		{"t": 3.6, "a": Vector3(1.35, 0.75, z + 0.6), "b": Vector3(1.35, 0.75, z - 1.0), "at": Vector3(-0.2, 0.62, z - 0.6), "to": Vector3(-0.2, 0.62, z - 2.0), "fov": 62, "say": "CN_23", "do": func():
+		{"t": 4.2, "a": Vector3(1.25, 1.35, z - 3.6), "b": Vector3(1.25, 1.25, z - 4.6), "at": Vector3(-0.1, 0.55, z + 1.5), "fov": 60, "say": "CN_25", "hear": [[0.1, "wedding_gong_hit", null, 0.0], [0.5, "rat_talk", Vector3(0, 0.7, z), 0.0], [1.8, "tails", Vector3(0, 0.3, z), -3.0], [3.0, "rat_talk", Vector3(0, 0.7, z - 2.0), 2.0, 0.9]]},
+		{"t": 3.6, "a": Vector3(1.35, 0.75, z + 0.6), "b": Vector3(1.35, 0.75, z - 1.0), "at": Vector3(-0.2, 0.62, z - 0.6), "to": Vector3(-0.2, 0.62, z - 2.0), "fov": 62, "say": "CN_23", "hear": [[0.3, "step_rat", Vector3(0, 0, z), 4.0], [0.8, "step_rat", Vector3(0, 0, z), 4.0], [1.2, "crockery", Vector3(0, 0.6, z), -4.0], [1.3, "step_rat", Vector3(0, 0, z - 1.0), 4.0], [1.8, "step_rat", Vector3(0, 0, z - 1.0), 4.0], [2.3, "chicken_alarm", Vector3(0, 0.6, z - 1.0), -8.0]], "do": func():
 			paper_.rotation.y = PI / 2
 			paper_.position = Vector3(-1.8, 8, z)
 			main.screen.set_shader_parameter("ink", 2.0)},
@@ -1146,7 +1155,7 @@ func _c1_voice() -> void:
 	var coc: Beast = _row[10][0]
 	var paper_ := _paper(CAT_Z - 8.0)
 	var low: OmniLight3D = v.lamp(Vector3(0.25, 0.5, CAT_Z + 0.9), Color(1.0, 0.42, 0.16), 0.0, 4.2, false)
-	await cut([{"t": 5.0, "a": Vector3(1.3, 1.2, CAT_Z + 9.0), "b": Vector3(1.3, 1.5, CAT_Z + 7.0), "at": Vector3(-0.3, 1.2, CAT_Z), "to": Vector3(-0.2, 1.7, CAT_Z), "fov": 52, "say": "CN_29",
+	await cut([{"t": 5.0, "a": Vector3(1.3, 1.2, CAT_Z + 9.0), "b": Vector3(1.3, 1.5, CAT_Z + 7.0), "at": Vector3(-0.3, 1.2, CAT_Z), "to": Vector3(-0.2, 1.7, CAT_Z), "fov": 52, "say": "CN_29", "hear": [[0.1, "wedding_gong_hit", null, 2.0], [0.8, "breath_big", Vector3(0, 2, CAT_Z), 2.0], [2.2, "bowl_roll", Vector3(0, 0.4, CAT_Z + 2.0), 0.0], [3.4, "cat_growl", Vector3(0, 2, CAT_Z), -2.0]],
 		"do": func():
 			main.screen.set_shader_parameter("ink", 4.0)
 			cat.paw = 1.0

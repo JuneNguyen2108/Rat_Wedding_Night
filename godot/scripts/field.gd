@@ -61,7 +61,7 @@ func _ready() -> void:
 	_water = surface("stream")
 	for i in 6: crows.append([at("cloth_%d" % i), find("cloth_%d" % i)])
 	for m: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	find("strange_grass").visible = false
+	for q in ["strange_grass", "da_tree", "da_leaves", "da_cut", "da_things"]: find(q).visible = false
 	life = Wildlife.new()
 	life.who = who
 	add_child(life)
@@ -329,3 +329,32 @@ func views() -> Dictionary:
 	var t := at("nghenh")
 	v["paper"] = [t.x, t.y, t.z - 1.0, 180, 0]
 	return v
+
+## The banyan of scene 21. In the afternoon it was not there. What is cut into it stands nowhere else: who forgets it walks back.
+## Returns the middle of the writing and the way it faces.
+func banyan(words: String) -> Dictionary:
+	for q in ["da_tree", "da_leaves", "da_cut", "da_things"]: find(q).visible = true
+	var c: AABB = find("da_cut").global_transform * find("da_cut").mesh.get_aabb()
+	var foot := Vector3(141.0, c.position.y - 1.0, -61.0)
+	var out_ := Vector3(cos(deg_to_rad(-68.0)), 0.0, -sin(deg_to_rad(-68.0)))
+	wall(Place.box(foot.x, foot.y - 1.0, foot.z, 2.3, 5.0, 2.3))
+	var at_ := foot + out_ * 1.215 + Vector3.UP * (c.position.y + c.size.y * 0.52 - foot.y)
+	var rows := words.split(" / ")
+	var side := Vector3.UP.cross(out_)
+	for i in rows.size():
+		for deep in 2:                                                       # a cut: dark, with one pale edge where the light catches
+			var l := Label3D.new()
+			l.text = rows[i]
+			l.font = load("res://fonts/BeVietnamPro-SemiBold.ttf") if ResourceLoader.exists("res://fonts/BeVietnamPro-SemiBold.ttf") else null
+			l.font_size = 46 if i < 3 else 22
+			l.pixel_size = 0.0036
+			l.outline_size = 0
+			l.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+			l.modulate = Color(0.10, 0.045, 0.02) if deep else Color(0.96, 0.84, 0.62)
+			l.shaded = true
+			l.render_priority = deep
+			add_child(l)
+			l.global_basis = Basis(side, Vector3.UP, out_) * Basis(Vector3.BACK, [0.035, -0.045, 0.02, -0.02, 0.03][i % 5])
+			l.global_position = at_ + Vector3.UP * ([0.42, 0.21, 0.0, -0.22, -0.34][i % 5]) + side * [0.03, -0.05, 0.02, 0.0, 0.01][i % 5] + out_ * (0.006 if deep else 0.003) + (side * 0.006 - Vector3.UP * 0.006) * (1 - deep)
+	lamp(foot + out_ * 2.0 + Vector3.UP * 1.2, Color(1.0, 0.66, 0.34), 1.15, 4.6, false)
+	return {"at": at_, "out": out_}

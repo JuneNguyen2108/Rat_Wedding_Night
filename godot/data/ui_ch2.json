@@ -4,52 +4,60 @@
 "en": "Chapter Two: The Wedding Tent With No One In It"
 },
 "s_c2_field": {
-"vi": "21. Đếm người",
-"en": "21. Count the people"
+"vi": "Đếm người",
+"en": "Count the people"
 },
 "s_c2_tent": {
-"vi": "22. Rạp cưới không người",
-"en": "22. The tent with no one in it"
+"vi": "Rạp cưới không người",
+"en": "The tent with no one in it"
 },
 "s_c2_eyes": {
-"vi": "23. Tắt đèn",
-"en": "23. Lights out"
+"vi": "Tắt đèn",
+"en": "Lights out"
 },
 "s_c2_maze": {
-"vi": "23b. Viết lại",
-"en": "23b. Write it again"
+"vi": "Viết lại",
+"en": "Write it again"
 },
 "s_c2_held": {
-"vi": "24. Cài then",
-"en": "24. Bar the doors"
+"vi": "Cài then",
+"en": "Bar the doors"
 },
 "s_c2_letters": {
-"vi": "25. Mười bốn lá thư",
-"en": "25. Fourteen letters"
+"vi": "Mười bốn lá thư",
+"en": "Fourteen letters"
 },
 "s_c2_marks": {
-"vi": "26. Dấu cào",
-"en": "26. Claw marks"
+"vi": "Dấu cào",
+"en": "Claw marks"
 },
 "s_c2_names": {
-"vi": "27. Ai đứng ra?",
-"en": "27. Who stands up for it?"
+"vi": "Ai đứng ra?",
+"en": "Who stands up for it?"
 },
 "h_far2": {
-"vi": "Lại gần cái cột có chữ",
-"en": "Go up to the pole with the writing"
+"vi": "Lại gần cây đa",
+"en": "Go up to the banyan"
+},
+"h_tree": {
+"vi": "Quên lời khắc thì quay lại cây đa mà đọc",
+"en": "If you forget the words, walk back to the banyan and read them"
 },
 "t_count": {
-"vi": "TỚI 5 / LÙI 2 / TỚI 4 / đếm người / chuột không tính",
-"en": "FORWARD 5 / BACK 2 / FORWARD 4 / count people / rats don't count"
+"vi": "TỚI NĂM / LÙI HAI / TỚI BỐN / ĐẾM NGƯỜI / ĐỪNG ĐẾM CHUỘT",
+"en": "FORWARD FIVE / BACK TWO / FORWARD FOUR / COUNT THE PEOPLE / NOT THE RATS"
+},
+"n_carving": {
+"vi": "Lời khắc",
+"en": "The carving"
 },
 "h_count": {
-"vi": "Nhắm mắt (Q) mới thấy người để đếm. Tới đúng người thì chạm vào cột (E)",
-"en": "Shut your eyes (Q) to see whom to count. At the right one touch the pole (E)"
+"vi": "Nhắm mắt (Q) để thấy họ. Chạm vào cột (E)",
+"en": "Shut your eyes (Q) to see them. Touch the pole (E)"
 },
 "h_count_t": {
-"vi": "Nhắm mắt mới thấy người để đếm. Tới đúng người thì chạm vào cột",
-"en": "Shut your eyes to see whom to count. At the right one touch the pole"
+"vi": "Nhắm mắt để thấy họ. Chạm vào cột",
+"en": "Shut your eyes to see them. Touch the pole"
 },
 "h_count2": {
 "vi": "Mỗi bóng người đứng cạnh cột là một. Cột trống không tính. Chuột không tính",

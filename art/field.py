@@ -295,6 +295,35 @@ o.put(); o = O("stone_seat"); o.box((0, 0, 0), (1.0, .42, .38), "concrete", top=
 o = O("tree_offerings"); o.lathe([(.035, 0), (.04, .02), (.035, .16), (.014, .21), (.014, .26)], "glass", 8); [o.tube([(0, 0, .2), (math.cos(k)*.08, math.sin(k)*.08, .42)], .004, "straw", 3) for k in range(5)]; o.lathe([(.06, 0), (.07, .07), (.06, .07), (.05, .05)], "clay", 9, (.22, .02, 0)); o.put(at(TX+.75, TY+1.35, gz(TX+.75, TY+1.35)))
 [T3("pod").tube([(-.06, 0, .01), (0, 0, .03), (.06, 0, .01)], .016, "bark", 5).put(at(TX+u_(-4, 4), TY+u_(1.4, 5), gz(TX, TY+3)+.02, rz=u_(0, 180))) for _ in range(14)]
 for _ in range(120): x, y = TX+u_(-7, 7), TY+u_(-4, 7.5); (grass(x, y, u_(.14, .36), u_(.12, .24)) if f_(near_, x, y) > 1.2 and math.hypot(x-TX, y-TY) > 2 else None)
+# ---------- Chapter 2 only: the banyan that was not there in the afternoon (shown by Field.banyan) ----------
+DX, DY = 141.0, 61.0; DZ = gz(DX, DY)-.25; R_ = np.random.default_rng(77); r_ = lambda a, b: float(R_.uniform(a, b)); o = k_("da_tree"); lv = k_("da_leaves")
+def da(u, v):                                            # many stems grown into one: deep folds that open into roots at the foot
+    a = u*2*pi; z = 5.4*v; f = abs(math.sin(a*3.5+.35*math.sin(z*1.3)+.4)); flare = math.exp(-z/.62)
+    r = 1.12*(1-.30*v)+.26*f*(1-.4*v)+flare*(.25+1.15*f**3)+.25*max(0, v-.8)*5*f
+    k = max(0, math.cos(a+math.radians(68)))**6*(1 if .9 < z < 2.5 else .25); r = r*(1-k)+1.16*k      # smooth where somebody has cut into it
+    return DX+r*math.cos(a), DY+r*math.sin(a), DZ+z
+o.sheet(da, 56, 20, "gao_bark")
+def da_limb(p, d, L, w, dep):
+    m = p+d*L*.55+Vector((0, 0, .10*L)); e = m+(d+Vector((r_(-.35, .35), r_(-.35, .35), r_(-.12, .35)))).normalized()*L*.5; o.tube([p, p.lerp(m, .5)+Vector((0, 0, .07*L)), m, e], w, "gao_bark", 7 if w > .13 else 5)
+    if w > .10:
+        for q in (.35, .8):                             # roots that hang down from it; some have reached the ground
+            h = m.lerp(e, q); low = gz(h.x, h.y)-.1 if r_(0, 1) < .5 else h.z-r_(1.2, 2.6)
+            if math.hypot(h.x-DX, h.y-DY) > 1.5 and h.y-56.0 > 2.3 or low > DZ+2.9: o.tube([h, h+Vector((r_(-.1, .1), r_(-.1, .1), (low-h.z)*.5)), Vector((h.x+r_(-.2, .2), h.y+r_(-.2, .2), low))], .022+.05*r_(0, 1)**2, "gao_bark", 4)
+    if dep: [da_limb(m.lerp(e, q), (d+Vector((r_(-.9, .9), r_(-.9, .9), r_(-.1, .5)))).normalized(), L*r_(.5, .7), w*.58, dep-1) for q in (.25, .7, 1.0)]
+    else:
+        for q in range(4): c = e+Vector((r_(-1.1, 1.1), r_(-1.1, 1.1), r_(-.5, .7))); w_ = r_(1.0, 1.7); M = Matrix.Translation(c) @ rot(r_(-60, 60), r_(-40, 40), r_(0, 360)); lv.face([M @ Vector(p_) for p_ in ((-w_, -w_, 0), (w_, -w_, 0), (w_, w_, 0), (-w_, w_, 0))], "canopy", (0, 0, 1, 1))
+for k in range(9): a = k*2.4+.5; da_limb(Vector((DX+.5*math.cos(a), DY+.5*math.sin(a), DZ+4.3+k*.22)), Vector((math.cos(a), math.sin(a), r_(.15, .5))).normalized(), r_(4.2, 5.6), .30-.014*k, 2)
+for k in range(11):                                      # old hanging roots grown thick round the foot, away from the road
+    a = math.radians(-20+k*22); q = r_(1.7, 2.5); x, y = DX+q*math.cos(a), DY+q*math.sin(a); o.tube([(DX+q*.5*math.cos(a), DY+q*.5*math.sin(a), DZ+4.8), (x, y, DZ+3.0), (x+r_(-.1, .1), y+r_(-.1, .1), gz(x, y)-.1)], r_(.05, .13), "gao_bark", 5)
+o.put(); lv.put(shade=False); kit.TONE["da_leaves"] = lambda x, y, z: (lambda k: (k, k, k*.92))(max(.36, min(.9, .40+(z-DZ-5)/12)))
+o = k_("da_cut"); CA = math.radians(-68)                  # bark peeled off, the pale wood bare: here it is written
+def peel(u, v): a = CA+(u-.5)*1.30*(1-.12*math.cos(v*9)); z = .98+1.34*v+.05*math.sin(u*11)*(1 if v in (0, 1) else 0); q = 1.185+.012*math.sin(v*14+u*5); return DX+q*math.cos(a), DY+q*math.sin(a), DZ+z
+o.sheet(peel, 10, 8, "wood_pale"); o.put()
+o = k_("da_things")
+for k in range(5):                                       # what people leave under an old tree: lime pots, a bowl with incense, a strip of red cloth
+    a = math.radians(-168+k*11); x, y, z = DX+1.62*math.cos(a), DY+1.62*math.sin(a), DZ+1.5+.28*(k % 3); s = .8+.1*(k % 3); o.lathe([(.05*s, 0), (.10*s, .06*s), (.10*s, .12*s), (.05*s, .18*s), (.065*s, .21*s)], "c_cream" if k % 2 else "clay", 9, (x, y, z)); o.tube([(x, y, z+.2*s), (x+.1, y+.1, z+1.0), (DX+.9*math.cos(a), DY+.9*math.sin(a), DZ+3.4)], .007, "straw", 3)
+bx, by = DX+2.15*math.cos(CA), DY+2.15*math.sin(CA); bz = gz(bx, by)+.02; o.lathe([(.06, 0), (.10, .05), (.11, .10), (.09, .10), (.08, .06)], "clay", 10, (bx, by, bz)); [o.tube([(bx+.03*math.cos(k*2.1), by+.03*math.sin(k*2.1), bz+.06), (bx+.06*math.cos(k*2.1), by+.06*math.sin(k*2.1), bz+.34)], .004, "c_red", 3) for k in range(3)]
+o.sheet(lambda u, v: (DX+(1.36+.05*math.sin(u*40))*math.cos(CA-1.5+u*3.0), DY+(1.36+.05*math.sin(u*40))*math.sin(CA-1.5+u*3.0), DZ+2.62+.12*v+.05*math.sin(u*9)), 30, 1, "c_red", thick=True); o.put()
 # ---------- hedge ----------
 for y in np.arange(-46, 62, 1.25):
     for q in (0, 1):

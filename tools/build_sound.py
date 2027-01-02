@@ -428,6 +428,7 @@ def thud(): return [lev(lp(pitch(h, .62), 700), -11) for h in events(load(400188
 def in_breath(): return lev(fade(hp(cut(load(394732)), 90), .01, .1), -22)
 import importlib.util as _u
 _s = _u.spec_from_file_location("score", R + "/tools/score.py"); score = _u.module_from_spec(_s); _s.loader.exec_module(score); score.register(sys.modules[__name__])
+_s = _u.spec_from_file_location("score2", R + "/tools/score2.py"); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.register(sys.modules[__name__])
 _s = _u.spec_from_file_location("sound_ch1", R + "/tools/sound_ch1.py"); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.register(sys.modules[__name__])
 _s = _u.spec_from_file_location("sound_hunt", R + "/tools/sound_hunt.py"); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.register(sys.modules[__name__])
 _s = _u.spec_from_file_location("sound_maze", R + "/tools/sound_maze.py"); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.register(sys.modules[__name__])
@@ -443,7 +444,7 @@ def _make(n):
     for k, x in enumerate(L):
         x = np.asarray(x, float); x = x - x.mean(-1, keepdims=x.ndim > 1); p = np.abs(x).max()
         if p > .84: x = x*.84/p if kind != 'music' else soft(x, .92)
-        fn = f"{kind}/{n}" + (f"_{k}" if len(L) > 1 else ""); q = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", str(x.ndim), "-i", "-", "-c:a", "libvorbis", "-q:a", "5", OUT+fn+".ogg"], input=(x.T if x.ndim > 1 else x).astype("<f4").tobytes(), capture_output=True); assert q.returncode == 0, q.stderr
+        fn = f"{kind}/{n}" + (f"_{k}" if len(L) > 1 else ""); q = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", str(x.ndim), "-i", "-", "-c:a", "libvorbis", "-q:a", "3" if n[-2:] in ("_a", "_b", "_c") else "5", OUT+fn+".ogg"], input=(x.T if x.ndim > 1 else x).astype("<f4").tobytes(), capture_output=True); assert q.returncode == 0, q.stderr
         files.append(fn); seam = 0 if not lp_ else 20*np.log10(np.abs((x[..., 0]-x[..., -1])).max()+1e-6); info.append((x.shape[-1]/SR, 20*np.log10(np.abs(x).max()+1e-9), 20*np.log10(np.sqrt((x**2).mean())+1e-9), seam))
     return n, dict(files=files, db=g, loop=lp_, kind=kind), info
 if __name__ == "__main__":

@@ -4212,16 +4212,16 @@
 "vi": "Dũng",
 "en": "Dũng"
 },
-"vi": "Ai viết phấn lên cột. \"Tới năm. Lùi hai. Tới bốn. Đếm người.\"",
-"en": "Chalk on the pole. \"Forward five. Back two. Forward four. Count the people.\""
+"vi": "Cây đa. Chiều nay đi qua đây làm gì có cây đa nào.",
+"en": "A banyan. I came this way in the afternoon and there was no banyan."
 },
 "DN_23": {
 "who": {
 "vi": "Dũng",
 "en": "Dũng"
 },
-"vi": "Đường này làm gì có ai mà đếm.",
-"en": "There's nobody on this road to count."
+"vi": "Ai khắc lên thân cây, nhựa còn ướt. Đường này làm gì có ai mà đếm.",
+"en": "Somebody has cut words into it. The sap is still wet. But there's nobody on this road to count."
 },
 "DN_24": {
 "who": {
@@ -4236,24 +4236,24 @@
 "vi": "Dũng",
 "en": "Dũng"
 },
-"vi": "Lùi hai người. Đi giật lùi. Người ấy đang đi theo mình.",
-"en": "Back two. Walking backwards. That one is coming after me."
+"vi": "Người vừa rồi đang đi theo mình. Đừng quay lưng lại.",
+"en": "The one I just touched is coming after me. I mustn't turn my back."
 },
 "DN_26": {
 "who": {
 "vi": "Dũng",
 "en": "Dũng"
 },
-"vi": "Tới bốn. ... Có đứa không phải người.",
-"en": "Forward four. ... One of them isn't a person."
+"vi": "Khoan. ... Có đứa không phải người.",
+"en": "Wait. ... One of them isn't a person."
 },
 "DN_27": {
 "who": {
 "vi": "Dũng",
 "en": "Dũng"
 },
-"vi": "Đếm sai rồi.",
-"en": "I counted wrong."
+"vi": "Lại dưới gốc đa. Mình đếm sai rồi.",
+"en": "Under the banyan again. I counted wrong."
 },
 "DN_28": {
 "who": {
@@ -4356,24 +4356,8 @@
 "vi": "",
 "en": ""
 },
-"vi": "Tới người thứ 5, chạm vào cột",
-"en": "Forward to the 5th person, touch the pole"
-},
-"DT_23": {
-"who": {
-"vi": "",
-"en": ""
-},
-"vi": "Đi giật lùi 2 người, chạm vào cột",
-"en": "Walk backwards past 2 people, touch the pole"
-},
-"DT_24": {
-"who": {
-"vi": "",
-"en": ""
-},
-"vi": "Tới người thứ 4. Chuột không tính",
-"en": "Forward to the 4th person. Rats do not count"
+"vi": "Làm theo lời khắc trên cây đa",
+"en": "Do what is cut into the banyan"
 },
 "DT_25": {
 "who": {
@@ -4695,6 +4679,22 @@
 "vi": "Gọi ai thì phải viết tên người ấy. Cô dâu chú rể chỉ là sợi dây. Tìm cái tên đi.",
 "en": "Whoever it is, the name must be written. Bride and groom are only the rope. Find the name."
 },
+"R2_28": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Kho thóc. Lão không ở ngách này.",
+"en": "The store of rice. He isn't down this tunnel."
+},
+"R2_29": {
+"who": {
+"vi": "Lão Mót",
+"en": "Old Mót"
+},
+"vi": "Về lối này, ngắn hơn. Ta lấp lại, kẻo nó thò tay vào.",
+"en": "Go back this way, it's shorter. I keep it shut, or its paw would come in."
+},
 "R2_19": {
 "who": {
 "vi": "Cộc",
@@ -4870,6 +4870,14 @@
 },
 "vi": "Cống này cụt.",
 "en": "This one is blocked."
+},
+"R4_10": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Lại ra chỗ cũ. Hai miệng này là một.",
+"en": "The same place again. These two mouths are one."
 },
 "R4_06": {
 "who": {
@@ -5236,8 +5244,8 @@
 "vi": "",
 "en": ""
 },
-"vi": "Mang thư qua bảy cái cống",
-"en": "Carry the letter through seven drains"
+"vi": "Mang thư qua cống ngầm ra phố huyện",
+"en": "Carry the letter through the drains to the town"
 },
 "RT_11": {
 "who": {

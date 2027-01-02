@@ -1,5 +1,5 @@
 # Đám cưới Làng Chuột: the rebuild (Godot 4.7.2 + Blender 5.2)
-New here, or on a new computer: read `docs/HANDOVER.md` first. Style guide: `.claude/skills/viet-retro-horror-style/SKILL.md`. Whole plot: `docs/plot/plot_v2.md` (made by `make_v2.py`; the draft stays untouched).
+New here, or on a new computer: read `docs/HANDOVER.md` first. Style guide: `.claude/skills/viet-retro-horror-style/SKILL.md`. Whole plot: `docs/plot/plot_v2.md` (made by `make_v2.py`; the draft stays untouched). It is only inspiration (June, 2027-01-02): the game may have more chapters and may differ, as long as the story in the game itself is logical.
 Vietnamese retro horror, first person. Story and scenes: `docs/2026-12-29-prologue-design.md`; all lines: `docs/prologue_script.csv`, `docs/chapter1_script.csv`, `docs/chapter2_script.csv`, `docs/chapter3_script.csv`.
 The old games (branches `godot-3d` and `main`; on the laptop `../Rat_Wedding_Night_3D`, `../Rat_Wedding_Night`) are reference only; never change them from here.
 The owner is Nguyen Ngoc Dung (June; called Albert below). Albert likes short answers, small tables, one step at a time, and is asked before big rebuilds.
@@ -10,6 +10,7 @@ The owner is Nguyen Ngoc Dung (June; called Albert below). Albert likes short an
 - `Mood.night` (0 day to 1 night) drives light, fog, screen, sound. One scene per place, never a night copy.
 - Every text is Vietnamese and English. Captions only until Albert's voice files arrive.
 - Art is made by scripts in `art/` (one per place, `people.py`, `items.py`, `film.py`; `textures*.py`; `kit.py` and `parts.py` are the tools). Never edit a `.glb` by hand.
+- Menu, settings, chapters (`menu.gd`): giấy điệp paper, font Phudu (`Menu.face(weight)`), an oil lamp that goes to the choice. A chapter is a woodblock print (lines only, colours when chosen), its scenes are acts: "Hồi III. Cây gạo". Never show scene numbers in the game. A new chapter needs a row in `Menu.book()`, a print in `art/menu_prints.py` and `scenes<n>` in `ch<n>_ui.py`. The figures in the prints come from `tools/menu_prints.gd` (head of the files).
 - Sounds are real CC0 recordings, cut and layered by `tools/build_sound.py` (cast list `tools/sound_cast.txt`, names in `godot/data/sounds.json`, credits `docs/SOUND_CREDITS.md`). No synthesised effects: Albert rejected them on 2026-12-30. The music is ours (`tools/score.py`).
 - Voice recordings go to `voice/vi/<id>.mp3`, `voice/en/<id>.mp3`; captions follow their length by themselves.
 - Blender runs in the background (`blender -b`), not in Albert's open window.
@@ -84,6 +85,9 @@ Rules learned from faults:
 - A property's setter does not run for its default value (the house was black because of it): set it once in `_ready`.
 - Labels of Chapter 1 and 2 are in `tools/ch1_ui.py`, `ch2_ui.py`, `ch3_ui.py`, lines in `ch1_lines.py`, `ch2_lines.py`, `ch3_lines.py` (then `make_text.py`); run them with `python -X utf8` after a change. A label with the ending `_t` is for telephones, `_k` for arrow keys.
 - **From scene 16 on he can shut his eyes** (Q, on a telephone the eye button; `lids.gd`, `docs/2027-01-02-eyes-design.md`; June ordered it back on 2027-01-02): the world turns red and thick, and shapes are seen that open eyes cannot see. Every scene uses this for another purpose. "Noise: walk, silence: stand" (`hunt.gd`) is used in scenes 16 to 20 only. Never play the same challenge twice, never let him walk past a creature without a consequence, no chase without `flight_music`, no film without music and sound, and every scene must say what it is for.
+- **No scene, challenge or film without music, ambience and effects** (June, 2027-01-02). `Snd.SCORE` gives every scene its piece with three layers (`tools/score2.py`; `Snd.tension()` raises them); a new scene needs a row there and in `LEVEL`. Every shot of `cut()` gets a `"hear": [[second, sound, place or null, dB]]`. `play_test.gd` fails from 7 s without music. Also measure with `tools/mix.sh`.
+- Scene 21: the clue stands only on the banyan tree (`field.gd` `banyan()`), no note, no hint on the screen; who forgets it walks back.
+- Chapter 3 tunnels are bent: `art/tubes.py` makes them, `Place.gallery()` their walls, `data/drain.json` and `burrow.json` the way. In the drains everything has its distance from the beginning (`drain.gd` `where()`, `spot()`), so the flood follows the pipe. `tests/wrong_test.gd` takes every wrong way.
 - Shapes of the shut eyes are made with `lids.ghost(kind, at, yaw, pose, tall, {near, far})`; what must vanish goes into `hide`. In Chapter 3 the same button means smelling (`scent.gd`). `player.small()` makes him a rat; for a thing he uses while he hangs on something use `_hang(id)`.
 - A start or return point must lie clear of every collision box: one inside a stool made the flight of scene 30 impossible.
 - Every scare has its own sound (`s_*`, `tools/sound_hunt.py`) and is used once; creatures are seen clearly only at chosen moments. A rat that looks at somebody lifts its nose by `Beast.chin`, or one sees only the top of its head.
@@ -123,5 +127,5 @@ Speed: `--bench` (all places over 450 fps on an RTX 3070; weak laptop not measur
 2026-12-30: full prologue built, from the nightmare to the opening film and the Chapter One card. See `docs/audit.md`.
 2026-12-31: Chapter 1 built, from the junction to the white field; plot holes closed in `plot_v2.md`. Later that day Chapter 1 was rebuilt after his criticism (land, lane, house, sound, scares, fewer chores). 
 2027-01-01: scenes 16 to 27 made, disliked (boring, unclear, cheap scares) and made again the same day around one rule: `docs/2027-01-01-hunt-design.md`. The papers "chapter1-night-design" and "chapter2-design" are history. Later that day, after he liked it better: the lane as a time loop, the surreal field, cat shadows, the maze (`docs/2027-01-01-loop-maze-design.md`).
-2027-01-02: scenes 16 to 27 made again around shut eyes after his eleven points; Chapter 3 (scenes 28 to 33) built.
+2027-01-02: scenes 16 to 27 made again around shut eyes after his eleven points; Chapter 3 (scenes 28 to 33) built. Later that day, after his five points: score and effects everywhere, scene 27 made again, the banyan tree, bent drains and burrows, the new menu.
 Next: see `docs/HANDOVER.md`.

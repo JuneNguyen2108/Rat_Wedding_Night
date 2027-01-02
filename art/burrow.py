@@ -34,17 +34,41 @@ def rough(p, q, nu, gap=()):                                                    
         t = b
     o.put()
 rough((-W, 0), (-1.5, 0), 0); rough((1.5, 0), (W, 0), 0); O("cave_lintel").sheet(lambda u, v: (-1.6+3.2*u, -.1+.15*lump(u*4, v*4), 2.2+(H-2.0)*v), 4, 4, "earth_floor").put(); rough((W, 0), (W, L), 0, [(11.6, 14.4, 2.3)]); rough((W, L), (-W, L), 0); rough((-W, L), (-W, 0), 0, [(7.9, 10.1, 2.0)])
-cave([(0, -11.5, 0), (0, .4, 0)], 1.55, 2.3); cave([(8.6, 13, 0), (17.6, 13, 0)], 1.45, 2.3); cave([(-8.6, 19, 0), (-12.4, 19, 0)], 1.25, 2.05)
-for cx, cy, ax, w_, h_ in ((8.75, 13, -1, 1.45, 2.3), (-8.75, 19, 1, 1.25, 2.05), (0, .15, 0, 1.55, 2.3)):       # a lip of earth round each mouth: no gap between wall and tunnel
+import tubes; from tubes import smooth, skin, flat, length
+TUBES = []
+def warren(P, r, top, key):                                # a tunnel that bends and rises; the game makes its sides from the json
+    P = smooth(P) if len(P) > 2 else [Vector(P[0]).lerp(Vector(P[1]), k/4) for k in range(5)]; k_ = lambda p, a: 1+.10*lump(p.x*1.7+3*math.cos(a), p.y*1.7+3*math.sin(a), 1); A_ = lambda v: pi*(1.08*v-.04)
+    skin("cave", P, lambda v, s, i: (math.cos(pi-A_(v))*r*k_(P[i], A_(v)), max(-.1, top*k_(P[i], A_(v))*max(0, math.sin(A_(v)))**.62)), 10, "earth_floor"); skin("ground", P, lambda v, s, i: ((v-.5)*2.3*r, .03*lump(P[i].x*3+P[i].y*2, v*5)), 4, "mud_dark"); TUBES.append(flat(P, .86*r, 2.4, key=key))
+    for k in range(int(length(P)/2.2)): i = R.randrange(1, len(P)-1); f = tubes.frames(P)[i]; q = P[i]+f*u_(-.7, .7); T3("root").tube([(q.x, q.y, q.z+top*.96), (q.x+u_(-.2, .2), q.y+u_(-.2, .2), q.z+top*.8), (q.x+u_(-.3, .3), q.y+u_(-.3, .3), q.z+top*u_(.58, .72))], .03, "bark", 4).put()
+def den(cx, cy, r, top, mouths, n=24):                     # a round hole in the earth, tunnels going off at these angles
+    o = O(nm("cave_den")); v0 = 2/pi*math.asin(min(1, 2.0/top)); hw = math.asin(1.28/r)
+    for k in range(n):
+        a0, a1 = 2*pi*k/n, 2*pi*(k+1)/n; am = (a0+a1)/2
+        def rf(u, v, a0=a0, a1=a1): a = a0+(a1-a0)*u; q = r*(1+.05*lump(a*3, v*5))*(math.cos(v*pi/2)**.5 if v < .999 else 0); return (cx+q*math.cos(a), cy+q*math.sin(a), top*math.sin(v*pi/2))
+        if any(abs((am-m+pi) % (2*pi)-pi) < hw for m in mouths): o.sheet(lambda u, v: rf(u, v0+(1-v0)*v), 1, 3, "earth_floor"); continue
+        o.sheet(rf, 1, 6, "earth_floor"); solid("ring", None, (cx+r*math.cos(am), cy+r*math.sin(am), 1.5), (r*.29, r*.29, 3))
+    o.put(); O(nm("ground_den")).sheet(lambda u, v: (cx-r-.3+(2*r+.6)*u, cy-r-.3+(2*r+.6)*v, .03*lump(u*12+cx, v*12)), 6, 6, "mud_dark").put()
+warren([(-7, -17.5, 0), (-7, -13.5, 0), (-4, -10.5, .35), (0, -9.8, .5), (2.4, -7.2, .3), (1.2, -4, .1), (0, -2, 0), (0, .4, 0)], 1.5, 2.3, "in"); cave([(-8.6, 19, 0), (-12.4, 19, 0)], 1.25, 2.05)
+D1, D2, P1 = (12.6, 13), (20.4, 24), (20.6, 5)             # the warren: from the hall one reaches the old rat only the long way round; his short way is shut by a coin, from inside
+warren([(8.6, 13, 0), (10.7, 13, 0)], 1.32, 2.15, "hall"); warren([(12.6, 15.0, 0), (12.6, 18, 0), (13.4, 21.4, .25), (15.4, 23.7, .5), (18.3, 24, 0)], 1.3, 2.05, "long"); warren([(20.4, 22.0, 0), (20.0, 20.4, 0), (20.9, 18.8, 0), (21, 16.5, 0)], 1.3, 2.05, "down")
+warren([(22.5, 24, 0), (25.5, 24, 0), (28, 21.5, .3), (28.3, 16, .7), (28, 10, .5), (26, 6, .2), (22.6, 5, 0)], 1.3, 2.05, "round"); warren([(12.6, 11.0, 0), (12.6, 8, 0), (13.5, 5.6, .2), (16, 4.6, .3), (18.6, 5, 0)], 1.3, 2.05, "south"); warren([(14.6, 13, 0), (17.7, 13, 0)], 1.3, 2.1, "short")
+den(*D1, 2.4, 2.9, (pi, pi/2, -pi/2, 0)); den(*D2, 2.3, 2.8, (pi, 0, -pi/2)); den(*P1, 2.3, 2.7, (pi, 0))
+for cx, cy, r, mouths in ((*D1, 2.4, (pi, pi/2, -pi/2, 0)), (*D2, 2.3, (pi, 0, -pi/2)), (*P1, 2.3, (pi, 0)), (21, 13, 3.9, (pi, pi/2))):      # the same lip of earth where a tunnel leaves a den
+    for m in mouths:
+        q = .90*r; lip = T3("cave_lip"); e_ = Vector((math.cos(m), math.sin(m), 0)); f_ = Vector((-e_.y, e_.x, 0))
+        def q_(u, v, cx=cx, cy=cy, e_=e_, f_=f_, q=q): a = u*pi; k = .95+.95*v; d = .08*lump(u*9+cx, v*3)+.20*v*(1-v); return tuple(Vector((cx, cy, 0))+e_*(q+d)+f_*(1.28*math.cos(a)*k)+Vector((0, 0, 2.03*math.sin(a)**.7*k-.05)))
+        lip.sheet(q_, 14, 3, "earth_floor"); lip.sheet(lambda u, v, g=q_: g(1-u, v), 14, 3, "earth_floor"); lip.put()
+c = k_("coin_door"); c.lathe([(1.22, 0), (1.25, .03), (1.25, .15), (1.22, .18), (1.06, .18), (1.04, .14), (0, .14)], "bronze", 28).box((0, 0, .13), (.46, .46, .03), "soot"); c.put(at(15.55, 13, 1.14, ry=-90))
+for cx, cy, ax, w_, h_ in ((8.75, 13, -1, 1.32, 2.15), (-8.75, 19, 1, 1.25, 2.05), (0, .15, 0, 1.5, 2.3)):       # a lip of earth round each mouth: no gap between wall and tunnel
     lip = T3("cave_lip")
     def q_(u, v, cx=cx, cy=cy, ax=ax, w_=w_, h_=h_): a = u*pi; k = .97+.75*v; d = .10*lump(u*9, v*3)+.20*v*(1-v)-.25*v; e, z = w_*math.cos(a)*k, h_*math.sin(a)**.7*k-.05; return (cx+ax*d, cy+e, z) if ax else (cx+e, cy+d, z)
     lip.sheet(q_, 14, 3, "earth_floor"); lip.sheet(lambda u, v: q_(1-u, v), 14, 3, "earth_floor"); lip.put()
-O("cave_end").sheet(lambda u, v: (-1.9+3.8*u, -11.4, 2.6*v), 3, 3, "earth_floor").put(); solid("end", None, (0, -11.5, 1), (4, .3, 3)); O("cave_end2").sheet(lambda u, v: (-12.3, 17.4+3.2*u, 2.5*v), 3, 3, "earth_floor").put(); solid("end2", None, (-12.4, 19, 1), (.3, 3, 3))
+O("cave_end").sheet(lambda u, v: (-8.9+3.8*u, -17.4, 2.6*v), 3, 3, "earth_floor").put(); solid("end", None, (-7, -17.4, 1), (4, .3, 3)); O("cave_end2").sheet(lambda u, v: (-12.3, 17.4+3.2*u, 2.5*v), 3, 3, "earth_floor").put(); solid("end2", None, (-12.4, 19, 1), (.3, 3, 3))
 dome = O("cave_mot"); dome.sheet(lambda u, v: (21+3.9*(1+.07*lump(u*19, v*6))*math.cos(u*2*pi+.38+pi)*math.cos(v*pi/2)**.45 if v < 1 else 21, 13+3.9*(1+.07*lump(u*19, v*6))*math.sin(u*2*pi+.38+pi)*math.cos(v*pi/2)**.45 if v < 1 else 13, 2.9*math.sin(v*pi/2)), 20, 6, "earth_floor") if False else None
 for k in range(20):                                                                     # his round room, open to the tunnel
     a0, a1 = 2*pi*k/20, 2*pi*(k+1)/20; am = (a0+a1)/2
     def rf(u, v, a0=a0, a1=a1): a = a0+(a1-a0)*u; r = 3.9*(1+.05*lump(a*3, v*5))*(math.cos(v*pi/2)**.5 if v < .999 else 0); return (21+r*math.cos(a), 13+r*math.sin(a), 3.0*math.sin(v*pi/2)+(.0))
-    if abs(am-pi) < .42: dome.sheet(lambda u, v: rf(u, .58+.42*v), 1, 3, "earth_floor"); continue
+    if abs(am-pi) < .42 or abs(am-pi/2) < .42: dome.sheet(lambda u, v: rf(u, .58+.42*v), 1, 3, "earth_floor"); continue
     dome.sheet(rf, 1, 6, "earth_floor"); solid("ring", None, (21+3.9*math.cos(am), 13+3.9*math.sin(am), 1.5), (1.1, 1.1, 3))
 dome.put(); O("ground_mot").sheet(lambda u, v: (17+8*u, 9+8*v, .03*lump(u*12, v*12)), 8, 8, "mud_dark").put()
 pl = O("plank_floor")                                                                   # the floor of the communal house is their sky
@@ -88,15 +112,24 @@ o = T3("register"); o.sheet(lambda u, v: (-1.5+3.0*u, 27.0-.15*math.sin(u*pi), 1
 LAMPS = [(-3.0, 2.4), (3.4, 9.8), (-3.4, 14.8), (3.2, 20.2), (-1.9, 25.6), (1.9, 25.6)]
 for x, y in LAMPS: o = T3("candle_end"); o.lathe([(.20, 0), (.24, .05), (.13, .07), (.125, .34)], ["tin", "tin", "c_red"], 10, (x, y, 0)); o.face([(x-.06, y, .34), (x+.06, y, .34), (x+.06, y, .62), (x-.06, y, .62)], "flame", A).face([(x, y-.06, .34), (x, y+.06, .34), (x, y+.06, .62), (x, y-.06, .62)], "flame", A); o.put(shade=False)
 # the book-keeper: blind, among rolls of wattle with the marks of four head men
-for k in range(7): a = -2.2+k*.72; x, y = 21+3.0*math.cos(a), 13+3.0*math.sin(a); o = T3("roll"); o.lathe([(.26, 0), (.30, .5), (.27, u_(1.1, 1.7))], "wattle", 10); o.put(at(x, y, 0, rx=u_(-8, 8), ry=u_(-8, 8)))
+for k in (0, 1, 2, 3, 4, 6): a = -2.2+k*.72-.12*(k == 4)+.05*(k == 6); x, y = 21+3.0*math.cos(a), 13+3.0*math.sin(a); o = T3("roll"); o.lathe([(.26, 0), (.30, .5), (.27, u_(1.1, 1.7))], "wattle", 10); o.put(at(x, y, 0, rx=u_(-8, 8), ry=u_(-8, 8)))
 o = T3("nest"); o.lathe([(.9, 0), (1.05, .16), (.8, .26), (.4, .14), (0, .12)], "straw", 14, (22.4, 13, 0)); o.put(); o = T3("peanut"); [o.lathe([(0, 0), (.13, .08), (.10, .2), (.14, .32), (0, .42)], "clay", 7, (20.3+.3*q, 14.9, .0)) for q in range(4)]; o.put()
+# what lies in the three holes of the warren: a store of rice and peanuts, a wall of things nobody owns any more, a heap to sleep on
+heap(20.9, 3.9, 40, 1.0, "rice"); heap(21.9, 5.9, 24, .7); [T3("peanut").lathe([(0, 0), (.13, .08), (.10, .2), (.14, .32), (0, .42)], "clay", 7, (19.6+.28*q, 6.5-.1*(q % 2), 0)).put() for q in range(4)]
+o = T3("thimble"); o.lathe([(.30, 0), (.27, .42), (.20, .58), (0, .60)], "alu", 12, (20.0, 3.5, 0)); o.put(); o = T3("cap_"); o.lathe([(.24, 0), (.26, .07), (.22, .10)], "c_red", 12, (21.7, 3.4, 0)); o.put()
+for k in range(9): a = .35+k*.27; x, y = D2[0]+2.0*math.cos(a), D2[1]+2.0*math.sin(a); o = T3("lost"); [o.lathe([(.17, 0), (.17, .03)], "c_white", 10), o.box((0, 0, .15), (.30, .06, .30), ("c_blue", "c_teal", "c_pink")[k % 3], {"front": ("labels", cell((k*5) % 16))}), o.tube([(-.3, 0, .05), (.3, 0, .09)], .05, "c_green", 6)][k % 3]; o.put(at(x, y, .03+(.5 if k % 3 == 0 else 0), rx=70 if k % 3 == 0 else 0, rz=math.degrees(a)+90))
+o = T3("rags"); o.lathe([(.95, 0), (1.05, .14), (.7, .24), (.2, .14), (0, .12)], "blanket_army", 13, (D1[0]+1.0, D1[1]+1.15, 0)); o.put(); [T3("chaff").tube([(D1[0]+u_(-1.8, 1.8), D1[1]+u_(-1.8, 1.8), .04), (D1[0]+u_(-1.8, 1.8), D1[1]+u_(-1.8, 1.8), .05)], .012, "straw", 3).put(shade=False) for k in range(6)]
+DENS = [(D1[0]-.9, D1[1]+1.5), (D2[0]+1.3, D2[1]-1.3), (P1[0]-.8, P1[1]-1.5)]
+for x, y in DENS: o = T3("candle_end"); o.lathe([(.20, 0), (.24, .05), (.13, .07), (.125, .24)], ["tin", "tin", "c_red"], 10, (x, y, 0)); o.face([(x-.06, y, .24), (x+.06, y, .24), (x+.06, y, .52), (x-.06, y, .52)], "flame", A).face([(x, y-.06, .24), (x, y+.06, .24), (x, y+.06, .52), (x, y-.06, .52)], "flame", A); o.put(shade=False)
 # the niche behind the foot of the column: one grain for every night
 for k in range(7): o = k_(f"grain7_{k}"); o.tube([(-.13, 0, 0), (-.05, 0, .012), (.05, 0, .012), (.14, 0, 0)], .05, "rice", 6); o.put(at(-11.6, 18.1+.3*k, .07, rz=u_(-14, 14)), shade=False)
 o = T3("moss_bed"); o.lathe([(.50, 0), (.56, .07), (.34, .10), (0, .06)], "straw", 12, (-11.7, 20.3, 0)); o.put()
 # what hangs on the earth walls: roots, threads with husks, scraps of wedding paper, a shelf with a stub of candle
 for cx, cy, r, n in ((21, 13, 3.55, 15), ):
     for k in range(n):
-        a = -2.55+k*5.1/(n-1); x, y = cx+r*math.cos(a), cy+r*math.sin(a); o = T3("hang"); z = u_(1.9, 2.3); q = u_(.5, 1.3)
+        a = -2.55+k*5.1/(n-1)
+        if abs(a-pi/2) < .5: continue
+        x, y = cx+r*math.cos(a), cy+r*math.sin(a); o = T3("hang"); z = u_(1.9, 2.3); q = u_(.5, 1.3)
         o.tube([(x, y, z), (x-.10*math.cos(a), y-.10*math.sin(a), z-q*.5), (x-.06*math.cos(a), y, z-q)], .022, "bark" if k % 2 else "straw", 4)
         if k % 2 == 0: [o.lathe([(0, -.07), (.05, 0), (0, .07)], "rice" if e % 2 else "clay", 5, (x-.08*math.cos(a), y-.08*math.sin(a), z-q*(.3+.22*e))) for e in range(4)]
         o.put(shade=False)
@@ -145,5 +178,5 @@ for k in range(12): T3("rafter").box((X, -1+k*2.0, 1.18), (6.4, .20, .18), "post
 for s in (-1, 1): o = T3("loft_side"); [o.box((X+s*(1.55+.1*(k % 2)), -1.4+k*.9, 0), (.5, .86, 1.5), "post_wood" if k % 3 else "wood_dark") for k in range(26)]; o.put()
 for k in range(26): T3("leaf_dry").tube([(X+u_(-.9, .9), u_(-1, 21), .03), (X+u_(-.9, .9), u_(-1, 21), .05)], .012, "straw", 3) if False else T3("bat_dirt").lathe([(.06, 0), (0, .05)], "soot", 5, (X+u_(-.9, .9), u_(-1, 21), 0)).put(shade=False)
 o = T3("dragon"); [blob(o, (X+.1*math.sin(k), 24+.35*k, 3.0+.5*math.sin(k*.9)), (.34, .36, .36), "ngoi", 7, 5) for k in range(14)]; o.put()
-json.dump({"lamps": LAMPS, "huts": [[x, y, a] for x, y, a in SPOTS], "gaps": GAPS, "pillars": PILLARS}, open(f"{ROOT}/godot/data/burrow.json", "w"))
+json.dump({"lamps": LAMPS, "huts": [[x, y, a] for x, y, a in SPOTS], "gaps": GAPS, "pillars": PILLARS, "tubes": TUBES, "dens": DENS}, open(f"{ROOT}/godot/data/burrow.json", "w"))
 finish("burrow", keep=KEEPERS)
