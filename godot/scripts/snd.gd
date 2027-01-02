@@ -15,7 +15,7 @@ var bend := 0.0                       ## extra dB for a moment: a scare
 var level := 0.0                      ## dB for the whole scene, measured so that days are not whispers and the nightmare is not a wall
 const LEVEL := {"dream": -3.0, "wake": 3.0, "school": 6.5, "class": 13.0, "letter": 4.5, "night": 3.0, "pack": 5.0, "station": 5.5, "bus": 6.0, "film": 3.0,
 	"c1_junction": 3.0, "c1_road": 6.5, "c1_tree": 10.5, "c1_bridge": 3.5, "c1_lane": -3.5, "c1_home": -4.5, "c1_altar": -2.5, "c1_chores": 3.0, "c1_rounds": 3.0, "c1_voice": -5.0, "c1_end": -1.0,
-	"c2_field": 2.0, "c2_tent": 2.0, "c2_eyes": -6.0, "c2_maze": -4.0, "c2_held": -5.0, "c2_letters": 1.5, "c2_marks": -2.0, "c2_names": -2.0,
+	"c2_field": 2.0, "c2_tent": 2.0, "c2_eyes": -6.0, "c2_maze": -4.0, "c2_held": -5.0, "c2_letters": 1.5, "c2_marks": -5.0, "c2_names": -8.0,
 	"c3_bowl": 4.5, "c3_village": 8.5, "c3_paw": 2.0, "c3_letter": 1.0, "c3_roof": -4.0, "c3_moon": -4.5}
 var _echo: AudioEffectReverb
 var _muffle: AudioEffectLowPassFilter
@@ -27,6 +27,84 @@ var _next := {}
 var _held := 1.0                      ## 1 the night sings, 0 it holds its breath
 var _hold: Tween
 const FAR_CALLS := {"far_dog": 24.0, "far_howl": 30.0, "owl": 26.0, "crows": 26.0, "tu_hu": 26.0, "bamboo_groan": 9.0, "wings": 9.0, "rat_run": 5.0}
+# ---------- the score: no scene is ever without music ----------
+## Every scene has its piece (tools/score2.py) with up to three layers that run side by side: always there; something is near; it has him.
+## [piece, how tense the scene is by itself (0 to 1), dB]. What raises it: tension(), the eye of hunt.gd, the fear of lids.gd. A film's own music() takes its place as long as it plays.
+const SCORE := {"dream": ["lang", 0.0, -2.0], "wake": ["ha_noi", 0.0, -3.0], "school": ["ha_noi", 0.5, -2.0], "class": ["ha_noi", 0.0, -5.0], "pack": ["ha_noi", 0.0, -2.0], "station": ["ha_noi", 0.6, -2.0], "bus": ["duong_ve", 0.0, -3.0], "letter": ["la_thu", 0.0, -3.0], "night": ["lang", 0.0, -3.0],
+	"c1_junction": ["duong_ve", 0.0, 0.0], "c1_road": ["duong_ve", 0.0, 0.0], "c1_tree": ["duong_ve", 0.5, 0.0], "c1_bridge": ["lang", 0.0, 0.0], "c1_lane": ["lang", 0.0, 1.0], "c1_home": ["lang", 0.25, 1.0], "c1_altar": ["ren", 0.0, 1.0], "c1_chores": ["then_cua", 0.2, 0.0], "c1_rounds": ["ruoc", 0.2, 0.0], "c1_voice": ["le_vat", 0.2, 1.0], "c1_end": ["ruoc", 0.3, 0.0],
+	"c2_field": ["dem_nguoi", 0.1, 1.0], "c2_tent": ["rap", 0.0, 2.0], "c2_eyes": ["rap", 0.6, 2.0], "c2_maze": ["rap", 0.7, 1.0], "c2_held": ["then_cua", 0.2, 1.0], "c2_letters": ["la_thu", 0.0, 0.0], "c2_marks": ["la_thu", 0.5, 1.0], "c2_names": ["goi_ten", 0.15, 2.0],
+	"c3_bowl": ["chuot", 0.0, -1.0], "c3_village": ["chuot", 0.0, -1.0], "c3_paw": ["ban_tay", 0.0, 1.0], "c3_letter": ["cong", 0.0, 1.0], "c3_roof": ["mai", 0.0, 1.0], "c3_moon": ["dem_ram", 0.3, 1.0]}
+const LAYERS := ["a", "b", "c"]
+var _score: AudioStreamPlayer
+var _parts: AudioStreamSynchronized
+var _score_name := ""
+var _score_db := 0.0
+var _score_up := 0.0                  ## 0 gone, 1 there
+var _score_goal := 0.0
+var _score_fade := 2.0
+var _base := 0.0
+var _tense := 0.0
+var _now := 0.0                       ## how tense it sounds at this moment
+var _mute := 0.0                      ## seconds of wanted silence: a scare. Never more than five
+var under := false                    ## another music (the chase, the maze) has taken over
+func score_of(scene: String) -> void:
+	var s: Array = SCORE.get(scene, ["", 0.0, 0.0])
+	score(s[0], s[1], 2.5, s[2])
+func score(n: String, base := 0.0, seconds := 2.5, db := 0.0) -> void:
+	if quiet: return
+	_base = base
+	_tense = 0.0
+	_mute = 0.0
+	under = false
+	_score_db = db
+	_score_fade = maxf(0.05, seconds)
+	if n == _score_name:
+		_score_goal = 1.0 if n != "" else 0.0
+		return
+	_score_name = n
+	if is_instance_valid(_score):
+		var old := _score
+		var t := create_tween()
+		t.tween_property(old, "volume_db", -70.0, minf(seconds, 1.5))
+		t.tween_callback(old.queue_free)
+	_score = null
+	_score_up = 0.0
+	_score_goal = 1.0
+	if n == "": return
+	log.append(n)
+	_parts = AudioStreamSynchronized.new()
+	var have := LAYERS.filter(func(k): return _list.has(n + "_" + k))
+	_parts.stream_count = have.size()
+	for i in have.size():
+		_parts.set_sync_stream(i, stream(n + "_" + have[i]))
+		_parts.set_sync_stream_volume(i, 0.0 if i == 0 else -60.0)
+	_score = AudioStreamPlayer.new()
+	_score.stream = _parts
+	_score.bus = "Music"
+	_score.volume_db = -70.0
+	add_child(_score)
+	_score.play()
+## 0 calm, 0.5 something is near, 1 it has him.
+func tension(v: float) -> void: _tense = clampf(v, 0.0, 1.0)
+func scoring() -> bool: return is_instance_valid(_score) and _score.playing and _score_up > 0.5 or _music.playing and _music_name != "" or under
+func _play_score(dt: float) -> void:
+	if not is_instance_valid(_score): return
+	_mute = maxf(0.0, _mute - dt)
+	var want := _score_goal
+	if _music_name != "" or under: want = 0.0
+	elif _mute > 0.0: want = 0.12
+	_score_up = move_toward(_score_up, want, dt / (0.12 if _mute > 0.0 and want < _score_up else _score_fade if want > _score_up else 0.9))
+	_score.volume_db = float(_list[_score_name + "_a"].db) + _score_db - level + linear_to_db(maxf(0.0003, _score_up))
+	var st = get_tree().current_scene.get("story") if get_tree().current_scene else null
+	if st == null and is_instance_valid(teller): st = teller
+	var t := maxf(_base, _tense)
+	if st: t = maxf(t, maxf(st.hunt.danger * 1.1 if st.hunt.on else 0.0, st.lids.fear if st.lids.shut else 0.0))
+	_now = move_toward(_now, clampf(t, 0.0, 1.0), dt * (1.6 if t > _now else 0.30))
+	for i in range(1, _parts.stream_count):
+		var g := smoothstep(0.12, 0.5, _now) if i == 1 else smoothstep(0.5, 0.95, _now)
+		_parts.set_sync_stream_volume(i, linear_to_db(maxf(0.001, g)))
+var film := false                     ## a small film runs: its music comes forward
+var teller: Node                      ## the story, for its dangers
 var quiet := false                    ## places shown behind the menu make no sound of their own
 
 func _ready() -> void:
@@ -145,6 +223,7 @@ func hold_breath(seconds := 0.0, stop := 0.12, back := 5.0) -> void:
 	if _hold and _hold.is_valid(): _hold.kill()
 	_hold = create_tween()
 	_hold.tween_property(self, "_held", 0.0, stop)
+	_mute = clampf(seconds if seconds > 0.0 else 3.0, 0.0, 4.0)
 	if seconds > 0.0:
 		_hold.tween_interval(seconds)
 		_hold.tween_property(self, "_held", 1.0, back).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -206,7 +285,9 @@ func clear() -> void:
 	_going.clear()
 	hush()
 	_duck = 0.0
+	film = false
 	bend = 0.0
+	score("", 0.0, 0.8)
 	beds({}, 0.8)
 	air({}, {}, 0.8)
 	sing(0.1)
@@ -287,8 +368,9 @@ func volume(bus: String, v: float) -> void: AudioServer.set_bus_volume_db(AudioS
 
 func _process(dt: float) -> void:
 	_breathe(dt)
+	_play_score(dt)
 	for b in ["Music", "World"]:
 		var i := AudioServer.get_bus_index(b)
 		var base: float = Save.settings.get(b.to_lower(), 1.0)
-		var want := linear_to_db(maxf(base, 0.0001)) + level + bend - _duck * (5.0 if b == "Music" else 3.0)
+		var want := linear_to_db(maxf(base, 0.0001)) + level + bend - (_duck * (5.0 if b == "Music" else 3.0) if _flat[-1].playing else 0.0) + (4.0 if film and b == "Music" else 0.0)      # only a recorded voice makes the rest step back; captions do not
 		AudioServer.set_bus_volume_db(i, want if bend > 0.0 else move_toward(AudioServer.get_bus_volume_db(i), want, dt * 30.0))

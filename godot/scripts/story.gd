@@ -102,6 +102,8 @@ func run(from: String) -> void:
 		drop_hand()
 		if s != "end": Save.reach(s)
 		Snd.level = Snd.LEVEL.get(s, 0.0)
+		Snd.teller = self
+		Snd.score_of(s)
 		entered.emit(s)
 		await call("_" + s)
 
@@ -551,6 +553,7 @@ func _sober(lane: Lane) -> Person:
 	p.cam.rotation.x = -0.05
 	Snd.room(0.10, 0.4)
 	Snd.beds({"lane_dead": 0.5, "cicadas": 0.10}, 0.6)
+	Snd.score("duong_ve", 0.45, 5.0, -3.0)                      # the tune his mother hums, over a village with nobody in it
 	return mum
 var _gasps := false
 ## His chest heaves; the picture with it.

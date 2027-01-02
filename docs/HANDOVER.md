@@ -1,6 +1,6 @@
 # Handover (2027-01-02): start here on a new computer
 
-**The game:** Vietnamese retro horror, first person, Godot 4.7.2 + Blender 5.2. Dũng, a Hanoi student in September 2006, gets a letter from home and goes back to a village that has emptied. The prologue, Chapter 1 ("Thư Về / The Letter Home"), Chapter 2 ("Rạp Cưới Không Người / The Wedding Tent With No One In It") and Chapter 3 ("Con Chuột Đuôi Cụt / The Rat With Half a Tail") are built and playable from start to end. Chapter 4 is not started.
+**The game:** Vietnamese retro horror, first person, Godot 4.7.2 + Blender 5.2. Dũng, a Hanoi student in September 2006, gets a letter from home and goes back to a village that has emptied. The prologue, Chapter 1 ("Thư Về / The Letter Home"), Chapter 2 ("Rạp Cưới Không Người / The Wedding Tent With No One In It") and Chapter 3 ("Con Chuột Đuôi Cụt / The Rat With Half a Tail") are built and playable from start to end. Chapter 4 is only sketched (`docs/2027-01-02-chapter4-design.md`, four questions open).
 
 ## Read in this order
 | | File | What it is |
@@ -29,26 +29,26 @@ Q (telephone: the eye button) shuts his eyes: the world turns red and shapes are
 The lane and the maze: `docs/2027-01-01-loop-maze-design.md`.
 | Scene | Place | Main thing to do |
 |---|---|---|
-| `c2_field` | `field.gd`, `omen.gd` | Count the people between the posts with shut eyes: forward, back, forward, until the gate is there |
+| `c2_field` | `field.gd`, `omen.gd` | The clue is carved on a banyan tree and stands nowhere else: count the people between the posts with shut eyes, forward, back, forward, until the gate is there |
 | `c2_tent` | `tent.gd`, `art/tent.py` | An empty tent; with shut eyes every stool is taken, and they look round. Find the table with his name, then the altar |
 | `c2_eyes` | tent | He turns round: hundreds of cats |
 | `c2_maze` | `maze.gd`, `art/maze_plan.py` | The maze whose right way writes 迎婚; lit curtains are open, white boards shut |
 | `c2_held` | `house.gd` | It scratches at one place: hear or see where, bar it |
 | `c2_letters`, `c2_marks` | house | Three letters, the claw marks; films 2 to 5 |
-| `c2_names` | altar | Four cats in four corners ask for their names; he is dragged out; the film goes into the eye of Cộc |
+| `c2_names` | altar | Four lamps with four shadows, each cat asks for its name; the right name keeps its lamp burning. The fifth, one-eyed, asks who stands up for it; he is dragged out; the film goes into the eye of Cộc |
 
 ## Chapter 3: seven nights as a rat
 Design: `docs/2027-01-02-chapter3-design.md`. Story code: `chapter3.gd`. Lines: `docs/chapter3_script.csv`.
 | Scene | Place | Main thing to do |
 |---|---|---|
 | `c3_bowl` | hollow, house | Smell three memories, climb to the empty bowl |
-| `c3_village` | `burrow.gd`, `art/burrow.py` | The village under the floor of the đình; the chief, old Mót, Lụa |
+| `c3_village` | `burrow.gd`, `art/burrow.py` | The village under the floor of the đình, reached by bent tunnels; the chief, old Mót behind the coin door, Lụa |
 | `c3_paw` | house, hollow | Take the incense; the paw of the cat through three holes |
-| `c3_letter` | `drain.gd`, `art/drain.py` | The letter through the drains, before the water, up to the yellow box |
+| `c3_letter` | `drain.gd`, `art/drain.py` | The letter through 17 bent drains (blind ones, loops, a chain up a shaft) before the water, up to the yellow box |
 | `c3_roof` | roof of the đình | Listen to two cats that count, run |
 | `c3_moon` | the lane | The cat drags Dũng away; bite through the cloth |
 
-Players who rush, never shut their eyes or are slow: `tests/hunt_test.gd`.
+Players who rush, never shut their eyes or are slow: `tests/hunt_test.gd`. Who takes every wrong way: `tests/wrong_test.gd`.
 
 Story code of Chapter 1: `journey.gd` (the way there), `chapter1.gd` (the house). Lines: `docs/chapter1_script.csv`; labels: `tools/ch1_ui.py`.
 Answers kept for later chapters: `looked_back`, `chien`, `turned_back`, `called_dad`, `turned` (times he looked behind him in the yard), `opened_door`.
@@ -64,6 +64,8 @@ The papers behind it:
 | `docs/reference/terrain/` | Drawings to scale and the scripts that make them |
 | `docs/reference/village/` | 30 photographs to look at, with sources and licences. Not for use as textures |
 
+**Menu:** `menu.gd`, prints `art/menu_prints.py`. **Music:** `tools/score2.py`, `Snd.SCORE`.
+
 **Next steps:** 1. The author plays scenes 16 to 33 and says what is wrong. 2. Voices of Chapters 1 to 3 (`docs/chapter1_script.csv`, `chapter2_script.csv`, `chapter3_script.csv`). 3. Chapter 4, from `plot_v2.md`.
 
 ## Small leftovers in the prologue
@@ -75,7 +77,7 @@ The papers behind it:
 
 ## What the author wants
 - Short answers, small tables, one step at a time, a question before a big rebuild.
-- Real recordings for sound effects. Synthesised ones were rejected as robotic. The music is our own (`tools/score.py`).
+- Real recordings for sound effects. Synthesised ones were rejected as robotic. The music is our own (`tools/score.py`, `score2.py`). No scene, challenge or film without music, ambience and effects.
 - Everything in Vietnamese and English. The author records the voices later (`voice/README.txt`).
 - Dense, realistic, researched places, not empty rooms.
 - The only name in the credits is Nguyen Ngoc Dung. "June" in the plot draft is the same person.
@@ -85,7 +87,7 @@ The papers behind it:
 | What | Where |
 |---|---|
 | Original recordings | `sound_src/` (needed only to change sounds; the finished ones are in `godot/audio`). The catalogue is packed in `tools/sound_catalogue.zip` |
-| Videos | `video/`. The walkthrough is in five parts because GitHub refuses files over 100 MB. One small file per scene, for a telephone: `video/dien_thoai/` (`tools/walkthrough_phone.sh`). The long films of Chapter 1 and 2 (`tools/walkthrough_video.sh ch1`, `ch2`) stay on the computer: 700 and 490 MB |
+| Videos | `video/`. The walkthrough is one small file per scene: `video/dien_thoai/` (`tools/walkthrough_phone.sh`). The long films were deleted on 2027-01-02 at June's wish; `tools/walkthrough_video.sh` can make them again, but GitHub refuses files over 100 MB |
 | First drafts of the prologue | `docs/archive/early_prologue/`, history only |
 | Test pictures (`shots/tmp`) | Not stored; the tools make them again |
 | The older games | Branches `main` (web) and `godot-3d` (first Godot version). Reference only |

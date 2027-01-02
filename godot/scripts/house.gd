@@ -41,7 +41,7 @@ func _ready() -> void:
 		var o := lamp(at(n + "_flame") + Vector3(0, 0.03, 0), Color(1.0, 0.66, 0.32), 0.0, 5.2, true)
 		flames[n] = o
 		find(n + "_flame").visible = false
-	for n in ["parasol", "track", "grain", "stove_fire", "straw_wisp", "heap", "mum_slippers", "blanket_down", "mat_down", "pillow", "claws", "scratches", "slit_door", "slit_win0", "slit_win1", "slit_side", "slit_eaves"]: vis(n, false)
+	for n in ["parasol", "track", "grain", "stove_fire", "straw_wisp", "heap", "mum_slippers", "blanket_down", "mat_down", "pillow", "claws", "scratches", "scratches_door", "slit_door", "slit_win0", "slit_win1", "slit_side", "slit_eaves"]: vis(n, false)
 	for n in ["slit_door", "slit_win0", "slit_win1", "slit_side", "slit_eaves"]:
 		var m := StandardMaterial3D.new()
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED

@@ -29,6 +29,9 @@ rush_tent hunt_test odd=rush from=c2_tent to=c2_tent
 slow_maze hunt_test odd=slow from=c2_maze to=c2_maze
 slow_letter hunt_test odd=slow from=c3_letter to=c3_letter
 slow_moon hunt_test odd=slow from=c3_moon to=c3_moon
+wrong_drain wrong_test from=c3_letter to=c3_letter
+wrong_warren wrong_test from=c3_village to=c3_village
+wrong_pole wrong_test from=c2_field to=c2_field
 slow_paw hunt_test odd=slow at=0.3 from=c3_paw to=c3_paw"
 for q in dream wake school class letter night pack station bus c1_junction c1_road c1_tree c1_bridge c1_lane c1_home c1_altar c1_chores c1_rounds c1_voice c1_end c2_field c2_tent c2_eyes c2_maze c2_held c2_letters c2_marks c2_names c3_bowl c3_village c3_paw c3_letter c3_roof c3_moon; do JOBS="$JOBS
 human_$q human_test lang=vi explore=0 from=$q to=$q"; done

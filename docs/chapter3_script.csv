@@ -31,6 +31,8 @@ R2_15,Lão Mót / Old Mót,Chép để vượt cửa. Gà để gọi canh. Hư�
 R2_16,Lão Mót / Old Mót,"Đấy không phải lễ cưới, con ạ. Đấy là lễ gọi hồn.","That is no wedding, child. That is how you call back the dead.",R2_16.mp3
 R2_17,Cộc,Nó gọi ai?,Who is it calling?,R2_17.mp3
 R2_18,Lão Mót / Old Mót,Gọi ai thì phải viết tên người ấy. Cô dâu chú rể chỉ là sợi dây. Tìm cái tên đi.,"Whoever it is, the name must be written. Bride and groom are only the rope. Find the name.",R2_18.mp3
+R2_28,Cộc,Kho thóc. Lão không ở ngách này.,The store of rice. He isn't down this tunnel.,R2_28.mp3
+R2_29,Lão Mót / Old Mót,"Về lối này, ngắn hơn. Ta lấp lại, kẻo nó thò tay vào.","Go back this way, it's shorter. I keep it shut, or its paw would come in.",R2_29.mp3
 R2_19,Cộc,Mùi Lụa. Mùi vỏ trứng với lá khô.,Lụa. Eggshell and dry leaves.,R2_19.mp3
 R2_20,Lụa,"Bảy hạt. Mỗi đêm mày để lại một hạt, tao chẳng ăn hạt nào.","Seven grains. You left me one every night, and I haven't eaten a single one.",R2_20.mp3
 R2_21,Cộc,Lễ gọi hồn đấy. Mày với nó là sợi dây. Dây thì đứt.,It's to call the dead. You and he are the rope. Ropes break.,R2_21.mp3
@@ -53,6 +55,7 @@ R4_02,Cộc,Cái này là gì ạ?,What is it?,R4_02.mp3
 R4_03,Tổng Xám,Ta không biết. Nó đưa xuống. Nó bảo gửi thì làng được yên.,"I don't know. It was handed down. Send it, they said, and the village will be left alone.",R4_03.mp3
 R4_04,Cộc,Nước!,Water!,R4_04.mp3
 R4_05,Cộc,Cống này cụt.,This one is blocked.,R4_05.mp3
+R4_10,Cộc,Lại ra chỗ cũ. Hai miệng này là một.,The same place again. These two mouths are one.,R4_10.mp3
 R4_06,Cộc,Hộp vàng. Cao thế.,The yellow box. So high.,R4_06.mp3
 R4_07,Cộc,Mùi mực. Mùi máu. Mùi tro hương.,Ink. Blood. Incense ash.,R4_07.mp3
 R4_08,Cộc,Và mùi gầm bàn thờ nhà họ Tạ. Mùi nhà tao. Sao tao không hỏi?,And the space under the Tạ altar. The smell of my own home. Why didn't I ask?,R4_08.mp3
@@ -98,7 +101,7 @@ RT_06,[việc / task],Tìm Lụa,Find Lụa,
 RT_07,[việc / task],Lấy hai nén hương trên bàn thờ,Take two sticks from the altar,
 RT_08,[việc / task],Về hốc!,To the hollow!,
 RT_09,[việc / task],Tránh bàn tay,Keep away from the paw,
-RT_10,[việc / task],Mang thư qua bảy cái cống,Carry the letter through seven drains,
+RT_10,[việc / task],Mang thư qua cống ngầm ra phố huyện,Carry the letter through the drains to the town,
 RT_11,[việc / task],Trèo lên hộp thư vàng,Climb to the yellow box,
 RT_12,[việc / task],Nghe ở ba chỗ ngói hở,Listen at three gaps in the tiles,
 RT_13,[việc / task],CHẠY!,RUN!,

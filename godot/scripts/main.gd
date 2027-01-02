@@ -79,8 +79,12 @@ func _ready() -> void:
 	add_child(story)
 	menu = Menu.new()
 	menu.main = self
-	frame.add_child(menu)
-	for c in [hud.shade, menu._dark, menu.side, menu.veil]: cover(c)
+	var sheet := Control.new()                  # the menu fills the whole picture, also the wide one of a telephone
+	sheet.mouse_filter = MOUSE_FILTER_IGNORE
+	frame.add_child(sheet)
+	sheet.add_child(menu)
+	menu.set_anchors_preset(PRESET_FULL_RECT)
+	for c in [hud.shade, menu]: cover(c)
 	Lang.changed.connect(_texts)
 	if OS.has_feature("web"):
 		var demo := WebDemo.new()

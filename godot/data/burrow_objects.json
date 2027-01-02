@@ -1,8 +1,8 @@
 {
- "total": 305,
- "tris": 26390,
+ "total": 389,
+ "tris": 34592,
  "places": {
-  "hall": 238,
+  "hall": 322,
   "hollow": 18,
   "loft": 49
  }

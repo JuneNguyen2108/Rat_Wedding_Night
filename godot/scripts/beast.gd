@@ -69,6 +69,8 @@ func black(on := true) -> void:
 		var m := skin.get_surface_override_material(s).duplicate() as ShaderMaterial
 		m.set_shader_parameter("black", 0.96 if on else 0.0)
 		skin.set_surface_override_material(s, m)
+## Its left (-1) or right (1) eye, wherever the head is now.
+func eye_at(side := 1.0) -> Vector3: return sk.global_transform * sk.get_bone_global_pose(_rest.head[0]) * (Vector3(0.055 * side, 0.190, -0.060) if is_cat() else Vector3(0.060 * side, 0.108, -0.046))
 func head_at() -> Vector3: return sk.global_transform * sk.get_bone_global_pose(_rest.head[0]).origin
 func face_to(p: Vector3, seconds := 0.0) -> void:
 	var y := atan2(p.x - global_position.x, p.z - global_position.z)

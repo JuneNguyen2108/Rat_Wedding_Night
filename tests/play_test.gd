@@ -112,6 +112,9 @@ func _entered(s: String) -> void:
 		ok(mute.is_empty(), "five villagers, his hands and Mum: every line of the dream is spoken %s" % [mute if not mute.is_empty() else ""])
 		ok(not said.has("P1_09"), "nobody greets him twice")
 		ok(_sheets == 2, "he looks at his hands twice, no more (%d)" % _sheets)
+	if _prev != "" and _prev not in ["end"]: ok(_mutest < 7.0, "%s: longest time without music %.1f s (until second %.0f)" % [_prev, _mutest, _mute_at])
+	_mute = 0.0
+	_mutest = 0.0
 	_prev = s
 	if _prev == "letter" and order.find(opt.from) <= order.find("class"): print("      what she thinks of it: %s" % [said.keys().filter(func(k): return k >= "P5_13" and k <= "P5_26")])
 	if _prev == "letter" and opt.pick == "2" and order.find(opt.from) <= order.find("class"): ok(_wiped == 1 and said.has("P5_21"), "the scribble was sent back and rubbed out")
@@ -120,6 +123,9 @@ func _entered(s: String) -> void:
 	last_use.clear()
 	if order.find(s) > order.find(opt.to): over = true
 var _prev := ""
+var _mute := 0.0
+var _mutest := 0.0
+var _mute_at := 0.0
 
 func _shot(k: String) -> void:
 	if opt.shots == "": return
@@ -138,6 +144,11 @@ func _frame() -> void:
 	scene_t += dt
 	idle += dt
 	if opt.has("beat") and int(clock * 60) % int(opt.beat) == 0: await _shot("beat")      # a picture every so many frames, whatever happens
+	# no scene may go without music for longer than a scare needs (June, 2027-01-02)
+	_mute = 0.0 if root.get_node("Snd").scoring() else _mute + dt
+	if _mute > _mutest:
+		_mutest = _mute
+		_mute_at = scene_t
 	var up: bool = p.cam.get_children().any(func(c): return c is Hands)
 	if up and not _held_up: _sheets += 1
 	_held_up = up

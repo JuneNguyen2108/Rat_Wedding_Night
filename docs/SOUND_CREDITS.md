@@ -432,7 +432,7 @@ Real recordings, all released as CC0 on Freesound and taken from the FSD50K data
 | night_frogs | [Frogs.wav](https://freesound.org/s/98453/) | williew705 |
 | night_frogs | [Down by the lake](https://freesound.org/s/363112/) | FractalStudios |
 | night_frogs | [frog crocking (Floey)_1-2.aif](https://freesound.org/s/86123/) | acrober |
-| night_frogs | [sapos.wav](https://freesound.org/s/430176/) | jvidalmc90@gmail.com |
+| night_frogs | [sapos.wav](https://freesound.org/s/430176/) | jvidalmc90 |
 | owl | [SCOPS OWL - 1](https://freesound.org/s/429185/) | SamuelGremaud |
 | owl | [Owl Hooting with far away dog barking](https://freesound.org/s/159726/) | gfrog |
 | owl | [01-ChouetteCosto-19_08_13.WAV](https://freesound.org/s/203520/) | DandyManchot |
@@ -480,3 +480,68 @@ Real recordings, all released as CC0 on Freesound and taken from the FSD50K data
 | cat_eats | [CatEatBiscuit.wav](https://freesound.org/s/415060/) | steffcaffrey |
 | cello_shiver | [Cello Section - tremolo - E#3 (trem_F2_v2_1.wav)](https://freesound.org/s/372862/) | Samulis |
 | cello_shiver | [Cello Section - tremolo - E#5 (trem_F4_v1_1.wav)](https://freesound.org/s/372850/) | Samulis |
+| trung | [Marimba - B3 (Marimba_hit_Outrigger_B2_loud_01.wav)](https://freesound.org/s/373577/) | Samulis |
+| trung | [Marimba - B5 (Marimba_hit_Outrigger_B4_loud_01.wav)](https://freesound.org/s/373578/) | Samulis |
+| trung | [Marimba - C3 (Marimba_hit_Outrigger_C2_loud_01.wav)](https://freesound.org/s/373579/) | Samulis |
+| trung | [Marimba - C5 (Marimba_hit_Outrigger_C4_loud_01.wav)](https://freesound.org/s/373580/) | Samulis |
+| trung | [Marimba - C7 (Marimba_hit_Outrigger_C6_loud_01.wav)](https://freesound.org/s/373581/) | Samulis |
+| trung | [Marimba - E#2 (Marimba_hit_Outrigger_F1_loud_01.wav)](https://freesound.org/s/373582/) | Samulis |
+| trung | [Marimba - E#4 (Marimba_hit_Outrigger_F3_loud_01.wav)](https://freesound.org/s/373583/) | Samulis |
+| trung | [Marimba - E#6 (Marimba_hit_Outrigger_F5_loud_01.wav)](https://freesound.org/s/373584/) | Samulis |
+| trung | [Marimba - F#3 (Marimba_hit_Outrigger_G2_loud_01.wav)](https://freesound.org/s/373585/) | Samulis |
+| trung | [Marimba - F#5 (Marimba_hit_Outrigger_G4_loud_01.wav)](https://freesound.org/s/373586/) | Samulis |
+| sao | [Flute - expressive sustain - A4 (LDFlute_expvib_A3_v1_1.wav)](https://freesound.org/s/373302/) | Samulis |
+| sao | [Flute - expressive sustain - C4 (LDFlute_expvib_C3_v1_1.wav)](https://freesound.org/s/373305/) | Samulis |
+| sao | [Flute - vibrato sustain - C5 (LDFlute_susvib_C4_v1_2.wav)](https://freesound.org/s/373294/) | Samulis |
+| sao | [Flute - vibrato sustain - E5 (LDFlute_susvib_E4_v1_1.wav)](https://freesound.org/s/373298/) | Samulis |
+| sao | [Flute - vibrato sustain - A5 (LDFlute_susvib_A4_v1_1.wav)](https://freesound.org/s/373290/) | Samulis |
+| viola_sus | [Viola Section - vibrato sustain - B5 (ViolaEns_susvib_B4_v2_1.wav)](https://freesound.org/s/374454/) | Samulis |
+| viola_sus | [Viola Section - vibrato sustain - C5 (ViolaEns_susvib_C4_v1_1.wav)](https://freesound.org/s/374443/) | Samulis |
+| viola_sus | [Viola Section - vibrato sustain - D3 (ViolaEns_susvib_D2_v1_1.wav)](https://freesound.org/s/374444/) | Samulis |
+| viola_sus | [Viola Section - vibrato sustain - E#4 (ViolaEns_susvib_F3_v2_1.wav)](https://freesound.org/s/374462/) | Samulis |
+| spic | [Viola Section - spiccato - B3 (Violas_spic_B2_v1_rr1.wav)](https://freesound.org/s/374392/) | Samulis |
+| spic | [Viola Section - spiccato - B5 (Violas_spic_B4_v1_rr1.wav)](https://freesound.org/s/374393/) | Samulis |
+| spic | [Viola Section - spiccato - C5 (Violas_spic_C4_v1_rr2.wav)](https://freesound.org/s/374419/) | Samulis |
+| spic | [Viola Section - spiccato - D6 (Violas_spic_D5_v1_rr2.wav)](https://freesound.org/s/374421/) | Samulis |
+| spic | [Viola Section - spiccato - E3 (Violas_spic_E2_v2_rr1.wav)](https://freesound.org/s/374410/) | Samulis |
+| spic | [Viola Section - spiccato - E5 (Violas_spic_E4_v1_rr1.wav)](https://freesound.org/s/374399/) | Samulis |
+| spic | [Viola Section - spiccato - F#5 (Violas_spic_G4_v1_rr1.wav)](https://freesound.org/s/374402/) | Samulis |
+| spic | [Violin Section - spiccato - A3 (VlnEns_Spic_A2_v2_rr1.wav)](https://freesound.org/s/374544/) | Samulis |
+| spic | [Violin Section - spiccato - A4 (VlnEns_Spic_A3_v1_rr1.wav)](https://freesound.org/s/374534/) | Samulis |
+| spic | [Violin Section - spiccato - D4 (VlnEns_Spic_D3_v1_rr1.wav)](https://freesound.org/s/374538/) | Samulis |
+| spic | [Violin Section - spiccato - F#3 (VlnEns_Spic_G2_v2_rr2.wav)](https://freesound.org/s/374575/) | Samulis |
+| spic | [Violin Section - spiccato - F4 (VlnEns_Spic_F#3_v1_rr1.wav)](https://freesound.org/s/374541/) | Samulis |
+| dan_tranh | [Harp - A2 (KSHarp_A2_mf.wav)](https://freesound.org/s/373555/) | Samulis |
+| dan_tranh | [Harp - D2 (KSHarp_D2_mf.wav)](https://freesound.org/s/373564/) | Samulis |
+| dan_tranh | [Harp - B3 (KSHarp_B3_mf.wav)](https://freesound.org/s/373559/) | Samulis |
+| dan_tranh | [Harp - E3 (KSHarp_E3_mf.wav)](https://freesound.org/s/373567/) | Samulis |
+| dan_tranh | [Harp - A4 (KSHarp_A4_mf.wav)](https://freesound.org/s/373556/) | Samulis |
+| dan_tranh | [Harp - D4 (KSHarp_D4_mf.wav)](https://freesound.org/s/373565/) | Samulis |
+| dan_tranh | [Harp - C5 (KSHarp_C5_mf.wav)](https://freesound.org/s/373563/) | Samulis |
+| dan_tranh | [Harp - F#3 (KSHarp_G3_mf.wav)](https://freesound.org/s/373572/) | Samulis |
+| dan_tranh | [Harp - E5 (KSHarp_E5_mf.wav)](https://freesound.org/s/373568/) | Samulis |
+| dan_tranh | [Harp - B5 (KSHarp_B5_mf.wav)](https://freesound.org/s/373560/) | Samulis |
+| vi_pizz | [Solo Violin - pizzicato - A3 (LLVln_Pizz_A3_f_RR1.wav)](https://freesound.org/s/373875/) | Samulis |
+| vi_pizz | [Solo Violin - pizzicato - C4 (LLVln_Pizz_C4_f_RR1.wav)](https://freesound.org/s/373879/) | Samulis |
+| vi_pizz | [Solo Violin - pizzicato - E4 (LLVln_Pizz_E4_f_RR1.wav)](https://freesound.org/s/373881/) | Samulis |
+| vi_pizz | [Solo Violin - pizzicato - A4 (LLVln_Pizz_A4_f_RR1.wav)](https://freesound.org/s/373876/) | Samulis |
+| vi_pizz | [Solo Violin - pizzicato - C5 (LLVln_Pizz_C5_f_RR1.wav)](https://freesound.org/s/373880/) | Samulis |
+| vi_pizz | [Solo Violin - pizzicato - F#3 (LLVln_Pizz_G3_f_RR1.wav)](https://freesound.org/s/373884/) | Samulis |
+| vi_pizz | [Solo Violin - pizzicato - F#4 (LLVln_Pizz_G4_f_RR1.wav)](https://freesound.org/s/373885/) | Samulis |
+| chuong | [Glockenspiel - C5 (glock_medium_C5.wav)](https://freesound.org/s/373364/) | Samulis |
+| chuong | [Glockenspiel - C6 (glock_medium_C6.wav)](https://freesound.org/s/373365/) | Samulis |
+| chuong | [Glockenspiel - C7 (glock_medium_C7.wav)](https://freesound.org/s/373366/) | Samulis |
+| chuong | [Glockenspiel - F#4 (glock_medium_G4.wav)](https://freesound.org/s/373367/) | Samulis |
+| chuong | [Glockenspiel - F#5 (glock_medium_G5.wav)](https://freesound.org/s/373368/) | Samulis |
+| chuong | [Glockenspiel - F#6 (glock_medium_G6.wav)](https://freesound.org/s/373369/) | Samulis |
+| tremolo | [Cello Section - tremolo - A3 (trem_A2_v2_1.wav)](https://freesound.org/s/372853/) | Samulis |
+| tremolo | [Cello Section - tremolo - C4 (trem_C3_v1_1.wav)](https://freesound.org/s/372844/) | Samulis |
+| tremolo | [Solo Violin - tremolo - E4 (LLVln_trem_E3_v1_rr1.wav)](https://freesound.org/s/373784/) | Samulis |
+| tremolo | [Solo Violin - tremolo - A4 (LLVln_trem_A3_v2_rr1.wav)](https://freesound.org/s/373792/) | Samulis |
+| tremolo | [Cello Section - tremolo - D3 (trem_D2_v1_1.wav)](https://freesound.org/s/372845/) | Samulis |
+| tremolo | [Violin Section - tremolo - C5 (VlnEns_Trem_C4_v2.wav)](https://freesound.org/s/374614/) | Samulis |
+| tremolo | [Cello Section - tremolo - E2 (trem_E1_v2_1.wav)](https://freesound.org/s/372860/) | Samulis |
+| choir | [Choir of Voices - Single Chord](https://freesound.org/s/274121/) | bone666138 |
+| choir | [GhostChoir.wav](https://freesound.org/s/126543/) | crapsghetti |
+| choir | [Haaaa Epiphany Choir](https://freesound.org/s/394226/) | daalvinz |
+| bowl_sing | [Temple chiming bowl singing bowl.MP3](https://freesound.org/s/352632/) | macdaddyno1 |

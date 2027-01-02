@@ -6,6 +6,16 @@ const SMELL := {"glow": Color(0.050, 0.034, 0.016), "amb": Color(0.62, 0.44, 0.2
 const INK := Color(0.92, 0.62, 0.26)
 func order() -> Array: return ORDER + WAY + CH1 + CH2 + CH3
 
+# ---------- running, as a rat: the music of the place itself gets its second and third layer ----------
+func flight_music(on_: bool) -> void:
+	if scene.begins_with("c3"): Snd.tension(0.5 if on_ else 0.0)
+	else: super(on_)
+func flight(near_: float, dt: float) -> void:
+	if not scene.begins_with("c3"):
+		super(near_, dt)
+		return
+	Snd.tension(0.5 + 0.5 * near_)
+	main.screen.set_shader_parameter("flee", 0.30 + 0.70 * near_)
 # ---------- his body ----------
 ## size: 1 in the burrow (one metre is 16 cm), 0.26 in the rooms of the people
 func _rat(size: float) -> void:
@@ -176,7 +186,7 @@ func _c3_village() -> void:
 	hud.fade(1, 0)
 	var b := _burrow()
 	_rat(1.0)
-	p.put(Vector3(0, 0.05, 9.6), 0.0)
+	p.put(Vector3(-7, 0.05, 16.0), 0.0)
 	Mood.night = 0.5
 	Snd.beds({"under_floor": 1.0}, 1.5)
 	Snd.music("rat_home", 2.5)
@@ -202,7 +212,7 @@ func _c3_village() -> void:
 	hud.task(["RT_04"])
 	hud.fade(0, 1.2)
 	p.frozen = false
-	_walk_to([Vector3(0, 0, 4), Vector3(0, 0, -3), Vector3(0, 0, -7.0), Vector3(0, 0, -10.6)], "")
+	_walk_to(_every(b.tubes["in"], 2).slice(2) + [Vector3(0, 0, -3), Vector3(0, 0, -7.0), Vector3(0, 0, -10.6)], "")
 	await until(func(): return p.global_position.z < -1.5)
 	for i in crowd.size(): if i % 3 == 0: crowd[i].watch = p
 	lines(["R2_01", "R2_02"])
@@ -262,12 +272,23 @@ func _c3_village() -> void:
 	mot.position = Vector3(22.3, 0.24, -13.0)
 	mot.pose = "sit"
 	mot.face_to(Vector3(18, 0, -13))
-	var way_ := [Vector3(1.4, 0.4, -19.0), Vector3(2.2, 0.4, -16.0), Vector3(5.8, 0.4, -13.2), Vector3(9.5, 0.5, -13.0), Vector3(14.0, 0.5, -13.0), Vector3(20.2, 0.5, -13.0)]
+	var way_ := [Vector3(1.4, 0.4, -19.0), Vector3(2.2, 0.4, -16.0), Vector3(5.8, 0.4, -13.2), Vector3(9.5, 0.5, -13.0), Vector3(12.4, 0.5, -13.2)]
+	for k in ["long", "down"]: way_.append_array(_every(b.tubes[k], 2).map(func(q): return q + Vector3.UP * 0.5))
+	way_.append(Vector3(21.3, 0.5, -14.4))
 	var w := _wisp(way_, "ash", 1.3)
 	say("R2_13")
 	hud.help("h_trail", 8.0)
 	_walk_to(way_, "h_trail")
-	await until(func(): return p.global_position.distance_to(mot.global_position) < 2.5)
+	var lost := [false, 0.0]
+	await until(func():
+		var at_ := p.global_position
+		if not lost[0] and not speaking and (Vector2(at_.x - 20.6, at_.z + 5.0).length() < 2.2 or at_.x > 26.5 or at_.z > -8.0 and at_.x > 10.0 and at_.x < 16.0):      # a tunnel too far
+			lost[0] = true
+			Snd.sfx("st_sai", Vector3.INF, -3.0 - Snd.level)
+			say("R2_28")
+			hud.help("h_trail", 7.0)
+		if Vector2(at_.x - 12.6, at_.z + 13.0).length() < 2.0: lost[0] = false
+		return at_.distance_to(mot.global_position) < 2.6)
 	_arrived()
 	w.queue_free()
 	busy = true
@@ -279,6 +300,9 @@ func _c3_village() -> void:
 	for l in ["R2_15", "R2_16"]: await say(l)
 	await choose(["R2_17"])
 	await say("R2_18")
+	p.look_to(Vector3(15.6, 1.1, -13), 0.8)
+	say("R2_29")
+	await b.roll_coin()
 	busy = false
 	p.frozen = false
 	hud.done("RT_05")
@@ -315,6 +339,11 @@ func _c3_village() -> void:
 	await say("R2_27")
 	await hud.fade(1, 1.2)
 	busy = false
+func _every(P: Array, n_: int) -> Array:
+	var out: Array = []
+	for i in range(0, P.size(), n_): out.append(P[i])
+	if out[-1] != P[-1]: out.append(P[-1])
+	return out
 ## The whole floor of the hall is a drum. He may beat with them (E); nobody hears him, and that is the point.
 func _beat_tails(b: Burrow, crowd: Array) -> void:
 	hud.need("h_tail")
@@ -451,6 +480,7 @@ func _the_paw() -> void:
 		var q: Array = HOLES[plan[i]]
 		var dark: bool = i >= 4                                             # later all three go out: only his nose knows
 		hud.need("h_paw2" if dark else "h_paw")
+		Snd.tension(0.30 + 0.09 * i)
 		var w := _wisp([q[0] + Vector3(0, 0.6, 0), q[0].lerp(Vector3(60, 0, 0), 0.35) + Vector3(0, 0.5, 0)], "cat", 1.8, 0.7, 0.12)
 		for k in 3: if k == plan[i] or dark: create_tween().tween_property(b.rays[k], "light_energy", 0.0, 0.25)
 		Snd.sfx("scratch" if i % 2 == 0 else "claws_wood", q[0] + Vector3(0, 0.6, 0), 4)
@@ -538,13 +568,12 @@ func _c3_letter() -> void:
 	hud.fade(1, 0)
 	p.frozen = true
 	_sign("t_ten", 2.6)
+	await _the_errand()
 	var d: Drain = main.open("drain")
 	_rat(1.0)
 	p.put(Vector3(0, 0.05, 10.4), 0.0)
 	Mood.night = 0.82
-	Snd.beds({"lane_drip": 0.7}, 1.0)
-	await wait(0.6)
-	for l in ["R4_01", "R4_02", "R4_03"]: await say(l)
+	Snd.beds({"lane_drip": 0.9, "night_wind": 0.35}, 1.0)
 	hud.fade(0, 1.2)
 	p.look_to(Vector3(0, 1.0, 0), 0.1)
 	await inspect("letter_item", ["R4_07"], -1, "paper_small")
@@ -552,22 +581,26 @@ func _c3_letter() -> void:
 	hud.task(["RT_10"])
 	_nose({"near": 3.4, "far": 26.0, "hide": [d.water, d.drops], "glow": Color(0.020, 0.036, 0.034), "amb": Color(0.40, 0.56, 0.52)})
 	# where the wind blows from, and where it only stinks
-	var R_: Array = d.data.rooms
-	var way_: Array = [Vector3(0, 0, 4)]
-	for i in R_.size():
-		var x: float = R_[i][0]
-		var z: float = -R_[i][1]
-		for k in 3:
-			var to: float = x + (k - 1) * d.data.gap
-			var good: bool = k == int(d.data.way[i])
-			_wisp([Vector3(to, 0.9, z - 12.0 if good else z - 9.0), Vector3(to, 0.9, z - 4.4), Vector3(lerpf(to, x, 0.45), 0.8, z - 2.6)] + ([Vector3(x, 0.8, z + 0.5)] if good else []), "air" if good else "rot", 1.5 if good else 0.55, 0.55 if good else 0.4, 0.45 if good else 0.9)
-			if good: way_.append_array([Vector3(x, 0, z - 1.6), Vector3(to, 0, z - 2.9), Vector3(to, 0, z - 6.0), Vector3(to, 0, z - 11.0)])
-	var out := Vector3(d.data.mouth[0], 0, -d.data.mouth[1])
-	way_.append(out + Vector3(0, 0, -1.6))
+	for q in d.pipes:
+		if q.kind == "in": continue
+		var r: Array = d.data.rooms[q.a]
+		var mid := Vector3((r[0] + r[2]) * 0.5, r[4] + 0.8, -(r[1] + r[3]) * 0.5)
+		var ends := [q.p] if q.kind != "loop" else [q.p, q.p.duplicate()]
+		if q.kind == "loop": ends[1].reverse()
+		for P: Array in ends:
+			var far_: Vector3 = P[mini(9, P.size() - 1)] + Vector3.UP * 0.9
+			var on_: bool = q.kind == "on"
+			var line := [far_, P[mini(5, P.size() - 1)] + Vector3.UP * 0.9, P[0] + Vector3.UP * 0.9, (P[0] + Vector3.UP * 0.9).lerp(mid, 0.55)]
+			if on_ and q.a == 2: line[3] = P[0] + Vector3(-1.1, 0.3, 0); line.append(d.foot() + Vector3(-0.9, 0.7, 0))
+			_wisp(line, "air" if on_ else "rot", 1.5 if on_ else 0.5, 0.55 if on_ else 0.42)
+	var at_foot: float = d.data.at[2] + 3.9
+	var end_: float = d.data.end
+	var go_on := func(from: float): _walk_to(d.way(from, at_foot if from < at_foot else end_ - 0.4), "h_drain")
 	p.frozen = false
-	_walk_to(way_, "h_drain")
+	go_on.call(2.5)
 	await until(func(): return p.global_position.z < 5.0)
-	Snd.sfx("thunder", Vector3(0, 1, 20), -6)
+	Snd.sfx("thunder", Vector3(0, 1, 20), -4)
+	d.storm = true
 	await wait(0.3)
 	say("R4_04")
 	hud.hear("RS_02", 4.0)
@@ -576,39 +609,74 @@ func _c3_letter() -> void:
 	p.zoom(74, 0.5)
 	fleeing = true
 	var roar := Snd.src("flood", d, Vector3.ZERO, 0.0, 5.0)
-	var z_: float = p.global_position.z + 13.0
+	var draught := Snd.src("night_wind", d, d.mouth_of(0), 4.0, 3.0)          # the right mouth can also be heard
+	var z_: float = d.where(p.global_position).s - 13.0
 	var last := 0
 	var blocked := 0.0
-	var t := 0.0
-	while p.global_position.z > out.z - 1.0:
+	var climb := [0]                                                          # 0 before the chain, 1 on it, 2 above
+	var ring := -1                                                            # the loop he is in
+	while true:
 		var dt: float = await tick
 		if scene != "c3_letter": return
-		t += dt
-		var here := p.global_position
-		for i in R_.size(): if here.z < -R_[i][1] - 1.0: last = maxi(last, i)
-		var gap := z_ - here.z
-		z_ -= dt * ((2.30 - 0.15 * mini(hunt.deaths, 4)) if gap < 13.0 else 5.5)
-		d.flood(z_, here.x)
-		roar.global_position = Vector3(here.x, 0.8, z_)
+		var w := d.where(p.global_position)
+		if w.pipe >= 0 and d.pipes[w.pipe].kind == "on" and w.s > end_ - 1.2: break
+		if w.room > last and (w.room != 3 or climb[0] == 2):
+			last = w.room
+			draught.global_position = d.mouth_of(last)
+			if last in [2, 4]: Snd.sfx("s_drip" if Snd.has("s_drip") else "splash", p.global_position, -8)
+		var me: float = w.s
+		if w.pipe >= 0 and d.pipes[w.pipe].kind == "loop": me = maxf(d.pipes[w.pipe].s, minf(w.s, d.pipes[w.pipe].s + d.pipes[w.pipe].end - w.s))      # the water comes from both ends
+		var gap: float = me - z_
+		z_ += dt * ((2.30 - 0.15 * mini(hunt.deaths, 4)) if gap < 13.0 else 5.5)
+		if climb[0] == 1: z_ = minf(z_, d.data.at[2] + 2.6)
+		d.tide = z_
+		roar.global_position = d.spot(z_) + Vector3.UP * 0.8
 		var near_ := smoothstep(11.0, 1.5, gap)
 		flight(near_, dt)
 		p.shake(0.05 + 0.22 * near_)
 		blocked -= dt
-		if blocked < 0.0 and here.z < -R_[last][1] - 9.0 and absf(here.x - R_[last][0] - (int(d.data.way[last]) - 1) * d.data.gap) > 1.5:
+		if w.pipe >= 0 and blocked < 0.0 and w["in"] > 3.2 and d.pipes[w.pipe].kind in ["shut", "mud"]:
 			blocked = 8.0
+			Snd.sfx("st_sai", Vector3.INF, -2.0 - Snd.level)
 			say("R4_05")
 			hud.help("h_drain2", 6.0)
-		if gap < 0.9:
+		if w.pipe >= 0 and d.pipes[w.pipe].kind == "loop" and w["in"] > 4.0 and w.s < d.pipes[w.pipe].end - 4.0: ring = w.pipe
+		elif w.room >= 0 and ring >= 0:
+			ring = -1
+			if blocked < 0.0:
+				blocked = 8.0
+				Snd.sfx("st_sai", Vector3.INF, -2.0 - Snd.level)
+				say("R4_10")
+				hud.help("h_drain2", 6.0)
+		if climb[0] == 0 and w.room == 2 and Vector2(p.global_position.x - d.foot().x, p.global_position.z - d.foot().z).length() < 0.85:
+			climb[0] = 1
+			_arrived()
+			p.look_to(d.top() + Vector3(1.0, 0.9, 0), 0.4)
+			hud.help("h_rail3", 5.0)
+			var up := func():
+				along = 0.0
+				await rail([d.foot() + Vector3(0, 0.05, 0), d.top() + Vector3(0, 0.25, 0), d.top() + Vector3(1.5, 0.08, 0)], 2.0, "h_rail3", Callable(), "chain" if Snd.has("chain") else "claws_wood", 0.5)
+				if scene != "c3_letter": return
+				climb[0] = 2
+				go_on.call(d.data.at[2] + 9.5)
+			up.call()
+		if gap < 0.9 and climb[0] != 1:
 			hunt.deaths += 1
 			fleeing = false
 			if lids.shut: lids.put(false, true)
 			Snd.sfx("splash", Vector3.INF, 6)
 			await _caught("d_flood")
 			fleeing = true
-			p.put(Vector3(R_[last][0], 0.05, -R_[last][1] - 0.9), 0.0)
-			z_ = p.global_position.z + 12.0
+			var s_: float = d.data.at[last] - 1.0
+			if last == 2: climb[0] = 0
+			p.put(d.spot(s_) + Vector3.UP * 0.05, atan2(d.spot(s_).x - d.spot(s_ + 1.5).x, d.spot(s_).z - d.spot(s_ + 1.5).z))
+			z_ = s_ - 12.0
+			ring = -1
 			hud.help("h_drain2", 7.0)
-			_walk_to(way_.slice(1 + last * 4), "h_drain")
+			go_on.call(s_ + 1.0)
+	draught.queue_free()
+	d.storm = false
+	var out := Vector3(d.data.mouth[0], 0, -d.data.mouth[1])
 	fleeing = false
 	_arrived()
 	flight_music(false)
@@ -618,7 +686,7 @@ func _c3_letter() -> void:
 	p.zoom(62, 0.8)
 	glide(roar, "volume_db", -40.0, 2.5)
 	d.drops.emitting = false
-	create_tween().tween_property(d.water, "position:y", -2.2, 1.2)
+	create_tween().tween_property(d, "tide", -49.0, 3.0)
 	hud.done("RT_10")
 	hud.add_task("RT_11")
 	# a tower with a mouth
@@ -654,8 +722,8 @@ func _c3_letter() -> void:
 	l_.global_position = at_
 	l_.rotation.x = -PI / 2
 	Snd.sfx("envelope", Vector3.INF, 2)
-	await cut([{"t": 2.6, "a": pole + Vector3(1.9, 11.6, 5.6), "b": pole + Vector3(1.5, 11.5, 5.0), "at": pole + Vector3(0, 10.9, 2.6), "fov": 48, "run": func(k: float, _dt: float): l_.global_position = at_ + Vector3(0, 0, -2.3 * k)},
-		{"t": 2.2, "a": pole + Vector3(-5.0, 3.0, 9.0), "b": pole + Vector3(-5.6, 2.6, 10.0), "at": pole + Vector3(0, 8.5, 2), "fov": 56, "do": func():
+	await cut([{"t": 2.6, "a": pole + Vector3(1.9, 11.6, 5.6), "b": pole + Vector3(1.5, 11.5, 5.0), "at": pole + Vector3(0, 10.9, 2.6), "fov": 48, "hear": [[0.4, "paper_small", null, 2.0], [1.2, "envelope", null, 2.0], [2.2, "stick_tap", null, 0.0, 0.7]], "run": func(k: float, _dt: float): l_.global_position = at_ + Vector3(0, 0, -2.3 * k)},
+		{"t": 2.2, "a": pole + Vector3(-5.0, 3.0, 9.0), "b": pole + Vector3(-5.6, 2.6, 10.0), "at": pole + Vector3(0, 8.5, 2), "fov": 56, "hear": [[0.5, "far_dog", pole + Vector3(-20, 1, -20), 4.0], [1.0, "thud", pole + Vector3(0, 8, 2), 0.0, 0.7], [1.5, "moto_pass", pole + Vector3(20, 1, -10), -4.0]], "do": func():
 			l_.visible = false
 			Snd.sfx("drawer", pole + Vector3(0, 9, 2), 2, 0.6)}])
 	l_.queue_free()
@@ -667,6 +735,45 @@ func _c3_letter() -> void:
 	await hud.fade(1, 0.8)
 	Save.story.answers["c3_letter"] = "sent"
 	busy = false
+## Film: the head man gives him the letter. Nobody down there knows what it is.
+func _the_errand() -> void:
+	var b := _burrow()
+	_rat(1.0)
+	p.put(Vector3(0, 0.05, -12.0), 0.0)
+	p.hand.visible = false
+	Mood.night = 0.6
+	Snd.beds({"under_floor": 1.0, "lane_drip": 0.3}, 0.6)
+	var n_ := Node3D.new()
+	b.add_child(n_)
+	var tx := Beast.make("ratblue", 1.22)
+	n_.add_child(tx)
+	tx.position = Vector3(-0.75, 0.02, -21.9)
+	var coc := Beast.make("coc", 0.95)
+	n_.add_child(coc)
+	coc.position = Vector3(0.75, 0.02, -21.0)
+	tx.face_to(coc.position)
+	coc.face_to(tx.position)
+	tx.pose = "stand"
+	coc.pose = "stand"
+	tx.watch = coc
+	coc.watch = tx
+	var l_ := _item("letter_item")
+	n_.add_child(l_)
+	l_.scale = Vector3.ONE * 2.2
+	l_.position = Vector3(-0.12, 0.62, -21.35)
+	l_.rotation = Vector3(-0.5, 0.4, 0.15)
+	b.lamp(Vector3(0.2, 1.5, -20.2), Color(1.0, 0.68, 0.36), 1.3, 4.5).reparent(n_)
+	hud.fade(0, 1.0)
+	await cut([
+		{"t": 4.6, "a": Vector3(2.6, 1.0, -19.4), "b": Vector3(2.0, 0.95, -19.9), "at": Vector3(-0.1, 0.75, -21.5), "fov": 50, "say": "R4_01", "hear": [[0.3, "rat_talk", Vector3(-0.7, 0.9, -21.9), 0.0], [2.2, "paper_small", Vector3(0, 0.6, -21.3), 4.0]]},
+		{"t": 2.6, "a": Vector3(-0.1, 0.95, -20.5), "b": Vector3(-0.1, 0.85, -20.75), "at": Vector3(-0.12, 0.62, -21.35), "fov": 42, "say": "R4_02", "hear": [[0.2, "sniff", Vector3(0.4, 0.8, -21.2), 4.0], [1.1, "envelope", Vector3(0, 0.6, -21.3), 2.0]]},
+		{"t": 4.4, "a": Vector3(0.95, 1.15, -20.3), "b": Vector3(0.70, 1.15, -20.7), "at": Vector3(-0.75, 1.05, -21.9), "fov": 44, "say": "R4_03", "hear": [[0.3, "rat_talk", Vector3(-0.7, 0.9, -21.9), 1.0, 0.9], [2.0, "far_dog", Vector3(-20, 4, -40), -2.0], [3.2, "heart", null, -4.0]], "do": func():
+			l_.position = Vector3(0.48, 0.66, -21.12)
+			tx.watch = null
+			tx.watch_at = Vector3(1.0, 1.0, -19.6)}])
+	await hud.fade(1, 0.5)
+	n_.queue_free()
+	p.hand.visible = true
 ## He carries it between his teeth: the lower edge of everything he sees.
 func _in_mouth() -> Node3D:
 	var m := _item("letter_item")

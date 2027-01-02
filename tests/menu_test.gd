@@ -33,7 +33,7 @@ func _slides() -> void:
 	var slow := 0
 	snd.log.clear()
 	for i in m.SLIDES.size() + 1:
-		var pages := ["home", "scenes", "scenes1", "scenes2", "scenes3", "settings", "credits"]
+		var pages := ["home", "scenes", "scenes0", "scenes1", "scenes2", "scenes3", "settings", "credits"]
 		if pics == "": m.show_page(pages[i % 4])
 		if i > 0:
 			m.slides_t = m.EVERY - 0.001                      # as if the twelve seconds were over
@@ -60,7 +60,7 @@ func _slides() -> void:
 				await shot("slide%02d_%s_%s" % [m.slide, q[0], "a" if t < 0.5 else "b"])
 	ok(names.size() == m.SLIDES.size() + 1 and names[0] == "print" and names[-1] == "print", "%d pictures come round: %s" % [m.SLIDES.size(), names])
 	ok(loud.is_empty(), "the places behind the menu are silent %s" % [loud if not loud.is_empty() else ""])
-	ok(snd._beds.keys() == ["lane_night"] and snd._music_name == "menu", "the menu keeps its own sound %s %s" % [snd._beds.keys(), snd._music_name])
+	ok(snd._beds.keys() == ["lane_night"] and snd._music_name == "chu_de", "the menu keeps its own sound %s %s" % [snd._beds.keys(), snd._music_name])
 	ok(moved.is_empty() and snd.log.filter(func(k): return k.begins_with("step_")).is_empty(), "nobody walks or falls behind the menu %s" % [moved if not moved.is_empty() else ""])
 	ok(m.foot.text == "" or m.foot.text.begins_with("Esc") or m.foot.text == "\u00a9 Muck Studio - 2027", "the footer")
 	ok(m.foot.get_theme_font("font").has_char(0xA9), "the font has the sign")
@@ -103,6 +103,7 @@ func _run() -> void:
 	var lang = root.get_node("Lang")
 	var save = root.get_node("Save")
 	save.settings.lang = ""
+	save.story.scene = "c1_tree"
 	var m = main.menu
 	m.home()
 	await frames(20)
@@ -111,7 +112,7 @@ func _run() -> void:
 	for c in ["vi", "en"]:
 		save.settings.lang = c
 		save.apply()
-		for p in ["home", "scenes", "scenes1", "scenes2", "scenes3", "settings", "credits"]:
+		for p in ["home", "scenes", "scenes0", "scenes1", "scenes2", "scenes3", "settings", "credits"]:
 			m.show_page(p)
 			await frames(6)
 			var wide := true

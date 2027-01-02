@@ -97,12 +97,12 @@ DN_40,Con mèo / The cat,Tự mày nói đấy nhé.,You said it yourself.,DN_40
 DN_41,Chuột cụt đuôi / The rat with half a tail,Nó tưởng mẹ nó gọi nó về.,He thinks his mother called him home.,DN_41.mp3
 DN_42,Chuột cụt đuôi / The rat with half a tail,Thư ấy là tao đưa.,I carried that letter.,DN_42.mp3
 DT_27,[việc / task],Xong trước khi nó tới nơi,Be done before it reaches you,
-DN_22,Dũng,"Ai viết phấn lên cột. ""Tới năm. Lùi hai. Tới bốn. Đếm người.""","Chalk on the pole. ""Forward five. Back two. Forward four. Count the people.""",DN_22.mp3
-DN_23,Dũng,Đường này làm gì có ai mà đếm.,There's nobody on this road to count.,DN_23.mp3
+DN_22,Dũng,Cây đa. Chiều nay đi qua đây làm gì có cây đa nào.,A banyan. I came this way in the afternoon and there was no banyan.,DN_22.mp3
+DN_23,Dũng,"Ai khắc lên thân cây, nhựa còn ướt. Đường này làm gì có ai mà đếm.",Somebody has cut words into it. The sap is still wet. But there's nobody on this road to count.,DN_23.mp3
 DN_24,Dũng,... Có. Họ đứng cạnh cột.,... There is. They stand by the poles.,DN_24.mp3
-DN_25,Dũng,Lùi hai người. Đi giật lùi. Người ấy đang đi theo mình.,Back two. Walking backwards. That one is coming after me.,DN_25.mp3
-DN_26,Dũng,Tới bốn. ... Có đứa không phải người.,Forward four. ... One of them isn't a person.,DN_26.mp3
-DN_27,Dũng,Đếm sai rồi.,I counted wrong.,DN_27.mp3
+DN_25,Dũng,Người vừa rồi đang đi theo mình. Đừng quay lưng lại.,The one I just touched is coming after me. I mustn't turn my back.,DN_25.mp3
+DN_26,Dũng,Khoan. ... Có đứa không phải người.,Wait. ... One of them isn't a person.,DN_26.mp3
+DN_27,Dũng,Lại dưới gốc đa. Mình đếm sai rồi.,Under the banyan again. I counted wrong.,DN_27.mp3
 DN_28,Dũng,Mình quay lưng lại với họ. Không được quay lưng.,I turned my back on them. I mustn't.,DN_28.mp3
 DN_29,Dũng,Cổng. Lúc nãy chỗ này làm gì có cổng.,A gate. There was no gate here before.,DN_29.mp3
 DB_03,Dũng,... Không có ai. Canh còn bốc khói.,... There's nobody. The soup is still steaming.,DB_03.mp3
@@ -115,9 +115,7 @@ DB_15,Tí,Anh đừng ngồi.,Don't sit down.,DB_15.mp3
 DB_16,Dũng,Chín mươi chín người. Và một cái ghế.,Ninety-nine people. And one chair.,DB_16.mp3
 DB_17,Dũng,Nến cưới. Tắt đi thì không cưới xin gì nữa.,"The wedding candles. Put them out, and there's no wedding.",DB_17.mp3
 DC_12,Dũng,Im hết rồi. Cái gì ở sau lưng mình?,It's all gone quiet. What is behind me?,DC_12.mp3
-DT_22,[việc / task],"Tới người thứ 5, chạm vào cột","Forward to the 5th person, touch the pole",
-DT_23,[việc / task],"Đi giật lùi 2 người, chạm vào cột","Walk backwards past 2 people, touch the pole",
-DT_24,[việc / task],Tới người thứ 4. Chuột không tính,Forward to the 4th person. Rats do not count,
+DT_22,[việc / task],Làm theo lời khắc trên cây đa,Do what is cut into the banyan,
 DT_25,[việc / task],Tìm bàn có tên mình,Find the table with your name,
 DT_26,[việc / task],Thổi tắt hai cây nến trên bàn thờ,Blow out the two candles on the altar,
 DN_21,Dũng,Nó vào rồi. Gọi tên. Ông bảo nó cần cái tên.,It's inside. The names. Grandfather said it wants the names.,DN_21.mp3
