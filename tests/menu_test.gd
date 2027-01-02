@@ -33,7 +33,7 @@ func _slides() -> void:
 	var slow := 0
 	snd.log.clear()
 	for i in m.SLIDES.size() + 1:
-		var pages := ["home", "scenes", "scenes0", "scenes1", "scenes2", "scenes3", "settings", "credits"]
+		var pages := ["home", "scenes", "scenes0", "scenes1", "scenes2", "scenes3", "scenes4", "settings", "credits"]
 		if pics == "": m.show_page(pages[i % 4])
 		if i > 0:
 			m.slides_t = m.EVERY - 0.001                      # as if the twelve seconds were over
@@ -112,11 +112,11 @@ func _run() -> void:
 	for c in ["vi", "en"]:
 		save.settings.lang = c
 		save.apply()
-		for p in ["home", "scenes", "scenes0", "scenes1", "scenes2", "scenes3", "settings", "credits"]:
+		for p in ["home", "scenes", "scenes0", "scenes1", "scenes2", "scenes3", "scenes4", "settings", "credits"]:
 			m.show_page(p)
 			await frames(6)
 			var wide := true
-			for b in m.list.get_children(): if b.get_global_rect().end.y > root.get_visible_rect().size.y or b.text.strip_edges() == "": wide = false
+			for b in m.list.get_children(): if b.get_global_rect().end.y > root.get_visible_rect().size.y - (0.0 if p == "home" else 30.0) or b.text.strip_edges() == "": wide = false
 			if m.foot.get_global_rect().end.y > root.get_visible_rect().size.y - 8: wide = false
 			ok(wide and m.list.get_child_count() > 0, "%s page in %s fits" % [p, c])
 			await shot(c + "_" + p)

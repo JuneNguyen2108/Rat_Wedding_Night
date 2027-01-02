@@ -28,4 +28,5 @@ def robe(n, c, dark, gold):                                                # old
         for ox in (0, -256): d.ellipse((x+ox-17, y-17, x+ox+17, y+17), outline=g, width=2); d.ellipse((x+ox-11, y-11, x+ox+11, y+11), outline=g, width=1); [d.line((x+ox-7, y+e, x+ox+7, y+e), fill=g, width=2) for e in (-5, 0, 5)]; d.line((x+ox, y-9, x+ox, y+9), fill=g, width=2)
     a = arr(i); a = tint(a, fbm(256, 256, 26, 2)-.5, dark, 1.4); save(n, grain(a, 6))
 robe("robe_red", "b02418", "4c0a08", "c8942c"); robe("robe_blue", "24506a", "0c1e2c", "8a9a6a"); robe("robe_green", "3c5c34", "141e10", "a88a34")
+hair("pelt_white", "d8d2c6", "fbf7ee", "a49a8c", k=.8); hair("pelt_muop", "8a7c66", "c4b596", "4a3e30")       # last, so that the older hides keep their chance numbers
 print(T.DONE)

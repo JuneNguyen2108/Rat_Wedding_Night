@@ -113,4 +113,17 @@ for sd, tg in ((1, "r"), (-1, "l")):                                            
     c = it("ratpaw_" + tg); c.tube([(0, .16, -.02), (0, .05, .0), (0, -.02, .0)], .024, "pelt_rat", 7); c.tube([(0, -.02, 0), (0, -.045, -.004)], .021, "hide_bare", 7)
     for k in range(4): a = (-.45+.3*k)*1.1; x, y = .018*math.sin(a)*1.6, -.045; c.tube([(x, y, -.004), (x+.022*math.sin(a), y-.022, .004), (x+.036*math.sin(a), y-.040, -.010)], .0062, "hide_bare", 5); c.tube([(x+.036*math.sin(a), y-.040, -.010), (x+.042*math.sin(a), y-.050, -.020)], .0028, "fang", 4)
     c.put(shade=False)
+# ---------- Chapter 4: the forepaws of the two cats, the snake in the ditch, the bowl of the boy ----------
+for tg, pelt, pad in (("", "cat_black", "c_hair"), ("white", "pelt_white", "c_pink")):
+    for sd, e in ((1, "r"), (-1, "l")):
+        c = it(f"catpaw{tg}_{e}"); c.tube([(0, .22, -.05), (0, .10, -.012), (0, .0, .0)], .034, pelt, 9); c.tube([(0, .02, 0), (0, -.03, -.002), (0, -.050, -.006)], .039, pelt, 9)
+        for k in range(4): a = (-.45+.3*k)*1.15; x = .026*math.sin(a)*1.9; c.tube([(x*.8, -.030, .000), (x+.010*math.sin(a), -.066, .002), (x+.014*math.sin(a), -.084, -.012)], .0145, pelt, 7); c.tube([(x+.014*math.sin(a), -.088, -.010), (x+.018*math.sin(a), -.103, -.020)], .0034, "fang", 4)
+        c.box((0, -.045, -.046), (.040, .030, .012), pad); c.put(shade=False)
+c = it("cobra_item"); P = [(.30*math.cos(.9*k)*(1-.05*k), .26*math.sin(.9*k)*(1-.05*k), .035+.012*k) for k in range(9)]; c.tube(P, .040, "pelt_rat", 7); q = P[-1]; c.tube([q, (.06, .02, .24), (.02, .05, .42), (.0, .0, .56)], .034, "pelt_rat", 7)
+c.sheet(lambda u, v: (.115*(2*u-1)*math.sin(pi*(.12+.80*v)), .030+.030*(2*u-1)**2-.02*v, .36+.24*v), 6, 5, "pelt_rat"); c.sheet(lambda u, v: (.115*(1-2*u)*math.sin(pi*(.12+.80*v)), .026+.030*(2*u-1)**2-.02*v, .36+.24*v), 6, 5, "c_cream"); c.tube([(0, .01, .56), (0, -.05, .60), (0, -.12, .585)], .032, "pelt_rat", 7); [c.box((s*.022, -.075, .603), (.008, .012, .008), "c_yellow") for s in (-1, 1)]; c.put(shade=False)
+c = it("tibowl_item"); c.lathe([(.028, 0), (.027, .009), (.052, .038), (.058, .054), (.055, .054), (.047, .036), (0, .015)], ["c_white", "c_white", "c_blue", "c_white", "c_white", "c_white"], 16, caps=False); c.box((.052, .012, .040), (.016, .030, .016), "coal")
+for k, (x, y, a) in enumerate(((-.012, .006, 12), (.016, -.008, 62))): c.sheet(lambda u, v, x=x, y=y, k=k: (x+.032*(u-.5)*2*(1-.3*abs(v-.5)), y+.026*(v-.5)*2, .034+.010*k+.008*math.sin(u*7+k)*math.sin(v*6)), 5, 5, "crust")
+c.put(shade=False)
+c = it("crust_item"); c.sheet(lambda u, v: (.036*(u-.5)*2*(1-.35*abs(v-.5)), .030*(v-.5)*2*(1-.3*abs(u-.5)), .010+.007*math.sin(u*7)*math.sin(v*6)), 6, 6, "crust"); c.put(shade=False)
+c = it("sledge_item"); c.tube([(0, 0, -.12), (0, 0, .62)], .016, "wood", 6).box((0, 0, .62), (.20, .085, .085), "rust"); c.put()      # scene 38: what the shrine was broken with
 finish("items", keep=KP, merge_=False)

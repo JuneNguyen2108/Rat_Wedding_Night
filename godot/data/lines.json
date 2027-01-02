@@ -3628,8 +3628,8 @@
 "vi": "Ông nội",
 "en": "Grandfather"
 },
-"vi": "Mướp ơi tao sai. Cá chép không phải mày ăn. Cá chép là tao bán, lấy thuốc cho con tao.",
-"en": "Mướp, I did you wrong. You never ate the carp. I sold them, for my boy's medicine."
+"vi": "Mướp ơi tao sai. Cá chép không phải mày ăn. Cá chép là tao bán, lấy thuốc cho cháu tao.",
+"en": "Mướp, I did you wrong. You never ate the carp. I sold them, for my grandson's medicine."
 },
 "DG_05": {
 "who": {
@@ -4996,8 +4996,8 @@
 "vi": "Cộc",
 "en": "Cộc"
 },
-"vi": "Đêm rằm. Kiệu hoa đi ngang cổng nhà họ Tạ. Và đèn trong nhà có sáng.",
-"en": "Full moon. The bride passes the gate of the Tạ. And there is a light in the house."
+"vi": "Đêm mười bốn. Tập rước lần cuối. Kiệu hoa đi ngang cổng nhà họ Tạ. Và đèn trong nhà có sáng.",
+"en": "The fourteenth night. The last rehearsal. The bride passes the gate of the Tạ. And there is a light in the house."
 },
 "R6_02": {
 "who": {
@@ -5148,8 +5148,8 @@
 "vi": "Mèo ba chân",
 "en": "The three-legged cat"
 },
-"vi": "Mày về đi. Nó thì không. Gà gáy canh năm mới mở cửa. Từ giờ đến đó, muốn đòi nó thì tìm cho ra tên đứa thứ một trăm.",
-"en": "You may go. He may not. The gate opens at the fifth watch. If you want him back before then, find the name of the hundredth."
+"vi": "Mày về đi. Nó thì không. Gà gáy canh năm đêm mai mới mở cửa. Từ giờ đến đó, muốn đòi nó thì tìm cho ra tên đứa thứ một trăm.",
+"en": "You may go. He may not. The gate opens at the fifth watch of tomorrow night. If you want him back before then, find the name of the hundredth."
 },
 "R6_21": {
 "who": {
@@ -5310,5 +5310,1125 @@
 },
 "vi": "[Nước dồn tới trong cống]",
 "en": "[Water coming down the drain]"
+},
+"M1_01": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Hang mèo sau núi Trọc. Chuột làng tao chưa con nào lên đây mà về.",
+"en": "The cats' cave, behind Bald Hill. No rat of ours ever went up there and came back."
+},
+"M1_02": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Miêu Chủ của chúng nó chỉ còn một mắt. Phải hỏi đúng con ấy.",
+"en": "Their lord has only one eye left. He is the one I must ask."
+},
+"M1_03": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Bốn mươi đôi mắt. Tao cần một con mắt lẻ.",
+"en": "Forty pairs of eyes. I need the odd one."
+},
+"M1_04": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Nhìn nghiêng thì đôi nào cũng thành lẻ. Bước sang bên mà nhìn lại.",
+"en": "Seen from the side, every pair is an odd one. Step aside and look again."
+},
+"M1_05": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Hai mắt. Nó chỉ quay nghiêng.",
+"en": "Two eyes. It was only looking sideways."
+},
+"M1_06": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Chúng nó ngồi gần hơn rồi.",
+"en": "They are sitting closer now."
+},
+"M1_07": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Này. Ông là Miêu Chủ?",
+"en": "You there. Are you their lord?"
+},
+"M1_08": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Mày đang giẫm lên chân ta.",
+"en": "You are standing on my paw."
+},
+"M1_09": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Đứa thứ một trăm là mèo. Tên nó là gì?",
+"en": "The hundredth is a cat. What is its name?"
+},
+"M1_10": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Nó là con gái ta. Nó không có tên. Vì thế mới thành chuyện.",
+"en": "She is my daughter. She has no name. That is how all this began."
+},
+"M1_11": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Ba trăm năm nay chưa có chuột nào dám lên hỏi. Ngồi xuống. Ta kể một lần.",
+"en": "In three hundred years no rat has dared to come and ask. Sit. I will tell it once."
+},
+"M1_12": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Bắt đầu từ con mắt.",
+"en": "It starts with the eye."
+},
+"M2_01": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Mười lăm năm trước. Ta còn đủ hai mắt.",
+"en": "Fifteen years ago. I still had both eyes."
+},
+"M2_02": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Mèo gọi người là Bàn Tay. Ta với Bàn Tay có khế ước: giữ đồng, không ăn lúa, không hại Bàn Tay.",
+"en": "We cats call people Hands. We have a pact with the Hands: guard the field, eat no rice, harm no Hand."
+},
+"M2_03": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Đứng yên mà nghe. Xoay cho tới khi nó ở ngay trước mặt. Rồi vồ.",
+"en": "Stand and listen. Turn until it is right in front of you. Then pounce."
+},
+"M2_04": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Một.",
+"en": "One."
+},
+"M2_05": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Hai. Đêm nào cũng thế, bốn mùa lúa liền.",
+"en": "Two. Every night the same, four harvests long."
+},
+"M2_06": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Hụt. Nghe cho kỹ đã.",
+"en": "Missed. Listen first."
+},
+"M2_07": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Mất một vạt lúa. Đêm sau ta giữ lại từ đầu.",
+"en": "A strip of rice lost. The next night I began again."
+},
+"M2_08": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Hổ mang. Mèo không đánh hổ mang: thắng một lần, chết một lần.",
+"en": "A cobra. Cats don't fight cobras: you win once and you die once."
+},
+"M2_09": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Cạnh nó có một Bàn Tay nhỏ.",
+"en": "And beside it, a small Hand."
+},
+"M2_10": {
+"who": {
+"vi": "Bàn Tay nhỏ",
+"en": "The small Hand"
+},
+"vi": "● ●   ●",
+"en": "● ●   ●"
+},
+"M2_11": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Không ai bảo ta nhảy. Trong khế ước không có điều ấy.",
+"en": "Nobody told me to jump. It is not in the pact."
+},
+"M2_12": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Nó về nhà ăn cơm. Nó không biết gì hết.",
+"en": "It went home to supper. It never knew."
+},
+"M2_13": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Con rắn lấy của ta bên phải. Từ giờ mày chỉ thấy những gì ta thấy.",
+"en": "The snake took my right side. From now on you see only what I see."
+},
+"M3_01": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Tháng Sáu năm nay. Mưa. Ta đi tuần thì nghe tiếng con gái ta, ở nhà thợ rèn.",
+"en": "June, this year. Rain. I was on my round when I heard my daughter, at the blacksmith's."
+},
+"M3_02": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Dưới chỗ ngói hở có bốn Bàn Tay. Ta không thấy mặt. Nhưng tiếng thì ta nhớ.",
+"en": "Under the gap in the tiles there are four Hands. I can't see their faces. But I remember the sounds."
+},
+"M3_03": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Một đứa ho. Một đứa gõ búa. Một đứa cười. Một đứa rít điếu.",
+"en": "One coughs. One hammers. One laughs. One smokes a water pipe."
+},
+"M3_04": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Nó ở ngoài sân. Trong cái chum. Năm bước thôi.",
+"en": "She is out in the yard. In the big jar. Five steps, no more."
+},
+"M3_05": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Giữ đồng.",
+"en": "Guard the field."
+},
+"M3_06": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Không ăn lúa.",
+"en": "Eat no rice."
+},
+"M3_07": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Không hại Bàn Tay.",
+"en": "Harm no Hand."
+},
+"M3_08": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Ta đã giữ đúng lời. Đến tiếng cuối cùng.",
+"en": "I kept my word. Down to the last sound."
+},
+"M3_09": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Sáng ra, trong chum có một mảng trắng.",
+"en": "In the morning there was something white in the jar."
+},
+"M3_10": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Ta tha nó về hang. Một nghìn bảy trăm bước, giữa ban ngày. Ta không núp.",
+"en": "I carried her home. Seventeen hundred steps, in broad daylight. I did not hide."
+},
+"M4_01": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Ba ngày ta nằm cạnh nó. Lông nó có mùi tro bếp. Ta ngửi, và ta thấy chỗ nó hay nằm.",
+"en": "I lay beside her for three days. Her fur smelled of hearth ash. I breathed it in, and I saw where she used to lie."
+},
+"M4_02": {
+"who": {
+"vi": "Tuyết",
+"en": "The white cat"
+},
+"vi": "Chỗ này ấm đến tận sáng.",
+"en": "It stays warm here until morning."
+},
+"M4_03": {
+"who": {
+"vi": "Tuyết",
+"en": "The white cat"
+},
+"vi": "Một Bàn Tay nhỏ. Nó sợ mình.",
+"en": "A small Hand. It is afraid of me."
+},
+"M4_04": {
+"who": {
+"vi": "Tuyết",
+"en": "The white cat"
+},
+"vi": "Nhìn chằm chằm là doạ. Nhắm mắt thật chậm là: mình không cắn đâu.",
+"en": "Staring is a threat. Shutting your eyes slowly means: I won't bite."
+},
+"M4_05": {
+"who": {
+"vi": "Tuyết",
+"en": "The white cat"
+},
+"vi": "Nó đặt xuống, rồi nó lùi ra.",
+"en": "It puts something down, and steps back."
+},
+"M4_06": {
+"who": {
+"vi": "Tuyết",
+"en": "The white cat"
+},
+"vi": "Cơm cháy. Mình ăn, nó không động vào mình.",
+"en": "Burnt rice. I eat, and it doesn't touch me."
+},
+"M4_07": {
+"who": {
+"vi": "Tuyết",
+"en": "The white cat"
+},
+"vi": "Ăn xong, nó vẫn không động vào mình.",
+"en": "I have finished, and still it doesn't touch me."
+},
+"M4_08": {
+"who": {
+"vi": "Tuyết",
+"en": "The white cat"
+},
+"vi": "Mình nhìn lâu quá. Nó lùi lại rồi.",
+"en": "I looked too long. It has backed away."
+},
+"M4_09": {
+"who": {
+"vi": "Bàn Tay nhỏ",
+"en": "The small Hand"
+},
+"vi": "● ●   ● ● ●",
+"en": "● ●   ● ● ●"
+},
+"M4_10": {
+"who": {
+"vi": "Tuyết",
+"en": "The white cat"
+},
+"vi": "Nó nói với mình. Mình không hiểu. Nhưng mình thích cái nhịp ấy.",
+"en": "It is talking to me. I don't understand. But I like the beat."
+},
+"M4_11": {
+"who": {
+"vi": "Bàn Tay lớn",
+"en": "A grown Hand"
+},
+"vi": "● ●   ● ● ●",
+"en": "● ●   ● ● ●"
+},
+"M4_12": {
+"who": {
+"vi": "Tuyết",
+"en": "The white cat"
+},
+"vi": "Tay này to hơn. Nhưng đúng nhịp ấy.",
+"en": "This Hand is bigger. But it's the same beat."
+},
+"M5_01": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Lúc ấy chưa có phép gì hết. Bọn ta đến xin. Xin một cái hố, và một cái tên.",
+"en": "There was no magic yet. We came to ask. For a grave, and for a name."
+},
+"M5_02": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Bốn tiếng ta nghe trên mái, giờ ở trong bốn nhà. Tìm đúng cổng thì ngồi xuống. Mèo xin thì ngồi.",
+"en": "The four sounds from the roof are in four houses now. Find the right gates and sit. A cat that asks, sits."
+},
+"M5_03": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Nó nghe thấy bọn ta. Nó không mở.",
+"en": "He hears us. He does not open."
+},
+"M5_04": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Nhà này thôi cười rồi.",
+"en": "They have stopped laughing in here."
+},
+"M5_05": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Nhà này tắt đèn.",
+"en": "This one puts out the lamp."
+},
+"M5_06": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Còn đứa ho. Nhà có cái bếp ấm.",
+"en": "Only the one who coughs is left. The house with the warm kitchen."
+},
+"M5_07": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Không phải nhà này.",
+"en": "Not this house."
+},
+"M5_08": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Không ai mở. Mấy hôm sau họ đập miếu.",
+"en": "Nobody opened. A few days later they broke the shrine."
+},
+"M5_09": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Khế ước có bốn điều. Điều thứ tư là phần của Bàn Tay: mười hai năm, cho một con mèo một cái tên.",
+"en": "The pact has four parts. The fourth is for the Hands: every twelve years, give one cat a name."
+},
+"M5_10": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Ba trăm năm. Họ đập một buổi trưa là xong.",
+"en": "Three hundred years. It took them one noon."
+},
+"M5_11": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Chỉ làng mình thôi. Ta đi nhiều nơi rồi, chỗ khác không thế.",
+"en": "Only our village. I have been to many others. They are not like this."
+},
+"M6_01": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Dưới hang có họng đá. Không con nào xuống. Chưa có ánh sáng nào xuống tới đây.",
+"en": "Below the cave is the throat of rock. None of us goes there. No light has ever come this far."
+},
+"M6_02": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Gõ móng xuống đá. Đá sáng lên một chốc, rồi có thứ gõ lại.",
+"en": "Tap a claw on the rock. It lights up for a moment, and then something taps back."
+},
+"M6_03": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Ba tiếng thì đi. Bốn tiếng thì đừng.",
+"en": "Three taps: go. Four taps: don't."
+},
+"M6_04": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Dưới ấy là bọn không ai gọi tên. Chúng kéo ta xuống, ta lại trèo lên.",
+"en": "Down there are the ones nobody called by name. They pulled me in, and I climbed out again."
+},
+"M6_05": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Được.",
+"en": "Yes."
+},
+"M6_06": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Ta chưa xin gì.",
+"en": "I haven't asked for anything."
+},
+"M6_07": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Ngươi muốn con ngươi sống lại. Ai xuống đây cũng xin một câu ấy.",
+"en": "You want your child alive again. Everyone who comes down here asks for that."
+},
+"M6_08": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Nó chết mà không có tên. Không tên thì cửa không nhận. Phải lấy tên cả làng mà chuộc: đủ một trăm.",
+"en": "She died without a name. The gate won't take the nameless. You must pay for her with the names of the whole village: a full hundred."
+},
+"M6_09": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Sáu món lễ. Hai đứa cưới nhau làm cầu. Và một trăm cái tên.",
+"en": "Six gifts. A bride and a groom for a bridge. And a hundred names."
+},
+"M6_10": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Khế ước. Không hại Bàn Tay.",
+"en": "The pact. Harm no Hand."
+},
+"M6_11": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Họ đập miếu rồi mà. Họ đứt trước.",
+"en": "But they have broken the shrine. They broke it first."
+},
+"M6_12": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Được.",
+"en": "Yes."
+},
+"M6_13": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "(Im lặng)",
+"en": "(Say nothing)"
+},
+"M6_14": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Mèo im lặng là ưng.",
+"en": "A cat that says nothing agrees."
+},
+"M6_15": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Không gió, không sấm. Chỉ lạnh đi, và tiếng xương. Bốn mươi con nhà ta đứng dậy trong những cái thân khác.",
+"en": "No wind, no thunder. It only grew cold, and there was the sound of bones. My forty stood up in other bodies."
+},
+"M7_01": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Mười một đêm. Chúng nó đi trước. Ta đi cuối, và ta đếm.",
+"en": "Eleven nights. They went ahead. I went last, and I counted."
+},
+"M7_02": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Ba mươi. Từ đây ta không muốn nhìn nữa.",
+"en": "Thirty. From here on I did not want to look."
+},
+"M7_03": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Nhắm lại thì thấy tên. Rồi tên cũng tắt.",
+"en": "With the eye shut I saw names. Then the names went out as well."
+},
+"M7_04": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Năm mươi hai. Lò rèn. Ta tưởng đến đây ta sẽ thấy nhẹ.",
+"en": "Fifty-two. The blacksmith's. I thought I would feel lighter here."
+},
+"M7_05": {
+"who": {
+"vi": "Bàn Tay nhỏ",
+"en": "The small Hand"
+},
+"vi": "● ●   ● ● ●",
+"en": "● ●   ● ● ●"
+},
+"M7_06": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Cái nhịp ấy. Cái nhịp đã gọi con ta ra khỏi chỗ ấm.",
+"en": "That beat. The beat that called my child out of the warm place."
+},
+"M7_07": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Ta tưởng nó nhử. Ta có quyền bảo dừng. Ta không bảo.",
+"en": "I thought it was bait. I had the right to call them off. I didn't."
+},
+"M7_08": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Hai miếng cơm cháy.",
+"en": "Two pieces of burnt rice."
+},
+"M7_09": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Chín mươi chín.",
+"en": "Ninety-nine."
+},
+"M7_10": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Thiếu một. Nhà này bốn người, mà trên mâm có năm cái bát.",
+"en": "One short. Four people in this house, and five bowls on the tray."
+},
+"M7_11": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Cái thứ năm đi học xa. Ngươi ngửi thử xem.",
+"en": "The fifth is away at school. Go on, smell it."
+},
+"M7_12": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Ta biết mùi này. Bờ mương. Cạnh con hổ mang.",
+"en": "I know this smell. The ditch. Beside the cobra."
+},
+"M7_13": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Nó ốm, họ bán hai con cá chép trên bàn thờ lấy thuốc, rồi đổ cho ta ăn vụng. Ta mất một chân vì nó.",
+"en": "It fell ill. They sold the two carp from the altar for its medicine, and said I had stolen them. I lost a leg for it."
+},
+"M7_14": {
+"who": {
+"vi": "Mèo ba chân",
+"en": "The three-legged cat"
+},
+"vi": "Một con mắt. Một cái chân. Giờ thì cả nó.",
+"en": "An eye. A leg. Now all of him."
+},
+"M7_15": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Ta nghe xong, và ta im. Lần thứ ba.",
+"en": "I heard him out, and I kept still. For the third time."
+},
+"M8_01": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Hết rồi. Đứa thứ một trăm là con ta. Nó không có tên.",
+"en": "That is all. The hundredth is my child. She has no name."
+},
+"M8_02": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Khoan. Lúc kể tới thằng bé, ông gõ móng. Gõ lại tao nghe.",
+"en": "Wait. When you came to the boy, you tapped with your claw. Tap it again."
+},
+"M8_03": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Nhịp của nó đấy. Ta nghe hai lần. Ta không hiểu tiếng Bàn Tay.",
+"en": "That was its beat. I heard it twice. I don't understand Hand-talk."
+},
+"M8_04": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Tao thì hiểu. Tao ở với người bảy mùa lúa.",
+"en": "I do. I have lived with people for seven harvests."
+},
+"M8_05": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Hai tiếng, nghỉ, rồi ba tiếng. Câu nào vừa cái nhịp ấy?",
+"en": "Two beats, a rest, then three. Which words fit that?"
+},
+"M8_06": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Tuyết ơi. Ăn cơm không?",
+"en": "Snowy. Come and eat."
+},
+"M8_07": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Con mèo kia. Ra đây.",
+"en": "You there, cat. Out here."
+},
+"M8_08": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Đừng sợ. Tao có cơm cháy này.",
+"en": "Don't fear. I have brought you some burnt rice."
+},
+"M8_09": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Không vừa. Nghe lại đi.",
+"en": "It doesn't fit. Listen again."
+},
+"M8_10": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Thằng Tí hay nói câu ấy ở xó bếp. Nằm dưới bàn thờ tao nghe suốt.",
+"en": "Tí used to say that in the corner of the kitchen. I heard it all the time from under the altar."
+},
+"M8_11": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Lão Ba Chân bảo: nó nhử.",
+"en": "The three-legged one told me it was bait."
+},
+"M8_12": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Không phải nhử. Bà gọi tao ăn cũng gọi thế. Tiếng đầu là tên. Tiếng sau là cơm.",
+"en": "It was no bait. Granny called me to eat the same way. First the name. Then the rice."
+},
+"M8_13": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "... Tên gì?",
+"en": "... What name?"
+},
+"M8_14": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Tuyết.",
+"en": "Snowy. Tuyết."
+},
+"M8_15": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Nó có tên.",
+"en": "She had a name."
+},
+"M8_16": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Thế thì nó qua cửa rồi. Ngay từ đầu.",
+"en": "Then she was through the gate already. From the start."
+},
+"M8_17": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Chín mươi chín cái đèn.",
+"en": "Ninety-nine lamps."
+},
+"M8_18": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Lão Ba Chân có biết không?",
+"en": "Did the three-legged one know?"
+},
+"M8_19": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Lão ở nhà ấy bốn năm. Lão biết.",
+"en": "He lived in that house for four years. He knew."
+},
+"M8_20": {
+"who": {
+"vi": "Cộc",
+"en": "Cộc"
+},
+"vi": "Thế thì thả thằng Dũng ra.",
+"en": "Then let Dũng go."
+},
+"M8_21": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Lễ mở rồi, ta không đóng được. Sáu món lễ lấy của ai thì đem trả người ấy. Thiếu lễ, cửa không nhận.",
+"en": "The rite is open and I cannot close it. Take the six gifts back to those they came from. Without them the gate takes nothing."
+},
+"M8_22": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Còn tên con ta, phải có Bàn Tay gọi thì cửa mới nghe. Nó nằm trong nhà nó, bốn tờ giấy giữ.",
+"en": "And my child's name must be called by a Hand, or the gate won't hear. He lies in his own house, held by four strips of paper."
+},
+"M8_23": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Ta không gỡ được giấy. Mày có răng.",
+"en": "I can't touch the paper. You have teeth."
+},
+"M8_24": {
+"who": {
+"vi": "Hắc Tuyền",
+"en": "The black cat"
+},
+"vi": "Đi đi. Trước gà gáy đêm mai. Ta nằm đây giữ lão.",
+"en": "Go. Before the cock crows tomorrow night. I will lie here and hold him."
+},
+"MT_01": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tìm con mắt lẻ trong hang",
+"en": "Find the odd eye in the cave"
+},
+"MT_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Nghe tiếng sột soạt, xoay lại, rồi vồ",
+"en": "Hear the rustle, turn to it, pounce"
+},
+"MT_03": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đi trên mái, tới chỗ ngói hở có đèn",
+"en": "Cross the roof to the lit gap in the tiles"
+},
+"MT_04": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Xuống sát mép mái, nhìn cái chum",
+"en": "Go down to the edge of the roof and look at the jar"
+},
+"MT_05": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Nhắm mắt thật chậm cho nó lại gần",
+"en": "Shut your eyes slowly so that it comes nearer"
+},
+"MT_06": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Ra cửa",
+"en": "Go to the door"
+},
+"MT_07": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Tìm nhà ho, nhà búa, nhà cười, nhà điếu cày",
+"en": "Find the cough, the hammer, the laugh, the pipe"
+},
+"MT_08": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Gõ móng. Đi về phía có ba tiếng",
+"en": "Tap. Go where three taps answer"
+},
+"MT_09": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Đi cuối. Đi hết làng",
+"en": "Go last. Go through the whole village"
+},
+"MT_10": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Gõ lại đúng nhịp ấy",
+"en": "Tap the same beat"
+},
+"ML_01": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "HẾT CHƯƠNG BỐN",
+"en": "END OF CHAPTER FOUR"
+},
+"ML_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "Chương Năm: Sáu Món Lễ",
+"en": "Chapter Five: The Six Gifts"
+},
+"MS_01": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Ho khan, hai tiếng]",
+"en": "[A dry cough, twice]"
+},
+"MS_02": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Búa gõ lên sắt]",
+"en": "[A hammer on iron]"
+},
+"MS_03": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Tiếng cười]",
+"en": "[A laugh]"
+},
+"MS_04": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Điếu cày rít sòng sọc]",
+"en": "[A water pipe gurgling]"
+},
+"MS_05": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Mèo kêu, rất ngắn]",
+"en": "[A cat's cry, very short]"
+},
+"MS_06": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Im hẳn]",
+"en": "[Everything stops]"
+},
+"MS_07": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Ngáy]",
+"en": "[Snoring]"
+},
+"MS_08": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Đài rè]",
+"en": "[A crackling radio]"
+},
+"MS_09": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Nồi sôi]",
+"en": "[A pot boiling]"
+},
+"MS_10": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Chổi quét sân]",
+"en": "[A broom in the yard]"
+},
+"MS_11": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Cốc, cốc, cốc]",
+"en": "[Knock, knock, knock]"
+},
+"MS_12": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Cốc, cốc, cốc, cốc]",
+"en": "[Knock, knock, knock, knock]"
+},
+"MS_13": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Rắn hổ mang phun phì phì]",
+"en": "[A cobra hisses]"
+},
+"MS_14": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Bát lăn trên bậc đá]",
+"en": "[A bowl rolling on the step]"
+},
+"MS_15": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Búa tạ đập gạch]",
+"en": "[A sledgehammer on brick]"
+},
+"MS_16": {
+"who": {
+"vi": "",
+"en": ""
+},
+"vi": "[Xương kêu răng rắc]",
+"en": "[Bones cracking]"
 }
 }

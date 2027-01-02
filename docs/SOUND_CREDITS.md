@@ -545,3 +545,38 @@ Real recordings, all released as CC0 on Freesound and taken from the FSD50K data
 | choir | [GhostChoir.wav](https://freesound.org/s/126543/) | crapsghetti |
 | choir | [Haaaa Epiphany Choir](https://freesound.org/s/394226/) | daalvinz |
 | bowl_sing | [Temple chiming bowl singing bowl.MP3](https://freesound.org/s/352632/) | macdaddyno1 |
+| anvil | [Anvil - Lokomo A 100 kg - Forging hot steel 1 time short](https://freesound.org/s/386117/) | ldezem |
+| anvil | [Anvil - Lokomo 125 kg - Hammer on 3mm steel 1 time short v2](https://freesound.org/s/386114/) | ldezem |
+| anvil | [04_hammering_into_the_anvil.wav](https://freesound.org/s/420102/) | 14F_Panska_Dittrichova_Diana |
+| quench | [sizzle2-water-into-hot-pan.wav](https://freesound.org/s/405755/) | davidh4976 |
+| quench | [sizzle3-water-into-hot-pan.wav](https://freesound.org/s/405754/) | davidh4976 |
+| quench | [Steam iron.wav](https://freesound.org/s/424971/) | dersinnsspace |
+| cat_trill | [Cat trilling](https://freesound.org/s/200336/) | jsbarrett |
+| cat_trill | [S cat meowing and purr.wav](https://freesound.org/s/418159/) | 14FPanskaZummer_Jakub |
+| cat_trill | [catwhirr.wav](https://freesound.org/s/415107/) | steffcaffrey |
+| snake | [hiss2.wav](https://freesound.org/s/343927/) | Reitanna |
+| snake | [hiss3.wav](https://freesound.org/s/343928/) | Reitanna |
+| snake | [Hissing Sound.wav](https://freesound.org/s/406089/) | Yin_Yang_Jake007 |
+| claw_stone | [RockScrape03.wav](https://freesound.org/s/390858/) | nickyg11p |
+| claw_stone | [Tiny Hammer on Stone.wav](https://freesound.org/s/389692/) | meggiepie |
+| cave_drip | [Ambience INT water drip dropping cave grotto spooky (quinta da regaleira portugal).flac](https://freesound.org/s/392668/) | corkob |
+| cave_drip | [Water_Dripping_Loop.wav](https://freesound.org/s/422873/) | IPaddeh |
+| cave_drip | [Water_Spashing_One_Shot.wav](https://freesound.org/s/422872/) | IPaddeh |
+| water_pipe | [Bubbling](https://freesound.org/s/423959/) | Infernus2 |
+| water_pipe | [bubbles in glass cup 2.wav](https://freesound.org/s/420869/) | swordofkings128 |
+| water_pipe | [RAPHEL_Gabriel_2017_2018_bulleLacGrotte.wav](https://freesound.org/s/410792/) | univ_lyon3 |
+| sledge | [Crashing wall with a hammer.aif](https://freesound.org/s/344438/) | thiagoriedel |
+| sledge | [Sledgehammer Hitting Spike](https://freesound.org/s/351312/) | petebuchwald |
+| joints4 | [Bone break/crack 4](https://freesound.org/s/395423/) | ihitokage |
+| joints4 | [Crunching Bones.wav](https://freesound.org/s/249811/) | spookymodem |
+| man_laugh | [3 people laughing together.mp3](https://freesound.org/s/399089/) | rwan0731 |
+| man_laugh | [Guffaw(laughing).mp3](https://freesound.org/s/421723/) | Navadaux |
+| man_laugh | [Male Dark/Evil Chuckle](https://freesound.org/s/405613/) | cacti225 |
+| dry_cough | [Dry cough.wav](https://freesound.org/s/432380/) | Fedor_Ogon |
+| dry_cough | [Man Coughing #1.MP3](https://freesound.org/s/399627/) | SoundsForHim |
+| voice_beats | [woman humming](https://freesound.org/s/183565/) | PSsoundproject |
+| voice_beats | [Hmmmm! (Male)](https://freesound.org/s/275808/) | GotSka81 |
+| rice_rustle | [Dry Grass Crunch.wav](https://freesound.org/s/319206/) | worthahep88 |
+| rice_rustle | [RustlingLeaves01.wav](https://freesound.org/s/390849/) | nickyg11p |
+| rice_rustle | [Crumpling Leaves](https://freesound.org/s/411070/) | Hjkloom11 |
+| jar_lid | [Tea Pot Lid; Opening.wav](https://freesound.org/s/389685/) | meggiepie |

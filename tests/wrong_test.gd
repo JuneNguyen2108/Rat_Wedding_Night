@@ -1,5 +1,5 @@
 extends "res://../tests/play_test.gd"
-## Whoever takes every wrong way still gets through: all blind drains and loops (c3_letter), all wrong tunnels (c3_village), wrong poles and looking back (c2_field).   -- from=c3_letter to=c3_letter
+## Whoever takes every wrong way still gets through: all blind drains and loops (c3_letter), all wrong tunnels (c3_village), wrong poles and looking back (c2_field). Chapter 4: wrong eyes, misses, wrong gates, edges, wrong beats.   -- from=c3_letter to=c3_letter
 var _did := {}
 var _back: Array = []               ## the right way, kept while he is on a wrong one
 var _deaths := 0
@@ -11,6 +11,10 @@ func _frame() -> void:
 			"c3_letter": _drains()
 			"c3_village": _tunnels()
 			"c2_field": _poles()
+			"c4_ask": _press_all(["eye_a", "eye_b", "eye_c"])
+			"c4_gates": _press_all(["gate_0", "gate_2", "gate_5", "gate_7"])
+			"c4_throat": _edges()
+			"c4_field", "c4_name": _rash()
 	await super()
 	if over: _judge()
 func _drains() -> void:
@@ -68,11 +72,38 @@ func _poles() -> void:
 		st._on[k].call()
 		print("wrong pole ", k)
 		return
+func _press_all(names: Array) -> void:
+	_since += 1.0 / 60.0
+	if _since < 1.5 or p.frozen or st.busy: return
+	for k in names:
+		if _did.has(k) or not st._on.has(k): continue
+		_did[k] = 1
+		_since = -5.0
+		st._on[k].call()
+		print("wrong: ", k)
+		return
+func _edges() -> void:                                          # every blind way of the throat, from the room it leaves
+	if p.frozen or st.busy or st.route.is_empty(): return
+	for k in {"x1": 0, "x2a": 1, "x2b": 1, "x3": 2}:
+		var r: int = {"x1": 0, "x2a": 1, "x2b": 1, "x3": 2}[k]
+		var c = main.room
+		if _did.has(k) or p.global_position.distance_to(c.room_at(r)) > 1.6: continue
+		_did[k] = 1
+		st.route = [c.room_at(r)] + c.tubes[k]
+		print("wrong: ", k)
+		return
+func _rash() -> void:                                           # presses at the wrong moment, again and again
+	_since += 1.0 / 60.0
+	if st.step != "answer" or p.frozen or st.busy or _since < 0.45 or _did.size() >= 8: return
+	if opt.from == "c4_field" and st.may.is_valid() and st.may.call(): return
+	_since = 0.0
+	_did[_did.size()] = 1
+	main.use()
 var _judged := false
 func _judge() -> void:
 	if _judged: return
 	_judged = true
-	ok(_did.size() >= {"c3_letter": 9, "c3_village": 1, "c2_field": 4}[opt.from], "%s: tried the wrong ways %s, washed away %d times, and came through" % [opt.from, _did, _deaths])
+	ok(_did.size() >= {"c3_letter": 9, "c3_village": 1, "c2_field": 4, "c4_ask": 1, "c4_gates": 2, "c4_throat": 4, "c4_field": 4, "c4_name": 5}[opt.from], "%s: tried the wrong ways %s, washed away %d times, and came through" % [opt.from, _did, _deaths])
 func _entered(s: String) -> void:
 	if _prev == opt.from: _judge()
 	super(s)

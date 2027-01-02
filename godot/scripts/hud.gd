@@ -57,7 +57,7 @@ func _ready() -> void:
 	_label(card, 33, Vector2(0.06, 0.82), Vector2(0.94, 0.94))
 	card.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_label(big, 74, Vector2(0.03, 0.34), Vector2(0.97, 0.56), "CormorantGaramond")
-	big.add_theme_font_override("font", Menu.face(800))       # the chapters are written like in the menu
+	big.add_theme_font_override("font", Menu.brush())       # the chapters are written like in the menu
 	_label(small, 30, Vector2(0.05, 0.57), Vector2(0.95, 0.68), "CormorantGaramond")
 	small.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_label(skip, 17, Vector2(0.6, 0.955), Vector2(0.97, 0.99))

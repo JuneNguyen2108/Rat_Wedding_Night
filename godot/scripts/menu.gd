@@ -37,6 +37,9 @@ var _dark := ColorRect.new()
 var paper := NinePatchRect.new()
 var print_ := TextureRect.new()          ## the picture beside the acts and the settings
 var seal := TextureRect.new()
+var name_ := TextureRect.new()           ## the name of the game, written with a brush (art/menu_title.py)
+var verse := HBoxContainer.new()         ## the acts of the chosen chapter, two lines together: they are one rhyme
+var tell := Label.new()                  ## what the chosen setting does
 var lamp := ColorRect.new()
 var _lamp := Vector2(0.25, 0.4)
 var _dim: Tween
@@ -57,18 +60,26 @@ func _ready() -> void:
 	paper.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE_FIT
 	paper.axis_stretch_vertical = NinePatchRect.AXIS_STRETCH_MODE_TILE_FIT
 	seal.texture = load("res://art/ui/trien.png")
-	for t: TextureRect in [print_, seal]:
+	name_.texture = load("res://art/ui/ten.png")
+	for t: TextureRect in [print_, seal, name_]:
 		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
-	for c: Control in [paper, print_, seal]:
+	for c: Control in [paper, print_, seal, name_]:
 		c.mouse_filter = MOUSE_FILTER_IGNORE
 		add_child(c)
 	for l: Label in [head, sub, foot]:
-		_type(l, 30, 850 if l == head else 500, INK)
+		_type(l, 30, brush() if l == head else pen(), INK)
 		l.mouse_filter = MOUSE_FILTER_IGNORE
 		add_child(l)
 	head.add_theme_constant_override("line_spacing", -8)
-	for l: Label in [sub, foot]: _plain(l, 21 if l == sub else 17, INK)
+	_plain(foot, 17, INK)
+	_plain(tell, 19, INK)
+	tell.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tell.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(tell)
+	add_child(verse)
+	verse.mouse_filter = MOUSE_FILTER_IGNORE
+	verse.add_theme_constant_override("separation", 0)
 	_fit_window()
 	add_child(list)
 	add_child(roll)
@@ -86,17 +97,20 @@ func _ready() -> void:
 	resized.connect(func(): if visible: _lay())
 	Lang.changed.connect(func(): if visible: show_page(page))
 
-## Phudu, the letters of hand-painted Vietnamese signs, in any weight.
+## Two hands write the menu. The brush: dry, for names and headings. The pen: for everything that is chosen. Both have all Vietnamese letters.
 static var _faces := {}
-static func face(w: int) -> Font:
-	if not _faces.has(w):
+static func _face(file: String, apart: int) -> Font:
+	if not _faces.has(file):
 		var v := FontVariation.new()
-		v.base_font = Hud.font("Phudu")
-		v.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): w}
-		_faces[w] = v
-	return _faces[w]
-func _type(c: Control, px: int, w: int, col: Color) -> void:
-	c.add_theme_font_override("font", face(w))
+		v.base_font = Hud.font(file)
+		v.spacing_glyph = apart
+		v.spacing_space = apart * 4
+		_faces[file] = v
+	return _faces[file]
+static func brush() -> Font: return _face("ProtestRevolution", 3)
+static func pen() -> Font: return _face("Charm-Bold", 0)
+func _type(c: Control, px: int, f: Font, col: Color) -> void:
+	c.add_theme_font_override("font", f)
 	c.add_theme_font_size_override("font_size", px)
 	c.add_theme_color_override("font_color", col)
 func _plain(c: Control, px: int, col: Color) -> void:
@@ -104,14 +118,14 @@ func _plain(c: Control, px: int, col: Color) -> void:
 	c.add_theme_font_size_override("font_size", px)
 	c.add_theme_color_override("font_color", col)
 
-func _button(text: String, act: Callable, px := 32) -> Button:
+func _button(text: String, act: Callable, px := 34) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.size_flags_horizontal = SIZE_EXPAND_FILL
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	_type(b, px, 620, INK)
+	_type(b, px, pen(), INK)
 	for s in ["font_hover_color", "font_focus_color", "font_hover_pressed_color", "font_pressed_color"]: b.add_theme_color_override(s, PALE)
-	var pad := (12 if px > 30 else 10) if Save.touch else (7 if px > 30 else 5)       # a finger is thicker than an arrow
+	var pad := (8 if page in STRIP else (12 if px > 30 else 10)) if Save.touch else (7 if px > 30 else 5)       # a finger is thicker than an arrow
 	for s in ["normal", "hover", "pressed", "disabled", "focus"]:
 		var e: StyleBox = StyleBoxEmpty.new()
 		if s == "focus":                                  # one stroke of a wide red brush
@@ -145,7 +159,7 @@ func _tag(b: Button, text: String, l: Label, col: Color) -> Label:
 # ---------- the book: chapters and their acts ----------
 ## Page, print, scenes. A scene is an act (Hồi) of its chapter.
 static func book() -> Array:
-	return [["scenes0", 0, SCENES], ["scenes1", 1, (Journey.WAY + Chapter1.CH1).filter(func(s): return s != "c1_end")], ["scenes2", 2, Chapter2.CH2], ["scenes3", 3, Chapter3.CH3]]
+	return [["scenes0", 0, SCENES], ["scenes1", 1, (Journey.WAY + Chapter1.CH1).filter(func(s): return s != "c1_end")], ["scenes2", 2, Chapter2.CH2], ["scenes3", 3, Chapter3.CH3], ["scenes4", 4, Chapter4.CH4]]
 static func chapter_of(scene: String) -> int:
 	var all := book()
 	for i in all.size(): if scene in all[i][2]: return i
@@ -159,16 +173,16 @@ static func act_of(scene: String) -> String:
 func _art(n: int, kind: String) -> Texture2D: return load("res://art/ui/tranh%d_%s.png" % [n, kind])
 func _card(i: int, w: float) -> void:
 	var q: Array = book()[i]
-	var name_ := Lang.ui(q[0])
-	var b := _button(name_.get_slice(": ", 0), _go_in.bind(q[0]), 34)
+	var words := Lang.ui(q[0])
+	var b := _button(words.get_slice(": ", 0) if ": " in words else Lang.ui("scenes0_b"), _go_in.bind(q[0]), 23)
 	b.size_flags_horizontal = SIZE_FILL
 	b.size_flags_vertical = SIZE_SHRINK_BEGIN
-	b.custom_minimum_size = Vector2(w, w * 1.5 + 132)
+	b.custom_minimum_size = Vector2(w, w * 1.5 + 136)
 	for s in ["normal", "hover", "pressed", "focus"]:
 		var e := StyleBoxEmpty.new()
 		e.content_margin_left = 4
 		e.content_margin_top = w * 1.5 + 8
-		e.content_margin_bottom = 84
+		e.content_margin_bottom = 92
 		b.add_theme_stylebox_override(s, e)
 	for s in ["font_hover_color", "font_focus_color", "font_hover_pressed_color", "font_pressed_color"]: b.add_theme_color_override(s, RED)
 	var col: TextureRect
@@ -183,15 +197,18 @@ func _card(i: int, w: float) -> void:
 	col.modulate.a = 0.0
 	b.focus_entered.connect(_ink_in.bind(col, 1.0))
 	b.focus_exited.connect(_ink_in.bind(col, 0.0))
+	b.focus_entered.connect(_recite.bind(q[2]))
 	var l := Label.new()
-	_type(l, 23, 480, INK)
+	b.focus_entered.connect(func(): l.add_theme_color_override("font_color", RED))
+	b.focus_exited.connect(func(): l.add_theme_color_override("font_color", INK))
+	_type(l, 32 if w > 200.0 else 28, pen(), INK)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_constant_override("line_spacing", -3)
-	l.text = name_.get_slice(": ", 1) if ": " in name_ else Lang.ui("scenes0_b")
+	l.add_theme_constant_override("line_spacing", -6)
+	l.text = words.get_slice(": ", 1) if ": " in words else words
 	l.mouse_filter = MOUSE_FILTER_IGNORE
 	b.add_child(l)
-	l.position = Vector2(4, w * 1.5 + 54)
-	l.size = Vector2(w - 4, 60)
+	l.position = Vector2(4, w * 1.5 + 42)
+	l.size = Vector2(w + 8, 84)
 	if chapter_of(Save.story.scene) == i: _stamp(b, 58.0, Vector2(w - 66, w * 1.5 - 68))
 ## The colours are laid on the lines, one paper pressed on the block: they slide into place.
 func _ink_in(t: TextureRect, to: float) -> void:
@@ -200,6 +217,17 @@ func _ink_in(t: TextureRect, to: float) -> void:
 		t.position = Vector2(-9, 7)
 		w.tween_property(t, "position", Vector2.ZERO, 0.5)
 	w.tween_property(t, "modulate:a", to, 0.45 if to > 0.0 else 0.25)
+func _recite(acts: Array) -> void:
+	for c in verse.get_children(): c.free()
+	if not verse.visible: return
+	for k in range(0, acts.size(), 2):
+		var l := Label.new()
+		_type(l, 24, pen(), INK)
+		l.text = "\n".join(acts.slice(k, k + 2).map(func(s): return Lang.ui("s_" + s)))
+		l.mouse_filter = MOUSE_FILTER_IGNORE
+		l.custom_minimum_size.x = _card_width()
+		l.add_theme_constant_override("line_spacing", -2)
+		verse.add_child(l)
 ## The red seal: he has come as far as this.
 func _stamp(on: Control, px: float, at: Vector2) -> void:
 	var t := TextureRect.new()
@@ -215,10 +243,14 @@ func _acts(i: int) -> void:
 	var q: Array = book()[i]
 	for k in q[2].size():
 		var s: String = q[2][k]
-		var b := _button(Lang.ui("s_" + s), _start.bind(s), 28)
-		for box in ["normal", "hover", "pressed", "focus"]: b.get_theme_stylebox(box).content_margin_left = 142
+		var b := _button(Lang.ui("s_" + s), _start.bind(s), 31)
+		for box in ["normal", "hover", "pressed", "focus"]: b.get_theme_stylebox(box).content_margin_left = 132
+		if k % 2 == 1 and not Save.touch:                     # the names are a rhyme: two lines belong together
+			for box in ["normal", "hover", "pressed", "focus"]:
+				b.get_theme_stylebox(box).content_margin_bottom += 7
+				if box == "focus": b.get_theme_stylebox(box).expand_margin_bottom = -7
 		var l := Label.new()
-		_type(l, 28, 800, RED)
+		_type(l, 27, pen(), RED)
 		_tag(b, "%s %s" % [Lang.ui("act"), ROMAN[k]], l, RED)
 		l.anchor_bottom = 1.0
 		l.offset_left = 18
@@ -367,7 +399,7 @@ func home() -> void:
 func paused() -> void: show_page("pause")
 
 func back() -> void:
-	if page in ["scenes0", "scenes1", "scenes2", "scenes3"]:
+	if page in ["scenes0", "scenes1", "scenes2", "scenes3", "scenes4"]:
 		var i := int(page[-1])
 		show_page("scenes")
 		list.get_child(i).grab_focus()
@@ -389,10 +421,30 @@ func _start(scene: String) -> void:
 
 ## A setting with an arrow at each side of its value; held down, an arrow goes on. Everything a finger, a mouse or the arrow keys need.
 const ARROW := 58.0
-func _setting(k: String) -> void:
-	var b := _button(Lang.ui("language" if k == "lang" else k), _step.bind(k, 1.0), 26)
+const VALUE := 320.0                    ## the arrows and what stands between them
+func _gutter() -> float: return 196.0    ## the names of the groups
+func _setting(k: String, group := "") -> void:
+	var gut := _gutter()
+	var b := _button(Lang.ui("say" if k == "lang" else k), _step.bind(k, 1.0), 26)
 	b.set_meta("key", k)
-	b.get_theme_stylebox("focus").expand_margin_right = 44
+	for s in ["normal", "hover", "pressed", "focus"]:
+		b.get_theme_stylebox(s).content_margin_left = gut + 18
+		b.get_theme_stylebox(s).content_margin_top = 8 if Save.touch else 0
+		b.get_theme_stylebox(s).content_margin_bottom = 8 if Save.touch else 0
+	b.get_theme_stylebox("focus").expand_margin_left = 6 - gut
+	b.get_theme_stylebox("focus").expand_margin_right = 30
+	if group != "":
+		var g := Label.new()
+		_type(g, 28, pen(), RED)
+		g.text = Lang.ui(group)
+		g.mouse_filter = MOUSE_FILTER_IGNORE
+		g.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		b.add_child(g)
+		g.anchor_bottom = 1.0
+		g.offset_left = 14
+		if b.get_index() > 0:                                 # a thin line of ink between two groups
+			b.draw.connect(func(): b.draw_line(Vector2(14, -5), Vector2(b.size.x, -5), Color(INK, 0.3), 1.5, true))
+	b.focus_entered.connect(func(): tell.text = Lang.ui("h_" + k))
 	b.gui_input.connect(func(e: InputEvent):
 		for d in [["ui_left", -1.0], ["ui_right", 1.0]]:
 			if e.is_action_pressed(d[0], true):
@@ -400,15 +452,14 @@ func _setting(k: String) -> void:
 				_step(k, d[1])
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT: _step(k, -1.0))
 	var v := Label.new()
-	_type(v, 25, 700, RED)
+	_type(v, 26, pen(), RED)
 	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_tag(b, "", v, RED)
-	if not Save.settings[k] is bool and not k in ["lang", "gfx"]: v.draw.connect(_notches.bind(v, k))
-	v.anchor_left = 0.52
+	v.anchor_left = 1.0
 	v.anchor_right = 1.0
 	v.anchor_bottom = 1.0
-	v.offset_left = ARROW
+	v.offset_left = ARROW - VALUE
 	v.offset_right = -ARROW
 	b.set_meta("value", v)
 	for by: float in [-1.0, 1.0]:
@@ -419,17 +470,18 @@ func _setting(k: String) -> void:
 			var box := StyleBoxEmpty.new()
 			a.add_theme_stylebox_override(s, box)
 		b.add_child(a)
-		a.anchor_left = 0.52 if by < 0.0 else 1.0
-		a.anchor_right = a.anchor_left
+		a.anchor_left = 1.0
+		a.anchor_right = 1.0
 		a.anchor_bottom = 1.0
-		a.offset_left = 0.0 if by < 0.0 else -ARROW
-		a.offset_right = ARROW if by < 0.0 else 0.0
+		a.offset_left = -VALUE if by < 0.0 else -ARROW
+		a.offset_right = ARROW - VALUE if by < 0.0 else 0.0
 		a.offset_top = 3
 		a.offset_bottom = -3
 		a.draw.connect(func():
 			var m := a.size * 0.5
 			var t := minf(a.size.y * 0.24, 13.0)
-			a.draw_colored_polygon(PackedVector2Array([m + Vector2(by * t, 0), m + Vector2(-by * t * 0.7, -t), m + Vector2(-by * t * 0.7, t)]), PALE if b.has_focus() else INK))
+			a.draw_colored_polygon(PackedVector2Array([m + Vector2(by * t, 0), m + Vector2(-by * t * 0.7, -t), m + Vector2(-by * t * 0.7, t)]), Color(PALE if b.has_focus() else INK, 1.0 if _can(k, by) else 0.25)))
+		b.set_meta("less" if by < 0.0 else "more", a)
 		b.focus_entered.connect(a.queue_redraw)
 		b.focus_exited.connect(a.queue_redraw)
 		a.button_down.connect(func():
@@ -440,22 +492,18 @@ func _setting(k: String) -> void:
 			_hold = [a, k, by, 0.45])
 		a.button_up.connect(func(): _hold = [])
 	_show_value(b)
-## A number is also ten cuts of a knife, as many filled as it is large.
-func _notches(v: Label, k: String) -> void:
-	var lim: Array = {"mouse": [0.3, 3.0], "text": [0.8, 1.5]}.get(k, [0.0, 1.0])
-	var n := roundi(inverse_lerp(lim[0], lim[1], Save.settings[k]) * 10.0)
-	var col := v.get_theme_color("font_color")
-	var w := minf(13.0, (v.size.x - 84.0) / 10.0)
-	for i in 10:
-		var x := 2.0 + i * w
-		v.draw_line(Vector2(x + 3, v.size.y * 0.30), Vector2(x, v.size.y * 0.72), col if i < n else Color(col, 0.28), 5.0 if i < n else 2.5, true)
+## The least and the most of a number.
+const LIMITS := {"mouse": [0.3, 3.0], "text": [0.8, 1.5]}
+func _can(k: String, by: float) -> bool:
+	if k in ["lang", "gfx"] or Save.settings[k] is bool: return true
+	var lim: Array = LIMITS.get(k, [0.0, 1.0])
+	return Save.settings[k] < lim[1] - 0.01 if by > 0.0 else Save.settings[k] > lim[0] + 0.01
 var _hold: Array = []                  ## the arrow kept down: button, setting, way, seconds until the next step
 func _show_value(b: Button) -> void:
 	var v: Label = b.get_meta("value")
 	var k: String = b.get_meta("key")
 	v.text = _value(k)
-	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if v.draw.get_connections().size() > 0 else HORIZONTAL_ALIGNMENT_CENTER
-	v.queue_redraw()
+	for a in ["less", "more"]: b.get_meta(a).queue_redraw()
 func _step(k: String, by: float) -> void:
 	var s: Dictionary = Save.settings
 	match k:
@@ -490,16 +538,18 @@ func show_page(p: String) -> void:
 		list.remove_child(c)
 		c.queue_free()
 	var acts := p.begins_with("scenes") and p != "scenes"
-	list.columns = 4 if p == "scenes" else (2 if Save.touch and acts else 1)
+	list.columns = book().size() if p == "scenes" else (2 if Save.touch and acts else 1)
 	veil.color = Color(0.03, 0.02, 0.015, (0.62 if p in STRIP else 0.78) if main.playing else (0.0 if p in STRIP else 0.55))
 	roll.visible = p == "credits"
 	print_.visible = acts or p == "settings"
 	if acts: print_.texture = _art(int(p[-1]), "c")
 	elif p == "settings": print_.texture = _art(maxi(0, chapter_of(Save.story.scene)), "k")
 	foot.text = "© Muck Studio - 2027" if p in ["home", "lang"] else ("" if Save.touch else "Esc: " + Lang.ui("back"))
-	var title: String = "%s %s\n%s %s" % Array(Lang.lines.CREDIT_07.vi.split(" "))
-	head.text = {"home": title, "lang": title, "pause": Lang.ui("paused")}.get(p, Lang.ui(p) if Lang.UI.has(p) else "")
-	sub.text = Lang.lines.CREDIT_07.en if p in ["home", "lang"] else (act_of(Save.story.scene) if p == "pause" and main.story.scene != "" else "")
+	var words := Lang.ui(p) if Lang.UI.has(p) else ""
+	head.text = {"home": "", "lang": "", "pause": Lang.ui("paused")}.get(p, words.get_slice(": ", 1) if ": " in words else words)
+	tell.visible = p == "settings"
+	verse.visible = p == "scenes" and size.y >= 800.0
+	sub.text = (words.get_slice(": ", 0) if ": " in words else Lang.ui("scenes0_b")) if acts else Lang.lines.CREDIT_07.en.capitalize() if p in ["home", "lang"] else (act_of(Save.story.scene) if p == "pause" and main.story.scene != "" else "")
 	_lay()
 	match p:
 		"lang":
@@ -521,11 +571,15 @@ func show_page(p: String) -> void:
 			var b := _button(Lang.ui("back"), back)
 			for k in ["normal", "hover", "pressed", "focus"]: b.get_theme_stylebox(k).content_margin_left = 4
 			b.get_theme_stylebox("focus").expand_margin_left = 24
-		"scenes0", "scenes1", "scenes2", "scenes3":
+		"scenes0", "scenes1", "scenes2", "scenes3", "scenes4":
 			_acts(int(p[-1]))
 			_button(Lang.ui("back"), back)
 		"settings":
-			for k: String in _keys(): _setting(k)
+			var was := ""
+			for k: String in _keys():
+				var g: String = _group(k)
+				_setting(k, g if g != was else "")
+				was = g
 			if Save.touch: _button(Lang.ui("more") + "   ›", func():
 				_second = not _second
 				show_page("settings"))
@@ -547,7 +601,7 @@ func show_page(p: String) -> void:
 	if list.get_child_count() > 0: list.get_child(first).grab_focus()
 	list.set_meta("ready", true)
 func _resume() -> void:
-	var b := _button(Lang.ui("continue"), _start.bind(Save.story.scene), 38)
+	var b := _button(Lang.ui("continue"), _start.bind(Save.story.scene), 41)
 	for s in ["normal", "hover", "pressed", "focus"]: b.get_theme_stylebox(s).content_margin_bottom += 26
 	b.get_theme_stylebox("focus").expand_margin_top = 5
 	b.get_theme_stylebox("focus").expand_margin_bottom = 9
@@ -562,7 +616,7 @@ func _resume() -> void:
 	l.offset_top = -38
 	l.offset_bottom = -10
 	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-func _card_width() -> float: return minf((size.x - 2.0 * _rim() - 3.0 * 26.0) / 4.0, (size.y - (370.0 if size.y < 800.0 else 330.0)) / 1.5)
+func _card_width() -> float: return minf((size.x - 2.0 * _rim() - 22.0 * (book().size() - 1)) / book().size(), (size.y - (370.0 if size.y < 800.0 else 330.0)) / 1.5)
 func _rim() -> float: return maxf(74.0, size.x * 0.065)
 
 ## Where everything lies, in points: the sheet is as large as the window, whatever its shape.
@@ -574,41 +628,54 @@ func _lay() -> void:
 	var z := size
 	var small := z.y < 800.0                                # a telephone
 	var strip := page in STRIP
-	seal.visible = page in ["home", "lang"]
+	var title := page in ["home", "lang"]
+	seal.visible = title
+	name_.visible = title
 	head.autowrap_mode = TextServer.AUTOWRAP_OFF
-	list.add_theme_constant_override("v_separation", 2 if page == "settings" else (4 if not small else 2))
+	_type(sub, 25 if strip else 30, pen(), INK if strip else RED)
+	list.add_theme_constant_override("v_separation", 8 if page == "settings" and not small else 2)
 	if strip:
 		var x := 40.0
-		_put(paper, x, -30, 500, z.y + 60)
-		_put(head, x + 44, 34 if small else 62, 420, 176)
-		head.add_theme_font_size_override("font_size", 74)
-		_put(sub, x + 48, (34 if small else 62) + (172 if page != "pause" else 94), 404, 30)
+		var y := 22.0 if small else 54.0
+		_put(paper, x, -30, 540, z.y + 60)
+		var tall := 196.0 if small else 253.0
+		_put(name_, x + 38, y, tall / 0.56, tall)
+		_put(head, x + 46, y + 26, 440, 90)
+		head.add_theme_font_size_override("font_size", 76)
+		_put(sub, x + 50, y + (tall + 5.0 if title else 130.0), 440, 34)
 		sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_put(list, x + 30, (34 if small else 62) + (226 if page != "pause" else 180), 440, 10)
-		_put(foot, x + 48, z.y - (44 if small else 62), 300, 24)
-		_put(seal, x + 360, z.y - (112 if small else 150), 92, 92)
+		_put(list, x + 32, y + (tall + (38.0 if small else 49.0) if title else 206.0), 470, 10)
+		_put(foot, x + 50, z.y - (40 if small else 62), 300, 24)
+		foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_put(seal, x + 396, z.y - (108 if small else 150), 92, 92)
 		return
 	var r := _rim()
 	_put(paper, r * 0.42, 14 if small else 26, z.x - r * 0.84, z.y - (28 if small else 52))
-	var top := 44.0 if small else 72.0
-	var px := 58
-	while px > 34 and face(850).get_string_size(head.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > z.x - 2.0 * r: px -= 2
+	var above := 30.0 if sub.text != "" else 0.0             # "Chương Ba", small and red over its name
+	var top := (34.0 if small else 62.0) + above
+	var px := 66
+	while px > 34 and brush().get_string_size(head.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > z.x - 2.0 * r: px -= 2
 	head.add_theme_font_size_override("font_size", px)
-	_put(head, r, top, z.x - 2.0 * r, 70)
-	_put(sub, r, top + 70, z.x - 2.0 * r, 30)
+	_put(head, r, top, z.x - 2.0 * r, 80)
+	_put(sub, r + 2, top - 30, z.x - 2.0 * r, 36)
 	_put(foot, z.x - r - 200, z.y - (58 if small else 84), 200, 24)
 	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	var y := top + (78.0 if small else 100.0)
+	var y := top + (82.0 if small else 104.0)
 	var ph := z.y - y - (56.0 if small else 190.0)
 	match page:
 		"scenes":
 			var w := _card_width()
-			list.add_theme_constant_override("h_separation", int((z.x - 2.0 * r - 4.0 * w) / 3.0))
-			_put(list, r, y + maxf(0.0, (z.y - y - w * 1.5 - 330.0) * 0.45), z.x - 2.0 * r, 10)
+			list.add_theme_constant_override("h_separation", int((z.x - 2.0 * r - book().size() * w) / (book().size() - 1.0)))
+			_put(list, r, y + (0.0 if small else 10.0), z.x - 2.0 * r, 10)
+			verse.add_theme_constant_override("separation", list.get_theme_constant("h_separation"))
+			_put(verse, r + 4, y + w * 1.5 + 160.0, z.x - 2.0 * r, 80)
+			if not small: list.add_theme_constant_override("v_separation", 112)
 		"settings":
-			var pw := minf(ph / 1.5, z.x * 0.25)
-			_put(print_, z.x - r - pw, y + 6, pw, pw * 1.5)
-			_put(list, r - 14, y - 12, z.x - 2.0 * r - pw - 40, 10)
+			var pw := minf(ph / 1.5 - 60.0, z.x * 0.2)
+			_put(print_, z.x - r - pw, y + 4, pw, pw * 1.5)
+			_put(tell, z.x - r - pw, y + pw * 1.5 + 20, pw, 120)
+			_put(list, r - 14, y - 4, z.x - 2.0 * r - pw - 44, 10)
+			_spread.call_deferred(z.y - y - (52.0 if small else 78.0))
 		"credits":
 			_put(roll, r, y, z.x - 2.0 * r, z.y - y - (136.0 if small else 180.0))
 			_put(list, r - 14, z.y - (116.0 if small else 150.0), 360, 10)
@@ -617,13 +684,25 @@ func _lay() -> void:
 			_put(print_, r, y + 6, pw, pw * 1.5)
 			list.add_theme_constant_override("h_separation", 24)
 			_put(list, r + pw + 44, y, z.x - 2.0 * r - pw - 44, 10)
+			if not small: _spread.call_deferred(z.y - y - 62.0)
+
+func _spread(room: float) -> void:
+	var n := list.get_child_count()
+	if n < 2: return
+	var h := 0.0
+	for b in list.get_children(): h += b.get_combined_minimum_size().y
+	list.add_theme_constant_override("v_separation", clampi(int((room - h) / (n - 1)), -8, 12))
 
 ## What can be set here. A telephone has room for half of it at a time.
 var _second := false
+func _group(k: String) -> String:
+	if k == "lang": return "g_say"
+	if k in ["master", "music", "world", "voice"]: return "g_sound"
+	return "g_hand" if k in ["arrows", "mouse", "invert"] else "g_pic"
 func _keys() -> Array:
-	if Save.touch: return ["mouse", "invert", "shake", "calm", "text", "fps"] if _second else ["lang", "gfx", "master", "music", "world", "voice"]
+	if Save.touch: return ["mouse", "invert", "gfx", "text", "shake", "calm", "fps"] if _second else ["lang", "master", "music", "world", "voice"]
 	var k := ["lang", "master", "music", "world", "voice", "arrows", "mouse", "invert", "text", "shake", "calm", "full", "fps"]
-	if OS.has_feature("web"): k.insert(1, "gfx")
+	if OS.has_feature("web"): k.insert(k.find("text"), "gfx")
 	return k
 
 func _credits() -> String:

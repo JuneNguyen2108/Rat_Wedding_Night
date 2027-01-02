@@ -1,13 +1,13 @@
 """Names, verbs, hints and scene titles of Chapter 1 -> godot/data/ui_ch1.json (Vietnamese | English). "_k" = the same hint for whoever plays without a mouse."""
 import json, os
 U = """
-s_c1_junction: Ngã ba Mường Khoang | Mường Khoang junction
-s_c1_road: Đường sạt, cánh đồng | The landslide and the field
-s_c1_tree: Cây gạo | The cotton tree
-s_c1_bridge: Cầu đá, cổng làng | The bridge and the gate
-s_c1_lane: Con đường làng | The village lane
-s_c1_home: Năm cái bát | Five bowls
-s_c1_altar: Hai tấm ảnh | Two photographs
+s_c1_junction: Xuống xe ngã ba | Off at the fork
+s_c1_road: Lối cũ về nhà | The old way I walk
+s_c1_tree: Gốc gạo đầu làng | The cotton tree waits
+s_c1_bridge: Cầu đá bắc ngang | Stone bridge, village gates
+s_c1_lane: Ngõ cứ dài thêm | The lane grows long
+s_c1_home: Năm bát cơm đêm | Five bowls, something wrong
+s_c1_altar: Hai khung ảnh thờ | Two faces by candlelight
 h_rule: Nó nhai: đi. Nó im: ĐỨNG YÊN, đừng quay đầu | It chews: walk. It is silent: STAND STILL, do not turn your head
 h_rule2: Im tiếng: ĐỨNG YÊN. Có tiếng: đi | Silence: STAND STILL. Noise: walk
 h_eyes: Phím Q: nhắm mắt | Q: shut your eyes
@@ -34,9 +34,9 @@ n_note: mảnh giấy | scrap of paper
 n_key: sau ảnh ông | behind Grandfather's picture
 n_mum: tiếng mẹ | Mum's voice
 answer_: Thưa | Answer
-s_c1_chores: Dưới gầm giường | Under the bed
-s_c1_rounds: Đám cưới chuột | The rats' wedding
-s_c1_voice: Mèo nhận lễ | The cat takes its gifts
+s_c1_chores: Dưới giường ai chờ | Under the bed, out of sight
+s_c1_rounds: Chuột rước dâu về | The rats bring the bride
+s_c1_voice: Mèo ngồi nhận lễ | The cat, satisfied
 scenes1: Chương Một: Thư Về | Chapter One: The Letter Home
 s_c1_end: Hết chương một | End of chapter one
 c_junction: Ngã ba Mường Khoang\\n15 giờ 50, thứ Ba, 5 tháng 9 năm 2006 | Mường Khoang junction\\n3:50 pm, Tuesday, 5 September 2006

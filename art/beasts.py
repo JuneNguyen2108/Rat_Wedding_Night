@@ -64,26 +64,27 @@ def ear(b, base, tip, w, bone, col, inner="hide_bare", torn=.0):                
     for k in range(n+1): t = k/n*pi; r = 1-torn*(k in (3, 5)); P.append(base+side*math.cos(t)*(1.0-.25*math.sin(t))+up*math.sin(t)*r)
     c = base+up*.30+V((0, .22*w, 0)); pts = P+[c]; F = [(k, k+1, n+1) for k in range(n)]; b.add(pts, F, inner, (.62, .36, .33), bone, smooth=True); b.add([p+V((0, .010, 0)) for p in pts], [f[::-1] for f in F], "pelt_rat", col, bone)
 # ---------- the cat ----------
-def cat():
+def cat(name="cat", pelt="pelt_cat", base=(.15, .15), sick=True, both=False, stripes=False):      # black and starved; the white one and the tabby are house cats
     B = {"root": (None, (0, .35, 0), (0, .35, .2)), "pelvis": ("root", (0, .78, .90), (0, .95, .86)), "spine": ("root", (0, .78, .92), (0, .38, 1.02)), "chest": ("spine", (0, .38, 1.02), (0, -.12, .92)), "neck": ("chest", (0, -.12, .96), (0, -.46, 1.08)), "head": ("neck", (0, -.46, 1.08), (0, -.80, 1.06)), "jaw": ("head", (0, -.50, .99), (0, -.84, .93))}
     for s, t in ((1, "L"), (-1, "R")):
         B["uarm"+t] = ("chest", (s*.13, -.06, .92), (s*.18, .06, .52)); B["farm"+t] = ("uarm"+t, (s*.18, .06, .52), (s*.165, -.03, .13)); B["hand"+t] = ("farm"+t, (s*.165, -.03, .13), (s*.165, -.20, .03))
         B["thigh"+t] = ("pelvis", (s*.11, .80, .86), (s*.17, .56, .52)); B["shin"+t] = ("thigh"+t, (s*.17, .56, .52), (s*.15, .92, .26)); B["foot"+t] = ("shin"+t, (s*.15, .92, .26), (s*.15, .76, .03))
     T = [(0, .95, .88), (0, 1.14, .78), (0, 1.34, .70), (0, 1.55, .68), (0, 1.76, .74), (0, 1.95, .88)]
     for k in range(5): B[f"tail{k+1}"] = ("pelvis" if k == 0 else f"tail{k}", T[k], T[k+1])
-    b = Beast("cat", B); f = Flesh()
+    b = Beast(name, B); f = Flesh(); pale = base[0] > .3
     f.limb([(0, .86, .87, .105), (0, .66, .93, .085), (0, .44, .98, .095), (0, .18, .93, .155), (0, -.06, .90, .150), (0, -.22, .98, .118), (0, -.42, 1.07, .092)], 14)
     f.ball((0, .10, .80), (.145, .26, .17)); [f.ball((s*.095, .02, 1.02), (.070, .13, .100)) for s in S]; f.ball((0, .52, .90), (.07, .18, .09))                                        # a deep chest and no belly
-    for k in range(9): y = .88-.118*k; f.ball((0, y, (.985, 1.0, 1.02, 1.055, 1.07, 1.075, 1.07, 1.05, 1.06)[k]), (.016, .030, .028))           # every bone of the back can be counted
+    if not sick: f.ball((0, .42, .86), (.135, .36, .155)); f.ball((0, .80, .88), (.12, .17, .13))
+    for k in range(9 if sick else 0): y = .88-.118*k; f.ball((0, y, (.985, 1.0, 1.02, 1.055, 1.07, 1.075, 1.07, 1.05, 1.06)[k]), (.016, .030, .028))           # every bone of the back can be counted
     for s in S:
-        for k in range(6): y = .34-.075*k; f.limb([(s*.02, y+.07, 1.03, .012), (s*.115, y+.03, .96, .014), (s*.145, y, .85, .014), (s*.10, y-.03, .72, .010)], 6)
+        for k in range(6 if sick else 0): y = .34-.075*k; f.limb([(s*.02, y+.07, 1.03, .012), (s*.115, y+.03, .96, .014), (s*.145, y, .85, .014), (s*.10, y-.03, .72, .010)], 6)
         f.limb([(s*.075, .05, 1.09, .045), (s*.155, -.04, .90, .092), (s*.185, .06, .53, .056), (s*.165, -.03, .15, .038), (s*.165, -.07, .055, .050)]); f.ball((s*.165, -.13, .038), (.052, .075, .036)); [f.limb([(s*.165+e*.026, -.13, .035, .020), (s*.165+e*.034, -.215, .022, .016)], 7) for e in (-1.4, -.5, .5, 1.4)]
         f.limb([(s*.085, .84, .95, .045), (s*.12, .78, .84, .098), (s*.17, .57, .53, .056), (s*.15, .91, .27, .032), (s*.15, .84, .06, .030)]); f.ball((s*.15, .78, .034), (.046, .085, .032)); [f.limb([(s*.15+e*.024, .76, .032, .018), (s*.15+e*.031, .685, .020, .014)], 7) for e in (-1.4, -.5, .5, 1.4)]
     f.limb([(*T[k], .034-.0045*k) for k in range(6)], 8)
     P, F = f.skin(.017, 2300, 3)
     def col(p):
-        k = .15+.15*patchy(p, 5.5); k *= .72+.28*min(1, max(0, (p.z-.0)/.9)); k *= 1.15 if p.z > 1.0 else 1; bald = patchy(p, 8.5, 3) > .86 and p.z > .35; return (.40, .24, .22) if bald else (k, k*.96, k*.95)
-    b.add(P, F, "pelt_cat", col, None, [n for n in B if n not in ("root", "jaw", "head")]+["head"], k=.42)
+        k = base[0]+base[1]*patchy(p, 5.5); k *= (.42 if stripes and math.sin(p.y*27+2.2*math.sin(p.z*5)+abs(p.x)*6) > .25 else 1); k *= .72+.28*min(1, max(0, (p.z-.0)/.9)); k *= 1.15 if p.z > 1.0 else 1; bald = sick and patchy(p, 8.5, 3) > .86 and p.z > .35; return (.40, .24, .22) if bald else ((k, k*.97, k*.92) if pale and not stripes else (k, k*.96, k*.95))
+    b.add(P, F, pelt, col, None, [n for n in B if n not in ("root", "jaw", "head")]+["head"], k=.42)
     for s in S:
         for e in (-1.4, -.5, .5, 1.4): b.cone((s*.165+e*.035, -.222, .030), (s*.165+e*.040, -.275, -.002), .009, "fang", "handL" if s > 0 else "handR", bend=V((0, 0, .014)), col=(.8, .75, .7)); b.cone((s*.15+e*.032, .682, .026), (s*.15+e*.036, .64, .0), .007, "fang", "footL" if s > 0 else "footR", bend=V((0, 0, .010)), col=(.8, .75, .7))
     # the head: too long in the mouth; the grin goes back to where the ears begin
@@ -97,24 +98,25 @@ def cat():
     P, F = h.skin(.0115, 1250, 3, cuts=[((0, -.72, .945), (.40, .58, .15), (-4, 0, 0))], push=sock)
     def under(p): return p.z < 1.028+.06*(p.y+.72) and p.y < -.44
     def hc(p):
-        k = .16+.12*patchy(p, 11); s = min((p-V((e*.056, -.635, 1.118))).length for e in S); k *= .25 if s < .040 else (.55 if s < .058 else 1)
+        k = base[0]+.01+base[1]*.8*patchy(p, 11); k *= (.42 if stripes and p.y > -.66 and math.sin(p.x*70+1.5*math.sin(p.z*30)) > .2 and p.z > 1.10 else 1); s = min((p-V((e*.056, -.635, 1.118))).length for e in S); k *= .25 if s < .040 else (.55 if s < .058 else 1)
         if p.y < -.77: k *= .62
-        scar = p.x < 0 and abs((p.x+.056)*1.0+(p.z-1.118)*.35) < .010 and p.y < -.50; return (.75, .42, .38) if scar else (k, k*.95, k*.94)
-    def hm(c, n): return "maw" if n.z < -.55 and c.z < 1.035 and -.95 < c.y < -.45 else "pelt_cat"
+        scar = not both and sick and p.x < 0 and abs((p.x+.056)*1.0+(p.z-1.118)*.35) < .010 and p.y < -.50; return (.75, .42, .38) if scar else (k, k*.95, k*.94)
+    def hm(c, n): return "maw" if sick and n.z < -.55 and c.z < 1.035 and -.95 < c.y < -.45 else pelt
     b.add(P, F, hm, hc, "head", k=.34)
     j = Flesh(); j.limb([(-.088, -.475, 1.000, .024), (-.064, -.62, .972, .026), (-.028, -.755, .958, .024), (.028, -.755, .958, .024), (.064, -.62, .972, .026), (.088, -.475, 1.000, .024)], 8); j.ball((0, -.62, .957), (.066, .15, .020)); j.ball((0, -.49, .985), (.075, .05, .030))
-    P, F = j.skin(.0105, 520, 2); b.add(P, F, lambda c, n: "maw" if n.z > .35 else "pelt_cat", hc, "jaw", k=.34)
+    P, F = j.skin(.0105, 520, 2); b.add(P, F, lambda c, n: "maw" if sick and n.z > .35 else pelt, hc, "jaw", k=.34)
     b.add([(x*.040*w, y, z) for y, z, w in ((-.52, .998, 1), (-.62, .992, 1.1), (-.72, .985, .8), (-.765, .978, .3)) for x in (-1, 1)], [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(3)], "maw", (1, .55, .55), "jaw")
-    for s in S:                                                       # teeth: four long ones and far too many small ones
+    for s in (S if sick else ()):                                     # teeth: four long ones and far too many small ones
         b.cone((s*.040, -.775, 1.022), (s*.043, -.792, .905), .0115, "fang", "head", 6, bend=V((0, -.012, 0))); b.cone((s*.034, -.770, .972), (s*.034, -.778, 1.050), .009, "fang", "jaw", 6, bend=V((0, -.008, 0)))
         for k in range(11): t = k/10; y = -.752+.29*t; x = .046+.050*t; L = .040*(1-.35*t)*R.uniform(.75, 1.2); b.cone((s*x, y, 1.018+.018*t), (s*(x+.004), y-.004, 1.018+.018*t-L), .0062, "fang", "head", 4)
         for k in range(10): t = k/9; y = -.742+.26*t; x = .034+.050*t; L = .034*(1-.3*t)*R.uniform(.75, 1.2); b.cone((s*x, y, .978+.022*t), (s*(x+.002), y-.004, .978+.022*t+L), .0055, "fang", "jaw", 4)
         [b.cone((s*q, -.800, 1.016), (s*q, -.804, .990), .0035, "fang", "head", 4) for q in (.007, .018, .028)]
-        c = V((s*.055, -.648, 1.118)); N = V((s*.34, -.90, .16)).normalized(); X = V((0, 0, 1)).cross(N).normalized(); Y = N.cross(X); rad = .0335; pts = [c+N*.020]; n = 14
+    for s in S:
+        ok = s > 0 or both; c = V((s*.055, -.648, 1.118)); N = V((s*.34, -.90, .16)).normalized(); X = V((0, 0, 1)).cross(N).normalized(); Y = N.cross(X); rad = .0335; pts = [c+N*.020]; n = 14
         for e, o in ((.6, .015), (1.0, .0)): pts += [c+N*o+(X*math.cos(2*pi*i/n)+Y*math.sin(2*pi*i/n))*rad*e for i in range(n)]
         uv_ = [(.5, .5)]+[(.5+.48*e*math.cos(2*pi*i/n)*(-1), .5+.48*e*math.sin(2*pi*i/n)) for e in (.6, 1.0) for i in range(n)]
-        b.add(pts, [(0, 1+i, 1+(i+1) % n) for i in range(n)]+[(1+i, 1+n+i, 1+n+(i+1) % n, 1+(i+1) % n) for i in range(n)], "back_eye" if s > 0 else "eye_blind", (1, 1, 1), "head", uv=lambda f: [uv_[i] for i in f])
-        E = [V((s*.030, -.52, 1.205)), V((s*.118, -.49, 1.165)), V((s*.126, -.470, 1.275 if s > 0 else 1.235)), V((s*.075, -.455, 1.19))]; b.add(E, [(0, 1, 2)], "hide_bare", (.12, .065, .06), "head"); b.add(E, [(0, 2, 3), (3, 2, 1)], "pelt_cat", (.16, .15, .15), "head")
+        b.add(pts, [(0, 1+i, 1+(i+1) % n) for i in range(n)]+[(1+i, 1+n+i, 1+n+(i+1) % n, 1+(i+1) % n) for i in range(n)], "back_eye" if ok else "eye_blind", (1, 1, 1), "head", uv=lambda f: [uv_[i] for i in f])
+        E = [V((s*.030, -.52, 1.205)), V((s*.118, -.49, 1.165)), V((s*.126, -.470, 1.275 if ok else 1.235)), V((s*.075, -.455, 1.19))]; b.add(E, [(0, 1, 2)], "hide_bare", (.12, .065, .06), "head"); b.add(E, [(0, 2, 3), (3, 2, 1)], pelt, (.16, .15, .15) if sick else tuple(base[0]*.9 for _ in S+(1,)), "head")
         for k in range(5): p = V((s*.055, -.765, 1.045+.008*k)); q = p+V((s*R.uniform(.07, .11), .03-.02*k, -.028+.016*k)); b.add([p, p+V((0, 0, .0022)), q], [(0, 1, 2)], "c_cream", (.34, .33, .31), "head")
     b.add([(-.014, -.806, 1.062), (.014, -.806, 1.062), (0, -.814, 1.046), (0, -.800, 1.072)], [(0, 2, 1), (0, 1, 3)], "maw", (.6, .4, .4), "head"); b.finish()
 # ---------- a rat in somebody's wedding clothes ----------
@@ -178,7 +180,7 @@ def rat(name, tone=(1, 1, 1), robe="robe_red", hat=None, tail=1.0, long=True, ba
             return (x, y, z+sum(.060*math.exp(-((x-e*.075)/.026)**2-((y+.105)/.035)**2) for e in S))
         o = Obj("x"); o.sheet(cloth, 24, 9, "robe_red", uv=(0, 0, 2, 1)); b.kit_(o, "head", (1, .92, .92), True)
     b.finish()
-cat()
+cat(); cat("catwhite", "pelt_white", (.82, .16), False, True); cat("catmuop", "pelt_muop", (.62, .30), False, True, True)
 rat("ratred", (.80, .70, .62), "robe_red", "khan"); rat("ratblue", (.62, .58, .56), "robe_blue", "khan"); rat("ratserv", (.95, .78, .62), "robe_green", None, long=False, bald=.72); rat("ratbride", (1, .98, .96), "robe_red", None, veil=True, bald=.95)
 rat("coc", (1.0, .84, .66), "blanket_army" if os.path.exists(TEX+"blanket_army.png") else "robe_green", None, tail=.36, long=False, patch=False, bald=.86)
 bpy.ops.export_scene.gltf(filepath=ROOT+"/godot/art/beasts.glb", export_format="GLB", export_yup=True, export_apply=False, export_vertex_color="ACTIVE", export_image_format="NONE", export_animations=False, export_normals=True, export_skins=True, export_def_bones=False)

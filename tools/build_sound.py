@@ -434,6 +434,8 @@ _s = _u.spec_from_file_location("sound_hunt", R + "/tools/sound_hunt.py"); _m = 
 _s = _u.spec_from_file_location("sound_maze", R + "/tools/sound_maze.py"); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.register(sys.modules[__name__])
 _s = _u.spec_from_file_location("sound_eyes", R + "/tools/sound_eyes.py"); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.register(sys.modules[__name__])
 _s = _u.spec_from_file_location("sound_ch3", R + "/tools/sound_ch3.py"); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.register(sys.modules[__name__])
+_s = _u.spec_from_file_location("sound_ch4", R + "/tools/sound_ch4.py"); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.register(sys.modules[__name__])
+_s = _u.spec_from_file_location("score4", R + "/tools/score4.py"); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); _m.register(sys.modules[__name__])
 # ---------- write ----------
 def make(n):
     try: return _make(n)

@@ -28,7 +28,7 @@ DF_04 | {D} | Mẹ có gửi đâu. ... Vậy ai gọi mình về? | Mum never s
 DF_06 | {D} | Vết cào. Bốn vệt một bộ. Phải giơ đèn chiếu chéo mới thấy. | Claw marks, in fours. You only see them with the lamp held high.
 DF_08 | {D} | Về bàn thờ. | To the altar.
 DG_01 | {D} | Ông ơi. Bà ơi. Con là Dũng. | Grandpa. Grandma. It's Dũng.
-DG_03 | {OK} | Mướp ơi tao sai. Cá chép không phải mày ăn. Cá chép là tao bán, lấy thuốc cho con tao. | Mướp, I did you wrong. You never ate the carp. I sold them, for my boy's medicine.
+DG_03 | {OK} | Mướp ơi tao sai. Cá chép không phải mày ăn. Cá chép là tao bán, lấy thuốc cho cháu tao. | Mướp, I did you wrong. You never ate the carp. I sold them, for my grandson's medicine.
 DG_05 | {OK} | Bốn con kia tao chôn ở bốn góc. Đông là Vằn. Tây là Tro. Nam là Mực. Bắc là Nhung. | The other four I buried at the corners. East is Vằn. West is Tro. South is Mực. North is Nhung.
 DG_06 | {OK} | Nó cần cái tên, không cần cái mạng. Tao không dám. | It needs the name, not a life. I never dared.
 DG_08 | {D} | Bố. | Dad.

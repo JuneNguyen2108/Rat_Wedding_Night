@@ -32,10 +32,15 @@ slow_moon hunt_test odd=slow from=c3_moon to=c3_moon
 wrong_drain wrong_test from=c3_letter to=c3_letter
 wrong_warren wrong_test from=c3_village to=c3_village
 wrong_pole wrong_test from=c2_field to=c2_field
+wrong_c4_ask wrong_test from=c4_ask to=c4_ask
+wrong_c4_gates wrong_test from=c4_gates to=c4_gates
+wrong_c4_throat wrong_test from=c4_throat to=c4_throat
+wrong_c4_field wrong_test from=c4_field to=c4_field
+wrong_c4_name wrong_test from=c4_name to=c4_name
 slow_paw hunt_test odd=slow at=0.3 from=c3_paw to=c3_paw"
-for q in dream wake school class letter night pack station bus c1_junction c1_road c1_tree c1_bridge c1_lane c1_home c1_altar c1_chores c1_rounds c1_voice c1_end c2_field c2_tent c2_eyes c2_maze c2_held c2_letters c2_marks c2_names c3_bowl c3_village c3_paw c3_letter c3_roof c3_moon; do JOBS="$JOBS
+for q in dream wake school class letter night pack station bus c1_junction c1_road c1_tree c1_bridge c1_lane c1_home c1_altar c1_chores c1_rounds c1_voice c1_end c2_field c2_tent c2_eyes c2_maze c2_held c2_letters c2_marks c2_names c3_bowl c3_village c3_paw c3_letter c3_roof c3_moon c4_ask c4_field c4_roof c4_warm c4_gates c4_throat c4_count c4_name; do JOBS="$JOBS
 human_$q human_test lang=vi explore=0 from=$q to=$q"; done
-for v in "vi 0" "en 1" "vi 2"; do set -- $v; for q in "dream dream" "wake wake" "school class" "letter night" "pack station" "bus end" "c1_junction c1_junction" "c1_road c1_road" "c1_tree c1_tree" "c1_bridge c1_lane" "c1_home c1_altar" "c1_chores c1_chores" "c1_rounds c1_rounds" "c1_voice c1_end" "c2_field c2_field" "c2_tent c2_eyes" "c2_maze c2_maze" "c2_held c2_held" "c2_letters c2_letters" "c2_marks c2_names" "c3_bowl c3_bowl" "c3_village c3_village" "c3_paw c3_paw" "c3_letter c3_letter" "c3_roof c3_roof" "c3_moon c3_moon"; do JOBS="$JOBS
+for v in "vi 0" "en 1" "vi 2"; do set -- $v; for q in "dream dream" "wake wake" "school class" "letter night" "pack station" "bus end" "c1_junction c1_junction" "c1_road c1_road" "c1_tree c1_tree" "c1_bridge c1_lane" "c1_home c1_altar" "c1_chores c1_chores" "c1_rounds c1_rounds" "c1_voice c1_end" "c2_field c2_field" "c2_tent c2_eyes" "c2_maze c2_maze" "c2_held c2_held" "c2_letters c2_letters" "c2_marks c2_names" "c3_bowl c3_bowl" "c3_village c3_village" "c3_paw c3_paw" "c3_letter c3_letter" "c3_roof c3_roof" "c3_moon c3_moon" "c4_ask c4_ask" "c4_field c4_field" "c4_roof c4_roof" "c4_warm c4_warm" "c4_gates c4_gates" "c4_throat c4_throat" "c4_count c4_count" "c4_name c4_name"; do JOBS="$JOBS
 $1$2_${q% *} play_test lang=$1 pick=$2 from=${q% *} to=${q#* }"; done; done
 rm -f shots/tmp/check_*.txt
 echo "$JOBS" | xargs -P "${CHECK_JOBS:-10}" -L 1 bash -c 't "$@"' _

@@ -1,5 +1,5 @@
 Godot Engine 4.7 (MIT). Blender.
-Be Vietnam Pro, Cormorant Garamond, Phudu, Playwrite VN, VT323 (SIL Open Font License 1.1).
+Be Vietnam Pro, Charm, Cormorant Garamond, Playwrite VN, Protest Revolution, VT323 (SIL Open Font License 1.1).
 
 Real recordings, all released as CC0 on Freesound and taken from the FSD50K dataset
 (Fonseca et al., 2020, dataset CC BY 4.0). They were cut, cleaned, layered and mixed for this game.

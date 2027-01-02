@@ -48,7 +48,7 @@ static func make(who: String, size := 1.0) -> Beast:
 		b._rest[b.sk.get_bone_name(i)] = [i, b.sk.get_bone_rest(i).basis.get_rotation_quaternion(), b.sk.get_bone_global_rest(p).basis.get_rotation_quaternion() if p >= 0 else Quaternion.IDENTITY, b.sk.get_bone_rest(i).origin]
 	b._pose(1.0)
 	return b
-func is_cat() -> bool: return kind == "cat"
+func is_cat() -> bool: return kind.begins_with("cat")
 ## Something in a hand ("L" or "R"); it keeps the world's upright when `plumb` is set.
 func give(what: Node3D, hand := "R", at := Vector3.ZERO, turned := Vector3.ZERO) -> Node3D:
 	if not hands.has(hand):

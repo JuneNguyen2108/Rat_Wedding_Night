@@ -1,4 +1,6 @@
-# Chapter 4: Đứa Thứ Một Trăm / The Hundredth (scenes 34 to 41). PROPOSAL, nothing is built
+# Chapter 4: Đứa Thứ Một Trăm / The Hundredth (scenes 34 to 41). DECIDED AND BUILT on 2027-01-02
+
+June chose every recommended answer: the hundredth is the white cat Tuyết, whom Tí had named; scene 33 is the fourteenth night, so Chapter 5 is one day in which Cộc and Dũng take the six gifts back; three bodies (Cộc, Hắc Tuyền, Tuyết); Tí's death is heard, never seen. Code: `chapter4.gd`; where this paper and the game differ, the game wins.
 
 Plot: `docs/plot/plot_v2.md` lines 1177 to 1531. **[F]** = fact with a source, **[I]** = my idea, **[P]** = already in the plot. About 32 minutes.
 

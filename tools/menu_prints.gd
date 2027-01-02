@@ -34,7 +34,7 @@ func go() -> void:
 	v.add_child(cam)
 	# [file, what, pose, yaw, height of the picture, middle of it, item]
 	for q in [["dung", "P:dung", "stand", 0.35, 2.0, 0.92], ["mum", "P:mum", "stand", -0.5, 2.0, 0.92], ["ratred", "B:ratred", "stand", 1.15, 1.35, 0.55], ["ratblue", "B:ratblue", "walk", 1.25, 1.35, 0.55], ["ratserv", "B:ratserv", "walk", 1.25, 1.35, 0.55],
-		["bride", "B:ratbride", "stand", 1.0, 1.35, 0.55], ["coc", "B:coc", "walk", 1.2, 1.35, 0.55], ["cocsit", "B:coc", "sit", 1.1, 1.35, 0.55], ["catsit", "B:cat", "sit", 0.45, 1.75, 0.72], ["catstalk", "B:cat", "stalk", 1.2, 2.9, 0.6]]:
+		["bride", "B:ratbride", "stand", 1.0, 1.35, 0.55], ["coc", "B:coc", "walk", 1.2, 1.35, 0.55], ["cocsit", "B:coc", "sit", 1.1, 1.35, 0.55], ["catsit", "B:cat", "sit", 0.45, 1.75, 0.72], ["catwhite", "B:catwhite", "sit", 0.45, 1.75, 0.72], ["catstalk", "B:cat", "stalk", 1.2, 2.9, 0.6]]:
 		var n: Node3D = (B if q[1][0] == "B" else P).make(q[1].substr(2))
 		v.add_child(n)
 		n.pose = q[2]

@@ -171,6 +171,6 @@ func ghost(kind: String, at: Vector3, yaw := 0.0, pose := "stand", tall := 1.0, 
 	q.set("pose", pose)
 	if q is Person: q.scale = Vector3.ONE * tall
 	return black(q, o)
-const BEASTS := ["ratred", "ratblue", "ratserv", "ratbride", "coc", "cat"]
+const BEASTS := ["ratred", "ratblue", "ratserv", "ratbride", "coc", "cat", "catwhite", "catmuop"]
 ## Is this place before his shut eyes?
 func sees(at: Vector3, wide := 0.72) -> bool: return shut and held > 0.12 and main.story._facing(at) > wide

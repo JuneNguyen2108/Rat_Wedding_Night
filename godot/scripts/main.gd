@@ -73,7 +73,7 @@ func _ready() -> void:
 	resized.connect(_widen)
 	phone.player = player
 	player.cam.add_child(phone)
-	story = Chapter3.new()                      # the prologue and Chapters 1 to 3, one after the other
+	story = Chapter4.new()                      # the prologue and Chapters 1 to 3, one after the other
 	story.main = self
 	story.process_mode = PROCESS_MODE_PAUSABLE
 	add_child(story)
@@ -121,7 +121,8 @@ func clean() -> void:
 	hud.reset()
 	story.hunt.stop()
 	story.lids.stop()
-	for c in player.hand.get_children(): if c is Paws: c.free()
+	for c in player.hand.get_children(): if c is Paws or c is CatPaws: c.free()
+	screen.set_shader_parameter("blind", 0.0)
 	Mood.stop()
 	Mood.trip = 0.0
 	step_lag = 0.0
@@ -220,7 +221,7 @@ func _speck() -> void:
 	q.scale = Vector3.ONE * 0.001
 	q.position = Vector3(0, 0, -0.35)
 	player.cam.add_child(q)
-	if story.scene.begins_with("c2_") or story.scene.begins_with("c3_") or story.scene in ["c1_home", "c1_altar", "c1_chores", "c1_rounds", "c1_voice", "c1_end"]:      # the same for the rats and the cat, and for a lamp that throws a shadow
+	if story.scene.begins_with("c2_") or story.scene.begins_with("c3_") or story.scene.begins_with("c4_") or story.scene in ["c1_home", "c1_altar", "c1_chores", "c1_rounds", "c1_voice", "c1_end"]:      # the same for the rats and the cat, and for a lamp that throws a shadow
 		var o := OmniLight3D.new()
 		o.light_energy = 0.01
 		o.omni_range = 0.5
@@ -328,7 +329,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif story.job.on or story.pad: return                     # E is his hand now
 	elif e.is_action_pressed("eyes"): story.lids.press()
 	elif ok: use()
-	elif e.is_action_pressed("torch"):
+	elif e.is_action_pressed("torch") and not player.beast:
 		player.torch.visible = not player.torch.visible
 		Snd.sfx("phone_key")
 	elif e.is_action_pressed("phone") and story.phone_free(): phone.toggle()
@@ -421,7 +422,7 @@ func _process(dt: float) -> void:
 	if story.speaking: looked = {}
 	var t := player.target
 	var quiet: bool = story.speaking or story.busy or hud.choosing or story.held != null or phone.up or not looked.is_empty() or player.still or story.hunt.dying or story.lids.shut and not story.lids.touch
-	hud.prompt.text = Lang.ui("answer" if phone.lcd.mode == "ring" else "dial") if story.wants("answer") else ("" if t.is_empty() or quiet else ("" if Save.touch else "[E]  ") + "%s: %s" % [Lang.ui(_verb(t)), Lang.pick(t.name)])
+	hud.prompt.text = ("" if story.speaking or story.verb == "-" else Lang.ui(story.verb) if story.verb != "" else Lang.ui("answer" if phone.lcd.mode == "ring" else "dial")) if story.wants("answer") else ("" if t.is_empty() or quiet else ("" if Save.touch else "[E]  ") + "%s: %s" % [Lang.ui(_verb(t)), Lang.pick(t.name)])
 	hud.dot.visible = not quiet and hud.shade.color.a < 0.5 and player.cam.current
 	if hud.prompt.text == "" and not quiet and player.seat != Vector3.INF and player.can_rise and not player.frozen: hud.prompt.text = Lang.ui("down")
 	_sparks()

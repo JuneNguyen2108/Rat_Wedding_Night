@@ -162,9 +162,12 @@ func reset() -> void:
 	torch.light_energy = 1.6
 	target = {}
 ## Another body: eye height, length and half width of the capsule, metres.
+var beast := false                    ## a rat or a cat: no telephone, no torch
 func small(eye_ := EYE, tall_ := 1.68, wide := 0.2) -> void:
 	eye = eye_
 	tall = tall_
+	beast = eye_ != EYE
+	if beast: torch.visible = false
 	body.shape.radius = wide
 	body.shape.height = tall_
 	body.position.y = tall_ * 0.5

@@ -1,6 +1,6 @@
 # Handover (2027-01-02): start here on a new computer
 
-**The game:** Vietnamese retro horror, first person, Godot 4.7.2 + Blender 5.2. Dũng, a Hanoi student in September 2006, gets a letter from home and goes back to a village that has emptied. The prologue, Chapter 1 ("Thư Về / The Letter Home"), Chapter 2 ("Rạp Cưới Không Người / The Wedding Tent With No One In It") and Chapter 3 ("Con Chuột Đuôi Cụt / The Rat With Half a Tail") are built and playable from start to end. Chapter 4 is only sketched (`docs/2027-01-02-chapter4-design.md`, four questions open).
+**The game:** Vietnamese retro horror, first person, Godot 4.7.2 + Blender 5.2. Dũng, a Hanoi student in September 2006, gets a letter from home and goes back to a village that has emptied. The prologue, Chapter 1 ("Thư Về / The Letter Home"), Chapter 2 ("Rạp Cưới Không Người / The Wedding Tent With No One In It") Chapter 3 ("Con Chuột Đuôi Cụt / The Rat With Half a Tail") and Chapter 4 ("Đứa Thứ Một Trăm / The Hundredth") are built and playable from start to end. Chapter 5 is not designed yet: one day in which Cộc and Dũng take the six gifts back.
 
 ## Read in this order
 | | File | What it is |
@@ -48,6 +48,19 @@ Design: `docs/2027-01-02-chapter3-design.md`. Story code: `chapter3.gd`. Lines: 
 | `c3_roof` | roof of the đình | Listen to two cats that count, run |
 | `c3_moon` | the lane | The cat drags Dũng away; bite through the cloth |
 
+## Chapter 4: the one-eyed cat tells
+Design: `docs/2027-01-02-chapter4-design.md`. Story code: `chapter4.gd`. Lines: `docs/chapter4_script.csv`. People's talk reaches a cat only as dots; 2 + 3 beats is "Tuyết ơi. Ăn cơm không?".
+| Scene | Place | Main thing to do |
+|---|---|---|
+| `c4_ask` | `cave.gd`, `art/cave.py`; Cộc | Forty pairs of eyes (`stares.gd`): find the one that stays single from every side |
+| `c4_field` | field; Hắc Tuyền | Turn to the rustle and jump; with shut eyes sounds draw rings (`rings.gd`). The cobra takes his right eye |
+| `c4_roof` | `forge.gd`, `art/forge.py` | He wants to jump; every press is one line of the oath |
+| `c4_warm` | kitchen; the white cat | Shut the eyes slowly and Tí comes nearer |
+| `c4_gates` | lane | Find the four men by their sounds and sit down before their gates |
+| `c4_throat` | cave without light | Tap; go where three taps answer, never four |
+| `c4_count` | lane | Ninety-nine lamps go out, looked at or not; the seventy-fourth is Tí |
+| `c4_name` | cave; Cộc | Give the beat back, then find the words that fit it |
+
 Players who rush, never shut their eyes or are slow: `tests/hunt_test.gd`. Who takes every wrong way: `tests/wrong_test.gd`.
 
 Story code of Chapter 1: `journey.gd` (the way there), `chapter1.gd` (the house). Lines: `docs/chapter1_script.csv`; labels: `tools/ch1_ui.py`.
@@ -66,7 +79,7 @@ The papers behind it:
 
 **Menu:** `menu.gd`, prints `art/menu_prints.py`. **Music:** `tools/score2.py`, `Snd.SCORE`.
 
-**Next steps:** 1. The author plays scenes 16 to 33 and says what is wrong. 2. Voices of Chapters 1 to 3 (`docs/chapter1_script.csv`, `chapter2_script.csv`, `chapter3_script.csv`). 3. Chapter 4, from `plot_v2.md`.
+**Next steps:** 1. The author plays scenes 16 to 41 and says what is wrong. 2. Voices of Chapters 1 to 4 (`docs/chapter<n>_script.csv`). 3. Design Chapter 5.
 
 ## Small leftovers in the prologue
 - Class: the character 婚 on the board is slightly cut at its right edge when seen from the seat.

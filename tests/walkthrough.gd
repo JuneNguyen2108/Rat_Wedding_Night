@@ -361,9 +361,14 @@ func play() -> void:
 			await step()
 			return
 		"answer":
-			await rest(2.6)
+			if st.aim_at != Vector3.INF or st.may.is_valid():     # he turns to what is meant and waits for the moment
+				for i in 240:
+					if st.step != "answer" or (st.may.is_valid() and st.may.call()): break
+					if st.aim_at != Vector3.INF: p.rotation.y = lerp_angle(p.rotation.y, atan2(p.global_position.x - st.aim_at.x, p.global_position.z - st.aim_at.z), 0.05)
+					await step()
+			else: await rest(1.3 if st.scene == "c4_throat" else 2.6)
 			if st.step == "answer": tap()
-			await rest(0.3)
+			await rest(0.12)
 			return
 		"shut", "open":                                            # he is asked to shut his eyes, or to open them
 			let_go()
@@ -440,7 +445,7 @@ func play() -> void:
 		let_go()
 		await step()
 		return
-	if st.scene == "c3_moon" and not main.playing:
+	if st.scene == "c4_name" and not main.playing:
 		await rest(4.0)
 		over = true
 		return
