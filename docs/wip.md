@@ -1,3 +1,5 @@
+> **History.** Written on 2026-12-30; everything in it is committed since. What is open today: `docs/LESSONS.md`, part 4.
+
 # Third round, 2026-12-30 (June's play-through). Not committed
 | Asked | Built | Where |
 |---|---|---|

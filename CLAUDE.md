@@ -1,5 +1,5 @@
 # Đám cưới Làng Chuột: the rebuild (Godot 4.7.2 + Blender 5.2)
-New here, or on a new computer: read `docs/HANDOVER.md` first. Style guide: `.claude/skills/viet-retro-horror-style/SKILL.md`. Whole plot: `docs/plot/plot_v2.md` (made by `make_v2.py`; the draft stays untouched). It is only inspiration (June, 2027-01-02): the game may have more chapters and may differ, as long as the story in the game itself is logical.
+New here, or on a new computer: read `docs/HANDOVER.md` first. **Before making or changing any scene read `docs/LESSONS.md`**: June's feedback on every chapter, a check list, the challenges and scares already used, and the faults that cost time. Add to it whenever June criticises something. Style guide: `.claude/skills/viet-retro-horror-style/SKILL.md`. Whole plot: `docs/plot/plot_v2.md` (made by `make_v2.py`; the draft stays untouched). It is only inspiration (June, 2027-01-02): the game may have more chapters and may differ, as long as the story in the game itself is logical.
 Vietnamese retro horror, first person. Story and scenes: `docs/2026-12-29-prologue-design.md`; all lines: `docs/prologue_script.csv`, `docs/chapter1_script.csv`, `docs/chapter2_script.csv`, `docs/chapter3_script.csv`, `docs/chapter4_script.csv`.
 The old games (branches `godot-3d` and `main`; on the laptop `../Rat_Wedding_Night_3D`, `../Rat_Wedding_Night`) are reference only; never change them from here.
 The owner is Nguyen Ngoc Dung (June; called Albert below). Albert likes short answers, small tables, one step at a time, and is asked before big rebuilds.
@@ -23,10 +23,14 @@ Run them in Git Bash. On another computer set `GODOT` (the console program) and,
 | Play | `PLAY.bat` |
 | Rebuild one or more models | `tools/art.sh people bus` |
 | Rebuild the dorm (and all textures) | `tools/build_art.sh` (`model` skips the textures) |
-| All checks, side by side (under 1 minute; `CHECK_JOBS=6` on a weaker computer) | `tools/check.sh` (last line must be ALL GREEN) |
+| All checks, side by side (about 2 minutes; `CHECK_JOBS=6` on a weaker computer) | `tools/check.sh` (last line must be ALL GREEN) |
 | The bot plays a scene, with pictures | `tools/play.sh pics from=wake to=wake lang=vi pick=0` |
 | Pictures of a place | `tools/shots.sh station all 0.1` (saved in `shots/tmp`) |
-| Loudness of the real mix | `tools/mix.sh wake station` (aim -22 to -25 LUFS) |
+| Loudness of the real mix | `tools/mix.sh wake station` (aim -22 to -25 LUFS), then `python -X utf8 tools/quiet.py shots/tmp/mix_wake.wav` (share of time nearly mute: under 12 %) |
+| Share of a scene that is played, not watched (aim 65 %) | `tools/share.sh c4_ask c4_field` |
+| Somebody presses everything at random | `tools/chaos.sh c4_name` |
+| Pictures as a telephone shows them | `tools/phone_pics.sh 60 c4_ask` (seconds, then scenes) |
+| Photograph the public demo page after a push | `tools/live.sh` |
 | Opening film as mp4 | `tools/film_video.sh` (`video/intro_vi.mp4`, `intro_en.mp4`) |
 | Stills of film shots | `tools/film_look.sh out.jpg "10+12 40+41" [cols]` |
 | The whole Godot app as one small video per scene, to watch on a telephone (`video/dien_thoai/`, list in its README) | `tools/walkthrough_phone.sh`; after a change only `tools/walkthrough_phone.sh c1_road` |
@@ -131,5 +135,5 @@ Speed: `--bench` (all places over 450 fps on an RTX 3070; weak laptop not measur
 2026-12-30: full prologue built, from the nightmare to the opening film and the Chapter One card. See `docs/audit.md`.
 2026-12-31: Chapter 1 built, from the junction to the white field; plot holes closed in `plot_v2.md`. Later that day Chapter 1 was rebuilt after his criticism (land, lane, house, sound, scares, fewer chores). 
 2027-01-01: scenes 16 to 27 made, disliked (boring, unclear, cheap scares) and made again the same day around one rule: `docs/2027-01-01-hunt-design.md`. The papers "chapter1-night-design" and "chapter2-design" are history. Later that day, after he liked it better: the lane as a time loop, the surreal field, cat shadows, the maze (`docs/2027-01-01-loop-maze-design.md`).
-2027-01-02: scenes 16 to 27 made again around shut eyes after his eleven points; Chapter 3 (scenes 28 to 33) built. Later that day, after his five points: score and effects everywhere, scene 27 made again, the banyan tree, bent drains and burrows, the new menu. In the evening: Chapter 4 (scenes 34 to 41).
+2027-01-02: scenes 16 to 27 made again around shut eyes after his eleven points; Chapter 3 (scenes 28 to 33) built. Later that day, after his five points: score and effects everywhere, scene 27 made again, the banyan tree, bent drains and burrows, the new menu. In the evening: Chapter 4 (scenes 34 to 41), made again the same night so that it is played and not watched; new menu. `docs/LESSONS.md` written for the next session.
 Next: see `docs/HANDOVER.md`.

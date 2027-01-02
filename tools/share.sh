@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# How much of a scene is played and how much is only watched? Headless, 6 at a time. Aim: 65 % free or more.   tools/share.sh c4_ask c4_field
+cd "$(dirname "$0")/.."; export R="$(cygpath -m "$PWD")"; export G="${GODOT:-C:/Users/LucyS/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe}"; mkdir -p shots/tmp
+printf '%s\n' "$@" | xargs -P 6 -I{} bash -c 'timeout ${SHARE_TIME:-400} "$G" --headless --path godot --fixed-fps 60 --script "$R/tests/share_test.gd" -- --profile=share_{} --idle from={} to={} lang=vi > "shots/tmp/share_{}.txt" 2>&1; grep -hE "^SHARE|SCRIPT ERROR|Parse Error" "shots/tmp/share_{}.txt" | sort | uniq -c | sed "s/^ *1 SHARE/SHARE/" | head -4; grep -q "^SHARE" "shots/tmp/share_{}.txt" || echo "NO RESULT {} (ran out of time or crashed)"'
