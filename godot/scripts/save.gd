@@ -20,8 +20,20 @@ func apply() -> void:
 	if settings.lang in ["vi", "en"]: Lang.set_code(settings.lang)
 	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(settings.master, 0.0001)))
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Voice"), linear_to_db(maxf(settings.voice, 0.0001)))
-	if DisplayServer.get_name() != "headless" and OS.get_cmdline_user_args().is_empty():
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if settings.full else DisplayServer.WINDOW_MODE_WINDOWED)
+	_window()
+## The window is touched only when "full screen" itself has changed: every other setting leaves it as it is, large, small or maximised.
+var own_window := OS.get_cmdline_user_args().is_empty()      ## the tests keep their own window
+var _full := false
+var _before := DisplayServer.WINDOW_MODE_WINDOWED
+func _window() -> void:
+	if settings.full == _full or not own_window or DisplayServer.get_name() == "headless": return
+	_full = settings.full
+	var now := DisplayServer.window_get_mode()
+	if _full:
+		if now == DisplayServer.WINDOW_MODE_MAXIMIZED: _before = now
+		else: _before = DisplayServer.WINDOW_MODE_WINDOWED
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else: DisplayServer.window_set_mode(_before)
 
 func write() -> void:
 	var f := FileAccess.open(file, FileAccess.WRITE)

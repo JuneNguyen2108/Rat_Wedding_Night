@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://fye1ib07oeo5"
-path="res://.godot/imported/Phudu.ttf-d72c85e9d41984ddd0410a6a60cb227c.fontdata"
+uid="uid://bwdonh1juwao2"
+path="res://.godot/imported/Charm-Bold.ttf-bd1fdb3f4e0d9752775780d2515ec6b7.fontdata"
 
 [deps]
 
-source_file="res://fonts/Phudu.ttf"
-dest_files=["res://.godot/imported/Phudu.ttf-d72c85e9d41984ddd0410a6a60cb227c.fontdata"]
+source_file="res://fonts/Charm-Bold.ttf"
+dest_files=["res://.godot/imported/Charm-Bold.ttf-bd1fdb3f4e0d9752775780d2515ec6b7.fontdata"]
 
 [params]
 

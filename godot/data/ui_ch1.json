@@ -1,31 +1,31 @@
 {
 "s_c1_junction": {
-"vi": "Ngã ba Mường Khoang",
-"en": "Mường Khoang junction"
+"vi": "Xuống xe ngã ba",
+"en": "Off at the fork"
 },
 "s_c1_road": {
-"vi": "Đường sạt, cánh đồng",
-"en": "The landslide and the field"
+"vi": "Lối cũ về nhà",
+"en": "The old way I walk"
 },
 "s_c1_tree": {
-"vi": "Cây gạo",
-"en": "The cotton tree"
+"vi": "Gốc gạo đầu làng",
+"en": "The cotton tree waits"
 },
 "s_c1_bridge": {
-"vi": "Cầu đá, cổng làng",
-"en": "The bridge and the gate"
+"vi": "Cầu đá bắc ngang",
+"en": "Stone bridge, village gates"
 },
 "s_c1_lane": {
-"vi": "Con đường làng",
-"en": "The village lane"
+"vi": "Ngõ cứ dài thêm",
+"en": "The lane grows long"
 },
 "s_c1_home": {
-"vi": "Năm cái bát",
-"en": "Five bowls"
+"vi": "Năm bát cơm đêm",
+"en": "Five bowls, something wrong"
 },
 "s_c1_altar": {
-"vi": "Hai tấm ảnh",
-"en": "Two photographs"
+"vi": "Hai khung ảnh thờ",
+"en": "Two faces by candlelight"
 },
 "h_rule": {
 "vi": "Nó nhai: đi. Nó im: ĐỨNG YÊN, đừng quay đầu",
@@ -132,16 +132,16 @@
 "en": "Answer"
 },
 "s_c1_chores": {
-"vi": "Dưới gầm giường",
-"en": "Under the bed"
+"vi": "Dưới giường ai chờ",
+"en": "Under the bed, out of sight"
 },
 "s_c1_rounds": {
-"vi": "Đám cưới chuột",
-"en": "The rats' wedding"
+"vi": "Chuột rước dâu về",
+"en": "The rats bring the bride"
 },
 "s_c1_voice": {
-"vi": "Mèo nhận lễ",
-"en": "The cat takes its gifts"
+"vi": "Mèo ngồi nhận lễ",
+"en": "The cat, satisfied"
 },
 "scenes1": {
 "vi": "Chương Một: Thư Về",

@@ -1,0 +1,198 @@
+{
+"scenes4": {
+"vi": "Chương Bốn: Đứa Thứ Một Trăm",
+"en": "Chapter Four: The Hundredth"
+},
+"s_c4_ask": {
+"vi": "Đêm đi hỏi mèo",
+"en": "Ask in the night"
+},
+"s_c4_field": {
+"vi": "Đồng khuya vắng teo",
+"en": "No one in sight"
+},
+"s_c4_roof": {
+"vi": "Mái ướt năm bước",
+"en": "Five steps in the rain"
+},
+"s_c4_warm": {
+"vi": "Hơi ấm ngày trước",
+"en": "Warm once again"
+},
+"s_c4_gates": {
+"vi": "Trước cổng ngồi đòi",
+"en": "At the gates they call"
+},
+"s_c4_throat": {
+"vi": "Họng đá nuốt lời",
+"en": "The rock swallows all"
+},
+"s_c4_count": {
+"vi": "Đếm tới một trăm",
+"en": "Count to the last"
+},
+"s_c4_name": {
+"vi": "Một tên gọi thầm",
+"en": "A name from the past"
+},
+"n_eye": {
+"vi": "Con mắt",
+"en": "The eye"
+},
+"sit_here": {
+"vi": "Ngồi xuống",
+"en": "Sit down"
+},
+"n_gate4": {
+"vi": "Cổng nhà này",
+"en": "This gate"
+},
+"a_pounce": {
+"vi": "[E]  Vồ",
+"en": "[E]  Pounce"
+},
+"a_pounce_t": {
+"vi": "Vồ",
+"en": "Pounce"
+},
+"a_jump": {
+"vi": "[E]  Nhảy",
+"en": "[E]  Jump"
+},
+"a_jump_t": {
+"vi": "Nhảy",
+"en": "Jump"
+},
+"a_tap": {
+"vi": "[E]  Gõ móng",
+"en": "[E]  Tap"
+},
+"a_tap_t": {
+"vi": "Gõ móng",
+"en": "Tap"
+},
+"h_eye": {
+"vi": "Đi sang bên mà nhìn lại: cái nào vẫn chỉ có một mắt thì hỏi nó",
+"en": "Step aside and look again: ask the one that still has a single eye"
+},
+"h_eye2": {
+"vi": "Phím Q: nhắm mắt mà ngửi. Mùi sắt ướt dẫn tới con một mắt",
+"en": "Q: shut your eyes and smell. Wet iron leads to the one-eyed cat"
+},
+"h_eye2_t": {
+"vi": "Nút con mắt: nhắm lại mà ngửi. Mùi sắt ướt dẫn tới con một mắt",
+"en": "Eye button: shut them and smell. Wet iron leads to the one-eyed cat"
+},
+"h_ears": {
+"vi": "Phím Q: nhắm mắt, mỗi tiếng động hiện thành một vòng sáng",
+"en": "Q: shut your eyes, each sound becomes a ring of light"
+},
+"h_ears_t": {
+"vi": "Nút con mắt: nhắm lại, mỗi tiếng động hiện thành một vòng sáng",
+"en": "Eye button: shut them, each sound becomes a ring of light"
+},
+"h_field": {
+"vi": "Xoay về phía tiếng sột soạt, rồi E để vồ",
+"en": "Turn to the rustle, then E to pounce"
+},
+"h_field_t": {
+"vi": "Xoay về phía tiếng sột soạt, rồi chạm nút tay để vồ",
+"en": "Turn to the rustle, then touch the hand to pounce"
+},
+"h_snake": {
+"vi": "Nhìn vào con rắn. E để nhảy",
+"en": "Look at the snake. E to jump"
+},
+"h_snake_t": {
+"vi": "Nhìn vào con rắn. Chạm nút tay để nhảy",
+"en": "Look at the snake. Touch the hand to jump"
+},
+"h_blink": {
+"vi": "Phím Q: nhắm mắt, đợi một nhịp thở, rồi Q để mở",
+"en": "Q: shut your eyes, wait one breath, then Q to open them"
+},
+"h_blink_t": {
+"vi": "Nút con mắt: nhắm lại, đợi một nhịp thở, rồi chạm để mở",
+"en": "Eye button: shut them, wait one breath, then touch to open"
+},
+"h_gates": {
+"vi": "Đứng trước cổng mà nghe. Đúng tiếng thì ngồi xuống",
+"en": "Listen at a gate. If it is one of the four, sit down"
+},
+"h_gates2": {
+"vi": "Phím Q: nhắm mắt để nhớ lại bốn tiếng trên mái",
+"en": "Q: shut your eyes to remember the four sounds from the roof"
+},
+"h_gates2_t": {
+"vi": "Nút con mắt: nhắm lại để nhớ bốn tiếng trên mái",
+"en": "Eye button: shut them to remember the four sounds from the roof"
+},
+"h_tap": {
+"vi": "E: gõ móng. Nghe chỗ nào gõ lại ba tiếng",
+"en": "E: tap. Listen for three taps in answer"
+},
+"h_tap_t": {
+"vi": "Chạm nút tay: gõ móng. Nghe chỗ nào gõ lại ba tiếng",
+"en": "Touch the hand: tap. Listen for three taps in answer"
+},
+"h_last": {
+"vi": "Đi tiếp tới cuối làng",
+"en": "Go on to the end of the village"
+},
+"h_noeyes": {
+"vi": "Phím Q: nhắm mắt lại",
+"en": "Q: shut your eye"
+},
+"h_noeyes_t": {
+"vi": "Nút con mắt: nhắm lại",
+"en": "Eye button: shut it"
+},
+"h_beat": {
+"vi": "E năm lần: hai, nghỉ, ba",
+"en": "E five times: two, a rest, three"
+},
+"h_beat_t": {
+"vi": "Chạm nút tay năm lần: hai, nghỉ, ba",
+"en": "Touch the hand five times: two, a rest, three"
+},
+"h_throat": {
+"vi": "Đá dốc xuống. Nhìn bằng tai",
+"en": "The rock goes down. See with your ears"
+},
+"d_ask": {
+"vi": "Không phải nó. Hơi thở nóng phả vào gáy, rồi mọi con mắt đều tắt.",
+"en": "Not this one. Hot breath on your neck, then every eye goes out."
+},
+"d_field": {
+"vi": "Ba lần hụt. Lúa đổ một vạt.",
+"en": "Three misses. A strip of rice is down."
+},
+"d_edge": {
+"vi": "Hết đá. Có thứ gì nắm lấy chân.",
+"en": "The rock ends. Something takes hold of the leg."
+},
+"t_young": {
+"vi": "Mười lăm năm trước",
+"en": "Fifteen years ago"
+},
+"t_june": {
+"vi": "Tháng Sáu, đêm mưa",
+"en": "June, a night of rain"
+},
+"t_before": {
+"vi": "Trước đêm mưa ấy",
+"en": "Before that night of rain"
+},
+"t_ask": {
+"vi": "Ba đêm sau đêm mưa",
+"en": "Three nights after the rain"
+},
+"t_eleven": {
+"vi": "Mười một đêm",
+"en": "Eleven nights"
+},
+"t_now": {
+"vi": "Đêm mười bốn, trong hang",
+"en": "The fourteenth night, in the cave"
+}
+}

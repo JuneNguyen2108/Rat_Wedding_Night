@@ -18,6 +18,7 @@ uniform sampler2D plate : source_color, filter_linear, repeat_disable;
 uniform float plate_on = 0.0;
 uniform float tear = 0.0;         // four claws
 uniform float flee = 0.0;          // he runs for his life: the world streams past the edges, and they go red when it is near
+uniform float blind = 0.0;        // Chapter 4: the eye on the right is gone for good
 uniform float through = 0.0;      // and through the longest cut
 uniform vec3 c_paper = vec3(0.90, 0.82, 0.64);       // the inks of this picture
 uniform vec3 c_red = vec3(0.66, 0.11, 0.07);
@@ -206,6 +207,11 @@ void fragment() {
 			c = mix(c, real, max(m, step(0.999, through)));
 		}
 		c = mix(c, vec3(0.10, 0.062, 0.045) * (0.75 + 0.5 * n2(px * vec2(0.01, 0.5))), wood);
+	}
+	if (blind > 0.0) {
+		float edge = UV.x + 0.035 * sin(UV.y * 5.0 + 0.6) + 0.02 * n2(UV * 9.0 + TIME * 0.15);
+		c *= 1.0 - blind * smoothstep(0.80, 0.90, edge);
+		c = mix(c, c * vec3(0.80, 0.90, 1.06), blind * 0.5);
 	}
 	int i = int(mod(px.x, 4.0)) + int(mod(px.y, 4.0)) * 4;
 	const float B[16] = float[](0.0, 8.0, 2.0, 10.0, 12.0, 4.0, 14.0, 6.0, 3.0, 11.0, 1.0, 9.0, 15.0, 7.0, 13.0, 5.0);

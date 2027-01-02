@@ -53,6 +53,9 @@ func _process(dt: float) -> void:
 const LATER := ["notice", "marble", "tea", "candy", "calendar", "charger", "reread", "coach1", "coach2"]      ## extras, never hinted at while there is something to do
 const STEPS := {"rise": "down", "home": "help_home", "reach": "help_out", "walk": "help_go", "thread": "help_thread", "down": "help_down", "mirror": "to_mirror", "book": "help_book", "search": "help_search", "write": "write", "work": "work", "hold": "hold", "close": "turn", "rail": "h_rail", "shut": "h_eyes", "open": "h_open"}
 var fleeing := false                   ## he runs for his life (for the bots)
+var verb := ""                         ## what E does when it works anywhere ("answer"): a UI text
+var may := Callable()                  ## is this the moment for it? (for the bots)
+var aim_at := Vector3.INF              ## and where he should look (for the bots)
 var answer_at := -1                     ## of the answers now shown, the right one (for the bots)
 var backward := false                  ## he goes with his face to where he came from (for the bots)
 var hint := ""                         ## a UI text that says what to do now, when the things themselves do not
@@ -92,6 +95,10 @@ func run(from: String) -> void:
 		filming = false
 		fleeing = false
 		backward = false
+		verb = ""
+		may = Callable()
+		aim_at = Vector3.INF
+		answer_at = -1
 		for t in _glides: if t.is_valid(): t.kill()
 		_glides.clear()
 		job.end()

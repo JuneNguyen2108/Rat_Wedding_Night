@@ -143,6 +143,7 @@ func _frame() -> void:
 	clock += dt
 	scene_t += dt
 	idle += dt
+	if opt.has("blink") and int(clock * 60) % 180 == 0 and main.story.lids.on: main.story.lids.put(not main.story.lids.shut)      # only to see what shut eyes see
 	if opt.has("beat") and int(clock * 60) % int(opt.beat) == 0: await _shot("beat")      # a picture every so many frames, whatever happens
 	# no scene may go without music for longer than a scare needs (June, 2027-01-02)
 	_mute = 0.0 if root.get_node("Snd").scoring() else _mute + dt
@@ -236,7 +237,11 @@ func _frame() -> void:
 			st.job.move(g[0], g[1])
 			if opt.shots != "" and int(scene_t * 60) % 40 == 0: await _shot("work")
 			return
-		"answer": return main.use()
+		"answer":                                  # E works anywhere: he turns to what the story means and waits for the moment
+			if st.aim_at != Vector3.INF: p.rotation.y = lerp_angle(p.rotation.y, atan2(p.global_position.x - st.aim_at.x, p.global_position.z - st.aim_at.z), 0.12)
+			if opt.shots != "" and int(scene_t * 60) % 60 == 0: await _shot("press")
+			if st.may.is_valid() and not st.may.call(): return
+			return main.use()
 		"rail":
 			idle = minf(idle, 20.0)
 			if opt.shots != "" and int(scene_t * 60) % 90 == 0: await _shot("rail")
@@ -340,7 +345,7 @@ func _frame() -> void:
 		press("skip", opt.shots == "" and st.scene == "film" and opt.get("film", "") == "")
 		if st.scene in ["end", "c1_end"] and not main.playing: over = true
 		return
-	if st.scene == "c3_moon" and not main.playing:
+	if st.scene == "c4_name" and not main.playing:
 		over = true
 		return
 	if main.room == null or st.busy or main.phone.mine or p.frozen and p.seat == Vector3.INF: return

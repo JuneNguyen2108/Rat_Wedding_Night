@@ -2,12 +2,12 @@
 import json, os
 U = """
 scenes3: Chương Ba: Con Chuột Đuôi Cụt | Chapter Three: The Rat With Half a Tail
-s_c3_bowl: Bát cơm nguội | The bowl of cold rice
-s_c3_village: Ba trăm cái đuôi | Three hundred tails
-s_c3_paw: Hai nén hương | Two sticks of incense
-s_c3_letter: Đường cống | The drains
-s_c3_roof: Thiếu một | One short
-s_c3_moon: Đêm rằm | The night of the full moon
+s_c3_bowl: Bát cơm nguội ngắt | Cold rice in a bowl
+s_c3_village: Ba trăm đôi mắt | Three hundred, one hole
+s_c3_paw: Hai nén hương tàn | Two sticks burn low
+s_c3_letter: Lối cống nước tràn | The drains overflow
+s_c3_roof: Đếm mãi thiếu một | One short, they say
+s_c3_moon: Trăng soi đuôi chuột | The moon, bright as day
 h_smell: Phím Q: nhắm mắt lại mà ngửi | Q: shut your eyes and smell
 h_smell_t: Chạm nút con mắt: nhắm lại mà ngửi | Touch the eye button: shut them and smell
 h_trail: Đi theo vệt mùi. Nhắm mắt mới thấy | Follow the trail. Only shut eyes can see it
@@ -45,7 +45,7 @@ d_flood: Nước cuốn. Thư ướt thì không ai đọc được. | The water
 d_late: Nó tha người đi mất rồi. | It has carried him off.
 t_week: Bảy đêm trước | Seven nights earlier
 t_ten: Mười đêm trước nữa | Ten nights before that
-t_moon: Đêm rằm | The night of the full moon
+t_moon: Đêm mười bốn | The fourteenth night
 """
 o = {}
 for l in U.strip().splitlines(): k, v = l.split(": ", 1); a, b = v.split(" | "); assert k not in o, k; o[k] = {"vi": a, "en": b}

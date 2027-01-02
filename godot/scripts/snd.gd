@@ -16,7 +16,8 @@ var level := 0.0                      ## dB for the whole scene, measured so tha
 const LEVEL := {"dream": -3.0, "wake": 3.0, "school": 6.5, "class": 13.0, "letter": 4.5, "night": 3.0, "pack": 5.0, "station": 5.5, "bus": 6.0, "film": 3.0,
 	"c1_junction": 3.0, "c1_road": 6.5, "c1_tree": 10.5, "c1_bridge": 3.5, "c1_lane": -3.5, "c1_home": -4.5, "c1_altar": -2.5, "c1_chores": 3.0, "c1_rounds": 3.0, "c1_voice": -5.0, "c1_end": -1.0,
 	"c2_field": 2.0, "c2_tent": 2.0, "c2_eyes": -6.0, "c2_maze": -4.0, "c2_held": -5.0, "c2_letters": 1.5, "c2_marks": -5.0, "c2_names": -8.0,
-	"c3_bowl": 4.5, "c3_village": 8.5, "c3_paw": 2.0, "c3_letter": 1.0, "c3_roof": -4.0, "c3_moon": -4.5}
+	"c3_bowl": 4.5, "c3_village": 8.5, "c3_paw": 2.0, "c3_letter": 1.0, "c3_roof": -4.0, "c3_moon": -4.5,
+	"c4_ask": 2.5, "c4_field": -7.0, "c4_roof": -5.5, "c4_warm": -5.0, "c4_gates": -4.0, "c4_throat": -1.5, "c4_count": 1.5, "c4_name": 0.0}
 var _echo: AudioEffectReverb
 var _muffle: AudioEffectLowPassFilter
 var world: Node3D                     ## where sounds with a place are put (inside the picture's world)
@@ -33,7 +34,8 @@ const FAR_CALLS := {"far_dog": 24.0, "far_howl": 30.0, "owl": 26.0, "crows": 26.
 const SCORE := {"dream": ["lang", 0.0, -2.0], "wake": ["ha_noi", 0.0, -3.0], "school": ["ha_noi", 0.5, -2.0], "class": ["ha_noi", 0.0, -5.0], "pack": ["ha_noi", 0.0, -2.0], "station": ["ha_noi", 0.6, -2.0], "bus": ["duong_ve", 0.0, -3.0], "letter": ["la_thu", 0.0, -3.0], "night": ["lang", 0.0, -3.0],
 	"c1_junction": ["duong_ve", 0.0, 0.0], "c1_road": ["duong_ve", 0.0, 0.0], "c1_tree": ["duong_ve", 0.5, 0.0], "c1_bridge": ["lang", 0.0, 0.0], "c1_lane": ["lang", 0.0, 1.0], "c1_home": ["lang", 0.25, 1.0], "c1_altar": ["ren", 0.0, 1.0], "c1_chores": ["then_cua", 0.2, 0.0], "c1_rounds": ["ruoc", 0.2, 0.0], "c1_voice": ["le_vat", 0.2, 1.0], "c1_end": ["ruoc", 0.3, 0.0],
 	"c2_field": ["dem_nguoi", 0.1, 1.0], "c2_tent": ["rap", 0.0, 2.0], "c2_eyes": ["rap", 0.6, 2.0], "c2_maze": ["rap", 0.7, 1.0], "c2_held": ["then_cua", 0.2, 1.0], "c2_letters": ["la_thu", 0.0, 0.0], "c2_marks": ["la_thu", 0.5, 1.0], "c2_names": ["goi_ten", 0.15, 2.0],
-	"c3_bowl": ["chuot", 0.0, -1.0], "c3_village": ["chuot", 0.0, -1.0], "c3_paw": ["ban_tay", 0.0, 1.0], "c3_letter": ["cong", 0.0, 1.0], "c3_roof": ["mai", 0.0, 1.0], "c3_moon": ["dem_ram", 0.3, 1.0]}
+	"c3_bowl": ["chuot", 0.0, -1.0], "c3_village": ["chuot", 0.0, -1.0], "c3_paw": ["ban_tay", 0.0, 1.0], "c3_letter": ["cong", 0.0, 1.0], "c3_roof": ["mai", 0.0, 1.0], "c3_moon": ["dem_ram", 0.3, 1.0],
+	"c4_ask": ["hang", 0.0, 0.0], "c4_field": ["giu_dong", 0.0, 0.0], "c4_roof": ["nam_buoc", 0.0, 0.0], "c4_warm": ["cho_am", 0.2, 0.0], "c4_gates": ["chung_no", 0.0, 0.0], "c4_throat": ["hong_da", 0.0, 0.0], "c4_count": ["dem", 0.0, 0.0], "c4_name": ["ten_no", 0.0, 0.0]}
 const LAYERS := ["a", "b", "c"]
 var _score: AudioStreamPlayer
 var _parts: AudioStreamSynchronized

@@ -67,7 +67,7 @@ func buttons() -> Dictionary:
 			out["crouch"] = [Vector2(x - d, size.y * 0.83), s]
 			if main.story.phone_free(): out["phone"] = [Vector2(x + d, size.y * 0.83), s]
 			if main.story.lids.on: out["eyes"] = [Vector2(x - d, size.y * 0.33), size.y * 0.086]
-			else: out["torch"] = [Vector2(x - d, size.y * 0.35), s]
+			elif not main.player.beast: out["torch"] = [Vector2(x - d, size.y * 0.35), s]
 			if not main.hud.open_tasks().is_empty(): out["notes"] = [Vector2(x + d, size.y * 0.35), s]
 		"talk", "film":
 			out["next"] = [Vector2(x, size.y * 0.58), size.y * 0.100]

@@ -182,3 +182,16 @@ s = Image.new("L", (192, 192), 0); d = ImageDraw.Draw(s); q = Print(); d.polygon
 f = Image.open(f"{FIG}/fig_cocsit.png").convert("RGBA"); f = f.crop(f.getbbox()); f = f.resize((124, int(124 * f.height / f.width))); s.paste(0, (34, 98 - f.height // 2), f.split()[3].point(lambda v: 255 if v > 110 else 0)); ImageDraw.Draw(s).ellipse((118, 74, 125, 81), fill=255)
 k = np.asarray(s.filter(ImageFilter.GaussianBlur(1.2)), float) / 255; k = np.clip((k - .4) * 5, 0, 1) * np.clip(.35 + 1.5 * noise(192, 192, 5, 12), 0, 1)
 Image.fromarray(np.dstack([np.full((192, 192), SON[i]) for i in range(3)] + [k * 255]).astype("uint8"), "RGBA").save(OUT + "trien.png", optimize=True)
+# ---------- four: the white cat who had a name, before the black one; the lamps go out round them ----------
+p = Print()
+p.block([(26, 26), (W - 26, 26), (W - 26, 640), (26, 640)], SON, 0)
+p.round(256, 330, 196, 268, NAU, 5)
+p.figure("catsit", 256, 640, 540)
+for i in range(13):
+    a = math.pi * (1.16 - 1.32 * i / 12); x, y = 256 + 208 * math.cos(a), 330 - 276 * math.sin(a)
+    if i < 8: p.round(x, y - 4, 17, 21, HOE, 4); p.round(x, y, 7, 11, DIEP, 2)
+    else: p.round(x, y - 4, 17, 21, CHAM, 4)
+ground(p, 636, HOE, 5)
+p.figure("catwhite", 256, 712, 236)
+p.block([(66, 672), (126, 672), (116, 706), (76, 706)], DIEP, 4); p.round(96, 670, 31, 9, DIEP, 4); p.round(96, 664, 16, 6, HOE, 3)
+p.save(4)

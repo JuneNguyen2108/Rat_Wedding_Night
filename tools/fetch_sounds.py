@@ -27,5 +27,5 @@ def get(i):
 with cf.ThreadPoolExecutor(6) as ex: list(ex.map(get, ids))
 o = ["# Sound credits", "", "Real recordings, all released as CC0 on Freesound and taken from the FSD50K dataset", "(Fonseca et al., 2020, dataset CC BY 4.0). They were cut, cleaned, layered and mixed for this game.", "", "| Used for | Recording | By |", "|---|---|---|"]
 for n, v in cast.items():
-    for i in v: m = meta[i][1]; o.append(f"| {n} | [{re.sub(r'[|]', ' ', m['title'].strip())}](https://freesound.org/s/{i}/) | {m['uploader']} |")
+    for i in v: m = meta[i][1]; o.append(f"| {n} | [{re.sub(r'[|]', ' ', m['title'].strip())}](https://freesound.org/s/{i}/) | {m['uploader'].split('@')[0]} |")
 open(R + "/docs/SOUND_CREDITS.md", "w", encoding="utf-8").write("\n".join(o) + "\n"); print(len(ids), "clips", sum(os.path.exists(f"{S}/{i}.wav") for i in ids), "on disk")

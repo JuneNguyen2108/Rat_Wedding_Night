@@ -74,7 +74,7 @@ R5_07 | {CA} | Dũng. | Dũng.
 R5_08 | {CO} | Dũng. ... Cái tiếng bà mẹ gọi vọng ra sân mỗi bữa cơm. | Dũng. ... The sound his mother called across the yard at every meal.
 R5_09 | {CO} | Nhà không còn người... Còn một đứa. Tao vừa gọi nó về. | A house with no one left... There is one left. And I have just called him home.
 R5_10 | {C2} | Dưới ngói có chuột. | There is a rat under the tiles.
-R6_01 | {CO} | Đêm rằm. Kiệu hoa đi ngang cổng nhà họ Tạ. Và đèn trong nhà có sáng. | Full moon. The bride passes the gate of the Tạ. And there is a light in the house.
+R6_01 | {CO} | Đêm mười bốn. Tập rước lần cuối. Kiệu hoa đi ngang cổng nhà họ Tạ. Và đèn trong nhà có sáng. | The fourteenth night. The last rehearsal. The bride passes the gate of the Tạ. And there is a light in the house.
 R6_02 | {LU} | Mày tìm ra chưa? Nó gọi ai? | Did you find out? Who is it calling?
 R6_03 | {CO} | Đứa cuối cùng của nhà cho tao ăn. | The last one of the house that fed me.
 R6_04 | {CO} | Người đi đưa thư là tao. | The one who carried the letter was me.
@@ -93,7 +93,7 @@ R6_16 | {CO} | Lấy tên tao đi. Tao cũng có một cái. | Take mine. I have
 R6_17 | {CO} | Tên nó có người đang gọi. Đừng lấy. | Somebody still calls him by that name. Don't take it.
 R6_18 | {CO} | Nó không nợ gì. Tao nợ. | He owes nothing. I do.
 R6_19 | {CA} | Tên người ta đặt cho lúc mời ăn. ... Ta không nỡ xoá. | A name given with food. ... I haven't the heart to wipe that out.
-R6_20 | {CA} | Mày về đi. Nó thì không. Gà gáy canh năm mới mở cửa. Từ giờ đến đó, muốn đòi nó thì tìm cho ra tên đứa thứ một trăm. | You may go. He may not. The gate opens at the fifth watch. If you want him back before then, find the name of the hundredth.
+R6_20 | {CA} | Mày về đi. Nó thì không. Gà gáy canh năm đêm mai mới mở cửa. Từ giờ đến đó, muốn đòi nó thì tìm cho ra tên đứa thứ một trăm. | You may go. He may not. The gate opens at the fifth watch of tomorrow night. If you want him back before then, find the name of the hundredth.
 R6_21 | {CO} | Tao còn nửa cái đuôi, một mảnh áo, và một cái tên. | I have half a tail, a piece of his shirt, and a name.
 R6_22 | {CO} | Mà đứa thứ một trăm là mèo. Thì phải đi hỏi mèo. | And the hundredth is a cat. So it's the cats I'll have to ask.
 RT_01 | {T} | Theo mùi cơm | Follow the smell of rice

@@ -232,3 +232,4 @@ def register(m):
     S("sfx", -6, False, "wedding_gong_hit")(lambda: [m.lev(m.room(gong(r, 4.5), 1.6, .3, 3500), -13) for r in (.95, 1.02)])
     S("sfx", -3, False, "st_thay")(lambda: sign((69, 75), TREM, .02, 2.2))
     for k, n in enumerate((69, 72, 74, 76)): S("sfx", -3, False, f"st_ten{k+1}")(lambda n=n: sign((n-12, n, n+12), TRANH, .09, 3.2, lambda o: m.put(o, hold(VLA, n-12, 3.5, .8), .05, .35)))
+    return dict(P=P, layers=layers, drum=drum, gong=gong, hold=hold, note=note)

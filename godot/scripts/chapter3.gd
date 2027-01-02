@@ -920,7 +920,7 @@ func _c3_roof() -> void:
 	paw.visible = false
 	await wait(0.8)
 
-# ---------- 33. the night of the full moon ----------
+# ---------- 33. the fourteenth night ----------
 func _c3_moon() -> void:
 	hud.fade(1, 0)
 	p.frozen = true
@@ -1147,6 +1147,4 @@ func _c3_moon() -> void:
 	Save.story.answers["chapter3"] = "done"
 	Save.write()
 	await card("RL_01", "RL_02", 4.6)
-	busy = false
-	Save.reach("")
-	main.menu.home()
+	busy = false                                                       # Chapter 4 follows at once (chapter4.gd)

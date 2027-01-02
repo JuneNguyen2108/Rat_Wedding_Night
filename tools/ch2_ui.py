@@ -2,14 +2,14 @@
 import json, os
 U = """
 scenes2: Chương Hai: Rạp Cưới Không Người | Chapter Two: The Wedding Tent With No One In It
-s_c2_field: Đếm người | Count the people
-s_c2_tent: Rạp cưới không người | The tent with no one in it
-s_c2_eyes: Tắt đèn | Lights out
-s_c2_maze: Viết lại | Write it again
-s_c2_held: Cài then | Bar the doors
-s_c2_letters: Mười bốn lá thư | Fourteen letters
-s_c2_marks: Dấu cào | Claw marks
-s_c2_names: Ai đứng ra? | Who stands up for it?
+s_c2_field: Đồng trắng đếm người | Count who is there
+s_c2_tent: Rạp vắng tiếng cười | A feast, empty chairs
+s_c2_eyes: Đèn tắt bốn bề | The lamps go black
+s_c2_maze: Chữ dẫn lối về | The words lead you back
+s_c2_held: Then cài cửa giữ | Bar every door
+s_c2_letters: Mười bốn lá thư | Fourteen, no more
+s_c2_marks: Vách hằn vết cào | Claws on the wall
+s_c2_names: Đứng ra, người nào? | Who answers the call?
 h_far2: Lại gần cây đa | Go up to the banyan
 h_tree: Quên lời khắc thì quay lại cây đa mà đọc | If you forget the words, walk back to the banyan and read them
 t_count: TỚI NĂM / LÙI HAI / TỚI BỐN / ĐẾM NGƯỜI / ĐỪNG ĐẾM CHUỘT | FORWARD FIVE / BACK TWO / FORWARD FOUR / COUNT THE PEOPLE / NOT THE RATS
